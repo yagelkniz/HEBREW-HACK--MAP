@@ -1070,3 +1070,332 @@ html.theme-invert .hh40-seg button[aria-pressed="true"] {
   border-color: #FF6FA5 !important;
 }
 html.theme-invert .hh42-status { color: #1E4A3A !important; }
+
+
+/* =====================================================================
+   v59: cream-board contrast (WCAG AA 4.5:1). Pale mint / gold / cream
+   type was written for the old dark-green cards; it vanishes on #F4F1E8.
+   ===================================================================== */
+
+/* Success + error feedback on cream boards */
+html.theme-invert .hh-sn-msg.good,
+html.theme-invert .msg.hh-sn-msg.good,
+html.theme-invert .v39-hint.good,
+html.theme-invert .msg.good {
+  color: #1E7A4E !important;
+}
+html.theme-invert .hh-sn-msg.bad,
+html.theme-invert .msg.hh-sn-msg.bad,
+html.theme-invert .v39-hint.bad,
+html.theme-invert .msg.bad {
+  color: #B8326A !important;
+}
+
+/* Boss arena stays dark green: keep light success / warning there */
+html.theme-invert .v39-arena .v39-hint.good,
+html.theme-invert #g17card .v39-hint.good,
+html.theme-invert .v39-arena .hh-sn-msg.good,
+html.theme-invert #g17card .hh-sn-msg.good {
+  color: #9FE0C8 !important;
+}
+html.theme-invert .v39-arena .v39-hint.bad,
+html.theme-invert #g17card .v39-hint.bad,
+html.theme-invert .v39-arena .hh-sn-msg.bad,
+html.theme-invert #g17card .hh-sn-msg.bad {
+  color: #FFD27A !important;
+}
+
+/* Outlined "Say it" / Record pills were cream type + transparent fill on cream */
+html.theme-invert .hh-recbtn,
+html.theme-invert .v39-rec,
+html.theme-invert button.hh-recbtn {
+  background: #FF6FA5 !important;
+  color: #24121A !important;
+  border: 0 !important;
+  box-shadow: 0 4px 14px rgba(255, 111, 165, 0.28);
+}
+html.theme-invert .hh-recbtn.on,
+html.theme-invert .v39-rec.on {
+  background: #E84B8A !important;
+  color: #FFFFFF !important;
+  animation: none;
+}
+
+/* Primary actions (Next photo, Continue, Snap, etc.): solid pink + ink */
+html.theme-invert .btn:not(.ghost):not(.hh-cf-no),
+html.theme-invert #play .btn:not(.ghost),
+html.theme-invert #g9next,
+html.theme-invert #g9done,
+html.theme-invert #g9shoot,
+html.theme-invert #g9introGo,
+html.theme-invert #g9legBack,
+html.theme-invert #hhEndGo {
+  background: #FF6FA5 !important;
+  color: #24121A !important;
+  border: 0 !important;
+}
+
+/* Streak chip sat gold (#ffd27a) on the cream header */
+html.theme-invert .hh-gd-streak,
+html.theme-invert .card .hh-gd-streak {
+  color: #8A5200 !important;
+}
+
+/* Correct-answer typography in v39 mini-games (was mint #7fe0a6) */
+html.theme-invert .v39-gap.ok,
+html.theme-invert .v39-slots.ok .v39-slot {
+  color: #1E7A4E !important;
+  border-color: #1E7A4E !important;
+}
+html.theme-invert .v39-slot,
+html.theme-invert .v39-slot.full {
+  color: #1E4A3A !important;
+}
+html.theme-invert .v39-opt.ok,
+html.theme-invert .v39-chip.ok {
+  background: #C8EBD6 !important;
+  border-color: #1E7A4E !important;
+  color: #1E4A3A !important;
+}
+
+/* Rooftop / chat / build leftovers written for a dark card */
+html.theme-invert .hh-rp-intro .hint,
+html.theme-invert .hh-bg-say .hint { color: #526A5E !important; }
+
+html.theme-invert .hh-rp-opt,
+html.theme-invert .hh-cb-chip,
+html.theme-invert .hh-cb-mopt,
+html.theme-invert .hh-ppc-judge button,
+html.theme-invert .hh-cb-mopt:not(.ok):not(.bad) {
+  background: #FFFFFF !important;
+  color: #1E4A3A !important;
+  border: 1.5px solid #C9D2CB !important;
+}
+html.theme-invert .hh-rp-opt.right,
+html.theme-invert .hh-ppc-opts button.right,
+html.theme-invert .hh-ppc-judge button.right,
+html.theme-invert .hh-cb-mopt.ok {
+  background: #C8EBD6 !important;
+  border-color: #1E7A4E !important;
+  color: #1E4A3A !important;
+}
+html.theme-invert .hh-rp-opt.wrong,
+html.theme-invert .hh-ppc-opts button.wrong,
+html.theme-invert .hh-ppc-judge button.wrong,
+html.theme-invert .hh-cb-chip.bad,
+html.theme-invert .hh-cb-mopt.bad {
+  background: #F7D0DC !important;
+  border-color: #B8326A !important;
+  color: #B8326A !important;
+}
+
+html.theme-invert .hh-cb-draft { color: #1E4A3A !important; border-color: #FF6FA5 !important; }
+html.theme-invert .hh-cb-mkey span {
+  color: #1E4A3A !important;
+  background: #E8E4D8 !important;
+}
+html.theme-invert .hh-cb-who,
+html.theme-invert .hh-rp-cue {
+  background: #1E4A3A !important;
+  color: #F4F1E8 !important;
+}
+
+html.theme-invert .hh-bg-slot { color: #526A5E !important; }
+html.theme-invert .hh-bg-slot.on,
+html.theme-invert .hh-bg-slot.given { color: #1E4A3A !important; }
+
+html.theme-invert .hh42-sent { color: #1E4A3A !important; }
+html.theme-invert .b1-hook { color: #526A5E !important; }
+html.theme-invert .b1-hook b { color: #B8326A !important; }
+html.theme-invert .b1-jar,
+html.theme-invert .b1-chip { color: #1E4A3A !important; }
+
+html.theme-invert .hh40-wlbtn,
+html.theme-invert .hh40-pill:not(.solid) {
+  background: #F4F1E8 !important;
+  color: #1E4A3A !important;
+  border: 1.5px solid #1E4A3A !important;
+}
+
+/* Mic / I-said-it secondary pills already covered by .pill:not(.hh-sn-hear) */
+
+/* End-card rank stays pink + ink; hint already #526A5E */
+
+
+/* v59b: don't let the solid-pink button rule paint a disabled Snap as ready */
+html.theme-invert #play .btn.hh-sn-shutter.hh-sn-off,
+html.theme-invert #play #g9shoot.hh-sn-off,
+html.theme-invert #play #g9shoot:disabled,
+html.theme-invert #play .hh-sn-shutter:disabled,
+html.theme-invert #play .btn:disabled,
+html.theme-invert .btn.hh-sn-shutter.hh-sn-off:disabled {
+  background: #F3B0C9 !important;
+  color: #24121A !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+
+/* v39 / end-card labels that still used cream-dim or mint on cream boards */
+html.theme-invert .v39-label,
+html.theme-invert .v39-card .v39-label,
+html.theme-invert .hh-sn-end .hh-xp small,
+html.theme-invert .hh-end .hh-xp small,
+html.theme-invert .card .hh-xp small {
+  color: #526A5E !important;
+}
+
+
+/* v59c: remaining cream-board type that still failed AA */
+html.theme-invert .v39-stage,
+html.theme-invert .v39-card .v39-stage,
+html.theme-invert .card .v39-stage {
+  color: #B8326A !important;
+}
+html.theme-invert .v39-arena .v39-stage,
+html.theme-invert #g17card .v39-stage {
+  color: #FF6FA5 !important;
+}
+html.theme-invert .v39-ask,
+html.theme-invert .v39-card .v39-ask {
+  color: #526A5E !important;
+}
+
+
+/* v59d: SNAP scene panel — all 3 modes share one cream board (Video call was dark green).
+   Header and inner frame use a slightly deeper cream; type is dark green. Other leftover
+   dark-green scene/stage boxes inside cream game cards get the same treatment.
+   Boss arena stays dark green. */
+html.theme-invert .hh-sn-vf,
+html.theme-invert .hh-sn-vf[data-mode="none"],
+html.theme-invert .hh-sn-vf[data-mode="back"],
+html.theme-invert .hh-sn-vf[data-mode="selfie"],
+html.theme-invert .hh-sn-vf[data-mode="call"] {
+  background: #F4F1E8 !important;
+  border: 2px dashed #6F8A7D !important;
+  outline: none !important;
+  color: #1E4A3A !important;
+}
+html.theme-invert .hh-sn-vfhead {
+  background: #EDE7D6 !important;
+  color: #1E4A3A !important;
+}
+html.theme-invert .hh-sn-cnt,
+html.theme-invert #g9cnt {
+  background: #F4F1E8 !important;
+  color: #1E4A3A !important;
+  border: 1px solid #C9D2CB !important;
+}
+html.theme-invert .hh-sn-legbtn,
+html.theme-invert #g9leg {
+  background: #F4F1E8 !important;
+  color: #1E4A3A !important;
+  border: 1.5px solid #1E4A3A !important;
+}
+html.theme-invert .hh-sn-frame,
+html.theme-invert .hh-sn-vf[data-mode="call"] .hh-sn-frame,
+html.theme-invert .hh-sn-vf[data-mode="selfie"] .hh-sn-frame,
+html.theme-invert .hh-sn-vf[data-mode="back"] .hh-sn-frame {
+  background: #EDE7D6 !important;
+  outline: none !important;
+  margin: 10px 12px 12px !important;
+  border-radius: 12px !important;
+  border: 1.5px dashed #6F8A7D !important;
+  min-height: 110px;
+  color: #1E4A3A !important;
+}
+html.theme-invert .hh-sn-empty,
+html.theme-invert .hh-sn-vf[data-mode="call"] .hh-sn-empty {
+  color: #1E4A3A !important;
+}
+html.theme-invert .hh-sn-pic,
+html.theme-invert .hh-sn-pic[data-mode="call"],
+html.theme-invert .hh-sn-pic[data-mode="selfie"],
+html.theme-invert .hh-sn-pic[data-mode="back"] {
+  background: #EDE7D6 !important;
+}
+
+/* Café Order illustrated scene, Gift Drop scene: were green-deep / ghost-white-on-cream */
+html.theme-invert .scene {
+  background: #EDE7D6 !important;
+  border: 2px dashed #6F8A7D;
+  color: #1E4A3A !important;
+}
+html.theme-invert .scene .clock,
+html.theme-invert .scene .sign { color: #1E4A3A !important; }
+html.theme-invert .hh-gd-scene {
+  background: #F4F1E8 !important;
+  color: #1E4A3A !important;
+  border: 2px dashed #6F8A7D !important;
+}
+
+/* v39 mini-game sentence frames / slot banks / say box (not the Boss arena) */
+html.theme-invert .v39-frame,
+html.theme-invert .v39-slots,
+html.theme-invert .v39-say {
+  background: #EDE7D6 !important;
+  color: #1E4A3A !important;
+  border: 1.5px dashed #6F8A7D !important;
+}
+html.theme-invert .v39-opt,
+html.theme-invert .v39-chip {
+  background: #FFFFFF !important;
+  color: #1E4A3A !important;
+  border: 1.5px solid #C9D2CB !important;
+}
+html.theme-invert .v39-face,
+html.theme-invert .v39-audio {
+  background: #EDE7D6 !important;
+  color: #1E4A3A !important;
+}
+html.theme-invert .v39-arena .v39-frame,
+html.theme-invert .v39-arena .v39-slots,
+html.theme-invert .v39-arena .v39-say,
+html.theme-invert #g17card .v39-frame,
+html.theme-invert #g17card .v39-slots,
+html.theme-invert #g17card .v39-say {
+  background: #10291f !important;
+  color: #F4F1E8 !important;
+  border-color: transparent !important;
+}
+html.theme-invert .v39-arena .v39-face,
+html.theme-invert .v39-arena .v39-audio,
+html.theme-invert #g17card .v39-face,
+html.theme-invert #g17card .v39-audio {
+  background: #173A2D !important;
+  color: #F4F1E8 !important;
+}
+html.theme-invert .v39-arena .v39-opt,
+html.theme-invert .v39-arena .v39-chip,
+html.theme-invert #g17card .v39-opt,
+html.theme-invert #g17card .v39-chip {
+  background: #F4F1E8 !important;
+  color: #183B2F !important;
+  border-color: #F4F1E8 !important;
+}
+
+
+/* v59e: SNAP how-to — one cream board, three camera cards (stack under 340px).
+   The intro panel sits on the existing cream card, so drop the extra boxed chrome. */
+html.theme-invert #g9intro.hh-sn-panel,
+html.theme-invert .hh-sn-panel#g9intro {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 2px 0 6px !important;
+}
+html.theme-invert .hh-sn-plead {
+  color: #526A5E !important;
+}
+html.theme-invert .hh-sn-howcams {
+  gap: 8px;
+}
+html.theme-invert .hh-sn-howcam {
+  background: #FFFFFF !important;
+  color: #1E4A3A !important;
+  border: 1.5px solid #C9D2CB !important;
+  box-shadow: 0 4px 10px rgba(30, 74, 58, 0.08);
+}
+html.theme-invert .hh-sn-howcam strong { color: #1E4A3A !important; }
+html.theme-invert .hh-sn-howcam span { color: #1E4A3A !important; }
+html.theme-invert .hh-sn-howcam em { color: #526A5E !important; opacity: 1 !important; }

@@ -1045,6 +1045,20 @@ main section > .top > .back{display:none}
 .hh-sn-ptitle{font-size:22px;font-weight:900;text-align:center}
 .hh-sn-steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.35}
 .hh-sn-pnote{margin:0;text-align:center;font-size:14px;color:var(--cream-dim)}
+/* v59: one SNAP how-to screen — three camera cards, then Let's try */
+.hh-sn-plead{margin:0 0 4px;text-align:center;font-size:15px;font-weight:700;line-height:1.35;color:var(--cream-dim)}
+.hh-sn-howcams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 2px}
+.hh-sn-howcam{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:12px 6px 10px;border-radius:16px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.14);color:inherit;min-height:132px}
+.hh-sn-howcam b{font-size:30px;line-height:1;font-weight:400}
+.hh-sn-howcam strong{font-size:13.5px;font-weight:900;line-height:1.2}
+.hh-sn-howcam span{font-size:12.5px;font-weight:800;line-height:1.25}
+.hh-sn-howcam em{font-size:11.5px;font-weight:700;font-style:normal;opacity:.8}
+@media (max-width:340px){
+  .hh-sn-howcams{grid-template-columns:1fr}
+  .hh-sn-howcam{flex-direction:row;flex-wrap:wrap;justify-content:flex-start;align-items:center;text-align:left;gap:4px 10px;min-height:0;padding:10px 12px}
+  .hh-sn-howcam b{font-size:28px}
+  .hh-sn-howcam strong{flex:1 1 40%}
+}
 .hh-sn-lg{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.14)}
 .hh-sn-lg b{font-size:15px} .hh-sn-lg span{font-size:14px} .hh-sn-lg em{font-size:13px;color:var(--cream-dim)}
 #g9introRow,#g9legRow{gap:8px}
@@ -1554,7 +1568,7 @@ main section > .top > .back{display:none}
   <div class="hh-toggle"><span>Show English letters<small>The pronunciation in English letters under the Hebrew</small></span>
     <button class="hh-switch" id="oTr" type="button" role="switch" aria-checked="true" aria-label="Show English letters"></button></div>
   <div class="push"><button class="btn" id="oGo" type="button" disabled>Start learning</button></div>
-  <p class="hh-ver" id="oVer">Version hh-v58-fix</p>
+  <p class="hh-ver" id="oVer">Version hh-v59-fix</p>
 </div>
 
 <!-- STEP OVERVIEW -->
@@ -1988,14 +2002,13 @@ main section > .top > .back{display:none}
       <div class="hint" id="g9recnote" aria-live="polite"></div>
     </div>
     <div class="hh-sn-panel" id="g9intro" hidden>
-      <div class="hh-sn-ptitle">How to play SNAP</div>
-      <ol class="hh-sn-steps">
-        <li><b>🔊 Listen</b> to the word.</li>
-        <li><b>📸 Pick a camera.</b> Who's in the sentence: me, them, or you?</li>
-        <li><b>👆 Tap the people.</b> Pick the right number, and boys or girls.</li>
-        <li><b>📸 Press Snap!</b></li>
-      </ol>
-      <p class="hh-sn-pnote">You need the right camera AND the right people.</p>
+      <div class="hh-sn-ptitle">Pick the right camera</div>
+      <p class="hh-sn-plead">Hear the word, tap the camera that fits.</p>
+      <div class="hh-sn-howcams" role="list">
+        <div class="hh-sn-howcam" role="listitem"><b>🤳</b><strong>Selfie</strong><span>I / we</span><em>e.g. ani</em></div>
+        <div class="hh-sn-howcam" role="listitem"><b>📷</b><strong>Camera</strong><span>he / she / they</span><em>e.g. hu</em></div>
+        <div class="hh-sn-howcam" role="listitem"><b>📱</b><strong>Video call</strong><span>you</span><em>e.g. ata</em></div>
+      </div>
     </div>
     <div class="hh-sn-panel" id="g9legend" hidden>
       <div class="hh-sn-ptitle">Pick your camera 📸</div>
@@ -2009,7 +2022,7 @@ main section > .top > .back{display:none}
   <div class="row" id="g9shotRow"><button class="btn hh-sn-shutter" id="g9shoot" type="button">📸 Snap</button></div>
   <div class="row" id="g9nextRow" hidden><button class="btn" id="g9next" type="button">Next photo</button></div>
   <div class="row" id="g9doneRow" hidden><button class="btn" id="g9done" type="button">Continue</button></div>
-  <div class="row" id="g9introRow" hidden><button class="btn" id="g9introGo" type="button">▶ Watch the demo</button><button class="pill" id="g9introPlay" type="button" hidden>Start playing</button></div>
+  <div class="row" id="g9introRow" hidden><button class="btn" id="g9introGo" type="button">Let's try</button><button class="pill" id="g9introPlay" type="button" hidden>Start playing</button></div>
   <div class="row" id="g9legRow" hidden><button class="btn" id="g9legBack" type="button">Back to the game</button></div>
 </section>
 
@@ -3831,7 +3844,7 @@ function snapDevelop(w){
 $("g9shoot").addEventListener("click", () => snapShoot(false));
 $("g9hear").addEventListener("click", () => { if (s9 && s9.cur) speak([s9.cur.t]); });
 $("g9next").addEventListener("click", () => { if (!s9 || s9.phase !== "photo") return; if (s9.practice){ if (!A.snapDemoSeen){ A.snapDemoSeen = 1; saveA(); } return snapDemoEnd(); } s9.i++; nextSnap(); });
-/* v21 how to play: the hand plays "hi" (Camera + Dana + Snap), then "at" (Video call), then one guided turn ("hu"), then the real run */
+/* v59 how to play: one cream how-to (three camera cards), then one guided turn ("hu") with the hand pointing at the right camera, then the real run */
 let snapReal = null, snapTok = 0, snapGuide = 0;
 const snapDemoS = order => ({ order, i:0, clean:0, said:0, tries:0, mode:"selfie", inFrame:[], phase:"idle", saidNow:false, noMic:true, t:0, left:0, demo:true });
 const snapModeBtn = m => document.querySelector('#g9modes button[data-mode="' + m + '"]');
@@ -3846,48 +3859,36 @@ async function demoPoint(el, ok){   // move the hand there and hold, no tap
   const r = el.getBoundingClientRect(); h.style.transform = "translate(" + (r.left + r.width / 2 - 14) + "px," + (r.top + r.height / 2 - 2) + "px)";
   await demoWait(800); if (!ok()) return false; el.classList.add("hh-demo-hit"); setTimeout(() => el.classList.remove("hh-demo-hit"), 1200); return true;
 }
-async function snapDemo(){
-  snapStop(); clearInterval(snapGuide); demoPulse(null);
-  if (!snapReal) snapReal = s9;
-  const tok = ++snapTok, ok = () => tok === snapTok && !$("g9").hidden;
-  s9 = snapDemoS([{ t:"hi", pre:[], sec:0 }, { t:"at", sec:0 }]); s9.hush = true;
-  $("g9skip").hidden = !A.snapDemoSeen; $("g9how").hidden = true;   // v23: first time, the demo + guided turn are a must (no Skip)
-  nextSnap(); s9.hush = false; demoLab("g9lab", "👂 Listen");
-  snapNarrStop(); try{ const pp = snapNarr.play(); if (pp && pp.catch) pp.catch(() => {}); }catch(e){}
-  let t0 = performance.now(), pz = 0;   // v40: the narration pauses while the demo waits for Next, and the timeline moves with it
-  DEMO.onPause = () => { pz = performance.now(); try{ snapNarr.pause(); }catch(e){} };
-  DEMO.onResume = () => { t0 += performance.now() - pz; if ($("g9").hidden) return; try{ const pp = snapNarr.play(); if (pp && pp.catch) pp.catch(() => {}); }catch(e){} };
-  const until = async t => { const d = t0 + t * 1000 - performance.now(); if (d > 0) await new Promise(r => setTimeout(r, d)); return ok(); };
-  const tapAt = async (el, t) => (await until(t - 1.06)) && demoTap(el, ok), pointAt = async (el, t) => (await until(t - 0.8)) && demoPoint(el, ok);
-  if (!await tapAt($("g9hear"), 1.0)) return;
-  if (!await until(1.45)) return; demoLab("g9lab", "Pick the camera");
-  if (!await pointAt(snapModeBtn("selfie"), 2.6)) return; demoLab("g9lab", "🤳 with me");
-  if (!await pointAt(snapModeBtn("back"), 4.4)) return; demoLab("g9lab", "📷 about them");
-  if (!await pointAt(snapModeBtn("call"), 6.15)) return; demoLab("g9lab", "📱 to them");
-  if (!await tapAt(snapModeBtn("back"), 7.7)) return; demoLab("g9lab", "hi → 📷");
-  if (!await until(8.3)) return; demoLab("g9lab", "👆 Tap the right people");
-  if (!await tapAt(document.querySelector('#g9beach [data-id="noa"]'), 9.0)) return;
-  if (!await until(9.8)) return; demoLab("g9lab", "⏱ Quick!");
-  const tm = $("g9timer"); [3, 2].forEach((n, k) => setTimeout(() => { if (!ok() || s9.phase !== "aim") return; tm.hidden = false; tm.textContent = "⏱ " + n; $("g9shoot").textContent = "📸 Snap · " + n; }, k * 1000));
-  if (!await tapAt($("g9shoot"), 11.6)) return;
-  await demoWait(2200); if (!ok()) return;
-  demoLab("g9lab", "Now: at");
-  if (!await demoTap($("g9next"), ok)) return;
-  await demoWait(900); demoLab("g9lab", "📱 Talking TO her");
-  if (!await demoTap(snapModeBtn("call"), ok)) return;
-  if (!await demoTap($("g9shoot"), ok)) return;
-  await demoWait(2200); if (!ok()) return;
-  DEMO.onPause = DEMO.onResume = null; demoHide(); snapPractice();
+async function snapDemo(){   // v59: the long two-shot demo is gone; Let's try is one guided practice round
+  snapPractice();
+}
+function snapPointHand(el){   // v59: slow pointing hand, no auto-tap
+  if (!el){ demoHide(); return; }
+  const h = demoHand();
+  el.scrollIntoView({ block:"nearest" });
+  const r = el.getBoundingClientRect();
+  if (h.hidden){ h.style.transition = "none"; h.style.transform = "translate(" + (innerWidth / 2) + "px," + (innerHeight - 90) + "px)"; h.hidden = false; void h.offsetWidth; h.style.transition = "transform .9s cubic-bezier(.45,.05,.25,1)"; }
+  h.style.transform = "translate(" + (r.left + r.width / 2 - 14) + "px," + (r.top + r.height / 2 - 2) + "px)";
 }
 function snapPractice(){
-  snapStop(); clearInterval(snapGuide);
+  snapStop(); clearInterval(snapGuide); demoPulse(null); snapNarrStop(); DEMO.onPause = DEMO.onResume = null;
+  if (!snapReal) snapReal = s9;
+  const tok = ++snapTok;
   s9 = snapDemoS([{ t:"hu", pre:[], sec:0 }]); s9.practice = true;
-  $("g9skip").hidden = !A.snapDemoSeen; $("g9how").hidden = true;   // v23: first time, the demo + guided turn are a must (no Skip)
-  nextSnap(); demoLab("g9lab", "Your turn");
-  snapGuide = setInterval(() => {
-    if (!s9 || !s9.practice || $("g9").hidden){ clearInterval(snapGuide); demoPulse(null); return; }
-    demoPulse(snapGuideTarget());
-  }, 250);
+  $("g9skip").hidden = !A.snapDemoSeen; $("g9how").hidden = true;   // first time, the guided turn is a must (no Skip)
+  nextSnap(); demoLab("g9lab", "Pick the camera that fits");
+  const tick = () => {
+    if (tok !== snapTok || !s9 || !s9.practice || $("g9").hidden){ clearInterval(snapGuide); demoPulse(null); demoHide(); return; }
+    const el = snapGuideTarget();
+    demoPulse(el);
+    snapPointHand(el);
+    if (s9.phase === "photo") demoLab("g9lab", "Nice — that's the one");
+    else if (s9.mode !== SNAP_FEAT[s9.cur.t][0]) demoLab("g9lab", "Pick the camera that fits");
+    else if (snapRead(s9.mode, s9.inFrame) !== s9.cur.t) demoLab("g9lab", "Tap the right people");
+    else demoLab("g9lab", "Press Snap");
+  };
+  snapGuide = setInterval(tick, 400);
+  setTimeout(tick, 180);
 }
 function snapGuideTarget(){
   if (s9.phase === "photo") return $("g9next");
@@ -3913,7 +3914,7 @@ function snapIntro(){
   snapStop(); snapTok++; clearInterval(snapGuide); demoPulse(null); demoHide(); snapNarrStop(); demoLab("g9lab", "");
   if (s9 && s9.phase === "aim") s9.mode = null;
   ["g9vf","g9modes","g9beach","g9say","g9stage","g9end","g9legend","g9legRow","g9shotRow","g9nextRow","g9doneRow"].forEach(id => $(id).hidden = true);
-  $("g9tip").textContent = ""; $("g9msg").textContent = ""; $("g9tag").textContent = "How to play"; $("g9hear").hidden = true; $("g9how").hidden = true; $("g9skip").hidden = true;
+  $("g9tip").textContent = ""; $("g9msg").textContent = ""; $("g9tag").textContent = "Pick the right camera"; $("g9hear").hidden = true; $("g9how").hidden = true; $("g9skip").hidden = true;
   $("g9intro").hidden = false; $("g9introRow").hidden = false; $("g9introPlay").hidden = !A.snapDemoSeen;
   $("g9introPlay").textContent = s9 && s9.i > 0 ? "Back to the game" : "Start playing";
   snapLvlBar();
@@ -3936,7 +3937,7 @@ function snapLvlBar(){
     : lvl === "challenge" ? "Challenge: 10 photos with groups and traps. The camera changes every time, and the timer drops from 5 to 2.5 seconds."
     : "Easy: 10 photos, mostly one person. No timer at first, then 6 seconds.";
 }
-$("g9introGo").addEventListener("click", () => { $("g9intro").hidden = true; $("g9introRow").hidden = true; snapDemo(); });
+$("g9introGo").addEventListener("click", () => { $("g9intro").hidden = true; $("g9introRow").hidden = true; snapPractice(); });
 $("g9introPlay").addEventListener("click", () => { $("g9intro").hidden = true; $("g9introRow").hidden = true; $("g9how").hidden = false; if (s9.phase === "photo") s9.i++; nextSnap(); });
 let snapLegPrev = null, snapLegStage = false;
 $("g9leg").addEventListener("click", () => {
