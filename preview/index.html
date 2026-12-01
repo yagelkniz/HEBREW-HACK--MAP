@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="theme-invert">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -1489,6 +1489,21 @@ main section > .top > .back{display:none}
 .hh-ppc-grp .hh-ppc-p span{font-size:9.5px;padding:1px 4px}
 .hh-ppc-arrow span{font-size:22px}
 
+/* v55: uniform visual MI- prefix (coral). Audio is the plain country name only. */
+.hh-ppc-mi{color:#FF6F61;font-weight:900;letter-spacing:.02em;line-height:1;font-size:1.45em}
+.hh-ppc-cty{font-weight:900;line-height:1.1}
+.hh-ppc-say .s{display:block;line-height:1.15;white-space:nowrap}
+.hh-ppc-say .hh-ppc-pro,.hh-ppc-say .hh-ppc-cty,.hh-ppc-say .hh-ppc-mi,.hh-ppc-say .hh-ppc-dot{display:inline;vertical-align:baseline}.hh-ppc-say .hh-ppc-pro{font-size:20px;font-weight:900}.hh-ppc-say .hh-ppc-dot{font-size:24px;font-weight:900}
+.hh-ppc-say .hh-ppc-mi{font-size:32px}
+.hh-ppc-say .hh-ppc-cty{font-size:24px}
+.hh-ppc-new .from{background:transparent;color:#1E4A3A;padding:0;margin-top:8px;font-size:14px;font-weight:700;opacity:.8}
+.hh-ppc-new .mirow{margin-top:4px;display:flex;align-items:baseline;justify-content:center;gap:0}
+.hh-ppc-new .hh-ppc-mi{font-size:46px}
+.hh-ppc-new .hh-ppc-cty{font-size:34px;color:#1E4A3A}
+.hh-ppc-opts button .hh-ppc-mi{font-size:22px}
+.hh-ppc-opts button .hh-ppc-cty{font-size:15px;color:inherit}
+.hh-ppc-rev .hh-ppc-mi{font-size:24px}
+
 </style>
 </head>
 <body>
@@ -1538,7 +1553,7 @@ main section > .top > .back{display:none}
   <div class="hh-toggle"><span>Show English letters<small>The pronunciation in English letters under the Hebrew</small></span>
     <button class="hh-switch" id="oTr" type="button" role="switch" aria-checked="true" aria-label="Show English letters"></button></div>
   <div class="push"><button class="btn" id="oGo" type="button" disabled>Start learning</button></div>
-  <p class="hh-ver" id="oVer">Version hh-v54-preview</p>
+  <p class="hh-ver" id="oVer">Version hh-v57-theme</p>
 </div>
 
 <!-- STEP OVERVIEW -->
@@ -13257,25 +13272,29 @@ async function hh41MaybeDemo(P, id, sec){
    MATCH or NOT A MATCH. Not a match -> fix it: COUNTRY or PEOPLE, then pick the right piece from 3.
    No timer, no wrong me-/mi- rounds. A missed round comes back 3 rounds later with a new scene.
    End: Passport Review of the missed countries (flag -> name).
-   Audio: pronoun clip (existing audio/<pronoun>.mp3) + ~120 ms + audio/pc_<prefix-country>.mp3 (stitched at runtime).
-   The 20 pc_*.mp3 clips are placeholders until Eli approves the voice: a missing file is skipped and the text is shown. */
+   v56 (Eli): from-sentences use Eli's "mi" syllable stitched onto his country name (audio/pc_mi-<country>.mp3).
+   On screen a big coral MI- still sits in front of the name. Text is always "mi-" + country.
+   Audio: pronoun clip (audio/<pronoun>.mp3) + ~120 ms + pc_mi-<country>.mp3. */
 const PC_C = {
-  israel:   { lat:"Israel",          en:"Israel",    from:"me-Israel" },
-  meksiko:  { lat:"Meksiko",         en:"Mexico",    from:"mi-Meksiko" },
-  kanada:   { lat:"Kanada",          en:"Canada",    from:"mi-Kanada" },
-  artsot:   { lat:"Artsot ha-Brit",  en:"the USA",   from:"me-Artsot ha-Brit" },
-  tsarfat:  { lat:"Tsarfat",         en:"France",    from:"mi-Tsarfat" },
-  angliya:  { lat:"Angliya",         en:"England",   from:"me-Angliya" },
-  sfarad:   { lat:"Sfarad",          en:"Spain",     from:"mi-Sfarad" },
-  italya:   { lat:"Italya",          en:"Italy",     from:"me-Italya" },
-  brazil:   { lat:"Brazil",          en:"Brazil",    from:"mi-Brazil" },
-  argentina:{ lat:"Argentina",       en:"Argentina", from:"me-Argentina" },
-  rusya:    { lat:"Rusya",           en:"Russia",    from:"me-Rusya" }   // v53 (Eli)
+  israel:   { lat:"Israel",          en:"Israel" },
+  meksiko:  { lat:"Meksiko",         en:"Mexico" },
+  kanada:   { lat:"Kanada",          en:"Canada" },
+  artsot:   { lat:"Artsot ha-Brit",  en:"the USA" },
+  tsarfat:  { lat:"Tsarfat",         en:"France" },
+  angliya:  { lat:"Angliya",         en:"England" },
+  sfarad:   { lat:"Sfarad",          en:"Spain" },
+  italya:   { lat:"Italya",          en:"Italy" },
+  brazil:   { lat:"Brazil",          en:"Brazil" },
+  argentina:{ lat:"Argentina",       en:"Argentina" },
+  rusya:    { lat:"Rusya",           en:"Russia" }   // v53 (Eli)
 };
 const pcSlug = s => s.toLowerCase().replace(/\s+/g, "-");
 const pcFileBare = c => "pc_" + pcSlug(PC_C[c].lat) + ".mp3";      // pc_israel.mp3 ... pc_artsot-ha-brit.mp3
-const pcFileFrom = c => "pc_" + pcSlug(PC_C[c].from) + ".mp3";     // pc_me-israel.mp3 ... pc_me-artsot-ha-brit.mp3
+const pcFileFrom = c => "pc_mi-" + pcSlug(PC_C[c].lat) + ".mp3";     // pc_mi-israel.mp3 ... pc_mi-artsot-ha-brit.mp3
 const PC_FILES = Object.keys(PC_C).flatMap(c => [pcFileBare(c), pcFileFrom(c)]);
+const pcFromText = c => "mi-" + PC_C[c].lat;                      // uniform mi- in every text string
+const pcMiHTML = c => '<span class="hh-ppc-mi">MI-</span><span class="hh-ppc-cty">' + PC_C[c].lat + "</span>";
+const pcSentenceHTML = (p, c) => '<span class="hh-ppc-pro">' + pcCap(pcLat(p)) + "</span> " + pcMiHTML(c) + '<span class="hh-ppc-dot">.</span>';
 /* simple drawn flags (emoji flags don't show on every phone) */
 function pcFlag(c, cls){
   const W = '<svg viewBox="0 0 30 20" class="' + (cls || "") + '" role="img" aria-label="flag">', E = "</svg>";
@@ -13312,7 +13331,7 @@ const PC_PRO = { ani:["self",1,""], anachnu:["self",2,""], ata:["to",1,"m"], at:
   atem:["to",2,"m"], aten:["to",2,"f"], hem:["about",2,"m"], hen:["about",2,"f"] };
 const pcLat = p => LEX[p] ? LEX[p].tr : p;            // anachnu -> anakhnu on screen
 const pcCap = s => s.charAt(0).toUpperCase() + s.slice(1);
-const pcSentence = (p, c) => pcCap(pcLat(p)) + " " + PC_C[c].from + ".";
+const pcSentence = (p, c) => pcCap(pcLat(p)) + " " + pcFromText(c) + ".";
 /* 24 rounds in 4 waves. new = a "New country" card first. t = true round; fc = false, wrong country (say = the country said);
    fp = false, wrong pronoun (say = the pronoun said). ~40% true, false mostly wrong country. */
 const PC_ROUNDS = [
@@ -13482,11 +13501,11 @@ function pcCard(c){
   const r = s18.q[s18.i], sg = $("g18stage"); if (r.w !== s18.wave){ s18.wave = r.w; sg.hidden = false; sg.textContent = PC_BANNER[r.w]; } else sg.hidden = true;
   $("g18tag").textContent = "New country";
   const box = $("g18new"); box.hidden = false;
-  box.innerHTML = '<div class="lab">NEW COUNTRY</div>' + pcFlag(c) + '<div class="nm"></div><div class="en"></div><div class="from"></div><div><button type="button" class="hh-ppc-play">🔊 Hear it</button></div>';
+  box.innerHTML = '<div class="lab">NEW COUNTRY</div>' + pcFlag(c) + '<div class="nm"></div><div class="en"></div><div class="from"></div><div class="mirow">' + pcMiHTML(c) + '</div><div><button type="button" class="hh-ppc-play">🔊 Hear it</button></div>';
   box.querySelector(".nm").textContent = PC_C[c].lat; box.querySelector(".en").textContent = PC_C[c].en !== PC_C[c].lat ? "= " + PC_C[c].en : "";
-  box.querySelector(".from").textContent = "from " + PC_C[c].en + ": " + PC_C[c].from;
-  box.querySelector(".hh-ppc-play").addEventListener("click", () => pcPlay([pcFileBare(c), pcFileFrom(c)]));
-  pcPlay([pcFileBare(c), pcFileFrom(c)]);
+  box.querySelector(".from").textContent = "from " + PC_C[c].en;
+  box.querySelector(".hh-ppc-play").addEventListener("click", () => pcPlay([pcFileFrom(c)]));
+  pcPlay([pcFileFrom(c)]);
   $("g18next").textContent = "Got it"; $("g18nextRow").hidden = false;
   pop(box);
 }
@@ -13530,10 +13549,10 @@ function pcRound(r){
 function pcPaintSay(revealed, fixed){
   const r = s18.cur, t = $("g18say"), who = r.sc.spk === "guard" ? "The guard" : pcP(r.sc.spk).name;
   const say = fixed ? { p:r.p, c:r.c } : r.say;
-  const missing = !pcHas(pcFileFrom(say.c));   // no country clip yet: show the text, also in Challenge
+  const missing = !pcHas(pcFileFrom(say.c));   // no from-form clip: show the text, also in Challenge
   t.className = "txt"; t.innerHTML = '<span class="who"></span><span class="s"></span>'; t.firstChild.textContent = who + " says:";
   if (s18.ch && !revealed && !missing){ t.classList.add("listen"); t.lastChild.textContent = "🔊 Listen…"; }
-  else t.lastChild.textContent = "“" + pcSentence(say.p, say.c) + "”";
+  else t.lastChild.innerHTML = pcSentenceHTML(say.p, say.c);
 }
 function pcHear(){
   const r = s18 && s18.cur; if (!r || (s18.phase !== "judge" && s18.phase !== "fix" && s18.phase !== "shown")) return;
@@ -13583,7 +13602,7 @@ function pcFix2(kind){
     const seen = PC_WAVE_C[r.w].filter(c => s18.seen.includes(c)), pool = (seen.length > 2 ? seen : PC_WAVE_C[r.w]).filter(c => c !== r.c && c !== r.fc);   // only countries already met
     opts = shuffle([r.c, r.fc, pcPick(pool)]);
     opts.forEach(c => { const b = document.createElement("button"); b.type = "button"; b.dataset.v = c;
-      b.innerHTML = (s18.ch ? "" : pcFlag(c)) + "<span></span>"; b.lastChild.textContent = PC_C[c].from;
+      b.innerHTML = (s18.ch ? "" : pcFlag(c)) + "<span>" + pcMiHTML(c) + "</span>";
       b.addEventListener("click", () => pcFixPick(b, c === r.c, "country")); box.append(b); });
   } else {
     $("g18fixask").textContent = "Pick the right word for the people.";
@@ -13651,8 +13670,8 @@ function pcRevStep(){
       if (s18.phase !== "review" || b.disabled) return;
       if (x !== c){ b.classList.add("wrong"); b.disabled = true; sfx("soft"); $("g18msg").className = "msg hh-sn-msg bad"; $("g18msg").textContent = "Not that one. Try again."; return; }
       b.classList.add("right"); ob.querySelectorAll("button").forEach(y => y.disabled = true); sfx("good");
-      $("g18msg").className = "msg hh-sn-msg good"; $("g18msg").textContent = PC_C[c].lat + " (" + PC_C[c].en + "): " + PC_C[c].from + ".";
-      pcPlay([pcFileBare(c), pcFileFrom(c)]);
+      $("g18msg").className = "msg hh-sn-msg good"; $("g18msg").textContent = PC_C[c].lat + " (" + PC_C[c].en + "): " + pcFromText(c) + ".";
+      pcPlay([pcFileFrom(c)]);
       s18.phase = "revdone"; $("g18next").textContent = R.i + 1 >= R.list.length ? "Finish" : "Next"; $("g18nextRow").hidden = false;
     }); ob.append(b); });
   $("g18msg").textContent = ""; pop(box);
@@ -13674,5 +13693,34 @@ window.pcState = () => s18 && ({ phase:s18.phase, i:s18.i, n:s18.q.length, done:
 window.PC_FILES = PC_FILES;
 
 </script>
+
+<script>
+/* hh-v57-theme: wrap English meaning cells as compact pills (visual only). */
+(function(){
+  function wrapPills(){
+    document.querySelectorAll('#sStep .hh-table td.hh-en').forEach(function(td){
+      if (td.querySelector('.hh-en-pill')) return;
+      var t = (td.textContent || '').trim();
+      if (!t) return;
+      td.textContent = '';
+      var s = document.createElement('span');
+      s.className = 'hh-en-pill';
+      s.textContent = t;
+      td.appendChild(s);
+    });
+  }
+  var orig = window.paintPronTable;
+  if (typeof orig === 'function') {
+    window.paintPronTable = function(){
+      var r = orig.apply(this, arguments);
+      try { wrapPills(); } catch(e) {}
+      return r;
+    };
+  }
+  document.addEventListener('DOMContentLoaded', wrapPills);
+})();
+</script>
+<link rel="stylesheet" href="invert-theme.css">
+
 </body>
 </html>
