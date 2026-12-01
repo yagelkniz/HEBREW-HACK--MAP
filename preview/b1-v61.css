@@ -1,0 +1,36 @@
+/* v43: Café Eilai frame + v6.1 mechanics */
+.v39-b1 .v39-hp, .v39-b1 .v39-track{display:none!important}
+.b1-tips{font-weight:800;color:#F4F1E8;letter-spacing:.02em}
+.b1-menu{position:relative;margin:6px 0 10px;padding:8px 10px 8px;border-radius:14px;background:#183B2F;border:1px solid rgba(244,241,232,.18);text-align:left}
+.b1-menu h4{margin:0 0 6px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(244,241,232,.55)}
+.b1-menu ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px 8px}
+.b1-menu li{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#F4F1E8}
+.b1-menu li.sold{opacity:.45;text-decoration:none;position:relative}
+.b1-menu li.sold .b1-sold{margin-left:auto;font-size:8px;font-weight:900;letter-spacing:.06em;color:#1E4A3A;background:#FF6FA5;padding:1px 5px;border-radius:999px;transform:rotate(-8deg)}
+.b1-ph{display:flex;align-items:flex-start;gap:8px;margin:6px 0;padding:8px 10px;border-radius:14px;background:#F4F1E8;color:#1E4A3A;text-align:left}
+.b1-ph-ic{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#26543F;color:#F4F1E8;display:flex;align-items:center;justify-content:center;font-size:12px;margin-top:1px}
+.b1-ph small{display:block;font-weight:800;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#26543F}
+.b1-ph-line{font-weight:800;font-size:16px;line-height:1.25}
+.b1-chip{display:inline-block;margin:6px 0;padding:6px 12px;border-radius:999px;background:rgba(244,241,232,.12);font-size:22px}
+.b1-hook{margin:6px 0 8px;padding:6px 10px;border-radius:12px;background:rgba(244,241,232,.08);font-size:12px;font-weight:700;color:rgba(244,241,232,.85);text-align:left}
+.b1-hook b{color:#FF6FA5}
+.b1-flip{display:flex;justify-content:center;gap:14px;margin:8px 0 12px;min-height:78px}
+.b1-person{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 10px;border-radius:16px;background:rgba(244,241,232,.1);min-width:72px;transition:transform .35s, opacity .35s}
+.b1-person b{font-size:34px;line-height:1;font-style:normal}
+.b1-person small{font-size:11px;font-weight:700;color:var(--cream-dim)}
+.b1-person.in{animation:b1Pop .35s ease}
+@keyframes b1Pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+.b1-text{margin:8px auto;max-width:320px;padding:12px 14px;border-radius:16px 16px 16px 6px;background:#F4F1E8;color:#1E4A3A;text-align:left}
+.b1-text small{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#26543F;margin-bottom:4px}
+.b1-text p{margin:0;font-weight:800;font-size:18px}
+.b1-ripple{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0 8px}
+.b1-rw{border:0;background:rgba(244,241,232,.12);color:#F4F1E8;border-radius:12px;padding:8px 12px;font:inherit;font-weight:800;font-size:20px;cursor:pointer}
+.b1-rw.on{background:rgba(255,111,165,.3);outline:2px solid #FF6FA5}
+.b1-rw.flip{background:#F4F1E8;color:#1E4A3A;animation:b1Pop .4s ease}
+.b1-rw.ok{outline:2px solid #7dcea0}
+.b1-ways{margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(255,111,165,.12);border:1px dashed #FF6FA5;text-align:center}
+.b1-ways p{margin:0 0 8px;font-weight:800;color:#F4F1E8}
+.b1-after{margin-top:8px;font-size:13px;color:rgba(244,241,232,.8);font-weight:600}
+.b1-jar{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800;color:#F4F1E8}
+.v39-b1 .v39-bstars{font-size:14px}
+.b1-ask{font-weight:800;color:#F4F1E8;margin:4px 0 8px;font-size:18px;text-align:center}
