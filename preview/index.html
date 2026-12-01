@@ -295,8 +295,9 @@ body{min-height:100dvh;overscroll-behavior-y:none}
 .hh-cap b{display:block;font-size:15px;font-weight:800}
 .hh-cap em{display:block;font-style:normal;font-size:12px;color:var(--cream-dim);margin-top:1px}
 .hh-map li.is-live .hh-cap b{color:var(--cream)} .hh-map li.is-live .hh-cap em{color:var(--coral);font-weight:800}
+.hh-map li{cursor:pointer}
 .hh-bubble{position:absolute;top:-38px;left:50%;transform:translateX(-50%);background:var(--cream);color:var(--green);font-weight:900;
-  font-size:13px;letter-spacing:.1em;padding:6px 12px;border-radius:10px;white-space:nowrap;z-index:2}
+  font-size:13px;letter-spacing:.1em;padding:6px 12px;border-radius:10px;white-space:nowrap;z-index:2;pointer-events:auto}
 .hh-bubble::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:var(--cream)}
 @media (prefers-reduced-motion:no-preference){ .hh-bubble{animation:hhFloat 1.6s ease-in-out infinite} }
 @keyframes hhFloat{50%{transform:translate(-50%,-4px)}}
@@ -1553,7 +1554,7 @@ main section > .top > .back{display:none}
   <div class="hh-toggle"><span>Show English letters<small>The pronunciation in English letters under the Hebrew</small></span>
     <button class="hh-switch" id="oTr" type="button" role="switch" aria-checked="true" aria-label="Show English letters"></button></div>
   <div class="push"><button class="btn" id="oGo" type="button" disabled>Start learning</button></div>
-  <p class="hh-ver" id="oVer">Version hh-v57-theme</p>
+  <p class="hh-ver" id="oVer">Version hh-v58-fix</p>
 </div>
 
 <!-- STEP OVERVIEW -->
@@ -5815,8 +5816,11 @@ function paintHome(level){
         bub.textContent = done ? "PLAY AGAIN" : sst.pos > 0 ? "CONTINUE" : "START";
         li.append(bub);
       }
-      b.addEventListener("click", () => openStep(st.id));
-    } else b.addEventListener("click", () => { if (hh40Locked(st.id)) return hh40LockSheet(st.id); sfx("soft"); toast(st.t + ": coming soon"); });
+      // v58: the whole map card (START/CONTINUE bubble, the node, the title) opens the lesson.
+      // Taps on the badge or the "LESSON 1 Pronouns" caption used to do nothing, so it felt like
+      // the ani / Pronouns node sent you nowhere and you had to tap again.
+      li.addEventListener("click", () => openStep(st.id));
+    } else li.addEventListener("click", () => { if (hh40Locked(st.id)) return hh40LockSheet(st.id); sfx("soft"); toast(st.t + ": coming soon"); });
     const cap = document.createElement("div"); cap.className = "hh-cap";
     const pct = Math.round(prog * 100);
     cap.innerHTML = "<small></small><b></b><em></em>";
@@ -10446,14 +10450,21 @@ if ("serviceWorker" in navigator){
     // look for a new version whenever the app comes back to the front
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });
   }).catch(() => {}));
-  // a new version took over (it calls skipWaiting + clients.claim): reload once so the new files are used now,
-  // but never in the middle of a lesson card or game
-  const hadController = !!navigator.serviceWorker.controller; let reloaded = false;
+  // a new version took over (it calls skipWaiting + clients.claim). Reload once so the new files are used,
+  // but never under the user's finger: the home map used to count as "idle" and location.reload() ran
+  // in the middle of a lesson tap (especially right after a deploy). Apply the new worker the next time
+  // the tab is in the background instead.
+  // ready: a worker is already controlling this page. The first controllerchange on a
+  // fresh visit is the initial claim — don't reload for that. Later changes are updates.
+  let ready = !!navigator.serviceWorker.controller; let reloaded = false;
   navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (!hadController || reloaded) return;
+    if (!ready){ ready = true; return; }
+    if (reloaded) return;
     const reload = () => { if (reloaded) return; reloaded = true; location.reload(); };
-    const idle = () => !$("sHome").hidden || !$("sOnb").hidden;
-    if (idle()) reload(); else { const iv = setInterval(() => { if (idle()){ clearInterval(iv); reload(); } }, 2000); }
+    if (document.visibilityState === "hidden") reload();
+    else document.addEventListener("visibilitychange", function onHide(){
+      if (document.visibilityState === "hidden"){ document.removeEventListener("visibilitychange", onHide); reload(); }
+    });
   });
 }
 
