@@ -8,7 +8,7 @@
     { id:"uga", ico:"🍰" }, { id:"shokolad", ico:"🍫" }, { id:"glida", ico:"🍦" }
   ];
   function b1Ch(){ return hhDiffOn("boss1"); }
-  function ST(){ return B1.st; }
+  function ST(){ return B1.st || { done:true, tries:0, _dead:true }; }
   function b1Norm(s){ return String(s || "").toLowerCase().replace(/[.,!?;:…'"’]/g, "").replace(/\s+/g, " ").trim(); }
   function b1Match(got, correct, accept){ const g = b1Norm(got); return [correct].concat(accept || []).some(x => b1Norm(x) === g); }
 
