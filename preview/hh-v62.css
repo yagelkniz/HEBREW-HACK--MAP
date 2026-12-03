@@ -1,0 +1,76 @@
+/* HEBREW HACK v62. Cream palette: boards #EFE4CC, cards #F6EDD8 (border #D9CBA8), text #1E4A3A, neutral #3B4A43, positive #1E7A4E, pink #FF6FA5 (ink #24121A). */
+
+/* ---- demos and guides: no hand, the right answer glows green ---- */
+#hhHand, #hhHand[hidden] { display: none !important; }
+.hh-demo-hit, .hh-demo-target { outline: 4px solid #1E7A4E !important; outline-offset: 2px; box-shadow: 0 0 0 9px rgba(30,122,78,.30) !important; position: relative; z-index: 3; }
+@keyframes hhPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(30,122,78,.85); } 50% { box-shadow: 0 0 0 10px rgba(30,122,78,0); } }
+.hh-pulse { outline: 3px solid #1E7A4E; outline-offset: 2px; }
+.hh62-skipfloat { position: fixed; z-index: 95; top: calc(env(safe-area-inset-top,0px) + 10px); right: 10px; }
+.hh62-skipfloat[hidden] { display: none; }
+html.theme-invert #hhDemoNext, html.theme-invert .hh40-dnext { background: #1E7A4E !important; color: #fff !important; }
+html.theme-invert .hh40-dnext small { color: #fff !important; opacity: .9 !important; }
+
+/* ---- SNAP: the shutter is really off until a camera (and, for the call and camera modes, a person) is picked ---- */
+#g9shoot:disabled, .hh-sn-shutter.hh-sn-off, .hh-sn-shutter:disabled { cursor: not-allowed; }
+html.theme-invert #play #g9shoot:disabled, html.theme-invert #play #g9shoot.hh-sn-off {
+  background: #E6D7B6 !important; color: #3B4A43 !important; border: 2px dashed #7A6B42 !important; opacity: 1 !important; filter: none !important; box-shadow: none !important; }
+
+/* ---- MODEL ANSWER card (reply dialogues): cream card, readable translation ---- */
+html.theme-invert .hh40-model { background: #F6EDD8 !important; border: 1.5px solid #D9CBA8 !important; border-radius: 14px; }
+html.theme-invert .hh40-model small { color: #A92C61 !important; }
+html.theme-invert .hh40-model .hh40-lat { color: #1E4A3A !important; }
+html.theme-invert .hh40-model .hh40-en { color: #3B4A43 !important; font-size: 14px; }
+html.theme-invert .hh40-model .hh40-soonnote { color: #3B4A43 !important; }
+
+/* ---- results: What you missed + Play again ---- */
+.hh62-res { margin-top: 14px; text-align: left; }
+.hh62-miss-h { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; font-weight: 900; color: #A92C61; margin-bottom: 6px; }
+.hh62-miss { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.hh62-miss li { background: #F6EDD8; border: 1.5px solid #D9CBA8; border-radius: 12px; padding: 8px 12px; display: flex; flex-direction: column; }
+.hh62-miss li b { color: #1E4A3A; font-size: 17px; font-weight: 800; }
+.hh62-miss li span { color: #3B4A43; font-size: 14px; }
+.hh62-more { color: #3B4A43; font-size: 13px; margin-top: 6px; }
+.hh62-allgood { background: #F6EDD8; border: 1.5px solid #D9CBA8; border-radius: 12px; padding: 10px 12px; color: #1E4A3A; font-weight: 800; text-align: center; }
+.hh62-again { display: block; width: 100%; margin-top: 12px; min-height: 48px; border-radius: 999px; border: 2px solid #1E4A3A; background: transparent; color: #1E4A3A; font: inherit; font-size: 16px; font-weight: 900; cursor: pointer; }
+.hh-endov .hh62-res, .hh-end .hh62-res { max-width: 360px; margin-left: auto; margin-right: auto; }
+
+/* ---- Passport: Hebrew line ---- */
+.hh-ppc-he { display: block; font-size: 20px; font-weight: 700; color: #3B4A43; line-height: 1.5; margin-top: 2px; }
+
+/* ---- Rush Hour: audio-only order ---- */
+.hh62-rushaudio { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.hh62-rushaudio[hidden] { display: none; }
+.hh62-rbtn { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid #1E4A3A; background: #F6EDD8; color: #1E4A3A; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+#g7ord.hh62-listen { font-weight: 900; }
+
+/* ---- end cards: the big score was pink on cream (2.3:1) ---- */
+html.theme-invert .hh-end .hh-sn-big, html.theme-invert .hh-sn-end .hh-sn-big, html.theme-invert .hh-endov .hh-sn-big { color: #A92C61 !important; }
+
+/* ---- station main button: two lines ---- */
+#stGo { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2; }
+#stGo .hh62-gosub { display: block; font-size: 13px; font-weight: 700; margin-top: 2px; color: inherit; opacity: 1; }
+html.theme-invert #stGo { color: #24121A; }
+
+/* ---- v62: lesson word tables must never be wider than their card (L8-L10 pushed the page wide) ---- */
+#sStep .hh-hero.hh-conj { max-width: 100%; box-sizing: border-box; overflow: hidden; }
+#sStep .hh-table { table-layout: auto; max-width: 100%; }
+#sStep .hh-table .hh-p, html.theme-invert #sStep .hh-table .hh-p { white-space: normal; overflow-wrap: anywhere; }
+html.theme-invert #sStep .hh-table td.hh-en, #sStep .hh-table td.hh-en { white-space: normal; width: auto; overflow-wrap: anywhere; }
+#sStep .hh40-hetog { position: relative; z-index: 1; }
+#sStep .hh-parts, #sStep .hh-part { position: relative; z-index: 2; }
+
+/* ---- v62: Skip demo is big and obvious from the first step; Next is full size ---- */
+html.theme-invert .hh-skip, html.theme-invert .hh62-skipfloat, html.theme-invert #hh41Skip, .hh-skip { min-height: 44px; padding: 0 18px; font-size: 15px; font-weight: 900; background: #EFE4CC !important; color: #1E4A3A !important; border: 2px solid #F4F1E8 !important; border-radius: 999px; cursor: pointer; }
+.hh62-skipfloat { top: calc(env(safe-area-inset-top,0px) + 62px); right: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.35); }
+.hh40-dnext { min-height: 56px; min-width: 190px; font-size: 20px; }
+.hh40-dnext small { font-size: 12px; opacity: 1; color: #1E4A3A; }
+
+/* ---- v62: WHO badge (gender of the person the sentence is about). Pink = she, blue = he; dark ink text, AA ---- */
+.hh62-whorow { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 4px; }
+.hh62-who { display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 6px 18px 6px 8px; border-radius: 999px; font-size: 20px; line-height: 1.1; color: #1E4A3A !important; border: 2px solid #1E4A3A; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
+.hh62-who.is-she { background: #FFA8D2 !important; }
+.hh62-who.is-he { background: #9CC9F5 !important; }
+.hh62-who-face { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: #F4F1E8; font-size: 26px; }
+.hh62-who b { font-weight: 900; color: #1E4A3A !important; }
+.hh62-who-g { font-weight: 900; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: #F4F1E8; color: #1E4A3A; }
+.hh62-who-sm { min-height: 0; padding: 5px 18px; margin-left: 8px; font-size: 20px; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; box-shadow: none; }
