@@ -175,7 +175,7 @@
     if (P.r.mode !== "pick" && P.r.mode !== "frame") return;
     var b = Array.prototype.find.call(host.querySelectorAll(".v39-opt"), function(x){ return V39.norm(x.dataset.w) === V39.norm(P.r.correct); });
     if (!b) return; b.classList.add("hhg-guide");
-    var tag = document.createElement("div"); tag.className = "hhg-start"; tag.textContent = "👆 Start here: tap the glowing answer";
+    var tag = document.createElement("div"); tag.className = "hhg-start"; tag.textContent = "Start here: tap the glowing answer";
     var opts = host.querySelector(".v39-opts"); if (opts) opts.parentNode.insertBefore(tag, opts);
   }
   ["g16round", "g17round"].forEach(function(id){

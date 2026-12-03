@@ -1045,7 +1045,7 @@ main section > .top > .back{display:none}
 .hh-sn-ptitle{font-size:22px;font-weight:900;text-align:center}
 .hh-sn-steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:10px;font-size:16px;line-height:1.35}
 .hh-sn-pnote{margin:0;text-align:center;font-size:14px;color:var(--cream-dim)}
-/* v59: one SNAP how-to screen — three camera cards, then Let's try */
+/* v59: one SNAP how-to screen — three camera cards, then one practice photo */
 .hh-sn-plead{margin:0 0 4px;text-align:center;font-size:15px;font-weight:700;line-height:1.35;color:var(--cream-dim)}
 .hh-sn-howcams{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0 2px}
 .hh-sn-howcam{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;padding:12px 6px 10px;border-radius:16px;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.14);color:inherit;min-height:132px}
@@ -1135,7 +1135,7 @@ main section > .top > .back{display:none}
 
 /* ===================== v39: 3 levels map + game 16 mini-games + game 17 Boss Arena ===================== */
 /* level tabs */
-.hh-levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.hh-levels{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:16px}   /* v63: 4 levels, two by two */
 .hh-lvtab{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:78px;padding:9px 10px;border-radius:14px;border:1.5px solid var(--divider);
   background:var(--green-soft);color:var(--cream);text-align:left;font:inherit;cursor:pointer}
 .hh-lvtab small{font-size:10.5px;letter-spacing:.12em;font-weight:900;color:var(--cream-dim)}
@@ -1455,7 +1455,10 @@ main section > .top > .back{display:none}
 .hh-ppc-judge button,.hh-ppc-opts button{min-height:54px;border-radius:14px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:var(--cream);font:inherit;font-size:16px;font-weight:900;cursor:pointer}
 .hh-ppc-judge button.yes{border-color:#9fe0c8}
 .hh-ppc-judge button.no{border-color:#ffb4c0}
-.hh-ppc-fix p{margin:2px 0 8px;text-align:center;font-weight:800}
+.hh-ppc-fix p{margin:2px 0 8px;text-align:center;font-weight:800;color:#1E4A3A}
+.hh-ppc-opts.two button{min-height:64px;padding:10px 8px;white-space:normal;line-height:1.25;font-size:15px;text-align:center;background:#F6EDD8;border:1.5px solid #D9CBA8;color:#1E4A3A}
+.hh-ppc-opts.two button .hh-ppc-fixlab{display:block;font-weight:900;color:#1E4A3A}
+.hh-ppc-opts.two button .hh-ppc-fixhint{display:block;margin-top:4px;font-size:11.5px;font-weight:600;line-height:1.3;color:#3B4A43;white-space:normal;text-transform:none;letter-spacing:0}
 .hh-ppc-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .hh-ppc-opts.two{grid-template-columns:1fr 1fr}
 .hh-ppc-opts button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 4px;font-size:15px}
@@ -1518,6 +1521,7 @@ main section > .top > .back{display:none}
 .hh-ppc-opts button .hh-ppc-mi{font-size:22px}
 .hh-ppc-opts button .hh-ppc-cty{font-size:15px;color:inherit}
 .hh-ppc-rev .hh-ppc-mi{font-size:24px}
+.hh-ppc-he{display:block;font-size:20px;font-weight:700;color:#3B4A43;line-height:1.5;margin-top:2px;white-space:normal}
 
 </style>
 </head>
@@ -2022,7 +2026,7 @@ main section > .top > .back{display:none}
   <div class="row" id="g9shotRow"><button class="btn hh-sn-shutter" id="g9shoot" type="button">📸 Snap</button></div>
   <div class="row" id="g9nextRow" hidden><button class="btn" id="g9next" type="button">Next photo</button></div>
   <div class="row" id="g9doneRow" hidden><button class="btn" id="g9done" type="button">Continue</button></div>
-  <div class="row" id="g9introRow" hidden><button class="btn" id="g9introGo" type="button">Let's try</button><button class="pill" id="g9introPlay" type="button" hidden>Start playing</button></div>
+  <div class="row" id="g9introRow" hidden><button class="btn" id="g9introGo" type="button">Practice one photo</button><button class="pill" id="g9introPlay" type="button" hidden>Start playing</button></div>
   <div class="row" id="g9legRow" hidden><button class="btn" id="g9legBack" type="button">Back to the game</button></div>
 </section>
 
@@ -3543,39 +3547,68 @@ show("home");
    An animated hand plays one turn by itself on the real game screen, then one guided turn (pulsing next tap, no timer). */
 const DEMO = { hand:null };
 function demoHand(){
-  if (!DEMO.hand){ const h = document.createElement("div"); h.id = "hhHand"; h.setAttribute("aria-hidden", "true"); h.innerHTML = "<span>👆</span>"; h.hidden = true; document.body.append(h); DEMO.hand = h; }
+  if (!DEMO.hand){ const h = document.createElement("div"); h.id = "hhHand"; h.setAttribute("aria-hidden", "true"); h.innerHTML = "<span></span>"; h.hidden = true; document.body.append(h); DEMO.hand = h; }
   return DEMO.hand;
 }
 /* v40 (Eli): the demo runs much slower, and nothing is tapped or solved until the learner taps Next */
 const DEMO_SLOW = 1.7;
-const demoWait = ms => new Promise(r => setTimeout(r, ms >= 400 ? ms * DEMO_SLOW : ms));
+/* v62 (Claude review, "demos"): Next works at any time. Every demo wait and gate can be skipped with the floating Next button, and Skip demo is always there. */
+const DEMO_PEND = new Set();
+/* v62 (Claude QA): every demo is at most 3 guided steps. A step = one tap the learner waits for with Next. After step 3 the rest of the demo plays itself quickly. */
+const DEMO_MAX = 3;
+function demoStepBegin(ok){
+  const now = Date.now();
+  if (DEMO.ok !== ok || now - (DEMO.t || 0) > 20000){ DEMO.ok = ok; DEMO.steps = 0; }
+  DEMO.t = now; DEMO.steps++;
+  return DEMO.steps;
+}
+const demoFast = () => (DEMO.steps || 0) > DEMO_MAX && Date.now() - (DEMO.t || 0) < 20000;
+function demoNextBtn(){
+  let b = document.getElementById("hhDemoNext");
+  if (!b){ b = document.createElement("button"); b.id = "hhDemoNext"; b.type = "button"; b.className = "hh40-dnext"; b.innerHTML = "Next ›<small>step 1 of 3</small>"; b.hidden = true; document.body.append(b);
+    b.addEventListener("click", e => { e.stopPropagation(); [...DEMO_PEND].forEach(f => f(true)); }); }
+  return b;
+}
+function demoNextSync(){
+  const b = demoNextBtn();
+  if (DEMO_PEND.size){ b.hidden = false; return; }
+  clearTimeout(demoNextSync.t); demoNextSync.t = setTimeout(() => { if (!DEMO_PEND.size) b.hidden = true; }, 160);   // a short gap between two waits keeps the button steady
+}
+const demoWait = ms => new Promise(r => {
+  if (ms < 400){ setTimeout(r, ms); return; }
+  let t = 0; const done = () => { clearTimeout(t); DEMO_PEND.delete(done); demoNextSync(); r(); };
+  t = setTimeout(done, ms * (demoFast() ? 0.3 : DEMO_SLOW)); DEMO_PEND.add(done); demoNextSync(); DEMO.t = Date.now();
+});
 function demoGate(ok, el){
   return new Promise(res => {
-    let b = document.getElementById("hhDemoNext");
-    if (!b){ b = document.createElement("button"); b.id = "hhDemoNext"; b.type = "button"; b.className = "hh40-dnext"; b.innerHTML = "Next ›<small>see the next step</small>"; b.hidden = true; document.body.append(b); }
+    if (demoFast()){ res(true); return; }   // v62: past step 3 nobody waits for Next
+    DEMO.gated = (DEMO.gated || 0) + 1;   // for tests: how many steps waited for Next
+    const b = demoNextBtn();
+    const sm = b.querySelector("small"); if (sm) sm.textContent = "step " + Math.min(DEMO.steps || 1, DEMO_MAX) + " of " + DEMO_MAX;
     const r = el && el.getBoundingClientRect ? el.getBoundingClientRect() : null, low = r && r.bottom > innerHeight - 110;
     b.style.top = low ? "calc(env(safe-area-inset-top,0px) + 70px)" : ""; b.style.bottom = low ? "auto" : "";
     if (DEMO.onPause) DEMO.onPause();
-    b.hidden = false;
-    let iv = 0; const done = v => { clearInterval(iv); b.hidden = true; b.onclick = null; if (v && DEMO.onResume) DEMO.onResume(); res(v); };
-    b.onclick = e => { e.stopPropagation(); done(true); };
+    let iv = 0; const done = v => { clearInterval(iv); DEMO_PEND.delete(done); demoNextSync(); if (v && DEMO.onResume) DEMO.onResume(); res(v); };
+    DEMO_PEND.add(done); demoNextSync();
     iv = setInterval(() => { if (!ok()) done(false); }, 200);
   });
 }
 async function demoTap(el, ok){
   if (!el || !ok()) return false;
+  demoStepBegin(ok);
   const h = demoHand();
   if (h.hidden){ h.style.transition = "none"; h.style.transform = "translate(" + (innerWidth / 2) + "px," + (innerHeight - 90) + "px)"; h.hidden = false; void h.offsetWidth; h.style.transition = ""; }
   el.scrollIntoView({ block:"nearest" });
   const r = el.getBoundingClientRect();
+  document.querySelectorAll(".hh-demo-target").forEach(x => x.classList.remove("hh-demo-target")); el.classList.add("hh-demo-target");   // v62: the right answer glows green (no hand)
   h.style.transform = "translate(" + (r.left + r.width / 2 - 14) + "px," + (r.top + r.height / 2 - 2) + "px)";
   await demoWait(800); if (!ok()) return false;
   if (!await demoGate(ok, el)) return false;   // v40: wait for the learner's Next
   h.classList.add("tap"); el.classList.add("hh-demo-hit"); await demoWait(260);
   h.classList.remove("tap"); el.classList.remove("hh-demo-hit"); if (!ok()) return false;
-  el.click(); await demoWait(300); return ok();
+  el.classList.remove("hh-demo-target"); el.click(); await demoWait(300); return ok();
 }
-function demoHide(){ if (DEMO.hand) DEMO.hand.hidden = true; }
+function demoHide(){ if (DEMO.hand) DEMO.hand.hidden = true; document.querySelectorAll(".hh-demo-target").forEach(x => x.classList.remove("hh-demo-target")); }
 function demoPulse(el){ document.querySelectorAll(".hh-pulse").forEach(e => { if (e !== el) e.classList.remove("hh-pulse"); }); if (el) el.classList.add("hh-pulse"); }
 function demoLab(id, txt){ const l = $(id); l.hidden = !txt; l.textContent = txt || ""; if (txt) pop(l); }
 /* left the game mid-demo (‹, ⌂): no hand or pulse left on screen */
@@ -3769,12 +3802,14 @@ function snapTimer(sec){   // also resumes after the camera guide (sec = time le
 function paintSnap(){
   const vf = $("g9vf"); vf.dataset.mode = s9.mode || "none";
   $("g9mlabel").textContent = s9.mode ? SNAP_MODE[s9.mode][0] + " · " + SNAP_MODE[s9.mode][1] : "No camera yet";
-  $("g9shoot").classList.toggle("hh-sn-off", !s9.mode && s9.phase === "aim");
+  const snapReady = !!s9.mode && (s9.mode === "selfie" || s9.inFrame.length > 0);   // v62: the shutter is off (and not clickable) until a camera and, for Camera / Video call, a person are picked
+  $("g9shoot").classList.toggle("hh-sn-off", s9.phase === "aim" && !snapReady);
+  $("g9shoot").disabled = s9.phase === "aim" && !snapReady;
   const boys = s9.inFrame.filter(id => snapPerson(id).g === "m").length, girls = s9.inFrame.length - boys;
   $("g9cnt").hidden = false; $("g9cnt").textContent = "👦 " + boys + " · 👧 " + girls;
   if (s9.phase === "aim" && !(s9.demo && !s9.practice)){   // v32 micro-labels (Claude section 3)
     const LBL = { selfie:"🤳 Selfie: who's with you?", back:"📷 Camera: who are you talking ABOUT?", call:"📱 Video call: who are you talking TO?" };
-    $("g9tag").textContent = s9.listening && !s9.mode ? "🔊 Listen… (tap 🔊 to hear it again)" : s9.mode ? LBL[s9.mode] : "Me, them, or you? Pick a camera 👇";
+    $("g9tag").textContent = s9.listening && !s9.mode ? "🔊 Listen… (tap 🔊 to hear it again)" : s9.mode ? LBL[s9.mode] : "Me, them, or you? Pick a camera";
     $("g9tip").textContent = !s9.mode ? SNAP_TIP : s9.touched ? "Ready? 📸 Snap!" : "Tap people to add them · tap again to remove";
   }
   if (!s9.cur.sec) $("g9timer").hidden = true;
@@ -3799,7 +3834,7 @@ document.querySelectorAll("#g9modes button").forEach(b => b.addEventListener("cl
 function snapShoot(auto){
   if (!s9 || s9.phase !== "aim") return;
   const o = s9.cur;
-  if (!s9.mode && !auto){ const m0 = $("g9msg"); m0.className = "msg hh-sn-msg bad"; m0.textContent = "Pick a camera first 👆"; sfx("soft"); return; }
+  if (!s9.mode && !auto){ const m0 = $("g9msg"); m0.className = "msg hh-sn-msg bad"; m0.textContent = "Pick a camera first."; sfx("soft"); return; }
   const got = s9.mode ? snapRead(s9.mode, s9.inFrame) : "";
   if (got === o.t) return snapDevelop(got);
   s9.tries++; sfx("soft");
@@ -3859,7 +3894,7 @@ async function demoPoint(el, ok){   // move the hand there and hold, no tap
   const h = demoHand();
   if (h.hidden){ h.style.transition = "none"; h.style.transform = "translate(" + (innerWidth / 2) + "px," + (innerHeight - 90) + "px)"; h.hidden = false; void h.offsetWidth; h.style.transition = ""; }
   const r = el.getBoundingClientRect(); h.style.transform = "translate(" + (r.left + r.width / 2 - 14) + "px," + (r.top + r.height / 2 - 2) + "px)";
-  await demoWait(800); if (!ok()) return false; el.classList.add("hh-demo-hit"); setTimeout(() => el.classList.remove("hh-demo-hit"), 1200); return true;
+  el.classList.add("hh-demo-target"); await demoWait(800); if (!ok()) return false; el.classList.add("hh-demo-hit"); setTimeout(() => el.classList.remove("hh-demo-hit", "hh-demo-target"), 1200); return true;
 }
 async function snapDemo(){   // v59: the long two-shot demo is gone; Let's try is one guided practice round
   snapPractice();
@@ -3877,7 +3912,7 @@ function snapPractice(){
   if (!snapReal) snapReal = s9;
   const tok = ++snapTok;
   s9 = snapDemoS([{ t:"hu", pre:[], sec:0 }]); s9.practice = true;
-  $("g9skip").hidden = !A.snapDemoSeen; $("g9how").hidden = true;   // first time, the guided turn is a must (no Skip)
+  $("g9skip").hidden = false; $("g9how").hidden = true;   // v62: Skip demo is always there
   nextSnap(); demoLab("g9lab", "Pick the camera that fits");
   const tick = () => {
     if (tok !== snapTok || !s9 || !s9.practice || $("g9").hidden){ clearInterval(snapGuide); demoPulse(null); demoHide(); return; }
@@ -4166,7 +4201,7 @@ async function rpDemo(){
   if (!rpReal) rpReal = r10;
   const tok = ++rpTok, ok = () => tok === rpTok && !$("g10").hidden;
   r10 = rpDemoS([{ cue:"to", g:["noa","maya"] }, { cue:"about", g:["noa","maya"] }, { cue:"photo", g:["noa"] }]);
-  ["g10intro","g10startRow","g10end","g10doneRow","g10how"].forEach(id => $(id).hidden = true); $("g10skip").hidden = !A.roofDemoSeen; $("g10opts").hidden = false;   // v29: first time the demo + guided turn are a must (no Skip)
+  ["g10intro","g10startRow","g10end","g10doneRow","g10how"].forEach(id => $(id).hidden = true); $("g10skip").hidden = false; $("g10opts").hidden = false;   // v62: Skip demo is always there
   const labs = { to:"👋 Talking TO them", about:"🤫 Whispering ABOUT them", photo:"📸 You're in it" };
   for (let k = 0; k < 3; k++){
     if (k) { if (!await demoTap($("g10next"), ok)) return; }
@@ -4444,6 +4479,8 @@ function cbRound(){
   if (c11.demo) $("g11bar").style.width = "0%";
   $("g11tag").textContent = c11.demo ? "How to play" : "Answer your friend";
   $("g11face").textContent = friend.face; $("g11name").textContent = friend.name;
+  { const w = $("g11who62") || (() => { const x = document.createElement("span"); x.id = "g11who62"; $("g11name").after(x); return x; })();   // v62: the friend's gender, big (ata / at depends on it)
+    w.className = "hh62-who hh62-who-sm " + (friend.g === "f" ? "is-she" : "is-he"); w.textContent = friend.g === "f" ? "she" : "he"; w.setAttribute("aria-label", friend.name + " is " + (friend.g === "f" ? "a woman, she" : "a man, he")); }
   const ms = $("g11msgs"); ms.innerHTML = "";
   cbKey();
   if (o.emoji && !c11.keyShown){   // first emoji message: point at the key
@@ -4543,7 +4580,7 @@ async function cbDemo(){
   if (!cbReal) cbReal = c11;
   const tok = ++cbTok, ok = () => tok === cbTok && !$("g11").hidden;
   c11 = cbState([{ who:"noa", q:"you", v:"rotze", inf:"lishon", emo:"😴", back:"😴💤" }]); c11.demo = true;
-  $("g11skip").hidden = !A.chatDemoSeen; $("g11how").hidden = true;
+  $("g11skip").hidden = false; $("g11how").hidden = true;
   cbRound(); demoLab("g11lab", "💬 Read the message");
   await demoWait(1600); if (!ok()) return;
   const P = c11.P;
@@ -4573,7 +4610,7 @@ async function cbDemo(){
 function cbPractice(){
   clearInterval(cbGuide);
   c11 = cbState([{ who:"dani", emoji:true, v:"ohev", inf:"lesakhek", back:"⚽🙌" }]); c11.demo = true; c11.practice = true; c11.keyShown = true;
-  $("g11skip").hidden = !A.chatDemoSeen; $("g11how").hidden = true;
+  $("g11skip").hidden = false; $("g11how").hidden = true;
   cbRound(); demoLab("g11lab", "Your turn");
   cbGuide = setInterval(() => {
     if (!c11 || !c11.practice || $("g11").hidden){ clearInterval(cbGuide); demoPulse(null); return; }
@@ -4869,8 +4906,11 @@ function bgShow(G, r, label, count){
   bgE(G, "tag").textContent = label; bgE(G, "count").textContent = count;
   ["scene","build","goRow"].forEach(k => bgE(G, k).hidden = false);
   ["say","nextRow","panel","panelRow","end","doneRow"].forEach(k => bgE(G, k).hidden = true);
-  bgE(G, "book").hidden = !G.cfg.legend || G.demo; bgE(G, "how").hidden = !!G.demo; bgE(G, "skip").hidden = !G.demo || !G.canSkip;
+  bgE(G, "book").hidden = !G.cfg.legend || G.demo; bgE(G, "how").hidden = !!G.demo; bgE(G, "skip").hidden = !G.demo;
   const sc = bgE(G, "in"); sc.innerHTML = ""; G.cfg.scene(r, sc, G);
+  const wo = r.o || r;
+  if (Array.isArray(wo.who) && wo.who.length && (wo.view === "to" || wo.view === "about")){   // v62 (Eli): who is it about / for? big she/he badge (lekha/lakh, lo/la depend on it)
+    const row = document.createElement("div"); row.className = "hh62-whorow"; wo.who.forEach(id => { const p = bgP(id); row.append(hhWhoBadge({ name:p.name, g:p.g, face:p.face })); }); sc.prepend(row); }
   const box = bgE(G, "rows"); box.innerHTML = "";
   r.rows.forEach((row, k) => {
     const d = document.createElement("div"); d.className = "hh-cb-row hh-bg-row"; d.innerHTML = "<small></small><div class=\"hh-cb-chips\"></div>";
@@ -5009,7 +5049,7 @@ async function bgDemo(G, replay){
   bgE(G, "fast").hidden = true; bgE(G, "bar").style.width = "0%"; bgE(G, "streak").hidden = true;
   for (const d of cfg.demo){
     const r = cfg.make(d.round, d.stage, -1);
-    bgShow(G, r, "How to play", "Demo"); bgE(G, "msg").className = "msg hh-sn-msg hh60-instr"; bgE(G, "msg").textContent = "Watch the hand build the sentence. Then it's your turn."; await demoWait(500); if (!ok()) return;
+    bgShow(G, r, "How to play", "Demo"); bgE(G, "msg").className = "msg hh-sn-msg hh60-instr"; bgE(G, "msg").textContent = "Watch the sentence get built. Then it's your turn."; await demoWait(500); if (!ok()) return;
     for (const s of d.steps){
       L(s.lab);
       if (s.tap){ await demoWait(700); if (!await demoTap(bgChip(G, s.tap[0], s.tap[1]), ok)) return; }
@@ -5463,10 +5503,10 @@ const BRAND_LOGO = "icons/logo-header.png";   // Eli's logo, header crop without
    Level 1 = Lessons 1-10 + Boss 1 CAFE SHOWDOWN, Level 2 = Lessons 11-20 + Boss 2 THE BIG FRIDAY DINNER,
    Level 3 = Lessons 21-30 + Boss 3 THE GRAND TOUR. Lessons 1-6 are the live STEP 3-8 lessons (their own flags above).
    ===================================================================== */
-/* true = every lesson and Boss on all 3 levels is open (preview / testing). false = LEVEL_LIVE + LESSON_LIVE decide. */
+/* true = every lesson and Boss on all 4 levels is open (preview / testing). false = LEVEL_LIVE + LESSON_LIVE decide. */
 const ALL_LEVELS_OPEN = true;
 /* used when ALL_LEVELS_OPEN is false: which levels are open for Lessons 7-30 and the Bosses */
-const LEVEL_LIVE = { 1:true, 2:false, 3:false };
+const LEVEL_LIVE = { 1:true, 2:false, 3:false, 4:false };
 /* one lesson on its own, wins over the two flags above, e.g. { l2_1:true, boss2:false } (ids: l1_7 ... l3_10, boss1 ... boss3) */
 const LESSON_LIVE = {};
 /* Watch & Explore slots of Lessons 7-30. Paste a Vimeo player URL into video1 (e.g. "https://player.vimeo.com/video/123456789")
@@ -5528,7 +5568,7 @@ const STEPS = [
   { id:"step5",   n:"STEP 5",   t:"The TO-Words",      he:"לֶאֱכוֹל", tr:"le'ekhol" },
   { id:"step6",   n:"STEP 6",   t:"I Have / I Don't Have", he:"יֵשׁ לִי", tr:"yesh li" },
   { id:"step7",   n:"STEP 7",   t:"Question Words",    he:"מָה?", tr:"ma?" },
-  { id:"step8",   n:"STEP 8",   t:"Gender",            he:"טוֹבָה", tr:"tova" }
+  { id:"step8",   n:"STEP 8",   t:"Gender & Adjectives",            he:"טוֹבָה", tr:"tova" }
 ];
 /* v35: STEP 1 (Alphabet) and STEP 2 (Niqud) are reading steps: kept in the code, hidden from the map while the product is speaking only */
 const HIDDEN_STEPS = ["step1", "step2"];
@@ -5555,12 +5595,9 @@ const LESSON_STEP4 = [
   // v40: Claude P1A (new coffee dialogue) + P1B (new page: hot, cold, big, small, good, gam, ve) with the "At the café" adjectives dialogue
   { type:"dlg", dlg:"p1a", sec:"Listen", icon:"🎧", key:"Coffee chat", name:"Coffee chat", sub:"Yonatan and Noa at the café", xp:5, box:"Yonatan and Noa",
     note:"Tap ▶ on a line, or Play all. Then say each line with them.", how:"Listen line by line. Want, love, need: who wants what?" },
-  { type:"adj", sec:"Learn", icon:"🌡️", key:"Hot, cold, big, small", name:"Hot, cold, big, small", sub:"7 new words + a dialogue", xp:5,
-    how:"Kham, kar, gadol, katan, tov, gam, ve. Hear each word, then the examples and two short dialogues." },
   // STEP 4 plays three games: listen, guided, then against the clock (spec A4, Nov 15; was By Ear, Rush Hour, Café Order). Echo and Swap It are kept in HIDDEN_GAMES below.
   { type:"game", sec:"Play", g:8, icon:"👂", key:"By Ear", name:"BY EAR", sub:"Tap what you hear", xp:10, how:"Listen to I, he, she and you with want, can, need and love. Tap the sentence you heard." },
-  { type:"game", sec:"Play", g:5, icon:"☕", key:"Café Order", name:"CAFÉ ORDER", sub:"Order in Hebrew", xp:10, how:"The barista asks what you want. Pick it, say it in Hebrew, and build your order." },
-  { type:"game", sec:"Play", g:7, icon:"⏱", key:"Rush Hour", name:"RUSH HOUR", sub:"Serve them fast", xp:10, how:"The café opens at 8:00. Customers walk in; answer each one in Hebrew before the clock runs out." },
+  /* v63: CAFÉ ORDER and RUSH HOUR moved to Café Phrases (Level 2); the adjectives page moved to Gender & Adjectives (Level 1). */
   // "Speak" (KNIZ Speak iframe) left STEP 4 on Nov 15 (Eli: it repeats By Ear). It is kept in HIDDEN_PARTS below.
   { type:"food", sec:"Practice", icon:"🍽️", key:"Food words", name:"Food words", sub:"The words for the pairs game", xp:5, how:"Hear each word before the pairs game. The list is also in the game: tap Word list." },
   { type:"embed", sec:"Practice", icon:"🧩", key:"Practice 1", name:"Find the pairs", sub:"Food and drinks", url:STEP4_EMBEDS.wordwall1, xp:5, wordlist:true, how:"Match each food and drink word to its meaning." },
@@ -5568,7 +5605,7 @@ const LESSON_STEP4 = [
   { type:"embed", sec:"Practice", icon:"🧩", key:"Practice 3", name:"Pair or no pair?", sub:"True or false", url:STEP4_EMBEDS.wordwall3, xp:5, how:"Does the sentence match the English?" },
   // v40: Claude P3 Reply dialogue replaces "Say them out loud" here (game 12 + SAY_SETS.step4 / SAY4 are kept in the code, see HIDDEN_SPEAK_V40)
   { type:"reply", set:"step4", sec:"Speak", icon:"🗣️", key:"Reply dialogue", name:"Reply dialogue", sub:"Yonatan asks, you answer", xp:10,
-    how:"Yonatan asks you a question. Record your answer, hear how he reacts, then compare with the model answer." }
+    how:"Yonatan asks you a question. Record your answer, compare with the model answer, then hear how he reacts." }
 ];
 const HIDDEN_SPEAK_V40 = [
   { type:"game", sec:"Speak", g:12, icon:"🎙", name:"Say them out loud", sub:"Record yourself and compare", xp:10, how:"Hear the sentence, record yourself, then play both and compare." }   // was the last part of STEP 4 and STEP 5 until v39b
@@ -5586,7 +5623,7 @@ const HIDDEN_GAMES = [
   { type:"game", sec:"Play", g:10, icon:"🎉", name:"ROOFTOP PARTY", sub:"Pick the word fast", xp:10, how:"You host a rooftop party. Pick the pronoun before the time runs out." },
   { type:"game", sec:"Play", g:4, icon:"🔁", name:"Swap It",    xp:10, how:"Tap the word that has to change and pick the new one. Then say the new sentence." }
 ];
-const LESSON_VERSION = 8;   // v47: Word key restored before the café animation   // v40: Coffee chat, Hot cold big small, Food words added; Say them out loud -> Reply dialogue   // bump when LESSON changes shape; saved progress from older lessons is carried over by part name below
+const LESSON_VERSION = 9;   // v47: Word key restored before the café animation   // v40: Coffee chat, Hot cold big small, Food words added; Say them out loud -> Reply dialogue   // bump when LESSON changes shape; saved progress from older lessons is carried over by part name below
 // part names of every older lesson (index = saved position / saved done-part index)
 const OLD_NAMES = {
   2: ["Sentence Builder","The Magic Four","At the Café","Echo","Swap It","Café Order","By Ear","Rush Hour","Speak","Practice 1","Practice 2","Practice 3"],
@@ -5594,7 +5631,8 @@ const OLD_NAMES = {
   4: ["Sentence Builder","The Magic Four","At the Café","By Ear","Rush Hour","Café Order","Practice 1","Practice 2","Practice 3"],   // v4 -> v5: Café Order before Rush Hour
   5: ["Sentence Builder","The Magic Four","At the Café","By Ear","Café Order","Rush Hour","Practice 1","Practice 2","Practice 3"],   // v5 -> v6: Say them out loud added at the end
   6: ["Sentence Builder","The Magic Four","At the Café","By Ear","Café Order","Rush Hour","Practice 1","Practice 2","Practice 3","Say them out loud"],   // v6 -> v7 (v40)
-  7: ["Sentence Builder","The Magic Four","At the Café","Coffee chat","Hot, cold, big, small","By Ear","Café Order","Rush Hour","Food words","Practice 1","Practice 2","Practice 3","Reply dialogue"]   // v7 -> v8 (v47): Word key before At the Café
+  7: ["Sentence Builder","The Magic Four","At the Café","Coffee chat","Hot, cold, big, small","By Ear","Café Order","Rush Hour","Food words","Practice 1","Practice 2","Practice 3","Reply dialogue"],   // v7 -> v8 (v47): Word key before At the Café
+  8: ["Sentence Builder","The Magic Four","Café word key","At the Café","Coffee chat","Hot, cold, big, small","By Ear","Café Order","Rush Hour","Food words","Practice 1","Practice 2","Practice 3","Reply dialogue"]   // v8 -> v9 (v63): adjectives page, Café Order and Rush Hour left Magic Four
 };
 const partKey = p => p.key || p.name;
 if (OLD_NAMES[A.step4.v]){
@@ -5605,7 +5643,7 @@ if (OLD_NAMES[A.step4.v]){
   A.step4.parts = [...new Set(A.step4.parts.concat(old.slice(0, A.step4.pos || 0).map(n => keys.indexOf(n)).filter(k => k >= 0)))].sort((a, b) => a - b);
   // the saved place: the same part in the new lesson; a removed part -> the next part that still exists
   let pos = 0;
-  if ((A.step4.v === 3 || A.step4.v === 4 || A.step4.v === 5 || A.step4.v === 6 || A.step4.v === 7) && A.step4.pos > 0){
+  if ((A.step4.v === 3 || A.step4.v === 4 || A.step4.v === 5 || A.step4.v === 6 || A.step4.v === 7 || A.step4.v === 8) && A.step4.pos > 0){
     let i = Math.min(A.step4.pos, old.length);
     while (i < old.length && keys.indexOf(old[i]) < 0) i++;
     pos = i >= old.length ? LESSON.length : keys.indexOf(old[i]);
@@ -5652,7 +5690,7 @@ const LESSON_STEP5 = [
   { type:"embed", sec:"Practice", icon:"🧩", name:"Say it in Hebrew", sub:"Pick the right one", url:STEP5_EMBEDS.wordwall3, xp:5, how:"Pick the Hebrew that says the English." },
   // v40: Claude P3 Reply dialogue replaces "Say them out loud" (HIDDEN_SPEAK_V40)
   { type:"reply", set:"step5", sec:"Speak", icon:"🗣️", name:"Reply dialogue", sub:"Noa asks, you answer", xp:10,
-    how:"Noa asks you a question. Record your answer, hear how she reacts, then compare with the model answer." }
+    how:"Noa asks you a question. Record your answer, compare with the model answer, then hear how she reacts." }
 ];
 /* STEP 6-8 (Just speak track), same template as STEP 5: teacher video(s) -> Genially -> dialogue video -> Play slot ("soon" until
    the games are built) -> Wordwall (Systeme order) -> Speak = the STEP 4/5 self-compare (game 12, sentence set per STEP in say5.js) */
@@ -5679,10 +5717,15 @@ const LESSON_STEP7 = [
     how:"What, who, where, when, why: now you ask the questions." },
   { type:"embed", sec:"Learn",    icon:"📖", name:"Explore on your own", sub:"Click and discover at your own pace", url:STEP7_EMBEDS.genially, xp:5, wide:true, slides:true,
     how:"Tap Open full screen to see the slides bigger." },
+  // v62 (Eli): the standard word key (big Latin word, meaning, play, Show in Hebrew) for the seven question words
+  { type:"food", sec:"Learn", icon:"📋", key:"Question word key", name:"Word key", sub:"Tap to hear each question word", xp:5, list:"qw",
+    how:"Hear each question word, then watch the dialogue." },
   { type:"video", sec:"Watch",    icon:"🎬", name:"Question words dialogue", url:STEP7_EMBEDS.video2, xp:5, cc:false,
     how:"Dana and Yoni meet and ask each other questions. Say each line with them." },
+  /* v62 (Eli): INTERROGATION ROOM removed from the lesson flow (unclear feedback). Code kept; paste this part back after "Question words dialogue" to restore it.
   { type:"game",  sec:"Play", g:14, icon:"🔦", name:"INTERROGATION ROOM", sub:"Ask the suspect the right question", xp:10,
     how:"Every file is missing one thing. Build the question for it, ask the suspect, then say it." },
+  */
   { type:"embed", sec:"Practice", icon:"🧩", name:"Ask & answer", sub:"Sort the words", url:STEP7_EMBEDS.wordwall1, xp:5, how:"Is it a question or an answer? Sort them." },
   { type:"embed", sec:"Practice", icon:"🧩", name:"Question words", sub:"Match them up", url:STEP7_EMBEDS.wordwall2, xp:5, how:"Match each question word to its meaning." },
   SPEAK_PART("Hear it, record yourself, then play both and compare.")
@@ -5694,6 +5737,9 @@ const LESSON_STEP8 = [
     how:"More words, more practice: make the describing word match." },
   { type:"embed", sec:"Learn",    icon:"📖", name:"Explore on your own", sub:"Click and discover at your own pace", url:STEP8_EMBEDS.genially, xp:5, wide:true, slides:true,
     how:"Tap Open full screen to see the slides bigger." },
+  /* v63 (Eli): the adjectives page moved here from The Magic Four: kham, kar, gadol, katan, tov, gam, ve */
+  { type:"adj", sec:"Learn", icon:"🌡️", key:"Hot, cold, big, small", name:"Hot, cold, big, small", sub:"7 new words + a dialogue", xp:5,
+    how:"Kham, kar, gadol, katan, tov, gam, ve. Hear each word, then the examples and two short dialogues." },
   { type:"video", sec:"Watch",    icon:"🎬", name:"Gender dialogue", url:STEP8_EMBEDS.video2, xp:5, cc:false,
     how:"Yonatan and Noa order ice cream and pizza: big or small? Say each line with them." },
   { type:"game",  sec:"Play", g:15, icon:"📸", name:"PICTURE TRUTH", sub:"Make the photo caption true", xp:10,
@@ -5707,7 +5753,7 @@ const LESSONS = {
   step5:{ n:"STEP 5", title:"The TO-Words", intro:"To eat, to drink, to sleep: say what you want to DO. Watch, learn, practise, say it.", parts:LESSON_STEP5 },
   step6:{ n:"STEP 6", title:"I Have / I Don't Have", intro:"Yesh li, ein li: say what you have and what you don't. Watch, learn, practise, say it.", parts:LESSON_STEP6 },
   step7:{ n:"STEP 7", title:"Question Words", intro:"What, who, where, when, why: now you ask. Watch, learn, practise, say it.", parts:LESSON_STEP7 },
-  step8:{ n:"STEP 8", title:"Gender", intro:"Is it a he or a she? Make the words match. Watch, learn, practise, say it.", parts:LESSON_STEP8 },
+  step8:{ n:"STEP 8", title:"Gender & Adjectives", intro:"Is it a he or a she? Make the words match, and say hot, cold, big, small. Watch, learn, practise, say it.", parts:LESSON_STEP8 },
   step4:{ n:"STEP 4", title:"The Magic Four", intro:"Tap a verb to see it with every person. Watch, learn, play, practise.", parts:LESSON_STEP4 }
 };
 let CUR = "step4";
@@ -5746,13 +5792,31 @@ if ((A.step6 = A.step6 || {}) && (A.step6.sv || 1) !== STEP6_VERSION){
   }
   A.step6.sv = STEP6_VERSION; try{ localStorage.setItem(AKEY, JSON.stringify(A)); }catch(e){}
 }
+/* v62: Word key inserted in STEP 7 (after "Explore on your own"). Carry saved progress by part name, like STEP 6. */
+const STEP7_VERSION = 2;
+const STEP7_OLD = { 1: ["Watch & learn","Explore on your own","Question words dialogue","INTERROGATION ROOM","Ask & answer","Question words","Say them out loud"] };
+if ((A.step7 = A.step7 || {}) && (A.step7.sv || 1) !== STEP7_VERSION){
+  const old = STEP7_OLD[A.step7.sv || 1], keys = LESSON_STEP7.map(p => p.key || p.name);
+  if (old && A.step7.parts){
+    A.step7.parts = [...new Set((A.step7.parts || []).map(i => keys.indexOf(old[i])).filter(k => k >= 0))].sort((a,b)=>a-b);
+    A.step7.parts = [...new Set(A.step7.parts.concat(old.slice(0, A.step7.pos || 0).map(n => keys.indexOf(n)).filter(k => k >= 0)))].sort((a,b)=>a-b);
+    let i = Math.min(A.step7.pos || 0, old.length);
+    while (i < old.length && keys.indexOf(old[i]) < 0) i++;
+    let pos = i >= old.length ? LESSON_STEP7.length : keys.indexOf(old[i]);
+    if (pos < 0) pos = 0;
+    const gap = LESSON_STEP7.findIndex((p, k) => k < pos && !(A.step7.parts || []).includes(k));
+    if (gap >= 0) pos = gap;
+    A.step7.pos = pos;
+  }
+  A.step7.sv = STEP7_VERSION; try{ localStorage.setItem(AKEY, JSON.stringify(A)); }catch(e){}
+}
 const ST = () => A[CUR];
 function useLesson(id){ if (!LESSONS[id]) return; CUR = id; LESSON = LESSONS[id].parts; A[id] = Object.assign(blankState(), A[id] || {}); }
 /* a STEP with a LIVE flag in config.js only opens once the flag is true */
 const STEP_LIVE = { step3:STEP3_LIVE, step5:STEP5_LIVE, step6:STEP6_LIVE, step7:STEP7_LIVE, step8:STEP8_LIVE };
 const stepLive = id => STEP_LIVE[id] !== false;
 /* v40 (Eli): trial. Lessons 1 & 2 (STEP 3, STEP 4) are open; everything from Lesson 3 on is locked with a link to the full course. */
-const TRIAL_LOCK = false, TRIAL_OPEN = ["step3", "step4"];
+const TRIAL_LOCK = false, TRIAL_OPEN = ["step3", "l1_8"];   // v63: Lessons 1 & 2 are now Pronouns and Meet & Greet
 function hh40Unlocked(){ try{ return new URLSearchParams(location.search).get("preview") === "all"; }catch(e){ return false; } }
 function hh40Locked(id){ return TRIAL_LOCK && !!LESSONS[id] && !TRIAL_OPEN.includes(id) && !hh40Unlocked(); }
 const lessonOpen = id => !!LESSONS[id] && !hh40Locked(id) && ((typeof v39Item === "function" && v39Item(id) && !v39Item(id).live) ? v39Open(id) : stepLive(id) && (SPEAK_ONLY || !LESSONS[id].speakOnly || A.read === false));   // v39: Lessons 7-30 + Bosses follow ALL_LEVELS_OPEN / LEVEL_LIVE / LESSON_LIVE (config.js)   // v35: STEP 3-8 open for everyone (speaking only)   // STEP 3: Just speak track only, and only once STEP3_LIVE is on (config.js)
@@ -5926,7 +5990,11 @@ async function openStep(id){
     b.addEventListener("click", () => startAt(i));   // every part is open at any time, in any order
     li.append(b); ol.append(li);
   });
-  $("stGo").textContent = ST().completed ? "Play the whole lesson again" : ST().pos > 0 ? "Continue the lesson" : "Start the lesson";
+  /* v62 (Eli): the main button says what it does. First time: Start the lesson. Mid-lesson: Continue where you left off + "Next: <part>". Done: Play the whole lesson again. */
+  const gb = $("stGo"), mid = !ST().completed && ST().pos > 0 && LESSON[ST().pos];
+  gb.innerHTML = "<span class=\"hh62-gomain\"></span>" + (mid ? "<small class=\"hh62-gosub\"></small>" : "");
+  gb.querySelector(".hh62-gomain").textContent = ST().completed ? "Play the whole lesson again" : mid ? "Continue where you left off" : "Start the lesson";
+  if (mid) gb.querySelector(".hh62-gosub").textContent = "Next: " + LESSON[ST().pos].name;
   go("sStep");
 }
 $("stBack").addEventListener("click", () => paintHome());
@@ -6514,7 +6582,7 @@ const PLAN39 = {
 {
 "n": 1,
 "title": "First Words, Real Sentences",
-"promise": "By the end of Level 1, you can introduce yourself, say what you want, have and need, ask simple questions, and order at a café."
+"promise": "By the end of Level 1, you can say who you are, where you're from, what you want and what you have."
 },
 {
 "n": 2,
@@ -6581,7 +6649,7 @@ const PLAN39 = {
 "slot": "L1.8",
 "title": "Meet & Greet",
 "src": "old 2.1",
-"core": "eikh korim lekha / lakh, me-eifo, ben / bat kama",
+"core": "eikh korim lekha / lakh, me-eifo, na'im me'od",
 "game": "FIRST CHAT (B)"
 },
 {
@@ -7103,7 +7171,7 @@ const PLAN39 = {
 "n": 5,
 "stage": 3,
 "kind": "",
-"prompt": "Yoni: \"Ani lo yakhol, slikha.\"",
+"prompt": "Yoni: \"Slikha!\"",
 "answer": "Ein ba'aya, lehitraot!",
 "en": "No problem, see you!",
 "wrong": [
@@ -7136,8 +7204,8 @@ const PLAN39 = {
 "meta": {
 "skill": "say your name and where you're from, and ask back. Trap: lekha vs lakh (asking a man vs a woman), and me-eifo (from where) vs eifo (where).",
 "theme": "a rooftop party; Yoni and Dana come over to say hi. Design cue: 🏷️ name tags · label \"Say hi\".",
-"stages": "1 pick your answer · 2 build the question back · 3 build, with ben / bat and na'im me'od.",
-"note": "the game asks \"Bat kama at?\" but never asks the learner to say an age; numbers come in L2.1."
+"stages": "1 pick your answer · 2 build the question back · 3 build, with na'im me'od.",
+"note": "v63: the ben / bat kama round was dropped, numbers are not taught yet."
 },
 "rounds": [
 {
@@ -7176,7 +7244,7 @@ const PLAN39 = {
 "answer": "Eikh korim lakh?",
 "en": "What's your name?",
 "wrong": [
-"ma",
+"ata",
 "lekha",
 "li"
 ],
@@ -7200,27 +7268,13 @@ const PLAN39 = {
 "n": 5,
 "stage": 3,
 "kind": "",
-"prompt": "Ask Dana her age",
-"answer": "Bat kama at?",
-"en": "How old are you?",
-"wrong": [
-"ben",
-"ma",
-"ata"
-],
-"hint": "👧 Form: asking a woman → bat kama (ben is for a man)."
-},
-{
-"n": 6,
-"stage": 3,
-"kind": "",
 "prompt": "Yoni: \"Korim li Yoni, ani mi-Tel Aviv.\"",
 "answer": "Na'im me'od! Korim li {name}.",
 "en": "Nice to meet you! My name is {name}.",
 "wrong": [
 "korim lekha",
-"slikha",
-"toda"
+"me-eifo ata",
+"eikh korim lakh"
 ],
 "hint": "🤝 Reply: he introduced himself → na'im me'od, then your name."
 }
@@ -9974,6 +10028,33 @@ const V39_AUDIO = (typeof HH_AUDIO_FILES !== "undefined") ? HH_AUDIO_FILES : [];
 const v39Ctx = () => ({ g:A.gender === "f" ? "f" : "m", name:(A.name || "").trim() });
 const v39El = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
 const V39_FACE = { Dana:"👧", Yoni:"👦" };
+/* v62 (Eli): WHO the sentence is about / for, big and clear. Pink = she, blue = he, dark ink text. Shown wherever the right form depends on that person's gender (shelkha/shelakh, ata/at, ben/bat, shelo/shela...). */
+const HH_PEOPLE = { Dana:{ g:"f", face:"👧🏻" }, Noa:{ g:"f", face:"👧🏽" }, Maya:{ g:"f", face:"👧🏽" }, Yoni:{ g:"m", face:"👦🏽" }, Yonatan:{ g:"m", face:"👦🏻" }, Ben:{ g:"m", face:"👦🏼" } };
+function hhWhoBadge(p){
+  const b = document.createElement("div"); b.className = "hh62-who " + (p.g === "f" ? "is-she" : "is-he"); b.setAttribute("role", "note");
+  b.setAttribute("aria-label", p.name + " is a " + (p.g === "f" ? "woman, she" : "man, he"));
+  const f = document.createElement("span"); f.className = "hh62-who-face"; f.textContent = p.face; f.setAttribute("aria-hidden", "true");
+  const n = document.createElement("b"); n.textContent = p.name;
+  const g = document.createElement("span"); g.className = "hh62-who-g"; g.textContent = p.g === "f" ? "she" : "he";
+  b.append(f, n, g); return b;
+}
+/* which people matter in this round? [{name, g, face}] */
+function hhWhoFor(o, r){
+  const text = (o.hint || "") + " " + (o.answer || "") + " " + ((r && r.wrong) || []).join(" ");
+  const sens = /shelkha|shelakh|\blakh\b|\blekha\b|\bata\b|\bat\b|\bben kama|\bbat kama|shelo|shela\b|\b(man|woman)\b|\bis a (he|she)\b|\(man\)|\(woman\)|ve-at|ito\b|ita\b|tipne|tifni|mamlitz|mamlitza/i.test(text);
+  if (!sens) return [];
+  const sc = o.scene || {}, out = [], names = Object.keys(HH_PEOPLE);
+  const me = () => ({ name:"You", g:A.gender === "m" ? "m" : "f", face:A.gender === "m" ? "🙋🏻‍♂️" : "🙋🏻‍♀️" });
+  const prompt = (sc.who || "") + " " + (sc.line || "") + " " + (sc.rest || "") + " " + (sc.text || "");
+  if (sc.line){   // somebody speaks to you
+    if (/ \/ /.test(sc.line) || /about you|it's about you|\(man\)|\(woman\)/i.test(o.hint || "")) out.push(me());
+    else { const n = names.find(x => new RegExp("\\b" + x + "\\b").test(sc.who || "")); if (n) out.push({ name:n, g:HH_PEOPLE[n].g, face:HH_PEOPLE[n].face }); }
+  } else {
+    names.forEach(n => { if (new RegExp("\\b" + n + "\\b").test(prompt)) out.push({ name:n, g:HH_PEOPLE[n].g, face:HH_PEOPLE[n].face }); });
+    if (!out.length && (/\(man\)|\(woman\)|about you/i.test(o.hint || "") || /^You\b/.test(sc.text || ""))) out.push(me());
+  }
+  return out;
+}
 const V39_EMO = /(\p{Extended_Pictographic}|\p{Regional_Indicator}|[➕↔️⬆️⬅️➡️⬇️↩️])[\u{FE0F}\u{200D}\p{Extended_Pictographic}\p{Emoji_Modifier}]*/gu;
 const v39Cap = t => t ? t.charAt(0).toUpperCase() + t.slice(1) : t;
 /* ---------- microphone: one recorder for every Say It card ---------- */
@@ -10033,6 +10114,7 @@ function v39Player(host, opts){
   P.paintScene = () => {
     const o = P.r, sc = o.scene, box = q(".v39-scene"); box.innerHTML = "";
     const clip = sc.line ? V39.clipFor(sc.line, V39_AUDIO) : "";
+    { const who = hhWhoFor(o, null); if (who.length){ const row = v39El("div", "hh62-whorow"); who.forEach(w => row.append(hhWhoBadge(w))); box.append(row); } }
     if (P.cfg.engine === "chatback" && P.cfg.thread) box.append(P.cfg.thread);
     if (sc.line){
       const wrap = v39El("div", "v39-msg" + (sc.listen ? " is-listen" : ""));
@@ -10281,13 +10363,13 @@ function bossStart(n){
   BS.boss = B; BS.st = { n:B.n, i:0, hp:B.rounds.length, stars:0, first:0, said:0, phase:"intro", stage:1, rank:"" };
   show("g17");
   const sec = $("g17"); sec.dataset.boss = B.n; sec.className = "v39-sec v39-boss v39-b" + B.n;
-  $("g17name").textContent = "★ BOSS " + B.n + " · " + B.name; $("g17stage").textContent = "12 rounds · 3 stages";
+  $("g17name").textContent = "★ BOSS " + (V63_BOSSNUM[B.n] || B.n) + " · " + B.name; $("g17stage").textContent = B.rounds.length + " rounds · 3 stages";
   $("g17bar").style.width = "0%"; $("g17count").textContent = "";
   ["g17round", "g17end", "g17banner"].forEach(id => $(id).hidden = true); ["g17doneRow", "g17bannerRow"].forEach(id => $(id).hidden = true);
   $("g17startRow").hidden = false;
   const box = $("g17intro"); box.hidden = false; box.innerHTML = "";
   box.append(v39El("div", "v39-gicon", BOSS_ARENA[B.n].icon), v39El("p", "v39-theme", B.arena));
-  const ol = v39El("ol", "v39-stages"); [1, 2, 3].forEach(k => { const ph = BOSS_PHASE[k]; const li = v39El("li", "", ph.name + ": " + (k === 3 ? "4 rounds, " + bossTimer() + " s each" : ph.sub)); li.dataset.n = k; ol.append(li); });
+  const ol = v39El("ol", "v39-stages"); [1, 2, 3].forEach(k => { const ph = BOSS_PHASE[k]; const nk = B.rounds.filter(r => r.stage === k).length, li = v39El("li", "", ph.name + ": " + (k === 3 ? nk + " rounds, " + bossTimer() + " s each" : nk + (k === 1 ? " quick picks" : " sentences you build"))); li.dataset.n = k; ol.append(li); });
   box.append(ol, v39El("p", "hint", "⭐⭐ first try · ⭐ after a hint · ranks: " + B.ranks.join(" · ")));
   bossPaint();
 }
@@ -10297,7 +10379,7 @@ function bossRound(){
   if (s.i >= B.rounds.length) return bossEnd();
   const r = B.rounds[s.i];
   if (r.stage !== s.stage && s.phase !== "banner"){ s.stage = r.stage; s.phase = "banner"; const ph = BOSS_PHASE[r.stage];
-    $("g17round").hidden = true; const bn = $("g17banner"); bn.innerHTML = ""; bn.append(v39El("b", "", ph.banner), v39El("span", "", "Stage " + ph.n + " · " + ph.name + " · " + (r.stage === 3 ? "4 rounds, " + bossTimer() + " s each" : ph.sub)));
+    $("g17round").hidden = true; const bn = $("g17banner"); bn.innerHTML = ""; bn.append(v39El("b", "", ph.banner), v39El("span", "", "Stage " + ph.n + " · " + ph.name + " · " + (r.stage === 3 ? B.rounds.filter(x => x.stage === 3).length + " rounds, " + bossTimer() + " s each" : B.rounds.filter(x => x.stage === r.stage).length + (r.stage === 1 ? " quick picks" : " sentences you build"))));
     bn.hidden = false; $("g17bannerRow").hidden = false; $("g17stage").textContent = ph.tag; $("g17card").classList.add("v39-phase" + r.stage); sfx("win"); pop(bn); return; }
   s.phase = "round"; $("g17intro").hidden = true; $("g17startRow").hidden = true; $("g17round").hidden = false;
   $("g17stage").textContent = BOSS_PHASE[r.stage].tag + " · ROUND " + (s.i + 1) + " / " + B.rounds.length;
@@ -10313,7 +10395,7 @@ function bossRound(){
 function bossEnd(){
   const s = BS.st, B = BS.boss; s.phase = "end"; BS.P.stopTimer(); v39MicRelease();
   $("g17round").hidden = true; $("g17bar").style.width = "100%"; $("g17count").textContent = ""; s.i = B.rounds.length; bossPaint();
-  s.rank = s.first >= 11 ? B.ranks[0] : s.first >= 8 ? B.ranks[1] : B.ranks[2];
+  s.rank = s.first >= B.rounds.length - 1 ? B.ranks[0] : s.first >= Math.round(B.rounds.length * 2 / 3) ? B.ranks[1] : B.ranks[2];
   $("g17stage").textContent = "🏆 BOSS DEFEATED";
   hhEndCard($("g17end"), { big:"⭐ " + s.stars + " / " + (B.rounds.length * 2), what:s.first + " / " + B.rounds.length + " right on the first try", said:s.said, rank:s.rank });
   $("g17doneRow").hidden = false; sfx("win");
@@ -10337,7 +10419,7 @@ const V39_GLYPH = {
 /* word tables (Latin letters + English) for the drafted lessons; the 5 new lessons use Claude's tables (PLAN39.words) */
 const V39_WORDS = {
   "L1.8":[["shalom","hello"],["eikh korim lekha? / lakh?","what's your name? (to a man / woman)"],["korim li…","my name is…"],["me-eifo ata? / at?","where are you from? (to a man / woman)"],
-    ["ani mi-…","I'm from…"],["ben kama ata? / bat kama at?","how old are you? (to a man / woman)"],["na'im me'od","nice to meet you"],["ve-ata? / ve-at?","and you? (to a man / woman)"]],
+    ["ani mi-…","I'm from…"],["na'im me'od","nice to meet you"],["ve-ata? / ve-at?","and you? (to a man / woman)"]],
   "L1.9":[["ze","this (he-word)"],["zot","this (she-word)"],["ha-","the"],["sheli","my, mine"],["shelkha","your, yours (to a man)"],["shelakh","your, yours (to a woman)"],
     ["ze ha-kafe sheli","this is my coffee"],["zot ha-glida shelakh?","is this your ice cream? (to a woman)"]],
   "L1.10":[["efshar…, bevakasha?","can I have…, please?"],["kheshbon","the bill"],["kama ze ole?","how much is it?"],["kama ole ha-kafe ha-gadol?","how much is the big coffee?"],
@@ -10427,6 +10509,77 @@ const V39_LEVELS = [];
   });
   V39_LEVELS.forEach(lv => lv.items.filter(x => x.boss).forEach(x => { if (!A[x.id]) A[x.id] = blankState(); }));
 })();
+
+/* =====================================================================
+   v63 (Eli, Dec 1): the approved 4-LEVEL MAP. Lesson ids never change (saved progress is keyed by id, so nothing is lost);
+   only the order, the numbers on the map, the level names and the Boss slots change. See games-spec/4-level-map-v2.md.
+   ===================================================================== */
+const V63_LEVELS = [
+  { n:1, title:"First Words, Real Sentences", promise:"By the end of Level 1, you can say who you are, where you're from, what you want and what you have.",
+    ids:["step3","l1_8","l1_7","step4","step5","step8","step6","boss1"] },
+  { n:2, title:"Café Life", promise:"By the end of Level 2, you can ask questions, order and pay at a café, say where you live and work, tell the time and link two ideas.",
+    ids:["step7","l1_9","l1_10","l2_1","l2_2","l2_3","l2_4","l2_5","boss4"] },
+  { n:3, title:"My People, My Week", promise:"By the end of Level 3, you can talk about your family, feelings and hobbies, shop at the market, make plans on the phone and plan your week.",
+    ids:["l2_6","l2_7","l2_8","l2_9","l3_6","l3_1","l3_7","l2_10","boss2"] },
+  { n:4, title:"Out in Israel", promise:"By the end of Level 4, you can buy clothes, eat out, ask the way, take the bus, plan a weekend and tell what happened.",
+    ids:["l3_2","l3_3","l3_4","l3_5","l3_8","l3_9","l3_10","boss3"] }
+];
+/* the Boss shown on the map as "BOSS n" (internal ids and PLAN39 numbers stay: boss1, boss2, boss3, plus the new boss4) */
+const V63_BOSSNUM = { 1:1, 4:2, 2:3, 3:4 };
+(function v63Map(){
+  /* a placeholder Boss 2 for Level 2, built only from rounds that already exist (copies; the Level 1 / 3 / 4 Bosses are untouched).
+     It has 10 rounds; Claude writes the missing ones (see games-spec/4-level-map-v2.md). */
+  const pick = (bn, rn) => JSON.parse(JSON.stringify(PLAN39.bosses.find(b => b.n === bn).rounds.find(r => r.n === rn)));
+  if (!PLAN39.bosses.some(b => b.n === 4)){
+    const rounds = [pick(2,1), pick(2,2), pick(1,6), pick(1,7), pick(2,5), pick(1,8), pick(1,9), pick(1,11), pick(2,10), pick(2,12)];
+    rounds.forEach((r, k) => { r.n = k + 1; });
+    rounds[9].prompt = rounds[9].prompt.replace("Makhar", "Hayom");   // makhar (tomorrow) is taught later, in Plan the Week; hayom (today) is in Time & Hours
+    PLAN39.bosses.push({ n:4, name:"RUSH HOUR CAFÉ", after:"L2.8", placeholder:true,
+      arena:"The café after the morning rush: the queue is long, the clock is ticking. Every right answer serves one customer.",
+      ranks:["Café Legend", "Regular", "New in Town"], rounds });
+    BOSS_ARENA[4] = { icon:"⏱", token:"🧍", done:"☕", track:"The queue", verb:"Order served!", theme:"cafe" };
+  }
+  const all = {}; V39_LEVELS.forEach(lv => lv.items.forEach(x => { all[x.id] = x; }));
+  { const B = PLAN39.bosses.find(b => b.n === 4), id = "boss4";
+    all[id] = { id, slot:"Boss 2", boss:4, n:"★ BOSS 2", t:B.name, he:"", tr:BOSS_ARENA[4].icon, num:0 };
+    LESSONS[id] = { n:"BOSS 2", title:B.name, intro:B.arena, boss:4, level:2,
+      parts:[{ type:"game", sec:"Play", g:17, boss:4, icon:"🏆", name:B.name, sub:B.rounds.length + " rounds · 3 stages · up to " + B.rounds.length * 2 + " ⭐", xp:30,
+        how:"Warm-up picks, then builds, then timed listen-and-respond rounds. Every round ends with 🎙 Say It." }] };
+    STEP_WORDS[id] = [["", "Stage 1 · Warm-up", "quick picks"], ["", "Stage 2 · Build", "sentences you build"], ["", "Stage 3 · Listen & respond", "timed rounds"], ["", "Ranks", B.ranks.join(" · ")]];
+    if (!A[id]) A[id] = blankState(); }
+  /* Café Phrases (Level 2) now also plays CAFÉ ORDER and RUSH HOUR */
+  { const L10 = LESSONS.l1_10, at = L10.parts.findIndex(p => p.type === "game" && p.g === 16) + 1;
+    if (!L10.parts.some(p => p.g === 5)) L10.parts.splice(at, 0,
+      { type:"game", sec:"Play", g:5, icon:"☕", key:"Café Order", name:"CAFÉ ORDER", sub:"Order in Hebrew", xp:10, how:"The barista asks what you want. Pick it, say it in Hebrew, and build your order." },
+      { type:"game", sec:"Play", g:7, icon:"⏱", key:"Rush Hour", name:"RUSH HOUR", sub:"Serve them fast", xp:10, how:"The café opens at 8:00. Customers walk in; answer each one in Hebrew before the clock runs out." }); }
+  /* the map */
+  V39_LEVELS.length = 0; PLAN39.levels.length = 0; let k = 0;
+  V63_LEVELS.forEach(P => {
+    const items = P.ids.map(id => all[id]);
+    items.forEach(it => { if (it.boss) { const bn = V63_BOSSNUM[it.boss]; it.n = "★ BOSS " + bn; if (LESSONS[it.id]){ LESSONS[it.id].n = "BOSS " + bn; LESSONS[it.id].level = P.n; } }
+      else { k++; it.n = "LESSON " + k; it.num = k; if (LESSONS[it.id]){ LESSONS[it.id].n = "LESSON " + k; LESSONS[it.id].level = P.n; } } });
+    V39_LEVELS.push({ n:P.n, title:P.title, promise:P.promise, items });
+    PLAN39.levels.push({ n:P.n, title:P.title, promise:P.promise });
+  });
+})();
+/* saved progress: part lists changed in Magic Four (handled by OLD_NAMES v8 -> v9), Gender & Adjectives and Café Phrases. Carried over by part NAME, never by index. */
+function v63MigrateParts(id, oldKeys){
+  const st = A[id]; if (!st || st.mv63) return; st.mv63 = 1;
+  if (!(st.parts && st.parts.length) && !(st.pos > 0)) return;
+  const keys = LESSONS[id].parts.map(partKey);
+  st.parts = [...new Set((st.parts || []).map(i => keys.indexOf(oldKeys[i])).filter(k => k >= 0))].sort((a, b) => a - b);
+  st.parts = [...new Set(st.parts.concat(oldKeys.slice(0, st.pos || 0).map(n => keys.indexOf(n)).filter(k => k >= 0)))].sort((a, b) => a - b);
+  let i = Math.min(st.pos || 0, oldKeys.length);
+  while (i < oldKeys.length && keys.indexOf(oldKeys[i]) < 0) i++;
+  let pos = i >= oldKeys.length ? LESSONS[id].parts.length : keys.indexOf(oldKeys[i]);
+  const gap = LESSONS[id].parts.findIndex((p, k) => k < pos && !st.parts.includes(k)); if (gap >= 0) pos = gap;
+  if (pos >= LESSONS[id].parts.length){ const n = LESSONS[id].parts.findIndex((p, k) => !st.parts.includes(k)); pos = n < 0 ? 0 : n; }
+  st.pos = pos;
+}
+v63MigrateParts("step8", ["Watch & learn","Watch & learn, part 2","Explore on your own","Gender dialogue","PICTURE TRUTH","Gender game","Matching pairs","Say them out loud"]);
+v63MigrateParts("l1_10", ["Watch & learn","Explore on your own","AT THE COUNTER","Say them out loud"]);
+if (!A.mapv63){ A.mapv63 = 1; delete A.level; try{ localStorage.setItem(AKEY, JSON.stringify(A)); }catch(e){} }   // the old level tab no longer points at the same lessons
+
 const V39_ALL = () => V39_LEVELS.flatMap(lv => lv.items);
 const v39Item = id => V39_ALL().find(x => x.id === id);
 const v39LevelOf = id => { const lv = V39_LEVELS.find(l => l.items.some(x => x.id === id)); return lv ? lv.n : 1; };
@@ -10505,7 +10658,7 @@ const s4Seen = g => !!A.s4Demo[g];
 });
 function s4Head(g, demo){
   $("g" + g + "stage").textContent = demo ? (S4.practice ? "Your turn" : "How to play") : "";
-  $("g" + g + "skip").hidden = !demo || !S4.canSkip;
+  $("g" + g + "skip").hidden = !demo;
   $("g" + g + "how").hidden = !!demo;
   if (!demo) demoLab("g" + g + "lab", "");
 }
@@ -10674,7 +10827,7 @@ async function rushDemo(){
   const t = ++S4.tok; S4.on = 7; S4.practice = false; const ok = s4Live(t), L = txt => demoLab("g7lab", txt);
   s4Head(7, true); $("g7score").textContent = "Demo"; r7.total = r7.end = 1e15;
   for (let k = 0; k < 2; k++){
-    L("👀 Read the order: say it the way " + (r7.cur.third ? "it's said" : r7.cur.g === "m" ? "he" : "she") + " would"); await demoWait(2200); if (!ok()) return;
+    L("🔊 Listen to the order, then tap the words in order"); await demoWait(2200); if (!ok()) return;
     for (const id of r7.cur.ids.slice()){
       L("Tap " + earTr(id));
       const tile = [...document.querySelectorAll("#g7bank .tile")].find(x => x.dataset.id === id && !x.disabled);
@@ -11317,7 +11470,17 @@ const HH40_HAVE = [
   ["ein la", "she doesn't have", "🤷‍♀️", "אֵין לָהּ", "s6_10.mp3", ""],
   ["ein lahem", "they don't have", "🚫", "אֵין לָהֶם", "s6_11.mp3", ""]
 ];
-const HH40_LISTS = { food:HH40_FOOD, have:HH40_HAVE };
+/* v62: STEP 7 word key, the seven question words (Eli's clips s7_01..s7_07, already in audio/). */
+const HH40_QW = [
+  ["ma?", "what?", "❓", "מָה?", "s7_01.mp3", ""],
+  ["mi?", "who?", "🧑", "מִי?", "s7_02.mp3", ""],
+  ["eifo?", "where?", "📍", "אֵיפֹה?", "s7_03.mp3", ""],
+  ["matai?", "when?", "📅", "מָתַי?", "s7_04.mp3", ""],
+  ["lama?", "why?", "🤔", "לָמָּה?", "s7_05.mp3", ""],
+  ["eikh?", "how?", "🛠️", "אֵיךְ?", "s7_06.mp3", ""],
+  ["kama?", "how many? how much?", "🔢", "כַּמָּה?", "s7_07.mp3", ""]
+];
+const HH40_LISTS = { food:HH40_FOOD, have:HH40_HAVE, qw:HH40_QW };
 /* #11 Reply Dialogue (Claude P3). [guy, girl] pairs; a clip of "" = not recorded yet (text only). Clips are used only where an existing file says exactly that line. */
 const HH40_REPLY = {
   step4:{ who:"Yonatan", items:[
@@ -11453,7 +11616,7 @@ function hh40FoodBox(list, title){
 }
 function hh40Food(body, p){
   const list = (p && p.list && HH40_LISTS[p.list]) || HH40_FOOD;
-  const title = (p && p.list === "have") ? "Have / don't have" : "Food and drinks";
+  const title = (p && p.list === "have") ? "Have / don't have" : (p && p.list === "qw") ? "Question words" : "Food and drinks";
   body.append(hh40FoodBox(list, title));
 }
 /* the Word list button inside the pairs game (#9): the same list in a sheet over the game */
@@ -11498,10 +11661,10 @@ function hh40Reply(body, p){
     const said = hh40El("button", "hh40-pill", "I said it"); said.type = "button"; said.style.marginTop = "8px";
     const recNote = hh40El("p", "hh40-note"); recNote.style.marginTop = "8px"; recNote.style.textAlign = "center";
     const after = hh40El("div"); stage.append(recB, said, recNote, after);
-    const react = () => {
+    const react = () => {   // v62 (Eli): Compare comes right after "I said it", BEFORE the character's reply; the reply and Next show after Compare
       st.phase = "react"; recB.hidden = true; said.hidden = true;
-      after.innerHTML = ""; after.append(bubble(who, it.r, it.ren, ""));
-      const cmp = hh40El("button", "btn", "Compare"); cmp.type = "button"; cmp.style.marginTop = "12px"; after.append(cmp);
+      after.innerHTML = "";
+      const cmp = hh40El("button", "btn", "Compare with Teacher Eilai"); cmp.type = "button"; cmp.style.marginTop = "12px"; after.append(cmp);
       cmp.addEventListener("click", () => {
         cmp.remove();
         const m = hh40El("div", "hh40-model"); m.append(hh40El("small", "", "Model answer"), hh40El("span", "hh40-lat", it.m[g]), hh40El("span", "hh40-en", it.men));
@@ -11511,6 +11674,7 @@ function hh40Reply(body, p){
         if (mc){ const t = hh40El("button", "hh40-pill solid", "▶ Teacher Eilai"); t.type = "button"; t.addEventListener("click", () => hh40Play(mc, null)); row.append(t); }
         else row.append(hh40El("span", "hh40-soonnote", "Model clip coming soon"));
         m.append(row); after.append(m);
+        after.append(bubble(who, it.r, it.ren, ""));   // the character answers after the comparison
         const nx = hh40El("button", "btn", i + 1 < set.items.length ? "Next question" : "Again from the start"); nx.type = "button"; nx.style.marginTop = "12px";
         nx.addEventListener("click", () => { i = (i + 1) % set.items.length; draw(); }); after.append(nx);
       });
@@ -11594,7 +11758,7 @@ function hh40LockSheet(id){
   let s = $("hh40Lock");
   if (!s){ s = hh40El("div", "hh40-sheet"); s.id = "hh40Lock"; s.hidden = true;
     s.innerHTML = '<div class="hh40-card" role="dialog" aria-modal="true" aria-labelledby="hh40LkT"><div class="hh40-lk" aria-hidden="true">🔒</div><h2 id="hh40LkT"></h2>' +
-      '<p>You\'re trying Lessons 1 &amp; 2. The full course opens every lesson, all 3 levels and the Boss challenges.</p>' +
+      '<p>You\'re trying Lessons 1 &amp; 2. The full course opens every lesson, all 4 levels and the Boss challenges.</p>' +
       '<a class="btn" id="hh40LkGo" href="' + ACCESS.buyUrl + '" target="_blank" rel="noopener">Get the full course</a><button class="hh-cf-no" type="button" id="hh40LkNo">Keep practicing Lessons 1 &amp; 2</button></div>';
     s.addEventListener("click", e => { if (e.target === s || e.target.id === "hh40LkNo") s.hidden = true; }); document.body.append(s); }
   const it = (typeof v39Item === "function" && v39Item(id)) || {}, LS = LESSONS[id] || {};
@@ -11729,24 +11893,30 @@ function hh41Targets(P){
 }
 async function hh41Point(el, ok){
   if (!el || !ok()) return false;
+  demoStepBegin(ok);
   const h = demoHand();
   if (h.hidden){ h.style.transition = "none"; h.style.transform = "translate(" + (innerWidth / 2) + "px," + (innerHeight - 90) + "px)"; h.hidden = false; void h.offsetWidth; h.style.transition = ""; }
   try{ el.scrollIntoView({ block:"nearest" }); }catch(e){}
   const r = el.getBoundingClientRect();
   h.style.transform = "translate(" + (r.left + r.width / 2 - 14) + "px," + (r.top + r.height / 2 - 2) + "px)";
+  el.classList.add("hh-demo-target");   // v62: green glow on the right answer, no hand
   await demoWait(950); if (!ok()) return false;
   h.classList.add("tap"); el.classList.add("hh-demo-hit"); demoPulse(el);
   await demoWait(800); if (!ok()) return false;
-  h.classList.remove("tap"); el.classList.remove("hh-demo-hit");
+  h.classList.remove("tap"); el.classList.remove("hh-demo-hit", "hh-demo-target");
   await demoWait(420);
   return ok();
 }
 async function hh41MaybeDemo(P, id, sec){
   if (!P || !P.r || hh41Seen(id)) return;
   const tok = ++HH41.tok;
+  let skipped = false;   // v62: Skip demo is always there
   const ok = () => HH41.tok === tok && P && P.r && !P.done && $(sec) && !$(sec).hidden;
   P.stopTimer();
   P.host.classList.add("hh41-lock");
+  let sk = document.getElementById("hh41Skip");
+  if (!sk){ sk = document.createElement("button"); sk.id = "hh41Skip"; sk.type = "button"; sk.className = "pill hh-skip hh62-skipfloat"; sk.textContent = "Skip demo ⏭"; document.body.append(sk); }
+  sk.hidden = false; sk.onclick = e => { e.stopPropagation(); skipped = true; HH41.tok++; [...DEMO_PEND].forEach(f => f(false)); };
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const targets = hh41Targets(P);
   let stay = true;
@@ -11755,9 +11925,9 @@ async function hh41MaybeDemo(P, id, sec){
   } else {
     for (const el of targets){ if (!await hh41Point(el, ok)){ stay = false; break; } }
   }
-  demoHide(); demoPulse(null);
+  demoHide(); demoPulse(null); sk.hidden = true;
   P.host.classList.remove("hh41-lock");
-  if (!ok()) return;
+  if (!ok() && !(skipped && P && P.r && !P.done && $(sec) && !$(sec).hidden)) return;
   const h = P.q && P.q(".v39-hint");
   if (h && !h.textContent) h.textContent = "Your turn — try this one.";
   hh41Mark(id);
@@ -13301,31 +13471,51 @@ async function hh41MaybeDemo(P, id, sec){
 /* ---------- Game 18: PASSPORT CHECK (STEP 3, Pronouns; v51 replaces ROOFTOP PARTY in the lesson) ----------
    Spec: Claude (Nov 21), adjusted by Eli: countries are the content, the pronouns are the frame.
    Each round: a passport flag + a scene that shows who is talked about, and one sentence ("Hu mi-Tsarfat.").
-   MATCH or NOT A MATCH. Not a match -> fix it: COUNTRY or PEOPLE, then pick the right piece from 3.
+   MATCH or NOT A MATCH. Not a match -> one thing is wrong: the country, or the word for the person (never both). Then pick the right piece from 3.
    No timer, no wrong me-/mi- rounds. A missed round comes back 3 rounds later with a new scene.
    End: Passport Review of the missed countries (flag -> name).
    v56 (Eli): from-sentences use Eli's "mi" syllable stitched onto his country name (audio/pc_mi-<country>.mp3).
    On screen a big coral MI- still sits in front of the name. Text is always "mi-" + country.
    Audio: pronoun clip (audio/<pronoun>.mp3) + ~120 ms + pc_mi-<country>.mp3. */
 const PC_C = {
-  israel:   { lat:"Israel",          en:"Israel" },
-  meksiko:  { lat:"Meksiko",         en:"Mexico" },
-  kanada:   { lat:"Kanada",          en:"Canada" },
-  artsot:   { lat:"Artsot ha-Brit",  en:"the USA" },
-  tsarfat:  { lat:"Tsarfat",         en:"France" },
-  angliya:  { lat:"Angliya",         en:"England" },
-  sfarad:   { lat:"Sfarad",          en:"Spain" },
-  italya:   { lat:"Italya",          en:"Italy" },
-  brazil:   { lat:"Brazil",          en:"Brazil" },
-  argentina:{ lat:"Argentina",       en:"Argentina" },
-  rusya:    { lat:"Rusya",           en:"Russia" }   // v53 (Eli)
+  israel:   { lat:"Israel",          en:"Israel",       he:"יִשְׂרָאֵל" },
+  meksiko:  { lat:"Meksiko",         en:"Mexico",       he:"מֶקְסִיקוֹ" },
+  kanada:   { lat:"Kanada",          en:"Canada",       he:"קָנָדָה" },
+  artsot:   { lat:"Artsot ha-Brit",  en:"the USA",      he:"אַרְצוֹת הַבְּרִית" },
+  tsarfat:  { lat:"Tsarfat",         en:"France",       he:"צָרְפַת" },
+  angliya:  { lat:"Angliya",         en:"England",      he:"אַנְגְלִיָּה" },
+  sfarad:   { lat:"Sfarad",          en:"Spain",        he:"סְפָרַד" },
+  italya:   { lat:"Italya",          en:"Italy",        he:"אִיטַלְיָה" },
+  brazil:   { lat:"Brazil",          en:"Brazil",       he:"בְּרָזִיל" },
+  argentina:{ lat:"Argentina",       en:"Argentina",    he:"אַרְגֶּנְטִינָה" },
+  rusya:    { lat:"Rusya",           en:"Russia",       he:"רוּסְיָה" }   // v53 (Eli)
 };
+/* v62: the me- / mi- rule ("from"), one helper for every country string.
+   me- before a word that starts with a guttural or resh (alef, he, het, ayin, resh); mi- before everything else.
+   The rule reads the first Hebrew letter (Latin first letters a / e / h / kh / r agree). Israel starts with yod: mi-Israel (mi-Yisrael). */
+const HH_ME_LETTERS = "\u05D0\u05D4\u05D7\u05E2\u05E8";
+function hhFromForm(lat, he){
+  const first = he ? he.replace(/[^\u05D0-\u05EA]/g, "").charAt(0) : "";
+  const me = first ? HH_ME_LETTERS.includes(first) : /^(a|e|h|kh|r)/i.test(lat);
+  let heFull = "";
+  if (he){
+    const m = he.match(/^([\u05D0-\u05EA])([\u0591-\u05C7]*)/), L = m[1], rest = m[2];
+    if (me) heFull = "\u05DE\u05B5" + he;                                   // מֵ + word
+    else heFull = "\u05DE\u05B4" + L + (rest.includes("\u05BC") ? "" : "\u05BC") + he.slice(1);   // מִ + first letter with dagesh
+  }
+  return { pre: me ? "me" : "mi", lat: (me ? "me-" : "mi-") + lat, he: heFull };
+}
+const pcFrom = c => hhFromForm(PC_C[c].lat, PC_C[c].he);
+window.hhFromForm = hhFromForm;
 const pcSlug = s => s.toLowerCase().replace(/\s+/g, "-");
 const pcFileBare = c => "pc_" + pcSlug(PC_C[c].lat) + ".mp3";      // pc_israel.mp3 ... pc_artsot-ha-brit.mp3
-const pcFileFrom = c => "pc_mi-" + pcSlug(PC_C[c].lat) + ".mp3";     // pc_mi-israel.mp3 ... pc_mi-artsot-ha-brit.mp3
+const pcFileFrom = c => "pc_" + pcFrom(c).pre + "-" + pcSlug(PC_C[c].lat) + ".mp3";     // pc_mi-israel.mp3 ... pc_me-angliya.mp3 (v62: the me- clips are NEW, see NEW-CLIPS.md)
+/* v62: the clips recorded so far all say "mi": they are right for mi- countries only. A me- country plays its own pc_me- clip once it is in audio/, otherwise the bare country name. */
+const pcFileFromPlay = c => pcFrom(c).pre === "me" && !pcHas(pcFileFrom(c)) ? pcFileBare(c) : pcFileFrom(c);
 const PC_FILES = Object.keys(PC_C).flatMap(c => [pcFileBare(c), pcFileFrom(c)]);
-const pcFromText = c => "mi-" + PC_C[c].lat;                      // uniform mi- in every text string
-const pcMiHTML = c => '<span class="hh-ppc-mi">MI-</span><span class="hh-ppc-cty">' + PC_C[c].lat + "</span>";
+const pcFromText = c => pcFrom(c).lat;                      // v62: me- / mi- by the rule, one helper
+const pcMiHTML = c => '<span class="hh-ppc-mi">' + pcFrom(c).pre.toUpperCase() + '-</span><span class="hh-ppc-cty">' + PC_C[c].lat + "</span>";
+const pcHeHTML = c => A.showHe ? '<span class="hh-ppc-he" lang="he" dir="rtl">' + pcFrom(c).he + "</span>" : "";
 const pcSentenceHTML = (p, c) => '<span class="hh-ppc-pro">' + pcCap(pcLat(p)) + "</span> " + pcMiHTML(c) + '<span class="hh-ppc-dot">.</span>';
 /* simple drawn flags (emoji flags don't show on every phone) */
 function pcFlag(c, cls){
@@ -13432,8 +13622,11 @@ function pcWhy(sc){
 const PC_HAVE = {};   // file -> true / false once checked
 let pcTok = 0;
 function pcCheckFiles(){
-  PC_FILES.forEach(f => { if (f in PC_HAVE) return; PC_HAVE[f] = null;
-    try{ fetch(AUDIO_BASE + f, { method:"HEAD", cache:"no-store" }).then(r => { PC_HAVE[f] = !!r.ok; }).catch(() => { PC_HAVE[f] = false; }); }catch(e){ PC_HAVE[f] = false; } });
+  /* v62: no HEAD probe per file (it logged a 404 for every clip not recorded yet): the recorded clips are known, a new pc_me- clip is read from audio/new-clips.json */
+  const todo = PC_FILES.filter(f => !(f in PC_HAVE)); if (!todo.length) return;
+  todo.forEach(f => { PC_HAVE[f] = /^pc_me-/.test(f) ? null : true; });
+  const set = list => todo.forEach(f => { if (/^pc_me-/.test(f)) PC_HAVE[f] = list.includes(f); });   // the recorded pc_ clips are all in the app; a pc_me- clip counts once refresh-clips.py has listed it
+  try{ fetch(AUDIO_BASE + "new-clips.json", { cache:"no-store" }).then(r => r.ok ? r.json() : []).then(l => set(Array.isArray(l) ? l : [])).catch(() => set([])); }catch(e){ set([]); }
 }
 const pcHas = f => PC_HAVE[f] === true;
 function pcPlay(files){
@@ -13449,10 +13642,11 @@ function pcPlay(files){
   };
   next();
 }
-const pcSay = (p, c) => pcPlay([AUDIO[p] || (p + ".mp3"), pcFileFrom(c)]);
+const pcSay = (p, c) => pcPlay([AUDIO[p] || (p + ".mp3"), pcFileFromPlay(c)]);
 const pcSayName = c => pcPlay([pcFileBare(c)]);
 /* ---- difficulty: same store as the other games (hhGameDiff), Challenge opens after one Easy run ---- */
 const PC_DKEY = "g18";
+const PC_MAX_REQUEUE = 6, PC_MAX_REVIEW = 6;   // v62: PASSPORT CHECK always ends: 26 rounds + at most 6 repeats + a review of at most 6 countries
 function pcDiff(){ try{ const o = (JSON.parse(localStorage.getItem("hhGameDiff")) || {})[PC_DKEY] || {}; return { mode:o.mode === "challenge" ? "challenge" : "easy", easyDone:!!o.easyDone }; }catch(e){ return { mode:"easy", easyDone:false }; } }
 function pcDiffSet(patch){ try{ const all = JSON.parse(localStorage.getItem("hhGameDiff")) || {}; all[PC_DKEY] = Object.assign(pcDiff(), patch); localStorage.setItem("hhGameDiff", JSON.stringify(all)); }catch(e){} }
 /* ---- the screen ---- */
@@ -13492,9 +13686,9 @@ let s18 = null;
 function pcIntro(){
   const d = pcDiff(), box = $("g18intro"); box.innerHTML = "";
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
-  box.append(el("h3", "", "PASSPORT CHECK"), el("p", "goal", "Match the flag and the people, or fix the country."));
+  box.append(el("h3", "", "PASSPORT CHECK"), el("p", "goal", "Does the sentence match the flag and who you see? If not, one thing is wrong."));
   const fl = el("div", "hh-ppc-flags"); fl.innerHTML = Object.keys(PC_C).map(c => pcFlag(c)).join(""); box.append(fl);
-  const ol = el("ol"); ["Look at the flag and who it is about.", "Hear the sentence. Tap MATCH or NOT A MATCH.", "Not a match? Fix it: the country or the people."].forEach(s => ol.append(el("li", "", s))); box.append(ol);
+  const ol = el("ol"); ["Look at the flag and who it is about.", "Hear the sentence. Tap MATCH or NOT A MATCH.", "Not a match? One thing is wrong. Tap Wrong country or Wrong person, then pick the right one."].forEach(s => ol.append(el("li", "", s))); box.append(ol);
   const seg = el("div", "hh-ppc-seg"), note = el("small", "hh-ppc-segnote");
   const mk = (v, t) => { const b = el("button", "", t); b.type = "button"; b.dataset.v = v; return b; };
   const be = mk("easy", "Easy"), bc = mk("challenge", "Challenge"); seg.append(be, bc);
@@ -13504,9 +13698,18 @@ function pcIntro(){
   seg.addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.disabled) return; pcDiffSet({ mode:b.dataset.v }); sfx("tap"); paint(); });
   box.append(seg, note); paint();
 }
+function pcAuditRounds(list){
+  (list || []).forEach((r, i) => {
+    const both = !!(r.fc && r.fp), neither = !r.fc && !r.fp;
+    if (both) console.warn("PASSPORT: round has both a wrong country and a wrong person", i, r);
+    if (r.fc && r.fc === r.c) console.warn("PASSPORT: fc equals the flag country", i, r);
+    if (r.fp && r.fp === r.p) console.warn("PASSPORT: fp equals the right pronoun", i, r);
+  });
+}
 function pcStart(){
   pcCheckFiles();
-  s18 = { q:PC_ROUNDS.map((r, i) => Object.assign({ base:i }, r)), i:0, step:"new", clean:0, done:0, missed:[], phase:"intro", ch:false, streak:0, best:0, cur:null, rev:null, seen:[] };
+  pcAuditRounds(PC_ROUNDS);
+  s18 = { q:PC_ROUNDS.map((r, i) => Object.assign({ base:i }, r)), i:0, step:"new", clean:0, done:0, missed:[], requeued:0, phase:"intro", ch:false, streak:0, best:0, cur:null, rev:null, seen:[] };
   show("g18");
   ["g18round","g18new","g18rev","g18end","g18nextRow","g18doneRow","g18stage"].forEach(id => $(id).hidden = true);
   $("g18intro").hidden = false; $("g18startRow").hidden = false; $("g18msg").textContent = ""; $("g18msg").className = "msg hh-sn-msg";
@@ -13533,11 +13736,11 @@ function pcCard(c){
   const r = s18.q[s18.i], sg = $("g18stage"); if (r.w !== s18.wave){ s18.wave = r.w; sg.hidden = false; sg.textContent = PC_BANNER[r.w]; } else sg.hidden = true;
   $("g18tag").textContent = "New country";
   const box = $("g18new"); box.hidden = false;
-  box.innerHTML = '<div class="lab">NEW COUNTRY</div>' + pcFlag(c) + '<div class="nm"></div><div class="en"></div><div class="from"></div><div class="mirow">' + pcMiHTML(c) + '</div><div><button type="button" class="hh-ppc-play">🔊 Hear it</button></div>';
+  box.innerHTML = '<div class="lab">NEW COUNTRY</div>' + pcFlag(c) + '<div class="nm"></div><div class="en"></div><div class="from"></div><div class="mirow">' + pcMiHTML(c) + '</div>' + pcHeHTML(c) + '<div><button type="button" class="hh-ppc-play">🔊 Hear it</button></div>';
   box.querySelector(".nm").textContent = PC_C[c].lat; box.querySelector(".en").textContent = PC_C[c].en !== PC_C[c].lat ? "= " + PC_C[c].en : "";
   box.querySelector(".from").textContent = "from " + PC_C[c].en;
-  box.querySelector(".hh-ppc-play").addEventListener("click", () => pcPlay([pcFileFrom(c)]));
-  pcPlay([pcFileFrom(c)]);
+  box.querySelector(".hh-ppc-play").addEventListener("click", () => pcPlay([pcFileFromPlay(c)]));
+  pcPlay([pcFileFromPlay(c)]);
   $("g18next").textContent = "Got it"; $("g18nextRow").hidden = false;
   pop(box);
 }
@@ -13584,7 +13787,7 @@ function pcPaintSay(revealed, fixed){
   const missing = !pcHas(pcFileFrom(say.c));   // no from-form clip: show the text, also in Challenge
   t.className = "txt"; t.innerHTML = '<span class="who"></span><span class="s"></span>'; t.firstChild.textContent = who + " says:";
   if (s18.ch && !revealed && !missing){ t.classList.add("listen"); t.lastChild.textContent = "🔊 Listen…"; }
-  else t.lastChild.innerHTML = pcSentenceHTML(say.p, say.c);
+  else { t.lastChild.innerHTML = pcSentenceHTML(say.p, say.c); if (A.showHe && LEX[say.p]) t.lastChild.insertAdjacentHTML("beforeend", '<span class="hh-ppc-he" lang="he" dir="rtl">' + LEX[say.p].he + " " + pcFrom(say.c).he + "</span>"); }
 }
 function pcHear(){
   const r = s18 && s18.cur; if (!r || (s18.phase !== "judge" && s18.phase !== "fix" && s18.phase !== "shown")) return;
@@ -13609,21 +13812,31 @@ function pcJudge(yes){
   m.textContent = yes ? "Not a match. Let's fix it." : "Right, it's not a match. Fix it.";
   pcFix1();
 }
+function pcFixHintSeen(){ try{ return localStorage.getItem("hhPpcFixHint") === "1"; }catch(e){ return false; } }
+function pcFixHintMark(){ try{ localStorage.setItem("hhPpcFixHint", "1"); }catch(e){} }
 function pcFix1(){
   s18.phase = "fix"; const r = s18.cur;
+  /* Every NOT-A-MATCH round has exactly one fault: fc (wrong country) or fp (wrong person), never both, never neither. */
   $("g18judge").hidden = true; $("g18fix").hidden = false; $("g18fixask").textContent = "What's wrong?";
   const box = $("g18opts"); box.innerHTML = ""; box.className = "hh-ppc-opts two";
-  [["country", "COUNTRY"], ["people", "PEOPLE"]].forEach(([v, t]) => {
-    const b = document.createElement("button"); b.type = "button"; b.dataset.v = v; b.textContent = t;
+  const first = !pcFixHintSeen();
+  const want = r.fc ? "country" : "people";
+  [["country", "Wrong country", "The flag doesn't match the country in the sentence."],
+   ["people", "Wrong person (ani / hu / hi…)", "The word (ani, hu, hi…) doesn't match who is talking, or who they talk about."]
+  ].forEach(([v, t, hint]) => {
+    const b = document.createElement("button"); b.type = "button"; b.dataset.v = v;
+    const lab = document.createElement("span"); lab.className = "hh-ppc-fixlab"; lab.textContent = t; b.append(lab);
+    if (first){ const sm = document.createElement("small"); sm.className = "hh-ppc-fixhint"; sm.textContent = hint; b.append(sm); }
     b.addEventListener("click", () => {
       if (s18.phase !== "fix" || s18.fixStep !== 1) return;
-      const want = r.fc ? "country" : "people";
       if (v !== want){ s18.ok = false; b.classList.add("wrong"); b.disabled = true; sfx("soft");
-        $("g18msg").className = "msg hh-sn-msg bad"; $("g18msg").textContent = want === "people" ? "The country is right. Look at who they talk about." : "The people are right. Look at the flag."; return; }
+        $("g18msg").className = "msg hh-sn-msg bad";
+        $("g18msg").textContent = want === "people" ? "The country is right. The word for the person is wrong." : "The person is right. Look at the flag: the country is wrong."; return; }
       b.classList.add("right"); sfx("tap"); setTimeout(() => pcFix2(want), 350);
     });
     box.append(b);
   });
+  if (first) pcFixHintMark();
   s18.fixStep = 1;
 }
 function pcFix2(kind){
@@ -13637,7 +13850,7 @@ function pcFix2(kind){
       b.innerHTML = (s18.ch ? "" : pcFlag(c)) + "<span>" + pcMiHTML(c) + "</span>";
       b.addEventListener("click", () => pcFixPick(b, c === r.c, "country")); box.append(b); });
   } else {
-    $("g18fixask").textContent = "Pick the right word for the people.";
+    $("g18fixask").textContent = "Pick the right word for the person (ani, hu, hi…).";
     const pool = PC_WAVE_PRO[r.w].filter(p => p !== r.p && p !== r.fp);
     const third = pool.includes(PC_TWIN[r.p]) ? PC_TWIN[r.p] : pcPick(pool);
     opts = shuffle([r.p, r.fp, third]);
@@ -13666,13 +13879,13 @@ function pcRoundDone(){
   const c = $("g18streak"); c.hidden = s18.streak < 2; c.textContent = "🔥 " + s18.streak + " in a row";
   if (!s18.ok){
     if (!s18.missed.includes(r.c)) s18.missed.push(r.c);
-    if (!r.again){   // comes back 3 rounds later: same countries, same kind of round, new people (and a new pronoun when the wave has one)
+    if (!r.again && s18.requeued < PC_MAX_REQUEUE){   // v62: a missed round comes back at most once, and at most PC_MAX_REQUEUE rounds come back in a whole run. Comes back 3 rounds later: same countries, same kind of round, new people (and a new pronoun when the wave has one)
       const pros = PC_WAVE_PRO[r.w].filter(p => p !== r.p && (!r.fp || p !== r.fp));
       const np = pcPick(pros.length ? pros : [r.p]);
       const back = { w:r.w, c:r.c, p:np, again:true, base:r.base, avoid:r.sc };
       if (r.fc) back.fc = r.fc;
       if (r.fp){ const tw = PC_TWIN[np]; back.fp = PC_WAVE_PRO[r.w].includes(tw) ? tw : pcPick(PC_WAVE_PRO[r.w].filter(p => p !== np)); }
-      s18.q.splice(Math.min(s18.q.length, s18.i + 4), 0, back);
+      s18.requeued++; s18.q.splice(Math.min(s18.q.length, s18.i + 4), 0, back);
     }
   }
   s18.done++; pcBar();
@@ -13688,7 +13901,7 @@ function pcNext(){
 function pcReview(){
   $("g18round").hidden = true; $("g18new").hidden = true; $("g18stage").hidden = true; $("g18msg").textContent = "";
   if (!s18.missed.length) return pcEnd();
-  s18.phase = "review"; s18.rev = { i:0, list:s18.missed.slice() }; pcBar();
+  s18.phase = "review"; s18.rev = { i:0, list:s18.missed.slice(0, PC_MAX_REVIEW) }; pcBar();
   $("g18tag").textContent = "Passport Review";
   pcRevStep();
 }
@@ -13703,7 +13916,7 @@ function pcRevStep(){
       if (x !== c){ b.classList.add("wrong"); b.disabled = true; sfx("soft"); $("g18msg").className = "msg hh-sn-msg bad"; $("g18msg").textContent = "Not that one. Try again."; return; }
       b.classList.add("right"); ob.querySelectorAll("button").forEach(y => y.disabled = true); sfx("good");
       $("g18msg").className = "msg hh-sn-msg good"; $("g18msg").textContent = PC_C[c].lat + " (" + PC_C[c].en + "): " + pcFromText(c) + ".";
-      pcPlay([pcFileFrom(c)]);
+      pcPlay([pcFileFromPlay(c)]);
       s18.phase = "revdone"; $("g18next").textContent = R.i + 1 >= R.list.length ? "Finish" : "Next"; $("g18nextRow").hidden = false;
     }); ob.append(b); });
   $("g18msg").textContent = ""; pop(box);
@@ -13714,7 +13927,7 @@ function pcEnd(){
   $("g18msg").textContent = ""; $("g18tag").textContent = "Passport check done"; $("g18streak").hidden = true; pcBar();
   const T = PC_ROUNDS.length;
   hhEndCard($("g18end"), { n:s18.clean, total:T, what:"rounds right on the first try", best:s18.best,
-    extra:["🛂 " + Object.keys(PC_C).length + " countries: Israel to Rusya", s18.missed.length ? "Reviewed: " + s18.missed.map(c => PC_C[c].lat).join(", ") : "No countries to review"], rank:hhRank(18, s18.clean, T) });
+    extra:["🛂 " + Object.keys(PC_C).length + " countries: Israel to Rusya", s18.missed.length ? "Reviewed: " + s18.missed.slice(0, PC_MAX_REVIEW).map(c => PC_C[c].lat).join(", ") : "No countries to review"], rank:hhRank(18, s18.clean, T) });
   if (!s18.ch) pcDiffSet({ easyDone:true });
   $("g18doneRow").hidden = false; sfx("win");
 }
@@ -13754,7 +13967,9 @@ window.PC_FILES = PC_FILES;
 </script>
 <link rel="stylesheet" href="invert-theme.css">
 <link rel="stylesheet" href="hh-games-l123.css">
+<link rel="stylesheet" href="hh-v62.css">
 <script src="hh-games-l123.js"></script>
+<script src="hh-v62.js"></script>
 
 </body>
 </html>
