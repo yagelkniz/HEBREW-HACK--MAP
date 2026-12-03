@@ -7227,14 +7227,14 @@ const PLAN39 = {
 "stage": 1,
 "kind": "",
 "prompt": "Dana: \"Me-eifo ata / at?\" 🇺🇸",
-"answer": "Ani mi-Amerika.",
+"answer": "Ani me-Amerika.",
 "en": "I'm from America.",
 "wrong": [
 "Ani Amerika.",
 "Korim li Amerika.",
 "Eifo Amerika?"
 ],
-"hint": "📍 Question: me-eifo = from where → ani mi-…"
+"hint": "📍 Question: me-eifo = from where → ani mi-… (me- before a: me-Amerika)."
 },
 {
 "n": 3,
@@ -10419,7 +10419,7 @@ const V39_GLYPH = {
 /* word tables (Latin letters + English) for the drafted lessons; the 5 new lessons use Claude's tables (PLAN39.words) */
 const V39_WORDS = {
   "L1.8":[["shalom","hello"],["eikh korim lekha? / lakh?","what's your name? (to a man / woman)"],["korim li…","my name is…"],["me-eifo ata? / at?","where are you from? (to a man / woman)"],
-    ["ani mi-…","I'm from…"],["na'im me'od","nice to meet you"],["ve-ata? / ve-at?","and you? (to a man / woman)"]],
+    ["ani mi-… / me-…","I'm from…"],["na'im me'od","nice to meet you"],["ve-ata? / ve-at?","and you? (to a man / woman)"]],
   "L1.9":[["ze","this (he-word)"],["zot","this (she-word)"],["ha-","the"],["sheli","my, mine"],["shelkha","your, yours (to a man)"],["shelakh","your, yours (to a woman)"],
     ["ze ha-kafe sheli","this is my coffee"],["zot ha-glida shelakh?","is this your ice cream? (to a woman)"]],
   "L1.10":[["efshar…, bevakasha?","can I have…, please?"],["kheshbon","the bill"],["kama ze ole?","how much is it?"],["kama ole ha-kafe ha-gadol?","how much is the big coffee?"],
@@ -12423,9 +12423,8 @@ async function hh41MaybeDemo(P, id, sec){
     "Ani mi-Kanada.": "ani-mi-kanada.mp3",
     "Ani mi-Kanada. Ani gara be-Tel Aviv.": "ani-mi-kanada-ani-gara-be-tel-aviv.mp3",
     "Efshar kheshbon, bevakasha?": "efshar-kheshbon-bevakasha_q.mp3",
-    "Shmone shekel.": "shmone-shekel.mp3",
+    "Hine.": "hine.mp3",
     "Anakhnu rotsot le'ekhol pitsa.": "anakhnu-rotsot-leekhol-pitsa.mp3",
-    "Nu?": "nu_q.mp3",
     "Hen rotsot le'ekhol pitsa.": "hen-rotsot-leekhol-pitsa.mp3",
     "Ein lanu pitsa. Yesh lanu uga.": "ein-lanu-pitsa-yesh-lanu-uga.mp3",
     "Ein pitsa. Aten rotsot uga?": "ein-pitsa-aten-rotsot-uga_q.mp3",
@@ -12443,8 +12442,8 @@ async function hh41MaybeDemo(P, id, sec){
     "Efshar kafe katan, bevakasha.", "Efshar pitsa gdola, bevakasha.",
     "Me-eifo at?", "Ani mi-Kanada.",
     "Ze kafe katan.", "Zot glida ktana.",
-    "Efshar kheshbon, bevakasha?", "Shmone shekel.",
-    "Anakhnu rotsot le'ekhol pitsa.", "Nu?",
+    "Efshar kheshbon, bevakasha?", "Hine.",
+    "Anakhnu rotsot le'ekhol pitsa.",
     "Hen rotsot le'ekhol pitsa.",
     "Ein lanu pitsa. Yesh lanu uga.",
     "Ein pitsa. Aten rotsot uga?"
@@ -12486,6 +12485,10 @@ async function hh41MaybeDemo(P, id, sec){
   function b1Ph(who, line){
     const el = v39El("div", "b1-ph");
     const ic = v39El("span", "b1-ph-ic", "🔊"); ic.setAttribute("aria-hidden", "true");
+    const clip = (window.B1_AUDIO || {})[line];
+    if (clip){ el.classList.add("b1-ph-play"); el.dataset.audio = clip.join(","); el.setAttribute("role", "button"); el.tabIndex = 0; el.setAttribute("aria-label", "Play: " + line);
+      el.addEventListener("click", () => { if (window.HH64) HH64.playSeq(clip, el); }); }
+    else el.classList.add("b1-ph-noclip");
     const body = document.createElement("div");
     if (who) body.append(v39El("small", "", who));
     body.append(v39El("div", "b1-ph-line", line));
@@ -12654,8 +12657,8 @@ async function hh41MaybeDemo(P, id, sec){
         after:"He has coffee. She doesn't have tea." },
 
       { n:7, type:"talk", prompt:"Answer Eilai", speak:true,
-        lines:[{ who:"Eilai", text:"Atem rotsim le'ekhol?" }],
-        offer:{ ico:"🍕", lab:"Eilai offers food" },
+        lines:[{ who:"Eilai", text:"Atem rotsim le'ekhol uga?" }],
+        offer:{ ico:"🍰", lab:"Eilai offers cake" },
         want:{ ico:"☕", lab:"You want to drink." },
         correct:"Lo, anakhnu rotsim lishtot.", accept:["Lo, lishtot.","Anakhnu rotsim lishtot."],
         distractors:["Ken, anakhnu rotsim le'ekhol.","Lo, atem rotsim lishtot.","Lo, anakhnu rotsim le'ekhol."],
@@ -12735,13 +12738,13 @@ async function hh41MaybeDemo(P, id, sec){
           { m:"gadol", f:"gdola",  en:"big" },
           { m:"katan", f:"ktana",  en:"small" },
           { m:"tov",   f:"tova",   en:"good" },
-          { m:"yafe",  f:"yafa",   en:"pretty" },
+          { m:"kar",   f:"kara",   en:"cold" },
           { m:"khadash", f:"khadasha", en:"new" }
         ],
         plural:"Plural: -im (he) / -ot (she), e.g. tovim / tovot.",
         items:[
           { ico:"☕", noun:"kafe",     m:"kham",  f:"khama", correct:"kham",  fb:"Kafe is a he-word: kham." },
-          { ico:"🍦", noun:"glida",    m:"yafe",  f:"yafa",  correct:"yafa",  fb:"Glida is a she-word: add -a → yafa." },
+          { ico:"🍦", noun:"glida",    m:"kar",   f:"kara",  correct:"kara",  fb:"Glida is a she-word: add -a → kara." },
           { ico:"🍞", noun:"lekhem",   m:"gadol", f:"gdola", correct:"gadol", fb:"Lekhem is a he-word: gadol." },
           { ico:"🍕", noun:"pitsa",    m:"khadash", f:"khadasha", correct:"khadasha", fb:"Pitsa is a she-word: add -a → khadasha." },
           { ico:"🍫", noun:"shokolad", m:"katan", f:"ktana", correct:"katan", fb:"Shokolad is a he-word: katan." },
@@ -12750,10 +12753,10 @@ async function hh41MaybeDemo(P, id, sec){
 
       { n:11, type:"set", prompt:"At the counter",
         items:[
-          { prompt:"How much does Dana pay?",
-            lines:[{ who:"Dana", text:"Efshar kheshbon, bevakasha?" }, { who:"Eilai", text:"Shmone shekel." }],
-            options:["₪8","₪3","₪7","₪10"], correct:"₪8",
-            fb:{ "₪3":"Shalosh = 3. Shmone = 8.", "₪7":"Sheva = 7. Shmone = 8.", "₪10":"Eser = 10. Shmone = 8." } },
+          { prompt:"What does Dana ask for?",
+            lines:[{ who:"Dana", text:"Efshar kheshbon, bevakasha?" }, { who:"Eilai", text:"Hine." }],
+            options:["The bill","A coffee","A small pizza"], correct:"The bill",
+            fb:{ "A coffee":"Kheshbon = the bill. Coffee is kafe.", "A small pizza":"Kheshbon = the bill. A small pizza is pitsa ktana." } },
           { prompt:"Ask the price",
             ico:"🏷️", line:"You want to know how much it is.",
             options:["Kama ze ole?","Ma ze ole?","Eifo ze ole?"], correct:"Kama ze ole?",
@@ -12781,7 +12784,7 @@ async function hh41MaybeDemo(P, id, sec){
         ] },
 
       { n:12, type:"finale", menu:true, prompt1:"Tell Eilai the order", prompt2:"Tell table 2",
-        lines1:[{ who:"Table 2", text:"Anakhnu rotsot le'ekhol pitsa." }, { who:"Eilai", text:"Nu?" }],
+        lines1:[{ who:"Table 2", text:"Anakhnu rotsot le'ekhol pitsa." }],
         tokens:["Hen","rotsot","le'ekhol","pitsa"], extra:["hem","anakhnu","rotsim","lishtot"], extraCh:["aten","lishon"],
         correct1:"Hen rotsot le'ekhol pitsa",
         accept1:["Hen rotsot pitsa.","Table 2 rotsot le'ekhol pitsa."],
@@ -12834,6 +12837,7 @@ async function hh41MaybeDemo(P, id, sec){
     else if (r.type === "set") b1PlaySet(host, r);
     else if (r.type === "finale") b1PlayFinale(host, r);
     pop(host);
+    if (window.HH64 && HH64.b1Auto) HH64.b1Auto(r);
   }
 
   function b1Opts(host, r, list, onPick){
@@ -13968,8 +13972,10 @@ window.PC_FILES = PC_FILES;
 <link rel="stylesheet" href="invert-theme.css">
 <link rel="stylesheet" href="hh-games-l123.css">
 <link rel="stylesheet" href="hh-v62.css">
+<link rel="stylesheet" href="hh-v64.css">
 <script src="hh-games-l123.js"></script>
 <script src="hh-v62.js"></script>
+<script src="hh-v64.js"></script>
 
 </body>
 </html>

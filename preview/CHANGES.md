@@ -1,3 +1,32 @@
+# HEBREW HACK v64 (built from v63; for the PREVIEW only, app/ untouched)
+
+Files: index.html (small edits, below), sw.js (VERSION hh-v64; SHELL + hh-v64.css, hh-v64.js, flags/*.svg), **new** hh-v64.js, hh-v64.css, flags/ (11 SVG flags from the MIT-licensed flag-icons set, LICENSE-flag-icons.txt; no emoji flags).
+Docs (outside the app): /workspace/games-spec/simplicity-audit.md, recordings-v64-keywords.md, recordings-needed.md/.csv updated (v63 copies kept as recordings-needed-v63.*).
+
+## SNAP!, minimal (Pronouns)
+- No camera, timer or score. Each screen has a big ▶, one prompt line, 3 big picture cards and progress dots. Right = green + "<b>hi</b> = she" (plus the Hebrew when Show in Hebrew is on); wrong = shake (the round goes to "What you missed").
+- Each prompt names the mode: "Who are we talking ABOUT?" (hu / hi / hem / hen) or "Who am I talking TO? 💬" (ata / at / atem / aten; the figures face you, with a 💬).
+- 16 rounds: Part 1 ABOUT, Part 2 TO, Part 3 mixed and harder. The old camera HOW TO PLAY is replaced, and the end ranks lose the photo words ("Pronoun pro / Good ear / Keep listening").
+
+## PASSPORT CHECK, minimal (Pronouns)
+- 1) Flag key: all 11 flags with the country name, English (Hebrew with Show in Hebrew) and ▶ (Eli's pc_ clips), then the mi- / me- note (verbatim), then "I know them, start". 2) 6 rounds: hear the country, tap its flag (1 of 2). 3) 6 rounds: a person badge with the pronoun WRITTEN on it + "Hi mi-Kanada."; you pick only the flag (1 of 3). mi- / me- is never marked wrong.
+- Mexico is the full flag with the eagle. All the flags are real SVGs and look clearly different from each other.
+
+## Level 1 fixes
+- Meet & Greet: "Ani mi-Amerika" → "Ani me-Amerika" (answer + hint). A grep for mi- before a / e / h / kh / r found no other case. The word table shows "ani mi-… / me-…".
+- Who-badges: the named speaker always gets a badge, and so do the people a gendered line talks about. FIRST CHAT round 2 now shows Dana (pink, she). An audit of every round that talks to a person: 0 left without a badge (before: L2.9 r3, r4, r6 and L3.6 r4 had none).
+- Key Words: every row of the word table at the top of each lesson has a ▶ (Eli's existing clips; a dimmed ▶ = "Clip coming soon", listed in recordings-v64-keywords.md). Meet & Greet and Thanks get their Hebrew column. The Magic Four verb chart has no ▶ (it is a conjugation chart; its words are on the Key words page).
+- Header clipping: the lesson header board (Magic Four verb pills and the word table, and the same in every lesson) was squeezed to 40px. It is a flex child, and the v62 overflow:hidden let it shrink. Fixed for all 34 lesson pages (checked: no clipped element left). The Latin words no longer break in the middle ("anakhn-u").
+- Boss 1 CAFÉ SHIFT, Level 1 words only: round 11 "How much does Dana pay? / Shmone shekel" (numbers are Level 2) → "What does Dana ask for?" (Efshar kheshbon, bevakasha? / Hine.). "Nu?" removed. Round 7 → "Atem rotsim le'ekhol uga?" (has a clip). Round 10 "yafe / yafa" → "kar / kara" (glida kara).
+- Boss 1 audio: the phone lines play Eli's clips automatically and again on tap. 3 exact clips and 5 stitched from existing clips; the rest show a dimmed 🔊 (see recordings-v64-keywords.md).
+- Not changed (pending Eli): the Magic Four Coffee chat and the Infinitives chat. Restoring the pc_me- clips: on hold. Boss 2 RUSH HOUR CAFÉ: still the v63 placeholder.
+
+## Tester hub (hidden)
+- `?test=1` (e.g. preview/?test=1) opens "Game tester": every game in the app (79), grouped by level and lesson in map order, with a one-line "drills" description and a Play button that jumps straight into the game (locks are off while the hub is in use). A small "🧪 Tester" button brings the hub back. Nothing links to it.
+
+## Tests (box, Chrome 390x844 phone + 1280x800 desktop)
+SNAP 16/16 rounds to RESULTS, Passport 12/12 to RESULTS, every one of the 79 hub Play buttons opens its game, all 34 lesson headers are unclipped, Boss 1 rounds 1-12 render, the who-badge audit passes: 0 JS errors. (The Wordwall embeds would not load inside the box's headless browser. v64 does not touch the embeds; check them on a phone.)
+
 # HEBREW HACK v63 (built from v62; NOT deployed, app/ and preview untouched)
 
 Files changed: index.html, sw.js (VERSION hh-v63). Everything else as v62 (hh-v62.js/css keep their names). Docs (outside the app folder): /workspace/games-spec/4-level-map-v2.md, recordings-needed.md/.csv (v62 versions kept as recordings-needed-v62.*).
