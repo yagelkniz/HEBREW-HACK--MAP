@@ -110,7 +110,8 @@
     var next = el("button", "v64-next", s.i === s.r.length - 1 ? "Done" : "Next"); next.type = "button"; next.id = "v64snapNext";
     next.addEventListener("click", snapNext);
     var top = el("div", "v64-top"); top.append(play, q);
-    b.append(top, rev, ch, next);
+    var ask = el("div", "v64-askline", "Who is it? Listen and tap 👆");   /* v65 (T-16 #1): one prompt line above the cards */
+    b.append(top, rev, ask, ch, next);
     box.append(dots, b);
     setTimeout(function(){ if (S9 === s && s.r[s.i] === r) playSeq([CLIP[r.p]], play); }, 250);
   }
@@ -185,6 +186,17 @@
   }
   function pcList(){ return S18.phase === "quiz" ? S18.quiz : S18.badge; }
   function pcIndex(){ return S18.phase === "quiz" ? S18.i : S18.quiz.length + S18.i; }
+  var EN_BE = { ani:["I","am"], hu:["He","is"], hi:["She","is"], anakhnu:["We","are"], hem:["They","are"], hen:["They (women)","are"] };
+  function enSent(p, c){ var e = EN_BE[p]; return e[0] + " " + e[1] + " from " + PC_C[c].en; }
+  var EN_ALT = { ani:["hu","hi"], hu:["hi","hem"], hi:["hu","hen"], anakhnu:["hem","hen"], hem:["hen","hu"], hen:["hem","hi"] };
+  /* 3 options: the right one, same country + another pronoun, same pronoun + another country (as in Eli's example) */
+  function enOpts(r){
+    if (!r._en){
+      var alt = shuffle(EN_ALT[r.p].slice())[0], oc = shuffle(r.ch.filter(function(c){ return c !== r.c; }))[0];
+      r._en = shuffle([{ p:r.p, c:r.c }, { p:alt, c:r.c }, { p:r.p, c:oc }]);
+    }
+    return r._en;
+  }
   function pcRound(){
     var s = S18, r = pcList()[s.i], box = $id("v64pass");
     s.missed = false; s.locked = false; box.innerHTML = "";
@@ -199,16 +211,32 @@
       var P = PRO[r.p];
       var badge = el("div", "v64-badge " + P.kind, '<span class="v64-bface">' + P.emo + '</span><span class="v64-btag">' + P.tag + "</span>");
       top.append(badge);
-      top.append(el("div", "v64-sent", (r.p === "anakhnu" ? "Anakhnu" : r.p.charAt(0).toUpperCase() + r.p.slice(1)) + " " + pcFromText(r.c) + "."));
-      top.append(el("div", "v64-q sm", "Tap the flag."));
+      /* v65 (T-16 #2): the pronoun stage is AUDIO ONLY. The Hebrew sentence is hidden; a small "Show text" button reveals it (and it shows after answering). */
+      var sent = el("div", "v64-sent v65-sent", (r.p === "anakhnu" ? "Anakhnu" : r.p.charAt(0).toUpperCase() + r.p.slice(1)) + " " + pcFromText(r.c) + ".");
+      sent.id = "v65sent"; sent.hidden = true;
+      var showT = el("button", "v65-showtext", "Show text"); showT.type = "button"; showT.id = "v65showtext";
+      showT.addEventListener("click", function(){ sent.hidden = false; showT.hidden = true; });
+      top.append(sent, showT);
     }
     var rev = el("div", "v64-reveal");
-    var ch = el("div", "v64-choices flags n" + r.ch.length);
-    r.ch.forEach(function(c){
-      var f = el("button", "v64-pic v64-fl", flagImg(c)); f.type = "button"; f.dataset.k = c; f.setAttribute("aria-label", PC_C[c].en);
-      f.addEventListener("click", function(){ pcPick(f); });
-      ch.append(f);
-    });
+    var ch;
+    if (s.phase === "quiz"){
+      ch = el("div", "v64-choices flags n" + r.ch.length);
+      r.ch.forEach(function(c){
+        var f = el("button", "v64-pic v64-fl", flagImg(c)); f.type = "button"; f.dataset.k = c; f.setAttribute("aria-label", PC_C[c].en);
+        f.addEventListener("click", function(){ pcPick(f); });
+        ch.append(f);
+      });
+    } else {
+      /* v65 (T-16 #2): pronoun stage options are full English sentences, e.g. "She is from Brazil" */
+      ch = el("div", "v64-choices v65-enopts");
+      enOpts(r).forEach(function(o){
+        var f = el("button", "v64-pic v65-enopt"); f.type = "button"; f.dataset.k = o.c; f.dataset.p = o.p;
+        f.innerHTML = '<span class="v65-enface" aria-hidden="true">' + PRO[o.p].emo + '</span><span class="v65-enflag" aria-hidden="true">' + flagImg(o.c) + "</span><b>" + enSent(o.p, o.c) + "</b>";
+        f.addEventListener("click", function(){ pcPick(f); });
+        ch.append(f);
+      });
+    }
     var next = el("button", "v64-next", "Next"); next.type = "button"; next.id = "v64passNext";
     next.addEventListener("click", pcNext);
     b.append(top, rev, ch, next); box.append(dots, b);
@@ -216,7 +244,7 @@
   }
   function pcPick(btn){
     var s = S18, r = pcList()[s.i]; if (s.locked) return;
-    if (btn.dataset.k !== r.c){
+    if (btn.dataset.k !== r.c || (btn.dataset.p && btn.dataset.p !== r.p)){
       shake(btn); try{ sfx("tap"); }catch(e){}
       if (!s.missed){ s.missed = true; missNote(s.phase === "quiz" ? PC_C[r.c].lat : pcFromText(r.c), PC_C[r.c].en); }
       return;
@@ -227,6 +255,7 @@
     rev.innerHTML = s.phase === "quiz" ? "<b>" + PC_C[r.c].lat + "</b> = " + PC_C[r.c].en + (heOn() ? ' <span lang="he" dir="rtl">' + PC_C[r.c].he + "</span>" : "")
                                        : "<b>" + pcFromText(r.c) + "</b> = from " + PC_C[r.c].en + (heOn() ? ' <span lang="he" dir="rtl">' + pcFrom(r.c).he + "</span>" : "");
     rev.classList.add("show");
+    if (s.phase === "badge"){ var st = $id("v65sent"), sb = $id("v65showtext"); if (st) st.hidden = false; if (sb) sb.hidden = true; }
     var last = s.phase === "badge" && s.i === s.badge.length - 1;
     $id("v64passNext").textContent = last ? "Done" : "Next";
     $id("v64passNext").classList.add("show"); goodSfx();
@@ -234,7 +263,7 @@
   function pcNext(){
     var s = S18; s.i++;
     if (s.phase === "quiz" && s.i >= s.quiz.length){ s.phase = "badge"; s.i = 0;
-      return banner($id("v64pass"), "Part 2: where are they from?", "The badge says who. Listen, then tap the flag.", "Go", pcRound); }
+      return banner($id("v64pass"), "Part 2: where are they from?", "The badge says who. Listen, then tap the English sentence.", "Go", pcRound); }
     if (s.phase === "badge" && s.i >= s.badge.length) return endGame(18, s.first, s.total, "right on the first try");
     pcRound();
   }
@@ -244,7 +273,7 @@
   /* how-to texts on the lesson card */
   try{
     HH40_HOW[9] = ["Tap ▶ and listen to the word.", "Read the question: talking ABOUT someone, or talking TO someone 💬?", "Tap the right picture."];
-    HH40_HOW[18] = ["First, meet the flags: tap ▶ to hear each country.", "Hear a country, tap its flag.", "The badge says who. Listen to the sentence and tap the flag."];
+    HH40_HOW[18] = ["First, meet the flags: tap ▶ to hear each country.", "Hear a country, tap its flag.", "The badge says who. Listen to the sentence and tap the English sentence."];
     (LESSONS.step3.parts || []).forEach(function(p){
       if (p.g === 9){ p.sub = "Who is it? Talking about, or talking to"; p.how = "Hear a word and tap the right picture."; }
       if (p.g === 18){ p.sub = "Flags and where people are from"; p.how = "Meet the flags, then hear a country and tap its flag."; }

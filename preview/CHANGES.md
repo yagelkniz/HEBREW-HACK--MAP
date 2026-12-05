@@ -1,3 +1,62 @@
+# HEBREW HACK v65 (built from v64; NOT deployed, app/ and preview untouched)
+
+Files: index.html (small edits, below), sw.js (VERSION hh-v65; SHELL + hh-v65.css, hh-v65.js), **new** hh-v65.js, hh-v65.css.
+Docs (outside the app): /workspace/games-spec/recordings-v65-ALL.md and .csv (one merged Level 1 recording list, 108 clips).
+
+
+## Rest of the Level 1 notes (T-16, all approved by Eli) · NOT deployed
+
+1. **SNAP: done.** New prompt line above the cards: "Who is it? Listen and tap 👆". Each round already says the mode ("Who are we talking ABOUT?" / "Who am I talking TO? 💬"). Stage 1 = ABOUT block (4 rounds) then TO block (4 rounds), with the "Part 2: talking TO someone 💬" banner between them; Stage 2 = "Part 3: mixed" (8 rounds), and the mode question stays on screen every round. Pronouns only. No camera text is visible anywhere in SNAP (the old camera markup is still in the file, hidden, not deleted).
+2. **PASSPORT: done.** Order unchanged: flag key (all 11 flags + names + ▶) → flag quiz → pronoun stage. Mexico flag has the eagle; all flags distinct. The pronoun is on the person badge. The pronoun stage is now **audio only**: the Hebrew sentence is hidden, a small **"Show text"** button shows it, and it also shows after answering. The options are now **3 English sentences** (the right one, same country + another pronoun, same pronoun + another country), e.g. "She is from Spain" / "I am from Spain" / "I am from Argentina". The pronoun is checked together with the country, so mi-/me- is never a penalty (options are English). The Part 2 banner and the how-to line now say "tap the English sentence". The verbatim mi-/me- note is on the key.
+3. **Listening pattern ("Listen. What did you hear?"): skipped.** The only native Level 1 listen-and-pick-the-English-meaning game is BY EAR itself (left unchanged, with its pizza contrast). The other L1 listening/meaning games are Wordwall embeds (can't be restyled), or listen-and-tap-a-picture games (SNAP, PASSPORT flag quiz, CHAT BACK) where English-sentence options would change the drill. Boss 1's listening rounds got the chat-bubble layout (item 5) instead.
+4. **BIG / SMALL: done** (PICTURE TRUTH). Size is shown by scale: big = the picture fills the photo (112px), small = tiny picture with lots of space (24px). The adjective pill (🔼 BIG / 🔽 SMALL / 👍 GOOD…) now sits **below** the photo, never on it. No other L1 game has size cards.
+5. **Dialogue + options: done** (Boss 1 rounds 1, 3, 4, 6, 9, 11, 12 items with phone lines). The phone lines are chat bubbles with an avatar: left = blue (Yoni), right = pink (Dana) / yellow (Eilai); the speaker 🔊 is inside the bubble. Then a dashed divider, the question right above the options, and the options are emoji answer buttons (🍵 Tea, ☕ Coffee, 🚫 Nothing, 🧾 The bill…).
+6. **Boss 1 contrast: done.**
+   - Menu board: cream #F6EDD8 with dark #1E4A3A bold text, bigger (16px). Two columns so the tag fits.
+   - Sold-out glida: thick red strikethrough, red SOLD OUT tag right next to glida, and the line "Sold out? Answer with ein" under the board.
+   - Tip counter: 🪙 emoji → drawn SVG coin.
+   - l- hook strip: light card, dark bold text, pink l-, 16px.
+   - "Say it in Hebrew" build prompt ("A small coffee, please."): one prompt in a light card, dark bold 22px.
+   - Contrast audit (phone) of every L1 game start/play screen and all 12 Boss 1 rounds: no dark-on-dark text left. What still scores low: the dimmed 🔊 "clip coming soon" slots (dim on purpose), the tester button, emoji glyphs, and decorative "/" in the round-10 key.
+7. **FIRST CHAT: done (already in place).** Every FIRST CHAT round (1–5) shows the who-badge with avatar (pink "she" / blue "he") for the person you talk to / who talks to you. "Ani mi-Amerika" was already "Ani me-Amerika". A grep for mi- before a / e / h / kh / r (or mi + space) found only "mi-Israel" (correct) and the Passport note.
+8. **Say-it model audio: partial.** Checked every L1 game's Say-it step:
+   - BY EAR, PICTURE TRUTH, FIRST CHAT, QUICK REPLY, reply dialogues: model button present (existing clip or listed slot).
+   - GIFT DROP: 9 of 12 rounds had a model. Round 5 ("Yesh lekha khalav.") now uses the existing "Yesh lekha." (s6_12) + khalav clips.
+   - Still no model (no recording exists, not in the recording list): GIFT DROP "Ein lakh kafe.", "Ein lekha pitza." and "Ein lanu mayim." (no ein + lekha / lakh / lanu clip in audio/), and SNAP / PASSPORT, which have no Say-it step.
+9. **Magic Four header chips: done (already fixed in v64).** Checked all 14 lesson/boss headers on phone and desktop, Latin and Hebrew: no clipped chip.
+
+## Boss 1 round 7 · offer-response round (redesign)
+- Eilai's bubble now carries an **OFFER** tag ("OFFER 🍰 cake"). The separate "Eilai offers cake" card is gone.
+- Below it, one **YOU** card: "☕ You want to drink." (blue).
+- Instruction line: "Build your answer: say no to the cake (pink), then what you want to do (blue)."
+- The 4 full-sentence choices are replaced by a **color-coded build**: tiles Lo, / anakhnu / rotsim / lishtot. + extra tiles Ken, / atem / le'ekhol. Pink tiles = the offer you turn down (Lo, / Ken,), blue tiles = what you want to do (lishtot. / le'ekhol.), neutral = the rest. A placed tile keeps its color in the answer line.
+- Check: right = "Right on the first try!"; wrong = the matching old hint (Ken → "Your card: you want to drink, so lishtot." etc.); after 2 misses the answer is shown in the slots. The Challenge-mode typing box is not used in this round any more (build only).
+
+## Boss 1 round 3 · yesh / ein two-tap split (WHO, then HAVE)
+- The two "Say it in Hebrew" items (👬🍵 "The two men have tea." → Yesh lahem te.; 👭 "You are talking to two women. They have no sugar." → Ein lakhen sukar.) are no longer 4 full-sentence choices.
+- A build line on top: [HAVE?] [WHO?] [te.]. Step chips "1 · WHO?" / "2 · HAVE?".
+- Tap 1: WHO? 4 options (lahem / lanu / lakhem / lakhen). Tap 2: HAVE or DON'T HAVE? (yesh / ein). The picked word drops into its place in the line.
+- A wrong tap: shake + the old hint for that word (e.g. "Lanu = we. They (men) = lahem."; "The picture shows they HAVE it: yesh."). After 2 misses the answer is filled in ("The answer: Ein lakhen sukar."). Stars as before for the set.
+- The first two items of round 3 (Answer Yoni / Answer Dana) are unchanged.
+
+## Audio slots for every clip in recordings-v65-ALL
+- hh-v65.js holds the 108 listed clips (filename, Latin text, speaker, where used). Each place that plays one gets a 🔊 button: **dimmed** ("Clip coming soon") until the mp3 is in audio/ and `python3 tools/refresh-clips.py` has been run; then it plays.
+- Key Words (word table on the lesson page): the dimmed ▶ of the 29 Level 1 rows becomes a 🔊 slot. Rows with two forms ("toda / toda raba", "ve-ata? / ve-at?", "eikh korim lekha? / lakh?", "me-eifo ata? / at?") play both clips in order.
+- FIRST CHAT / QUICK REPLY: the character's bubble gets a 🔊 slot (by character: Yoni's "Slikha!" and Eilai's answer "Slikha!" are different clips); the Say It model answer gets a "🔊 Hear it" slot next to Record.
+- Reply dialogues L4 (Yonatan) / L5 (Noa): questions and model answers that had no clip get a slot ("🔊 Teacher Eilai" replaces "Model clip coming soon"); the character's reaction ("Gam ani!", "Tov! …") gets a 🔊 slot in its bubble (reactions had no play button before).
+- Boss 1 phone lines: a listed recording plays when it is in audio/. The 5 stitched lines keep their stitched clips until then; a full recording replaces the stitched one.
+- Slots that already have an older clip (L4 q1/model 1, L5 "Ata rotse lishtot kafe?" = p2-06, "Ata yakhol lalekhet?" = p2-10) keep the old button.
+- Where a look-alike older clip would be picked for "Korim li (your name)." (e.g. "korim li Yoni"), the listed slot is used instead.
+
+## Text fix
+- Reply dialogue L5, reaction 5: "Tov! Ani gam!" → "Tov! Gam ani!" (same as reaction 2; one clip: tov-gam-ani.mp3).
+
+## Not changed
+- Magic Four Coffee chat, Infinitive chat (pending Eli); pc_me- clips (on hold); Boss 2 placeholder.
+
+## Tests (box, Chrome 390x844 phone + 1280x800 desktop)
+Offer build right / wrong twice (answer shown); split item 3 right after one wrong HAVE tap, item 4 two wrong WHO taps (answer shown); all slot buttons dimmed in the build, and playing once all 108 listed files were dropped into a scratch copy (Boss 1 incl. Yoni/Dana "Shalom!" picked by speaker, reply dialogues male + female learner, Key Words, FIRST CHAT / QUICK REPLY). 0 JS errors.
+
 # HEBREW HACK v64 (built from v63; for the PREVIEW only, app/ untouched)
 
 Files: index.html (small edits, below), sw.js (VERSION hh-v64; SHELL + hh-v64.css, hh-v64.js, flags/*.svg), **new** hh-v64.js, hh-v64.css, flags/ (11 SVG flags from the MIT-licensed flag-icons set, LICENSE-flag-icons.txt; no emoji flags).
