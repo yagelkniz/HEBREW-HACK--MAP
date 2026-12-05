@@ -5128,7 +5128,7 @@ const GD2_ROUNDS = [
   { view:"about", who:["yonatan"], t:"kafe", no:false, clip:["s6_02"] },
   { view:"about", who:["noa"], t:"uga", no:true, clip:["s6_10"] },
   { view:"me", who:[], t:"khalav", no:true, clip:["s6_09"] },
-  { view:"to", who:["dani"], t:"khalav", no:false, chips:["khalav","lekhem","pitza","uga"] },
+  { view:"to", who:["dani"], t:"khalav", no:false, chips:["khalav","lekhem","pitza","uga"], clip:["s6_12","khalav"] },   /* v65 (T-16 #8): model = existing "Yesh lekha." + khalav */
   { view:"to", who:["maya"], t:"kafe", no:true, chips:["kafe","uga","lekhem","sukar"] },
   { view:"about", who:["noa"], t:"uga", no:false, chips:["uga","khalav","pitza","te"], clip:["s6_03","uga"] },
   { view:"to", who:["yonatan"], t:"pitza", no:true, chips:["pitza","kafe","te","lekhem"] },
@@ -5354,7 +5354,9 @@ const PT2 = {
     const o = r.o, [pic] = PT2_NOUN[o.n], A2 = PT2_ADJ[o.a], size = o.a === "big" ? "big" : o.a === "small" ? "small" : "";
     const badge = A2[2] + (r.stage === 1 ? " " + A2[3] : "");
     const who = r.ps ? '<div class="hh-pt2-who">' + bgFace(r.ps.face, r.ps.name, r.ps.g) + '<span class="hh-pt2-bub">' + PT2_VERB[o.v][2] + "</span></div>" : "";
-    el.innerHTML = '<div class="hh-pt2-row">' + who + '<div class="hh-pt2-photo"><span class="hh-pt2-pic ' + size + '">' + pic + '</span><span class="hh-pt2-badge">' + badge + '</span><i class="hh-pt2-stamp">TRUE</i></div></div>';
+    /* v65 (T-16 #4): size by scale (big fills the photo, small is tiny with lots of space); the adjective pill sits BELOW the photo */
+    const pill = (o.a === "big" || o.a === "small") ? A2[2] + " " + A2[3] : badge;
+    el.innerHTML = '<div class="hh-pt2-row">' + who + '<div class="v65-pt2-col"><div class="hh-pt2-photo"><span class="hh-pt2-pic ' + size + '">' + pic + '</span><i class="hh-pt2-stamp">TRUE</i></div><span class="hh-pt2-badge v65-sizepill ' + (o.a) + '">' + pill + '</span></div></div>';
   },
   onRight(r, el){ const s = el.querySelector(".hh-pt2-stamp"); if (s) s.classList.add("on"); },
   why(r, p){
@@ -11495,7 +11497,7 @@ const HH40_REPLY = {
     { q:["Ata rotse lishtot kafe?", "At rotsa lishtot kafe?"], qen:"Do you want to drink coffee?", qc:["p2-06-maya-ata-rotse-lishtot-kafe.mp3", ""], cue:"Say: No, I want to drink tea.", m:["Lo, ani rotse lishtot te.", "Lo, ani rotsa lishtot te."], men:"No, I want to drink tea.", r:"Tov! Gam ani!", ren:"Good! Me too!" },
     { q:["Ata yakhol lalekhet?", "At yekhola lalekhet?"], qen:"Can you go?", qc:["p2-10-maya-ata-yakhol-lalekhet.mp3", ""], cue:"Say: No, I need to sleep.", m:["Lo, ani tsarikh lishon.", "Lo, ani tsrikha lishon."], men:"No, I need to sleep.", r:"Ani lo rotsa lishon!", ren:"I don't want to sleep!" },
     { q:["Ata ohev ledaber?", "At ohevet ledaber?"], qen:"Do you love to talk?", cue:"Say: Yes, I love to talk.", m:["Ken, ani ohev ledaber.", "Ken, ani ohevet ledaber."], men:"Yes, I love to talk.", r:"Gam ani!", ren:"Me too!" },
-    { q:["Yonatan rotse lishon. Ve'ata?", "Yonatan rotse lishon. Ve'at?"], qen:"Yonatan wants to sleep. And you?", cue:"Say: No, I want to talk.", m:["Lo, ani rotse ledaber.", "Lo, ani rotsa ledaber."], men:"No, I want to talk.", r:"Tov! Ani gam!", ren:"Good! Me too!" } ] }
+    { q:["Yonatan rotse lishon. Ve'ata?", "Yonatan rotse lishon. Ve'at?"], qen:"Yonatan wants to sleep. And you?", cue:"Say: No, I want to talk.", m:["Lo, ani rotse ledaber.", "Lo, ani rotsa ledaber."], men:"No, I want to talk.", r:"Tov! Gam ani!", ren:"Good! Me too!" } ] }
 };
 /* #1 How to play: three short steps per game (shown on the card before the game starts) */
 const HH40_HOW = {
@@ -12449,6 +12451,8 @@ async function hh41MaybeDemo(P, id, sec){
     "Ein pitsa. Aten rotsot uga?"
   ];
 
+  /* v65 (T-16 #6): the tip counter icon is a drawn coin (the 🪙 emoji showed as a missing-glyph box on some phones) */
+  const V65_COIN = '<svg class="v65-coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#F2B632" stroke="#B8821A" stroke-width="2"/><circle cx="12" cy="12" r="6" fill="none" stroke="#B8821A" stroke-width="1.6"/><path d="M12 8.2v7.6M9.6 12h4.8" stroke="#B8821A" stroke-width="1.6" stroke-linecap="round"/></svg>';
   function b1MenuEl(sold){
     const box = v39El("div", "b1-menu");
     box.setAttribute("aria-label", "Menu board");
@@ -12481,13 +12485,21 @@ async function hh41MaybeDemo(P, id, sec){
     if (!b1MenuNeeded()){ slot.hidden = true; slot.innerHTML = ""; return; }
     slot.hidden = false; slot.innerHTML = "";
     slot.append(b1MenuEl(ST().sold || { glida:true }));
+    if ((ST().sold || { glida:true }).glida){ const tip = document.createElement("div"); tip.className = "v65-soldhint"; tip.textContent = "Sold out? Answer with ein"; slot.append(tip); }   /* v65 (T-16 #6) */
   }
   function b1Ph(who, line){
     const el = v39El("div", "b1-ph");
+    el.dataset.who = who || "";
     const ic = v39El("span", "b1-ph-ic", "🔊"); ic.setAttribute("aria-hidden", "true");
-    const clip = (window.B1_AUDIO || {})[line];
+    let clip = (window.B1_AUDIO || {})[line];
+    if (clip && clip.length > 1 && window.HH65 && HH65.b1Slot && HH65.b1Slot(who, line)) clip = null;   /* v65: a full recording replaces the stitched one */
     if (clip){ el.classList.add("b1-ph-play"); el.dataset.audio = clip.join(","); el.setAttribute("role", "button"); el.tabIndex = 0; el.setAttribute("aria-label", "Play: " + line);
       el.addEventListener("click", () => { if (window.HH64) HH64.playSeq(clip, el); }); }
+    else if (window.HH65 && HH65.b1Slot && HH65.b1Slot(who, line)){   /* v65: the listed recording is in audio/ */
+      const f65 = HH65.b1Slot(who, line);
+      el.classList.add("b1-ph-play"); el.dataset.audio = f65; el.setAttribute("role", "button"); el.tabIndex = 0; el.setAttribute("aria-label", "Play: " + line);
+      el.addEventListener("click", () => { if (window.HH64) HH64.playSeq([f65], el); });
+    }
     else el.classList.add("b1-ph-noclip");
     const body = document.createElement("div");
     if (who) body.append(v39El("small", "", who));
@@ -12523,7 +12535,7 @@ async function hh41MaybeDemo(P, id, sec){
     const s = B1.st; if (!s) return;
     const n = (s.rounds && s.rounds.length) || 12;
     const i = s.i || 0;
-    $("g17stars").textContent = "🪙 " + (s.stars || 0) + " / 24" + (s.bonus ? (" · +" + s.bonus + " bonus") : "");
+    $("g17stars").innerHTML = V65_COIN + " " + (s.stars || 0) + " / 24" + (s.bonus ? (" · +" + s.bonus + " bonus") : "");
     $("g17bar").style.width = (Math.min(i, n) / n * 100) + "%";
     $("g17count").textContent = s.phase === "round" ? (i + 1) + " / " + n : "";
     if ($("g17hp")) $("g17hp").style.display = "none";
@@ -12594,14 +12606,14 @@ async function hh41MaybeDemo(P, id, sec){
             fb:{ "Ken, yesh lekha uga!":"She asked you. You answer: yesh li.",
                  "Ken, yesh lakh uga!":"She asked you. You answer: yesh li.",
                  "Lo, ein li uga.":"Look: you have cake." } },
-          { prompt:"Say it in Hebrew",
+          { prompt:"Say it in Hebrew", v65split:{ who:"lahem", hv:"yesh", thing:"te", whoOpts:["lahem","lanu","lakhem","lakhen"] },
             ico:"👬🍵", line:"The two men have tea.",
             options:["Yesh lahem te.","Yesh lanu te.","Yesh lakhem te.","Yesh lakhen te."],
             correct:"Yesh lahem te.",
             fb:{ "Yesh lanu te.":"Lanu = we. They (men) = lahem.",
                  "Yesh lakhem te.":"Lakhem = you all. They (men) = lahem.",
                  "Yesh lakhen te.":"Lakhen = you (women). They (men) = lahem." } },
-          { prompt:"Say it in Hebrew",
+          { prompt:"Say it in Hebrew", v65split:{ who:"lakhen", hv:"ein", thing:"sukar", whoOpts:["lakhen","lahem","lakhem","lanu"] },
             ico:"👭", line:"You are talking to two women. They have no sugar.",
             options:["Ein lakhen sukar.","Ein lahem sukar.","Ein lakhem sukar.","Ein lanu sukar."],
             correct:"Ein lakhen sukar.",
@@ -12660,6 +12672,8 @@ async function hh41MaybeDemo(P, id, sec){
         lines:[{ who:"Eilai", text:"Atem rotsim le'ekhol uga?" }],
         offer:{ ico:"🍰", lab:"Eilai offers cake" },
         want:{ ico:"☕", lab:"You want to drink." },
+        v65offer:true, build:["Lo,", "anakhnu", "rotsim", "lishtot."], buildExtra:["Ken,", "atem", "le'ekhol."],
+        instr:"Build your answer: say no to the cake (pink), then what you want to do (blue).",
         correct:"Lo, anakhnu rotsim lishtot.", accept:["Lo, lishtot.","Anakhnu rotsim lishtot."],
         distractors:["Ken, anakhnu rotsim le'ekhol.","Lo, atem rotsim lishtot.","Lo, anakhnu rotsim le'ekhol."],
         fb:{ "Ken, anakhnu rotsim le'ekhol.":"Your card: you want to drink → lishtot.",
@@ -12824,6 +12838,41 @@ async function hh41MaybeDemo(P, id, sec){
     b1Play(r);
   }
 
+  /* v65 (T-16 #5): dialogue + options screens. The phone lines become chat bubbles with an avatar (left / right, one colour per speaker),
+     then a divider, and the question moves right above the options. Options get an emoji in front. */
+  const V65_SIDE = { Yoni:"l", Dana:"r", Eilai:"r", "Table 2":"l", "Two women":"l" };
+  const V65_ANS_EMO = { "Tea":"🍵", "Coffee":"☕", "Nothing":"🚫", "Go":"🚶", "Study":"📚", "Sleep":"😴", "Eat":"🍽️", "The bill":"🧾", "A coffee":"☕", "A small pizza":"🍕",
+    "Yoni":"👦", "Dana":"👧", "Both":"👫", "The guys":"👬", "The women":"👭", "Shalom!":"👋", "Toda!":"🙏", "Slikha!":"🙇" };
+  function v65Emo(t){
+    if (V65_ANS_EMO[t]) return V65_ANS_EMO[t];
+    const s = t.toLowerCase();
+    if (/ein/.test(s)) return "🚫";
+    if (/yesh/.test(s)) return "✅";
+    if (/glida/.test(s)) return "🍦";
+    if (/kafe/.test(s)) return "☕";
+    return "";
+  }
+  function v65DlgLayout(host){
+    try{
+      const phs = [...host.children].filter(e => e.classList.contains("b1-ph"));
+      const opts = [...host.children].find(e => e.dataset && e.dataset.role === "opts");
+      const ask = [...host.children].find(e => e.classList.contains("b1-ask"));
+      if (!phs.length || !opts || !ask) return;
+      host.classList.add("v65-dlg");
+      phs.forEach((p, k) => { const w = p.dataset.who || ""; let side = V65_SIDE[w] || (k % 2 ? "r" : "l");
+        p.classList.add("v65-bub", "v65-" + side, "v65-w-" + (w.toLowerCase().replace(/[^a-z]/g, "") || "x"));
+        const icEl = p.querySelector(".b1-ph-ic"), bdEl = icEl && icEl.nextElementSibling;
+        if (icEl && bdEl) bdEl.append(icEl);   /* the speaker goes inside the bubble */
+        if (!p.querySelector(".v65-av")){ const av = v39El("span", "v65-av", (typeof B1_FACE !== "undefined" && B1_FACE[w]) || "🙂"); av.setAttribute("aria-hidden", "true"); p.insertBefore(av, p.firstChild); }
+      });
+      const div = v39El("div", "v65-divider"); div.setAttribute("aria-hidden", "true");
+      opts.before(div); div.after(ask);
+      ask.classList.add("v65-q");
+      opts.classList.add("v65-emojiopts");
+      [...opts.querySelectorAll("button")].forEach(b => { if (b.querySelector(".v65-oemo")) return; const e = v65Emo(b.dataset.w || b.textContent.trim()); if (!e) return;
+        const sp = v39El("span", "v65-oemo", e); sp.setAttribute("aria-hidden", "true"); b.insertBefore(sp, b.firstChild); b.classList.add("v65-hasemo"); });
+    }catch(e){}
+  }
   function b1Play(r){
     const host = $("g17round");
     host.innerHTML = ""; host.className = "v39-round v39-e-boss hh42-b1";
@@ -12836,6 +12885,7 @@ async function hh41MaybeDemo(P, id, sec){
     else if (r.type === "adj") b1PlayAdj(host, r);
     else if (r.type === "set") b1PlaySet(host, r);
     else if (r.type === "finale") b1PlayFinale(host, r);
+    v65DlgLayout(host);   /* v65 (T-16 #5) */
     pop(host);
     if (window.HH64 && HH64.b1Auto) HH64.b1Auto(r);
   }
@@ -12888,12 +12938,19 @@ async function hh41MaybeDemo(P, id, sec){
 
   function b1Scene(host, r){
     if (r.offer || r.want){
-      const row = v39El("div", "b1-scene");
-      if (r.offer){
+      const row = v39El("div", "b1-scene" + (r.v65offer ? " v65-scene" : ""));
+      if (r.offer && !r.v65offer){
         const c = v39El("div", "b1-card offer");
         c.append(v39El("b", "", r.offer.ico));
         c.append(v39El("span", "", r.offer.lab));
         row.append(c);
+      }
+      if (r.v65offer && r.offer){   /* v65: OFFER tag inside Eilai's bubble; below it only the YOU card */
+        const ph = host.querySelector(".b1-ph"), body = ph && ph.querySelector("div");
+        if (body && !body.querySelector(".v65-offertag")){
+          const t = v39El("span", "v65-offertag"); t.append(v39El("i", "", "OFFER"), v39El("span", "", r.offer.ico + " " + r.offer.lab.replace(/^Eilai offers /, "")));
+          body.append(t);
+        }
       }
       if (r.want){
         const c = v39El("div", "b1-card want");
@@ -12914,6 +12971,7 @@ async function hh41MaybeDemo(P, id, sec){
       b1Hint(host, "bad", (r.fb && r.fb[t]) || "Not yet.");
       if (ST().tries >= 2) b1Reveal(host, r, r.correct);
     };
+    if (r.v65offer && r.build) return b1OfferBuild(host, r);   /* v65: the offer-response round is a color-coded build */
     if (b1Ch() && r.speak){
       b1TypeIn(host, r, (got) => pick(got, null), () => {
         b1ShowOpts(host, r, [r.correct].concat(r.distractors || []), pick);
@@ -12921,6 +12979,60 @@ async function hh41MaybeDemo(P, id, sec){
     } else {
       b1ShowOpts(host, r, [r.correct].concat(r.distractors || []), pick);
     }
+  }
+
+  /* ---- v65: offer-response round = color-coded sentence build ----
+     pink tiles = the offer you turn down (Lo), blue tiles = what YOU want (lishtot), neutral = the rest. ---- */
+  const V65_COLOR = { "lo,":"pink", "ken,":"pink", "lishtot":"blue", "lishtot.":"blue", "le'ekhol":"blue", "le'ekhol.":"blue" };
+  function v65Color(t){ return V65_COLOR[String(t).toLowerCase()] || ""; }
+  function b1OfferBuild(host, r){
+    const s = ST(); s.picked = [];
+    if (r.instr) host.append(v39El("p", "v65-instr", r.instr));
+    const sl = v39El("div", "v39-slots v65-slots"); sl.setAttribute("aria-label", "Your answer");
+    const op = v39El("div", "v39-opts is-chips v65-tiles");
+    shuffle(r.build.concat(r.buildExtra || [])).forEach(t => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "v39-chip v65-tile"; b.textContent = t; b.dataset.w = t;
+      const c = v65Color(t); if (c) b.dataset.c = c;
+      b.addEventListener("click", () => {
+        if (s.done || b.disabled) return;
+        s.picked.push({ w:t, b }); b.disabled = true; b.classList.add("used"); sfx("tap"); paint();
+      });
+      op.append(b);
+    });
+    const row = v39El("div", "row v39-checkrow");
+    const check = document.createElement("button"); check.type = "button"; check.className = "btn v39-check"; check.textContent = "Check"; check.disabled = true;
+    function paint(){
+      sl.innerHTML = "";
+      for (let i = 0; i < r.build.length; i++){
+        const slot = document.createElement("button"); slot.type = "button"; slot.className = "v39-slot" + (s.picked[i] ? " full" : "");
+        if (s.picked[i]){ slot.textContent = s.picked[i].w; const c = v65Color(s.picked[i].w); if (c) slot.dataset.c = c; }
+        slot.addEventListener("click", () => {
+          if (s.done || !s.picked[i]) return;
+          const x = s.picked[i]; s.picked.splice(i, 1); x.b.disabled = false; x.b.classList.remove("used"); paint();
+        });
+        sl.append(slot);
+      }
+      check.disabled = s.picked.length < r.build.length || s.done;
+    }
+    check.addEventListener("click", () => {
+      if (s.done) return;
+      const got = s.picked.map(x => x.w).join(" ");
+      if (b1Match(got, r.correct, r.accept)) return b1Right(host, r, null, s.tries === 0 ? 2 : 1);
+      s.tries++; sfx("bad");
+      const words = s.picked.map(x => x.w.toLowerCase().replace(/[,.]/g, ""));
+      let msg = "Not yet.";
+      if (words.includes("ken")) msg = (r.fb && r.fb["Ken, anakhnu rotsim le'ekhol."]) || msg;
+      else if (words.includes("atem")) msg = (r.fb && r.fb["Lo, atem rotsim lishtot."]) || msg;
+      else if (words.some(w => /^le'?ekhol$/.test(w))) msg = (r.fb && r.fb["Lo, anakhnu rotsim le'ekhol."]) || msg;
+      b1Hint(host, "bad", msg);
+      if (s.tries >= 2){
+        b1Hint(host, "bad", "The answer: " + r.correct);
+        s.picked.forEach((x, i) => { const slot = sl.children[i]; if (slot){ slot.textContent = r.build[i]; const c = v65Color(r.build[i]); if (c) slot.dataset.c = c; else delete slot.dataset.c; } });
+        return b1Reveal(host, r, r.correct);
+      }
+      s.picked.forEach(x => { x.b.disabled = false; x.b.classList.remove("used"); }); s.picked = []; paint();
+    });
+    row.append(check); host.append(sl, op, row); paint();
   }
 
   function b1TypeIn(host, r, onOk, onGiveUp){
@@ -13017,7 +13129,7 @@ async function hh41MaybeDemo(P, id, sec){
   function b1PlayBuild(host, r){
     const cfg = b1Ch() ? r.ch : r.easy;
     host.querySelector(".b1-ask").textContent = r.prompt;
-    host.append(v39El("p", "hint", cfg.line));
+    host.append(v39El("p", "hint v65-enprompt", cfg.line));   /* v65 (T-16 #6) */
     const sl = v39El("div", "v39-slots");
     const op = v39El("div", "v39-opts is-chips");
     const tiles = shuffle(cfg.tokens.concat(cfg.extra || []));
@@ -13106,6 +13218,71 @@ async function hh41MaybeDemo(P, id, sec){
       host.querySelectorAll(".v39-opt, .v39-chip, .v39-check, .hh42-input, .hh42-type-go").forEach(x => x.disabled = true);
       nextOrFinish();
     }
+    /* ---- v65: yesh / ein in two taps. Tap 1 = WHO (li / lekha / lahem ...), tap 2 = HAVE (yesh / ein).
+       The sentence builds in a line on top. A wrong tap: shake + hint, then try again (2 misses = the answer is shown). ---- */
+    function v65WhoFb(it, t){
+      const keys = Object.keys(it.fb || {});
+      for (const k of keys){ const m = /^(yesh|ein)\s+(\S+)/i.exec(k); if (m && m[2].toLowerCase() === t.toLowerCase()) return it.fb[k]; }
+      return "";
+    }
+    function showSplit(it){
+      const sp = it.v65split, st = { who:null, hv:null, step:1, miss:0, lock:false };
+      paintItemShell(it);
+      const built = v39El("div", "v65-built");
+      const steps = v39El("div", "v65-steps");
+      const area = v39El("div", "v65-splitarea");
+      host.append(built, steps, area);
+      const cap = w => w.charAt(0).toUpperCase() + w.slice(1);
+      function paintBuilt(){
+        built.innerHTML = "";
+        const a = v39El("span", "v65-bp hv" + (st.hv ? " full" : ""), st.hv ? cap(st.hv) : "HAVE?");
+        const b = v39El("span", "v65-bp who" + (st.who ? " full" : ""), st.who ? st.who : "WHO?");
+        const c = v39El("span", "v65-bp thing full", sp.thing + ".");
+        built.append(a, b, c);
+      }
+      function paintSteps(){
+        steps.innerHTML = "";
+        steps.append(v39El("span", "v65-step" + (st.step === 1 ? " on" : "") + (st.who ? " ok" : ""), "1 · WHO?"),
+                     v39El("span", "v65-step" + (st.step === 2 ? " on" : "") + (st.hv ? " ok" : ""), "2 · HAVE?"));
+      }
+      function wrong(btn, msg){
+        st.miss++; sfx("bad"); if (btn){ btn.classList.remove("shake"); void btn.offsetWidth; btn.classList.add("shake"); }
+        if (st.miss >= 2){
+          st.lock = true; st.who = sp.who; st.hv = sp.hv; st.step = 3; paintBuilt(); paintSteps();
+          area.querySelectorAll("button").forEach(x => x.disabled = true);
+          b1Hint(host, "bad", "The answer: " + it.correct);
+          s._lock = true; nextOrFinish(); return;
+        }
+        b1Hint(host, "bad", msg);
+      }
+      function paintArea(){
+        area.innerHTML = "";
+        const box = v39El("div", "v39-opts is-grid v65-splitopts");
+        const list = st.step === 1 ? sp.whoOpts : ["yesh", "ein"];
+        box.append(v39El("div", "v65-steplab", st.step === 1 ? "Tap 1: WHO?" : "Tap 2: HAVE or DON'T HAVE?"));
+        shuffle(list.slice()).forEach(t => {
+          const b = document.createElement("button"); b.type = "button"; b.className = "v39-opt v65-splitopt " + (st.step === 1 ? "who" : "hv"); b.textContent = t; b.dataset.w = t;
+          b.addEventListener("click", () => {
+            if (st.lock || s._lock) return;
+            if (st.step === 1){
+              if (t === sp.who){ st.who = t; st.step = 2; sfx("tap"); b1Hint(host, "good", ""); paintBuilt(); paintSteps(); paintArea(); }
+              else wrong(b, v65WhoFb(it, t) || "Not that who. Look at the picture.");
+            } else {
+              if (t === sp.hv){
+                st.hv = t; st.step = 3; st.lock = true; paintBuilt(); paintSteps();
+                area.querySelectorAll("button").forEach(x => x.disabled = true);
+                if (st.miss === 0) s.subOk++;
+                sfx("good"); b1Hint(host, "good", st.miss === 0 ? "Yes." : "That's it!");
+                s._lock = true; nextOrFinish();
+              } else wrong(b, sp.hv === "yesh" ? "The picture shows they HAVE it: yesh." : "The picture shows they DON'T have it: ein.");
+            }
+          });
+          box.append(b);
+        });
+        area.append(box);
+      }
+      paintBuilt(); paintSteps(); paintArea();
+    }
     function paintItemShell(it){
       host.innerHTML = "";
       host.append(v39El("div", "b1-ask", it.prompt || r.prompt));
@@ -13115,11 +13292,12 @@ async function hh41MaybeDemo(P, id, sec){
         if (it.ico) host.append(v39El("div", "b1-qemo", it.ico));
         if (it.line) host.append(v39El("p", "b1-qline", it.line));
       }
+      v65DlgLayout(host);   /* v65 (T-16 #5) */
     }
     function showBuild(it){
       const cfg = b1Ch() ? (it.ch || it.easy) : (it.easy || it.ch);
       paintItemShell(it);
-      host.append(v39El("p", "hint", cfg.line));
+      host.append(v39El("p", "hint v65-enprompt", cfg.line));   /* v65 (T-16 #6): light card, dark bold text */
       const sl = v39El("div", "v39-slots");
       const op = v39El("div", "v39-opts is-chips");
       s.picked = [];
@@ -13171,6 +13349,7 @@ async function hh41MaybeDemo(P, id, sec){
     function showItem(){
       const it = r.items[s.sub];
       if (it.kind === "build") return showBuild(it);
+      if (it.v65split) return showSplit(it);
       paintItemShell(it);
       const opts = it.options || [it.correct].concat(it.distractors || it.wrong || []);
       const pick = (t, b) => pickOf(it, t, b);
@@ -13350,7 +13529,7 @@ async function hh41MaybeDemo(P, id, sec){
     if (!s._finished){
       s.stars += star;
       s.scores[r.n] = star;
-      $("g17stars").textContent = "🪙 " + s.stars + " / 24" + (s.bonus ? (" · +" + s.bonus + " bonus") : "");
+      $("g17stars").innerHTML = V65_COIN + " " + s.stars + " / 24" + (s.bonus ? (" · +" + s.bonus + " bonus") : "");
       toast((star ? "🪙".repeat(star) + " " : "") + "Order in!");
       b1PaintHud();
       s._finished = true;
@@ -13406,7 +13585,7 @@ async function hh41MaybeDemo(P, id, sec){
     const showRank = s.review ? s.officialRank : s.rank;
     const showBonus = s.review ? s.officialBonus : s.bonus;
     const card = v39El("div", "hh-sn-end");
-    card.innerHTML = '<div class="tag">CAFÉ SHIFT</div><div class="en">🪙 ' + showStars + " / 24</div>" +
+    card.innerHTML = '<div class="tag">CAFÉ SHIFT</div><div class="en">' + V65_COIN + " " + showStars + " / 24</div>" +
       (showBonus ? '<p class="hint">Bonus tips: +' + showBonus + "</p>" : "") +
       (b1Ch() ? '<span class="hh42-chtag">Challenge</span>' : "") +
       '<div class="hh-end-rank">' + showRank + "</div>" +
@@ -13973,9 +14152,11 @@ window.PC_FILES = PC_FILES;
 <link rel="stylesheet" href="hh-games-l123.css">
 <link rel="stylesheet" href="hh-v62.css">
 <link rel="stylesheet" href="hh-v64.css">
+<link rel="stylesheet" href="hh-v65.css">
 <script src="hh-games-l123.js"></script>
 <script src="hh-v62.js"></script>
 <script src="hh-v64.js"></script>
+<script src="hh-v65.js"></script>
 
 </body>
 </html>
