@@ -1,6 +1,7 @@
-/* HEBREW HACK v66-es pilot: EN/ES i18n for SNAP ("Who is it?" / נחש מי) and PASSPORT CHECK.
-   Default English. Choice is saved in localStorage ("hh-lang"). Other screens stay English.
-   Latin-letter Hebrew (kh, ts) and all Hebrew audio stay unchanged. */
+/* HEBREW HACK v68: EN/ES i18n on all main screens (home, lesson, word keys, games).
+   Default English. Choice is saved in localStorage ("hh-lang").
+   Latin-letter Hebrew (kh, ts) and all Hebrew audio stay unchanged.
+   Covers Level 1 word keys, lesson titles, part labels, common buttons + SNAP / PASSPORT CHECK. */
 (function(){
   "use strict";
   var KEY = "hh-lang";
@@ -87,7 +88,87 @@
       "pass.rank1": "Passport pro",
       "pass.rank2": "Good eye",
       "pass.rank3": "Keep exploring",
-      "pass.note": "Quick note: mi- or me-? 'From' in Hebrew is mi-, attached to the place: mi-Mexico, mi-Israel. Before a, e, h, kh or r it often becomes me-: me-Amerika, me-Anglia, me-Rusya. Israelis mix these up all the time in everyday speech, so don't worry about it. Everyone will understand you either way."
+      "pass.note": "Quick note: mi- or me-? 'From' in Hebrew is mi-, attached to the place: mi-Mexico, mi-Israel. Before a, e, h, kh or r it often becomes me-: me-Amerika, me-Anglia, me-Rusya. Israelis mix these up all the time in everyday speech, so don't worry about it. Everyone will understand you either way.",
+      latin_letters: "Latin letters",
+      latin_on: "Latin letters: on. Tap to hide",
+      latin_off: "Latin letters: off. Tap to show",
+      latin_title: "Show Latin letters",
+      menu: "Menu",
+      menu_map: "Menu: the lessons map",
+      menu_back: "Menu: back to the map",
+      back_lesson: "‹ Lesson",
+      back_lesson_aria: "Back to the lesson parts",
+      back: "‹ Back",
+      back_prev: "Back to the previous part",
+      continue: "Continue",
+      start_lesson: "Start the lesson",
+      continue_left: "Continue where you left off",
+      play_whole: "Play the whole lesson again",
+      next_part: "Next: {name}",
+      home_sub: "Short lessons, out loud. Tap the glowing lesson.",
+      level_n: "LEVEL {n}",
+      done_of: "{a} / {b} done",
+      play_again_btn: "PLAY AGAIN",
+      continue_btn: "CONTINUE",
+      start_btn: "START",
+      coming_soon: "Coming soon",
+      full_course: "Full course",
+      new_tag: "New",
+      done_times: "Done · {n}×",
+      next_level: "Next: Level {n} · {title}",
+      course_end: "That's the whole course. Kol hakavod!",
+      coming_toast: "{title}: coming soon",
+      locked_aria: ", locked: in the full course",
+      soon_aria: ", coming soon",
+      part_done: "Done · tap to open again",
+      part_next: "Up next",
+      part_tap: "Tap to open",
+      trains: "Trains: {s}",
+      confirm_title: "Did you finish this part?",
+      confirm_yes: "Yes, continue",
+      confirm_no: "Not yet",
+      pron_table: "Pronoun table",
+      pron_aria: "Open the pronoun table",
+      close: "Close",
+      watch_full: "Watch full screen",
+      show_he: "Show in Hebrew",
+      hide_he: "Hide Hebrew",
+      back_path: "Back to the path",
+      start_learning: "Start learning",
+      xp_earned: "XP EARNED",
+      sentences_said: "sentences said",
+      time_lbl: "time",
+      day_streak: "day streak",
+      kol_hakavod: "Kol hakavod!",
+      step_complete: "{n} COMPLETE",
+      welcome: "Welcome!",
+      onb_sub: "Two quick things and you're in.",
+      your_name: "Your name",
+      name_ph: "What should we call you?",
+      i_speak_as: "I speak as",
+      how_learn: "How I want to learn",
+      just_speak: "Just speak",
+      just_speak_s: "Sound only, no Hebrew letters",
+      speak_read: "Speak + read",
+      speak_read_s: "Shows the Hebrew letters",
+      show_en_letters: "Show English letters",
+      show_en_letters_s: "The pronunciation in English letters under the Hebrew",
+      onb_note: "Hebrew verbs change with the speaker, so every sentence you say will match you.",
+      food_title: "Food and drinks",
+      have_title: "Have / don't have",
+      qw_title: "Question words",
+      tap_hear: "Tap ▶ to hear the word.",
+      word_list: "Word list",
+      back_game: "Back to the game",
+      sec_watch: "Watch",
+      sec_learn: "Learn",
+      sec_play: "Play",
+      sec_practice: "Practice",
+      sec_speak: "Speak",
+      verb_want: "want",
+      verb_can: "can",
+      verb_need: "need",
+      verb_love: "love"
     },
     es: {
       lang_group: "Idioma",
@@ -169,8 +250,400 @@
       "pass.rank3": "Sigue explorando",
       "pass.note": "Nota rápida: ¿mi- o me-? «De» en hebreo es mi-, pegado al lugar: mi-Mexico, mi-Israel. Antes de a, e, h, kh o r suele volverse me-: me-Amerika, me-Anglia, me-Rusya. Los israelíes los mezclan todo el tiempo al hablar, así que no te preocupes. Te van a entender de las dos formas.",
       kh_note: "Nota: escribimos el hebreo con letras latinas. La «kh» suena como la j en español (como en «jamón»), y la «ts» como en «tsunami».",
-      kh_note_ok: "Listo"
+      kh_note_ok: "Listo",
+      latin_letters: "Letras latinas",
+      latin_on: "Letras latinas: sí. Toca para ocultar",
+      latin_off: "Letras latinas: no. Toca para mostrar",
+      latin_title: "Mostrar letras latinas",
+      menu: "Menú",
+      menu_map: "Menú: el mapa de lecciones",
+      menu_back: "Menú: volver al mapa",
+      back_lesson: "‹ Lección",
+      back_lesson_aria: "Volver a las partes de la lección",
+      back: "‹ Atrás",
+      back_prev: "Volver a la parte anterior",
+      continue: "Seguir",
+      start_lesson: "Empezar la lección",
+      continue_left: "Seguir donde lo dejaste",
+      play_whole: "Volver a hacer toda la lección",
+      next_part: "Siguiente: {name}",
+      home_sub: "Lecciones cortas, en voz alta. Toca la lección que brilla.",
+      level_n: "NIVEL {n}",
+      done_of: "{a} / {b} hechas",
+      play_again_btn: "OTRA VEZ",
+      continue_btn: "SEGUIR",
+      start_btn: "EMPEZAR",
+      coming_soon: "Muy pronto",
+      full_course: "Curso completo",
+      new_tag: "Nuevo",
+      done_times: "Listo · {n}×",
+      next_level: "Siguiente: Nivel {n} · {title}",
+      course_end: "Ese es todo el curso. Kol hakavod!",
+      coming_toast: "{title}: muy pronto",
+      locked_aria: ", bloqueada: en el curso completo",
+      soon_aria: ", muy pronto",
+      part_done: "Listo · toca para abrir de nuevo",
+      part_next: "Sigue",
+      part_tap: "Toca para abrir",
+      trains: "Practica: {s}",
+      confirm_title: "¿Terminaste esta parte?",
+      confirm_yes: "Sí, seguir",
+      confirm_no: "Todavía no",
+      pron_table: "Tabla de pronombres",
+      pron_aria: "Abrir la tabla de pronombres",
+      close: "Cerrar",
+      watch_full: "Ver en pantalla completa",
+      show_he: "Ver en hebreo",
+      hide_he: "Ocultar hebreo",
+      back_path: "Volver al recorrido",
+      start_learning: "Empezar a aprender",
+      xp_earned: "XP GANADOS",
+      sentences_said: "frases dichas",
+      time_lbl: "tiempo",
+      day_streak: "días seguidos",
+      kol_hakavod: "Kol hakavod!",
+      step_complete: "{n} COMPLETA",
+      welcome: "¡Bienvenido!",
+      onb_sub: "Dos cosas rápidas y ya entras.",
+      your_name: "Tu nombre",
+      name_ph: "¿Cómo te llamamos?",
+      i_speak_as: "Hablo como",
+      how_learn: "Cómo quiero aprender",
+      just_speak: "Solo hablar",
+      just_speak_s: "Solo sonido, sin letras hebreas",
+      speak_read: "Hablar + leer",
+      speak_read_s: "Muestra las letras hebreas",
+      show_en_letters: "Mostrar letras en inglés",
+      show_en_letters_s: "La pronunciación en letras inglesas bajo el hebreo",
+      onb_note: "Los verbos en hebreo cambian con quien habla, así que cada frase que digas va a coincidir contigo.",
+      food_title: "Comidas y bebidas",
+      have_title: "Tengo / no tengo",
+      qw_title: "Palabras interrogativas",
+      tap_hear: "Toca ▶ para escuchar la palabra.",
+      word_list: "Lista de palabras",
+      back_game: "Volver al juego",
+      sec_watch: "Mira",
+      sec_learn: "Aprende",
+      sec_play: "Juega",
+      sec_practice: "Practica",
+      sec_speak: "Habla",
+      verb_want: "querer",
+      verb_can: "poder",
+      verb_need: "necesitar",
+      verb_love: "amar"
     }
+  };
+
+  /* Exact English → Spanish for titles, parts, instructions, and word-key glosses.
+     Hebrew in Latin letters (kh/ts) is never a key here and must stay unchanged. */
+  var TXT = {
+    "First Words, Real Sentences": "Primeras palabras, frases de verdad",
+    "Café Life": "Vida de café",
+    "My People, My Week": "Mi gente, mi semana",
+    "Out in Israel": "Por Israel",
+    "By the end of Level 1, you can say who you are, where you're from, what you want and what you have.": "Al terminar el Nivel 1, puedes decir quién eres, de dónde eres, qué quieres y qué tienes.",
+    "By the end of Level 2, you can ask questions, order and pay at a café, say where you live and work, tell the time and link two ideas.": "Al terminar el Nivel 2, puedes hacer preguntas, pedir y pagar en un café, decir dónde vives y trabajas, decir la hora y unir dos ideas.",
+    "By the end of Level 3, you can talk about your family, feelings and hobbies, shop at the market, make plans on the phone and plan your week.": "Al terminar el Nivel 3, puedes hablar de tu familia, tus sentimientos y pasatiempos, comprar en el mercado, hacer planes por teléfono y armar tu semana.",
+    "By the end of Level 4, you can buy clothes, eat out, ask the way, take the bus, plan a weekend and tell what happened.": "Al terminar el Nivel 4, puedes comprar ropa, comer afuera, pedir direcciones, tomar el bus, planear un fin de semana y contar lo que pasó.",
+    "Pronouns": "Pronombres",
+    "Meet & Greet": "Saludos",
+    "Thanks, Sorry, Sababa": "Gracias, lo siento, sababa",
+    "The Magic Four": "Los cuatro mágicos",
+    "The TO-Words": "Las palabras TO",
+    "Gender & Adjectives": "Género y adjetivos",
+    "I Have / I Don't Have": "Tengo / No tengo",
+    "Question Words": "Palabras interrogativas",
+    "Whose Coffee?": "¿De quién es el café?",
+    "Café Phrases": "Frases de café",
+    "Numbers & Shekels": "Números y shékels",
+    "Live & Work": "Vivir y trabajar",
+    "Time & Hours": "La hora",
+    "Watch & learn": "Mira y aprende",
+    "Explore on your own": "Explora a tu ritmo",
+    "Word key": "Palabras clave",
+    "Say them out loud": "Dilo en voz alta",
+    "Teacher Eilai explains": "El profe Eilai explica",
+    "Click and discover at your own pace": "Toca y descubre a tu ritmo",
+    "Tap to hear each word": "Toca para escuchar cada palabra",
+    "Yesh li, ein li": "Yesh li, ein li",
+    "Tap to hear each question word": "Toca para escuchar cada pregunta",
+    "Beach photos: who is it?": "Fotos en la playa: ¿quién es?",
+    "Match the flag and the people, or fix the country.": "Une la bandera y las personas, o corrige el país.",
+    "One or many": "Uno o varios",
+    "Record yourself and compare": "Grábate y compara",
+    "I, you, he, she: who is who in Hebrew.": "Yo, tú, él, ella: quién es quién en hebreo.",
+    "I, you, he, she: who is who in Hebrew. Watch, learn, play, say it.": "Yo, tú, él, ella: quién es quién en hebreo. Mira, aprende, juega y dilo.",
+    "Tap Open full screen to see the slides bigger.": "Toca Ver en pantalla completa para ver las diapositivas más grandes.",
+    "A day at the beach. Hear a pronoun, pick Selfie, Camera or Video call, put the right people in the photo and snap.": "Un día en la playa. Escucha un pronombre, elige Selfie, Cámara o Videollamada, pon a las personas correctas en la foto y dispara.",
+    "Look at the flag and who they talk about. Does the sentence match? If not, fix it.": "Mira la bandera y de quién hablan. ¿La frase coincide? Si no, corrígela.",
+    "One person or more than one? Pick who it is.": "¿Una persona o más de una? Elige de quién se trata.",
+    "Pick the pronoun that fits.": "Elige el pronombre que encaja.",
+    "Hear the word, record yourself, then play both and compare.": "Escucha la palabra, grábate, luego escucha las dos y compara.",
+    "To eat, to drink, to sleep: say what you want to DO. Watch, learn, practise, say it.": "Comer, beber, dormir: di lo que quieres HACER. Mira, aprende, practica y dilo.",
+    "Yesh li, ein li: say what you have and what you don't. Watch, learn, practise, say it.": "Yesh li, ein li: di lo que tienes y lo que no. Mira, aprende, practica y dilo.",
+    "What, who, where, when, why: now you ask. Watch, learn, practise, say it.": "Qué, quién, dónde, cuándo, por qué: ahora tú preguntas. Mira, aprende, practica y dilo.",
+    "Is it a he or a she? Make the words match, and say hot, cold, big, small. Watch, learn, practise, say it.": "¿Es él o ella? Haz que las palabras coincidan, y di caliente, frío, grande, pequeño. Mira, aprende, practica y dilo.",
+    "Tap a verb to see it with every person. Watch, learn, play, practise.": "Toca un verbo para verlo con cada persona. Mira, aprende, juega y practica.",
+    "Say your name and where you're from, then ask back.": "Di tu nombre y de dónde eres, y pregunta tú también.",
+    "One-word reactions, said in a second: thanks, sorry, no problem.": "Reacciones de una palabra, en un segundo: gracias, lo siento, no hay problema.",
+    "See how one of the Magic Four verbs turns into a full sentence.": "Mira cómo uno de los cuatro verbos mágicos se vuelve una frase completa.",
+    "Hot, cold, big, small": "Caliente, frío, grande, pequeño",
+    "7 new words + a dialogue": "7 palabras nuevas + un diálogo",
+    "Kham, kar, gadol, katan, tov, gam, ve. Hear each word, then the examples and two short dialogues.": "Kham, kar, gadol, katan, tov, gam, ve. Escucha cada palabra, luego los ejemplos y dos diálogos cortos.",
+    "Café word key": "Palabras del café",
+    "Food words": "Palabras de comida",
+    "Food and drinks": "Comidas y bebidas",
+    "Have / don't have": "Tengo / no tengo",
+    "Question words": "Palabras interrogativas",
+    "Have word key": "Palabras de yesh / ein",
+    "Question word key": "Palabras interrogativas",
+    "The words for the pairs game": "Las palabras del juego de pares",
+    "Hear each word before the pairs game. The list is also in the game: tap Word list.": "Escucha cada palabra antes del juego de pares. La lista también está en el juego: toca Lista de palabras.",
+    "Coffee chat": "Charla de café",
+    "Reply dialogue": "Diálogo de respuesta",
+    "Who is it?": "¿Quién es?",
+    "Pick the right word": "Elige la palabra correcta",
+    "At the Café": "En el café",
+    "Watch": "Mira",
+    "Learn": "Aprende",
+    "Play": "Juega",
+    "Practice": "Practica",
+    "Speak": "Habla",
+    "Interactive slides coming soon.": "Las diapositivas interactivas llegan muy pronto.",
+    "Order in Hebrew": "Pide en hebreo",
+    "Serve them fast": "Atiéndelos rápido",
+    "The barista asks what you want. Pick it, say it in Hebrew, and build your order.": "El barista te pregunta qué quieres. Elige, dilo en hebreo y arma tu pedido.",
+    "The café opens at 8:00. Customers walk in; answer each one in Hebrew before the clock runs out.": "El café abre a las 8:00. Entran clientes; responde a cada uno en hebreo antes de que se acabe el tiempo.",
+
+    /* ---- Level 1 word-key glosses (Latin keys are looked up separately) ---- */
+    "I": "yo",
+    "you (m)": "tú (m)",
+    "you (f)": "tú (f)",
+    "he": "él",
+    "she": "ella",
+    "we": "nosotros",
+    "you (pl)": "ustedes",
+    "you (pl, m)": "ustedes (m/mixto)",
+    "you (pl, f)": "ustedes (f)",
+    "they": "ellos",
+    "they (m)": "ellos",
+    "they (f)": "ellas",
+    "you (to a man)": "tú (m)",
+    "you (to a woman)": "tú (f)",
+    "you (to a group, men or mixed)": "ustedes (m/mixto)",
+    "you (to a group of women)": "ustedes (f)",
+    "they (men or mixed)": "ellos",
+    "they (women)": "ellas",
+    "hello": "hola",
+    "what's your name? (m)": "¿cómo te llamas? (m)",
+    "what's your name? (f)": "¿cómo te llamas? (f)",
+    "what's your name? (to a man / woman)": "¿cómo te llamas? (a un hombre / una mujer)",
+    "my name is…": "me llamo…",
+    "where are you from? (m)": "¿de dónde eres? (m)",
+    "where are you from? (f)": "¿de dónde eres? (f)",
+    "where are you from? (to a man / woman)": "¿de dónde eres? (a un hombre / una mujer)",
+    "I'm from…": "soy de…",
+    "nice to meet you": "mucho gusto",
+    "and you? (m)": "¿y tú? (m)",
+    "and you? (f)": "¿y tú? (f)",
+    "and you? (to a man / woman)": "¿y tú? (a un hombre / una mujer)",
+    "thanks / thanks a lot": "gracias / muchas gracias",
+    "please; you're welcome": "por favor; de nada",
+    "sorry; excuse me": "perdón; permiso",
+    "cool, great": "qué bien, genial",
+    "OK, fine": "está bien",
+    "no problem": "no hay problema",
+    "great, nice": "qué bien",
+    "what's up? how are you?": "¿qué tal? ¿cómo estás?",
+    "good morning": "buenos días",
+    "here you go": "aquí tienes",
+    "see you": "nos vemos",
+    "to drink": "beber",
+    "to speak": "hablar",
+    "to learn": "aprender",
+    "to learn, to study": "aprender, estudiar",
+    "to sleep": "dormir",
+    "to help": "ayudar",
+    "to play": "jugar",
+    "to try": "intentar",
+    "to eat": "comer",
+    "to order": "pedir",
+    "to pay": "pagar",
+    "to buy": "comprar",
+    "to go": "ir",
+    "to come": "venir",
+    "to see / watch": "ver",
+    "to see, to watch": "ver",
+    "to hear": "oír",
+    "I have": "tengo",
+    "you have (m)": "tienes (m)",
+    "you have (f)": "tienes (f)",
+    "he has": "él tiene",
+    "she has": "ella tiene",
+    "we have": "tenemos",
+    "you have (pl, m)": "ustedes tienen (m/mixto)",
+    "you have (pl, f)": "ustedes tienen (f)",
+    "they have (m)": "ellos tienen",
+    "they have (f)": "ellas tienen",
+    "I don't have": "no tengo",
+    "she doesn't have": "ella no tiene",
+    "they don't have": "ellos no tienen",
+    "what?": "¿qué?",
+    "who?": "¿quién?",
+    "where?": "¿dónde?",
+    "when?": "¿cuándo?",
+    "why?": "¿por qué?",
+    "how?": "¿cómo?",
+    "how many / how much?": "¿cuántos / cuánto?",
+    "how many? how much?": "¿cuántos? ¿cuánto?",
+    "water": "agua",
+    "coffee": "café",
+    "tea": "té",
+    "milk": "leche",
+    "food": "comida",
+    "bread": "pan",
+    "pizza": "pizza",
+    "ice cream": "helado",
+    "chocolate": "chocolate",
+    "with": "con",
+    "without": "sin",
+    "strong": "fuerte",
+    "weak": "suave",
+    "cake": "pastel",
+    "sugar": "azúcar",
+    "good coffee": "café bueno",
+    "good ice cream": "helado bueno",
+    "a big house": "una casa grande",
+    "a big pizza": "una pizza grande",
+    "a small cat": "un gato pequeño",
+    "a small taxi": "un taxi pequeño",
+    "a good boy": "un niño bueno",
+    "a good girl": "una niña buena",
+    "good kids": "niños buenos",
+    "good girls": "niñas buenas",
+    "a new house": "una casa nueva",
+    "want": "querer",
+    "can": "poder",
+    "need": "necesitar",
+    "love": "amar",
+    "7 new words": "7 palabras nuevas",
+    "The describing word comes after the food and matches it: blue for he-words (kafe, te, khalav, lekhem, okhel, shokolad), pink for she-words (pitsa, glida).": "La palabra que describe va después de la comida y coincide con ella: azul para palabras de él (kafe, te, khalav, lekhem, okhel, shokolad), rosa para palabras de ella (pitsa, glida).",
+    "Examples": "Ejemplos",
+    "Mini dialogue: Noa and Yonatan": "Mini diálogo: Noa y Yonatan",
+    "Listen, then say each line with them.": "Escucha y luego di cada línea con ellos.",
+    "At the café: big or small?": "En el café: ¿grande o pequeña?",
+    "A listen-along dialogue. Tap ▶ on a line, or Play all.": "Un diálogo para escuchar. Toca ▶ en una línea, o Escuchar todo.",
+    "Play all": "Escuchar todo",
+    "▶ Play all": "▶ Escuchar todo",
+    "Hide Hebrew": "Ocultar hebreo",
+    "Show in Hebrew": "Ver en hebreo",
+    "He": "Él",
+    "She": "Ella"
+  };
+
+  var LAT = {
+    "ani": "yo",
+    "ata": "tú (m)",
+    "at": "tú (f)",
+    "hu": "él",
+    "hi": "ella",
+    "anakhnu": "nosotros",
+    "anachnu": "nosotros",
+    "atem": "ustedes (m/mixto)",
+    "aten": "ustedes (f)",
+    "hem": "ellos",
+    "hen": "ellas",
+    "shalom": "hola",
+    "eikh korim lekha?": "¿cómo te llamas? (m)",
+    "eikh korim lakh?": "¿cómo te llamas? (f)",
+    "korim li…": "me llamo…",
+    "korim li": "me llamo…",
+    "me-eifo ata?": "¿de dónde eres? (m)",
+    "me-eifo at?": "¿de dónde eres? (f)",
+    "ani mi-…": "soy de…",
+    "ani mi-": "soy de…",
+    "na'im me'od": "mucho gusto",
+    "ve-ata?": "¿y tú? (m)",
+    "ve-at?": "¿y tú? (f)",
+    "toda / toda raba": "gracias / muchas gracias",
+    "toda": "gracias",
+    "toda raba": "muchas gracias",
+    "bevakasha": "por favor; de nada",
+    "slikha": "perdón; permiso",
+    "sababa": "qué bien, genial",
+    "be-seder": "está bien",
+    "ein ba'aya": "no hay problema",
+    "yofi": "qué bien",
+    "ma nishma?": "¿qué tal? ¿cómo estás?",
+    "boker tov": "buenos días",
+    "hine": "aquí tienes",
+    "lehitraot": "nos vemos",
+    "lishtot": "beber",
+    "ledaber": "hablar",
+    "lilmod": "aprender",
+    "lishon": "dormir",
+    "laazor": "ayudar",
+    "lesakhek": "jugar",
+    "lenasot": "intentar",
+    "le'ekhol": "comer",
+    "lehazmin": "pedir",
+    "leshalem": "pagar",
+    "liknot": "comprar",
+    "lalekhet": "ir",
+    "lavo": "venir",
+    "lirot": "ver",
+    "lishmoa": "oír",
+    "yesh li": "tengo",
+    "yesh lekha": "tienes (m)",
+    "yesh lakh": "tienes (f)",
+    "yesh lo": "él tiene",
+    "yesh la": "ella tiene",
+    "yesh lanu": "tenemos",
+    "yesh lakhem": "ustedes tienen (m/mixto)",
+    "yesh lakhen": "ustedes tienen (f)",
+    "yesh lahem": "ellos tienen",
+    "yesh lahen": "ellas tienen",
+    "ein li": "no tengo",
+    "ein la": "ella no tiene",
+    "ein lahem": "ellos no tienen",
+    "ma?": "¿qué?",
+    "mi?": "¿quién?",
+    "eifo?": "¿dónde?",
+    "matai?": "¿cuándo?",
+    "lama?": "¿por qué?",
+    "eikh?": "¿cómo?",
+    "kama?": "¿cuántos / cuánto?",
+    "mayim": "agua",
+    "kafe": "café",
+    "te": "té",
+    "khalav": "leche",
+    "chalav": "leche",
+    "okhel": "comida",
+    "lekhem": "pan",
+    "pitsa": "pizza",
+    "pitza": "pizza",
+    "glida": "helado",
+    "shokolad": "chocolate",
+    "im": "con",
+    "bli": "sin",
+    "chazak": "fuerte",
+    "chalash": "suave",
+    "uga": "pastel",
+    "sukar": "azúcar",
+    "kham": "caliente",
+    "kar": "frío",
+    "gadol": "grande",
+    "katan": "pequeño",
+    "tov": "bueno",
+    "gam": "también",
+    "ve": "y"
+  };
+
+  var CONJ_ES = {
+    want: { I:"yo quiero", "you (m)":"tú quieres (m)", "you (f)":"tú quieres (f)", he:"él quiere", she:"ella quiere", we:"nosotros queremos", "you (pl)":"ustedes quieren", they:"ellos quieren" },
+    can:  { I:"yo puedo", "you (m)":"tú puedes (m)", "you (f)":"tú puedes (f)", he:"él puede", she:"ella puede", we:"nosotros podemos", "you (pl)":"ustedes pueden", they:"ellos pueden" },
+    need: { I:"yo necesito", "you (m)":"tú necesitas (m)", "you (f)":"tú necesitas (f)", he:"él necesita", she:"ella necesita", we:"nosotros necesitamos", "you (pl)":"ustedes necesitan", they:"ellos necesitan" },
+    love: { I:"yo amo", "you (m)":"tú amas (m)", "you (f)":"tú amas (f)", he:"él ama", she:"ella ama", we:"nosotros amamos", "you (pl)":"ustedes aman", they:"ellos aman" }
   };
 
   function fill(s, vars){
@@ -184,11 +657,48 @@
     if (s == null) return key;
     return fill(s, vars);
   }
+  function nk(s){ return String(s || "").toLowerCase().replace(/[.,!?;:…"’']/g, "").replace(/\s+/g, " ").trim(); }
+  function tx(s){
+    if (s == null || s === "") return s;
+    if (lang === "en") return s;
+    if (TXT[s]) return TXT[s];
+    var k = nk(s);
+    for (var en in TXT){ if (nk(en) === k) return TXT[en]; }
+    return s;
+  }
+  function gloss(en, lat){
+    if (lang === "en") return en;
+    if (lat){
+      var k = nk(lat);
+      if (LAT[k]) return LAT[k];
+      if (LAT[lat]) return LAT[lat];
+    }
+    if (en && TXT[en]) return TXT[en];
+    if (en){
+      var k2 = nk(en);
+      for (var x in TXT){ if (nk(x) === k2) return TXT[x]; }
+    }
+    return en;
+  }
+  function txLessonN(s){
+    if (!s) return s;
+    if (lang !== "es") return s;
+    return String(s)
+      .replace(/^LESSON\s+/i, "LECCIÓN ")
+      .replace(/^STEP\s+/i, "PASO ")
+      .replace(/^BOSS\s+/i, "BOSS ");
+  }
   function country(c){
     var s = t("country." + c);
     if (s && s !== "country." + c) return s;
     try{ return (PC_C[c] && PC_C[c].en) || c; }catch(e){ return c; }
   }
+  function lessonTitle(id, fallback){
+    if (fallback) return tx(fallback);
+    return fallback;
+  }
+  function secName(s){ return tx(s) || s; }
+
   function applyLessonCopy(){
     try{
       if (typeof HH40_HOW === "object" && HH40_HOW){
@@ -207,6 +717,131 @@
       }
     }catch(e){}
   }
+
+  function setLabel(el, text, aria){
+    if (!el) return;
+    var raw = el.childNodes.length === 1 && el.firstChild.nodeType === 3;
+    if (raw || !el.querySelector("svg, img, i")){
+      /* keep a leading icon/emoji if the button is "⌂ Menu" style */
+    }
+    el.textContent = text;
+    if (aria) el.setAttribute("aria-label", aria);
+  }
+  function applyChrome(){
+    try{ document.documentElement.setAttribute("data-hh-lang", lang); document.documentElement.lang = lang === "es" ? "es" : "en"; }catch(e){}
+    var sub = document.getElementById("hSub"); if (sub) sub.textContent = t("home_sub");
+    document.querySelectorAll("[data-trtoggle]").forEach(function(b){
+      b.textContent = t("latin_letters");
+      var on = b.getAttribute("aria-pressed") !== "false";
+      b.setAttribute("aria-label", on ? t("latin_on") : t("latin_off"));
+      b.title = t("latin_title");
+    });
+    document.querySelectorAll(".hh-tohome").forEach(function(b){
+      var map = /lessons map/.test(b.getAttribute("aria-label") || "") || b.id !== "oHome" && b.id !== "stBack";
+      /* keep the glyph, replace the word if present */
+      var t0 = b.textContent || "";
+      if (/Menu/.test(t0) || /Menú/.test(t0)) b.textContent = t0.replace(/Menu|Menú/g, t("menu")).replace(/^⌂\s*/, "⌂ ");
+      if (b.id === "stBack" || b.id === "oHome" || /back to the map/i.test(b.getAttribute("aria-label") || "")) b.setAttribute("aria-label", t("menu_back"));
+      else b.setAttribute("aria-label", t("menu_map"));
+    });
+    document.querySelectorAll(".hh-toparts").forEach(function(b){
+      b.textContent = t("back_lesson");
+      b.setAttribute("aria-label", t("back_lesson_aria"));
+    });
+    ["eBack","lBack","pBack"].forEach(function(id){
+      var b = document.getElementById(id); if (b){ b.textContent = t("back"); b.setAttribute("aria-label", t("back_prev")); }
+    });
+    ["eGo","pGo"].forEach(function(id){
+      var b = document.getElementById(id);
+      if (b && (b.textContent === "Continue" || b.textContent === "Seguir" || b.textContent === "Continue")) b.textContent = t("continue");
+    });
+    var ft = document.getElementById("eFullTxt"); if (ft) ft.textContent = t("watch_full");
+    var cfT = document.getElementById("cfTitle"); if (cfT) cfT.textContent = t("confirm_title");
+    var cfY = document.getElementById("cfYes"); if (cfY) cfY.textContent = t("confirm_yes");
+    var cfN = document.getElementById("cfNo"); if (cfN) cfN.textContent = t("confirm_no");
+    var pt = document.querySelector("#gPron .hh-pront"); if (pt) pt.textContent = t("pron_table");
+    var pb = document.getElementById("gPron"); if (pb) pb.setAttribute("aria-label", t("pron_aria"));
+    var pc = document.getElementById("pronClose"); if (pc) pc.textContent = t("close");
+    var ch = document.getElementById("cHome"); if (ch) ch.textContent = t("back_path");
+    var cSaidL = document.getElementById("cSaidL"); if (cSaidL) cSaidL.textContent = t("sentences_said");
+    document.querySelectorAll("#sDone .hh-tiles small").forEach(function(s, i){
+      if (s.id === "cSaidL") return;
+      if (i === 1 || /time|tiempo/i.test(s.textContent)) s.textContent = t("time_lbl");
+      if (i === 2 || /streak|días/i.test(s.textContent)) s.textContent = t("day_streak");
+    });
+    var cXpSm = document.querySelector("#cXp small"); if (cXpSm) cXpSm.textContent = t("xp_earned");
+    applyOnbCopy();
+    try{
+      var onHe = !!(typeof A !== "undefined" && A && A.showHe);
+      document.querySelectorAll(".hh40-hebtn, #hh40HeTab, .hh40-hetog").forEach(function(b){
+        b.textContent = onHe ? t("hide_he") : t("show_he");
+      });
+    }catch(e){}
+  }
+  function applyOnbCopy(){
+    var ot = document.getElementById("oTitle");
+    var settings = false;
+    try{ settings = !!window.onbSettings; }catch(e){}
+    if (ot && !settings) ot.textContent = t("welcome");
+    var os = document.getElementById("oSub"); if (os && !settings) os.textContent = t("onb_sub");
+    var lab = document.querySelector("label[for='oName']"); if (lab) lab.textContent = t("your_name");
+    var inp = document.getElementById("oName"); if (inp) inp.placeholder = t("name_ph");
+    var go = document.getElementById("oGo"); if (go && !settings) go.textContent = t("start_learning");
+    var ml = document.getElementById("oModeL"); if (ml) ml.textContent = t("how_learn");
+    document.querySelectorAll("#oMode button").forEach(function(b){
+      var v = b.getAttribute("data-value");
+      var name = b.querySelector("b"); var sm = b.querySelector("small");
+      if (v === "speak"){ if (name) name.textContent = t("just_speak"); if (sm) sm.textContent = t("just_speak_s"); }
+      if (v === "read"){ if (name) name.textContent = t("speak_read"); if (sm) sm.textContent = t("speak_read_s"); }
+    });
+    var tog = document.querySelector("#sOnb .hh-toggle span");
+    if (tog){
+      var small = tog.querySelector("small");
+      tog.childNodes.forEach(function(n){ if (n.nodeType === 3) n.textContent = t("show_en_letters"); });
+      if (small) small.textContent = t("show_en_letters_s");
+    }
+    var sw = document.getElementById("oTr"); if (sw) sw.setAttribute("aria-label", t("show_en_letters"));
+  }
+
+  function wrapPills(){
+    document.querySelectorAll("#sStep .hh-table td.hh-en").forEach(function(td){
+      var pill = td.querySelector(".hh-en-pill");
+      if (!td.getAttribute("data-hh-en")){
+        var raw = (pill ? pill.textContent : td.textContent) || "";
+        td.setAttribute("data-hh-en", raw.trim());
+      }
+      var en = td.getAttribute("data-hh-en");
+      var latEl = td.parentNode && td.parentNode.querySelector(".hh-cj-tr");
+      var lat = latEl ? latEl.textContent : "";
+      var out = gloss(en, lat);
+      /* conj cells like "I want": try compositional if exact miss */
+      if (lang === "es" && out === en && /\s/.test(en)){
+        var m = /^(I|you \(m\)|you \(f\)|you \(pl, m\)|you \(pl, f\)|you \(pl\)|he|she|we|they \(m\)|they \(f\)|they)\s+(want|can|need|love)s?$/.exec(en);
+        if (m && CONJ_ES[m[2]]){
+          var who = m[1];
+          if (who === "you (pl, m)" || who === "you (pl, f)") who = "you (pl)";
+          if (who === "they (m)" || who === "they (f)") who = "they";
+          out = CONJ_ES[m[2]][who] || out;
+        }
+      }
+      if (!pill){
+        td.textContent = "";
+        pill = document.createElement("span");
+        pill.className = "hh-en-pill";
+        td.appendChild(pill);
+      }
+      pill.textContent = out;
+    });
+  }
+  function translateTableHead(){
+    wrapPills();
+    /* verb tabs on the Magic Four table */
+    document.querySelectorAll("#cjTabs button").forEach(function(b){
+      if (!b.getAttribute("data-hh-en")) b.setAttribute("data-hh-en", (b.textContent || "").trim());
+      b.textContent = tx(b.getAttribute("data-hh-en"));
+    });
+  }
+
   function paintToggles(){
     var label = t("lang_group");
     document.querySelectorAll(".hh-lang").forEach(function(box){
@@ -236,31 +871,327 @@
   function mountRow(hostSel, rowClass, where){
     var host = document.querySelector(hostSel);
     if (!host) return;
-    if (host.querySelector(".hh-lang-row") || (host.parentElement && host.parentElement.querySelector(":scope > .hh-lang-row") && where !== "inside")) return;
+    if (host.querySelector(".hh-lang-row") || host.querySelector(":scope > .hh-lang") || (host.parentElement && host.parentElement.querySelector(":scope > .hh-lang-row") && where !== "inside")) return;
     var row = document.createElement("div");
     row.className = "hh-lang-row" + (rowClass ? " " + rowClass : "");
     row.append(makeToggle());
     if (where === "inside") host.append(row);
     else host.insertAdjacentElement("afterend", row);
   }
+  function mountBeside(hostSel, beforeSel){
+    var host = document.querySelector(hostSel);
+    if (!host || host.querySelector(".hh-lang")) return;
+    var tog = makeToggle();
+    var before = beforeSel && host.querySelector(beforeSel);
+    if (before) host.insertBefore(tog, before);
+    else host.append(tog);
+  }
+  function mountAfterBars(){
+    document.querySelectorAll(".hh-lbar").forEach(function(bar){
+      var par = bar.parentElement;
+      if (!par) return;
+      if (par.querySelector(":scope > .hh-lang-row")) return;
+      var row = document.createElement("div");
+      row.className = "hh-lang-row in-play";
+      row.append(makeToggle());
+      bar.insertAdjacentElement("afterend", row);
+    });
+    var done = document.querySelector("#sDone .hh-topright");
+    if (done && !done.querySelector(".hh-lang")) done.append(makeToggle());
+  }
   function mount(){
     mountRow("#sHome header.hh-top, #sHome .hh-top", "", "inside");
     mountRow("#sOnb > .hh-top", "", "inside");
+    mountBeside("#sStep .hh-stats", "[data-trtoggle]");
     mountRow("#hhStrip", "in-play", "after");
+    mountAfterBars();
     paintToggles();
   }
+
+  var wrapping = false;
+  function afterHome(){
+    if (wrapping) return;
+    try{
+      var lvN = typeof v39CurLevel === "function" ? v39CurLevel() : 1;
+      var LV = (typeof V39_LEVELS !== "undefined") ? V39_LEVELS[lvN - 1] : null;
+      document.querySelectorAll("#hLevels button").forEach(function(b, i){
+        var lv = (typeof V39_LEVELS !== "undefined") && V39_LEVELS[i];
+        if (!lv) return;
+        var sm = b.querySelector("small"), tb = b.querySelector("b"), ic = b.querySelector("i");
+        if (sm) sm.textContent = t("level_n", { n: lv.n });
+        if (tb) tb.textContent = tx(lv.title);
+        if (ic){ var done = lv.items.filter(function(x){ return (A[x.id] || {}).completed > 0; }).length; ic.textContent = done + " / " + lv.items.length; }
+      });
+      if (LV){
+        var un = document.getElementById("hUnitN"); if (un) un.textContent = t("level_n", { n: LV.n });
+        var ut = document.getElementById("hUnitT"); if (ut) ut.textContent = tx(LV.title);
+        var up = document.getElementById("hUnitP"); if (up) up.textContent = tx(LV.promise);
+        var doneN = LV.items.filter(function(x){ return (A[x.id] || {}).completed > 0; }).length;
+        var uc = document.getElementById("hUnitC"); if (uc) uc.textContent = t("done_of", { a: doneN, b: LV.items.length });
+      }
+      document.querySelectorAll("#hMap li").forEach(function(li){
+        var cap = li.querySelector(".hh-cap"); if (!cap) return;
+        var node = li.querySelector("[id^='node-']");
+        var id = node && node.id && node.id.replace(/^node-/, "");
+        var sm = cap.querySelector("small");
+        if (sm){
+          var srcN = sm.getAttribute("data-hh-en");
+          if (!srcN){
+            if (id && typeof V39_LEVELS !== "undefined"){
+              V39_LEVELS.forEach(function(lv){ lv.items.forEach(function(x){ if (x.id === id) srcN = x.n; }); });
+            }
+            srcN = srcN || sm.textContent.trim();
+            sm.setAttribute("data-hh-en", srcN);
+          }
+          sm.textContent = txLessonN(srcN);
+        }
+        var b = cap.querySelector("b");
+        if (b && id && typeof V39_LEVELS !== "undefined"){
+          var it;
+          V39_LEVELS.forEach(function(lv){ lv.items.forEach(function(x){ if (x.id === id) it = x; }); });
+          if (it && it.t) b.textContent = tx(it.t);
+        }
+        var em = cap.querySelector("em");
+        if (em){
+          var txt = em.textContent || "";
+          if (/^Coming soon$|^Muy pronto$/.test(txt)) em.textContent = t("coming_soon");
+          else if (/^Full course$|^Curso completo$/.test(txt)) em.textContent = t("full_course");
+          else if (/^Done ·|^Listo ·/.test(txt)){
+            var n = (txt.match(/(\d+)×/) || [])[1];
+            if (n) em.textContent = t("done_times", { n: n });
+          }
+        }
+        var tag = cap.querySelector(".hh-newtag"); if (tag) tag.textContent = t("new_tag");
+        var bub = li.querySelector(".hh-bubble");
+        if (bub){
+          var bt = bub.textContent.trim();
+          if (bt === "START" || bt === "EMPEZAR") bub.textContent = t("start_btn");
+          else if (bt === "CONTINUE" || bt === "SEGUIR") bub.textContent = t("continue_btn");
+          else if (bt === "PLAY AGAIN" || bt === "OTRA VEZ") bub.textContent = t("play_again_btn");
+        }
+      });
+      var note = document.getElementById("hNote");
+      if (note && typeof V39_LEVELS !== "undefined"){
+        var nx = V39_LEVELS[lvN];
+        note.textContent = nx ? t("next_level", { n: nx.n, title: tx(nx.title) }) : t("course_end");
+      }
+    }catch(e){}
+  }
+  function afterStep(){
+    try{
+      var stN = document.getElementById("stN");
+      if (stN){
+        var rawN = (typeof LESSONS !== "undefined" && typeof CUR !== "undefined" && LESSONS[CUR] && LESSONS[CUR].n) || stN.getAttribute("data-hh-en") || stN.textContent;
+        stN.setAttribute("data-hh-en", rawN);
+        stN.textContent = txLessonN(rawN);
+      }
+      var title = document.getElementById("stTitle");
+      if (title){
+        if (!title.getAttribute("data-hh-en")) title.setAttribute("data-hh-en", title.textContent.trim());
+        /* prefer current LESSONS title (English source) */
+        var src = (typeof LESSONS !== "undefined" && typeof CUR !== "undefined" && LESSONS[CUR] && LESSONS[CUR].title) || title.getAttribute("data-hh-en");
+        title.setAttribute("data-hh-en", src);
+        title.textContent = tx(src);
+      }
+      var intro = document.getElementById("stIntro");
+      if (intro){
+        var isrc = (typeof LESSONS !== "undefined" && typeof CUR !== "undefined" && LESSONS[CUR] && LESSONS[CUR].intro) || intro.getAttribute("data-hh-en") || intro.textContent;
+        intro.setAttribute("data-hh-en", isrc);
+        intro.textContent = tx(isrc);
+      }
+      document.querySelectorAll("#stParts .hh-sec").forEach(function(h){
+        if (!h.getAttribute("data-hh-en")) h.setAttribute("data-hh-en", h.textContent.trim());
+        h.textContent = tx(h.getAttribute("data-hh-en"));
+      });
+      document.querySelectorAll("#stParts .hh-part").forEach(function(b, i){
+        var name = b.querySelector("b"), small = b.querySelector("small"), tr = b.querySelector(".hh40-trains");
+        if (name){
+          if (!name.getAttribute("data-hh-en")) name.setAttribute("data-hh-en", name.textContent.trim());
+          name.textContent = tx(name.getAttribute("data-hh-en"));
+        }
+        if (small){
+          var raw = small.getAttribute("data-hh-en") || small.textContent;
+          /* rebuild status line from current part if possible */
+          var p, done, next;
+          try{
+            var parts = (typeof LESSON !== "undefined") ? LESSON : [];
+            /* map buttons skipping section headers: count preceding .hh-part */
+            var idx = Array.prototype.indexOf.call(document.querySelectorAll("#stParts .hh-part"), b);
+            p = parts[idx];
+            done = typeof partDone === "function" && partDone(idx);
+            next = !ST().completed && idx === ST().pos;
+          }catch(e){}
+          if (p){
+            var sub = p.sub ? tx(p.sub) + "\n" : "";
+            var st = done ? t("part_done") : next ? t("part_next") : t("part_tap");
+            small.textContent = sub + st;
+          } else {
+            small.textContent = tx(raw);
+          }
+        }
+        if (tr){
+          var s = tr.getAttribute("data-hh-en") || tr.textContent.replace(/^Trains:\s*|^Practica:\s*/, "");
+          tr.setAttribute("data-hh-en", s);
+          tr.textContent = t("trains", { s: tx(s) });
+        }
+      });
+      var gb = document.getElementById("stGo");
+      if (gb && typeof ST === "function" && typeof LESSON !== "undefined"){
+        var mid = !ST().completed && ST().pos > 0 && LESSON[ST().pos];
+        var main = gb.querySelector(".hh62-gomain");
+        var sub2 = gb.querySelector(".hh62-gosub");
+        if (main) main.textContent = ST().completed ? t("play_whole") : mid ? t("continue_left") : t("start_lesson");
+        if (sub2 && mid) sub2.textContent = t("next_part", { name: tx(LESSON[ST().pos].name) });
+      }
+      translateTableHead();
+    }catch(e){}
+  }
+  function afterCardOrEmbed(){
+    try{
+      if (typeof L === "undefined" || !L || typeof LESSON === "undefined") return;
+      var p = LESSON[L.pos]; if (!p) return;
+      var eName = document.getElementById("eName"); if (eName) eName.textContent = tx(p.name);
+      var eHow = document.getElementById("eHow"); if (eHow) eHow.textContent = tx(p.how || "");
+      var pName = document.getElementById("pName"); if (pName) pName.textContent = tx(p.name);
+      var pHow = document.getElementById("pHow"); if (pHow) pHow.textContent = tx(p.how || "");
+      var pSec = document.getElementById("pSec"); if (pSec && p.sec) pSec.textContent = tx(p.sec);
+      var lCard = document.getElementById("lCard");
+      if (lCard){ var h = lCard.querySelector("h2"); if (h) h.textContent = tx(p.name); }
+      var lGo = document.getElementById("lGo");
+      if (lGo) lGo.textContent = p.type === "soon" ? t("continue") : t("go");
+      /* food / have / qw headings inside the page */
+      document.querySelectorAll("#pBody h3, #pBody .hh40-note, #pBody .hh40-box p").forEach(function(el){
+        if (el.closest(".hh40-row")) return;
+        if (!el.getAttribute("data-hh-en")) el.setAttribute("data-hh-en", el.textContent);
+        el.textContent = tx(el.getAttribute("data-hh-en"));
+      });
+      document.querySelectorAll("#pBody .hh40-en").forEach(function(el){
+        if (el.getAttribute("data-hh-skip")) return;
+        var row = el.closest(".hh40-row");
+        var lat = row && row.querySelector(".hh40-lat");
+        if (!el.getAttribute("data-hh-en")) el.setAttribute("data-hh-en", el.textContent);
+        el.textContent = gloss(el.getAttribute("data-hh-en"), lat ? lat.textContent : "");
+      });
+    }catch(e){}
+  }
+
+  function hookPaints(){
+    function wrap(name, after){
+      try{
+        var orig = window[name];
+        if (typeof orig !== "function" || orig._hhI18n) return;
+        var w = function(){
+          var r = orig.apply(this, arguments);
+          try{ if (!wrapping){ applyChrome(); after && after(); } }catch(e){}
+          return r;
+        };
+        w._hhI18n = 1;
+        window[name] = w;
+        /* also assign bare name if it was a function declaration already on window */
+      }catch(e){}
+    }
+    wrap("paintHome", afterHome);
+    try{
+      if (typeof window.openStep === "function" && !window.openStep._hhI18n){
+        var _os = window.openStep;
+        window.openStep = function(){
+          var r = _os.apply(this, arguments);
+          Promise.resolve(r).then(function(){ try{ afterStep(); applyChrome(); }catch(e){} });
+          return r;
+        };
+        window.openStep._hhI18n = 1;
+      }
+    }catch(e){}
+    wrap("paintPronTable", translateTableHead);
+    wrap("paintToTable", translateTableHead);
+    wrap("paintWords", translateTableHead);
+    wrap("paintConj", translateTableHead);
+    wrap("renderCard", afterCardOrEmbed);
+    wrap("renderEmbed", afterCardOrEmbed);
+    wrap("hh40Render", afterCardOrEmbed);
+    wrap("hh40Food", afterCardOrEmbed);
+    wrap("hh40Adj", afterCardOrEmbed);
+    try{
+      if (typeof applyTr === "function" && !applyTr._hhI18n){
+        var _tr = applyTr;
+        window.applyTr = function(){ var r = _tr.apply(this, arguments); try{ applyChrome(); }catch(e){} return r; };
+        window.applyTr._hhI18n = 1;
+      }
+    }catch(e){}
+    try{
+      if (typeof hh40ApplyHe === "function" && !hh40ApplyHe._hhI18n){
+        var _he = hh40ApplyHe;
+        window.hh40ApplyHe = function(){ var r = _he.apply(this, arguments); try{ applyChrome(); }catch(e){} return r; };
+        window.hh40ApplyHe._hhI18n = 1;
+      }
+    }catch(e){}
+    try{
+      if (typeof hh40Row === "function" && !hh40Row._hhI18n){
+        var _row = hh40Row;
+        window.hh40Row = function(o){
+          if (o && o.en){ o = Object.assign({}, o, { en: gloss(o.en, o.tr) }); }
+          return _row.call(this, o);
+        };
+        window.hh40Row._hhI18n = 1;
+      }
+    }catch(e){}
+    try{
+      if (typeof hh40FoodBox === "function" && !hh40FoodBox._hhI18n){
+        var _box = hh40FoodBox;
+        window.hh40FoodBox = function(list, title){
+          return _box.call(this, list, title ? tx(title) : title);
+        };
+        window.hh40FoodBox._hhI18n = 1;
+      }
+    }catch(e){}
+    try{
+      if (typeof hh40HeToggle === "function" && !hh40HeToggle._hhI18n){
+        var _tog = hh40HeToggle;
+        window.hh40HeToggle = function(){
+          var b = _tog.apply(this, arguments);
+          try{
+            var on = !!(typeof A !== "undefined" && A && A.showHe);
+            b.textContent = on ? t("hide_he") : t("show_he");
+          }catch(e){}
+          return b;
+        };
+        window.hh40HeToggle._hhI18n = 1;
+      }
+    }catch(e){}
+  }
+
+  function visible(id){ var e = document.getElementById(id); return e && !e.hidden; }
+  function refreshScreens(){
+    applyLessonCopy();
+    applyChrome();
+    paintToggles();
+    wrapping = false;
+    try{
+      if (visible("sHome") && typeof paintHome === "function") paintHome();
+      if (visible("sStep") && typeof openStep === "function" && typeof CUR !== "undefined") openStep(CUR);
+      if (visible("sLesson") && typeof renderCard === "function") renderCard();
+      if (visible("sEmbed") && typeof L !== "undefined" && L && typeof LESSON !== "undefined" && typeof renderEmbed === "function"){
+        afterCardOrEmbed();
+      }
+      if (visible("sPage") && typeof L !== "undefined" && L && typeof LESSON !== "undefined" && typeof hh40Render === "function"){
+        var body = document.getElementById("pBody");
+        if (body){ body.innerHTML = ""; hh40Render(LESSON[L.pos]); }
+        afterCardOrEmbed();
+      }
+      if (visible("sOnb")) applyOnbCopy();
+      if (visible("sStep")) afterStep();
+    }catch(e){}
+    maybeKhNote();
+  }
+
   function setLang(l){
     if (l !== "en" && l !== "es") return;
-    if (lang === l){ paintToggles(); return; }
+    if (lang === l){ paintToggles(); applyChrome(); return; }
     lang = l;
     try{ localStorage.setItem(KEY, lang); }catch(e){}
     applyLessonCopy();
     paintToggles();
-    try{
-      if (typeof openStep === "function" && document.getElementById("sStep") && !document.getElementById("sStep").hidden && typeof CUR !== "undefined"){
-        openStep(CUR);
-      }
-    }catch(e){}
+    refreshScreens();
     listeners.forEach(function(fn){ try{ fn(lang); }catch(err){} });
     maybeKhNote();
   }
@@ -319,17 +1250,28 @@
 
   window.HH_I18N = {
     t: t,
+    tx: tx,
+    gloss: gloss,
     lang: function(){ return lang; },
     set: setLang,
     on: function(fn){ listeners.push(fn); },
     country: country,
     applyLessonCopy: applyLessonCopy,
+    applyChrome: applyChrome,
     mount: mount,
     maybeKhNote: maybeKhNote,
     dismissKhNote: dismissKhNote,
     strings: STR
   };
-  function boot(){ mount(); applyLessonCopy(); maybeKhNote(); }
+  function boot(){
+    hookPaints();
+    mount();
+    applyLessonCopy();
+    applyChrome();
+    maybeKhNote();
+    if (visible("sHome")) afterHome();
+    if (visible("sStep")) afterStep();
+  }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
