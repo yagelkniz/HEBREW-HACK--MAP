@@ -5411,7 +5411,7 @@ const STEP4_EMBEDS = {
   genially: "https://view.genially.com/6ada21a1dab74c119dc03c95",
   video2:   "https://player.vimeo.com/video/1248844561",   // v39c: "Magic Four: Ordering" animation (Yonatan & Noa). Old: 1246948321 (Nov 14 At the Café)
   // video2_old: "https://player.vimeo.com/video/1239342378?texttrack=false",   // previous At the Café video: paste back into video2 to revert
-  speak:    "https://kniz-speak.lovable.app/?lesson=verbs&translit=1",
+  // v65-nolov: Lovable Speak URL removed. In-app Speak is game 12 ("Say them out loud") / Reply dialogue.
   wordwall1:"https://wordwall.net/embed/98dd0be3eab74f9391b7964d525f4c10?themeId=65&templateId=25&fontStackId=0",
   wordwall2:"https://wordwall.net/embed/702775dacd644320abd98304ff1ca1ec?themeId=65&templateId=2&fontStackId=0",
   wordwall3:"https://wordwall.net/embed/6af3b7157b1a0ff798cc088797ba3463?themeId=66&templateId=35&fontStackId=0"
@@ -5424,8 +5424,8 @@ const STEP3_EMBEDS = {
   video1:   "https://player.vimeo.com/video/1249005396?h=19604cf3ac",
   genially: "https://view.genially.com/6ada224922299051c6dcfe17",
   wordwall1:"https://wordwall.net/embed/ecd1aaf8bb0f4d079015d70fc77e1db5?themeId=65&templateId=5&fontStackId=0",   // STEP 3 – Pick the right word
-  wordwall2:"https://wordwall.net/embed/3e6f3ec9ed9c4c42af56d86e0927e7f7?themeId=65&templateId=2&fontStackId=0",   // STEP 3 – Who is it? One or many
-  speak:    "https://kniz-speak.lovable.app/?lesson=pronouns&translit=1"
+  wordwall2:"https://wordwall.net/embed/3e6f3ec9ed9c4c42af56d86e0927e7f7?themeId=65&templateId=2&fontStackId=0"    // STEP 3 – Who is it? One or many
+  // v65-nolov: Lovable Speak URL removed. In-app Speak is game 12 ("Say them out loud").
 };
 
 /* STEP 5 (The TO-Words), Just speak track: from the Systeme course "HEBREW HACK without reading" (693801),
@@ -5437,8 +5437,8 @@ const STEP5_EMBEDS = {
   video2:   "https://player.vimeo.com/video/1243567467",   // Infinitives dialogue (2:55, no captions track)
   wordwall1:"https://wordwall.net/embed/457cc734ff694c5d8c68d27d5db21081?themeId=53&templateId=3&fontStackId=0",   // STEP 5 – THE TO WORDS
   wordwall2:"https://wordwall.net/embed/4b0d07f5d3f74ccf940625071b398476?themeId=53&templateId=2&fontStackId=0",   // WHAT GOES WITH IT?
-  wordwall3:"https://wordwall.net/embed/f2d85b03db444e00b3a99bb0e5b83fdf?themeId=53&templateId=5&fontStackId=0",   // SAY IT IN HEBREW
-  speak:    "https://kniz-speak.lovable.app/?lesson=to-words&translit=1"
+  wordwall3:"https://wordwall.net/embed/f2d85b03db444e00b3a99bb0e5b83fdf?themeId=53&templateId=5&fontStackId=0"    // SAY IT IN HEBREW
+  // v65-nolov: Lovable Speak URL removed. In-app Speak is Reply dialogue (game 12 kept in HIDDEN_SPEAK_V40).
 };
 
 /* STEP 6-8, Just speak track: from the Systeme course "HEBREW HACK without reading" (693801), read only, Nov 15
@@ -5600,7 +5600,7 @@ const LESSON_STEP4 = [
   // STEP 4 plays three games: listen, guided, then against the clock (spec A4, Nov 15; was By Ear, Rush Hour, Café Order). Echo and Swap It are kept in HIDDEN_GAMES below.
   { type:"game", sec:"Play", g:8, icon:"👂", key:"By Ear", name:"BY EAR", sub:"Tap what you hear", xp:10, how:"Listen to I, he, she and you with want, can, need and love. Tap the sentence you heard." },
   /* v63: CAFÉ ORDER and RUSH HOUR moved to Café Phrases (Level 2); the adjectives page moved to Gender & Adjectives (Level 1). */
-  // "Speak" (KNIZ Speak iframe) left STEP 4 on Nov 15 (Eli: it repeats By Ear). It is kept in HIDDEN_PARTS below.
+  // "Speak" (old Lovable iframe) left STEP 4 on Nov 15 (Eli: it repeats By Ear). HIDDEN_PARTS below now points at in-app game 12.
   { type:"food", sec:"Practice", icon:"🍽️", key:"Food words", name:"Food words", sub:"The words for the pairs game", xp:5, how:"Hear each word before the pairs game. The list is also in the game: tap Word list." },
   { type:"embed", sec:"Practice", icon:"🧩", key:"Practice 1", name:"Find the pairs", sub:"Food and drinks", url:STEP4_EMBEDS.wordwall1, xp:5, wordlist:true, how:"Match each food and drink word to its meaning." },
   { type:"embed", sec:"Practice", icon:"🧩", key:"Practice 2", name:"HU, HI or HEM", sub:"Sort the verbs", url:STEP4_EMBEDS.wordwall2, xp:5, how:"Sort want, need, love and can into he, she and they." },
@@ -5613,11 +5613,11 @@ const HIDDEN_SPEAK_V40 = [
   { type:"game", sec:"Speak", g:12, icon:"🎙", name:"Say them out loud", sub:"Record yourself and compare", xp:10, how:"Hear the sentence, record yourself, then play both and compare." }   // was the last part of STEP 4 and STEP 5 until v39b
 ];
 /* out of the STEP 4 flow for now; move an entry back into LESSON (and bump LESSON_VERSION + add the old names list) to restore it.
-   Game code, audio and the STEP4_EMBEDS.speak URL are untouched. */
+   Game code and audio are untouched. The old Lovable Speak iframe was removed; HIDDEN_PARTS uses in-app game 12. */
 let LESSON = LESSON_STEP4;   // the lesson being played (STEP 4 by default; useLesson() switches it)
 const HIDDEN_PARTS = [
-  { type:"embed", sec:"Speak",    icon:"🎙", name:"Speak", url:STEP4_EMBEDS.speak, xp:10, mic:true,
-    how:"Say the sentences into your phone and hear how close you are. Allow the microphone when asked." }
+  { type:"game", sec:"Speak", g:12, icon:"🎙", name:"Say them out loud", sub:"Record yourself and compare", xp:10,
+    how:"Hear the sentence, record yourself, then play both and compare." }
 ];
 const HIDDEN_GAMES = [
   { type:"game", sec:"Play", g:6, icon:"⚡", name:"Echo",       xp:10, how:"A sentence flashes and disappears. Rebuild it from memory, then say it out loud." },
@@ -14153,8 +14153,10 @@ window.PC_FILES = PC_FILES;
 <link rel="stylesheet" href="hh-v62.css">
 <link rel="stylesheet" href="hh-v64.css">
 <link rel="stylesheet" href="hh-v65.css">
+<link rel="stylesheet" href="hh-i18n.css">
 <script src="hh-games-l123.js"></script>
 <script src="hh-v62.js"></script>
+<script src="hh-i18n.js"></script>
 <script src="hh-v64.js"></script>
 <script src="hh-v65.js"></script>
 

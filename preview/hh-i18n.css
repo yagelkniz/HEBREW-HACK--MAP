@@ -1,0 +1,38 @@
+/* HEBREW HACK v66-es pilot: EN/ES language toggle */
+.hh-lang{
+  display:inline-flex;align-items:center;gap:0;
+  border-radius:99px;border:1.5px solid var(--divider, #33604C);
+  background:var(--green-soft, #26543F);overflow:hidden;flex:none;
+}
+.hh-lang button{
+  font:inherit;font-size:13px;font-weight:800;letter-spacing:.04em;
+  min-height:34px;padding:4px 10px;border:0;background:transparent;
+  color:var(--cream, #F4F1E8);cursor:pointer;line-height:1;
+}
+.hh-lang button[aria-pressed="true"]{
+  background:var(--cream, #F4F1E8);color:var(--green, #1E4A3A);
+}
+#hhStrip .hh-lang{ margin-left:4px; }
+#hhStrip .hh-lang button{ min-height:32px;padding:3px 9px;font-size:12px; }
+.v64-board .hh-lang, .v64-game > .hh-lang{
+  position:absolute;top:8px;right:8px;z-index:3;
+}
+/* invert/cream boards: keep the pill readable on cream */
+.v64-board .hh-lang, html.theme-invert .v64-board .hh-lang{
+  background:#1E4A3A;border-color:#33604C;
+}
+
+.hh-lang-row{display:flex;justify-content:flex-end;align-items:center;margin:8px 0 0;flex:none}
+#sHome .hh-lang-row,#sOnb .hh-lang-row{margin:8px 0 0}
+.hh-lang-row.in-play{margin:0 0 10px}
+
+/* keep the toggle inside the sticky home header, on its own row */
+#sHome header.hh-top, #sOnb .hh-top.hh-sticky, #sOnb > .hh-top{
+  flex-wrap:wrap;
+}
+#sHome header.hh-top .hh-lang-row,
+#sOnb > .hh-top .hh-lang-row{
+  width:100%;
+  margin:6px 0 0;
+  justify-content:flex-end;
+}
