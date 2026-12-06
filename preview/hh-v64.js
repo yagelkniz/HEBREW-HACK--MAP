@@ -441,6 +441,7 @@
    Stitched = the line is built from 2-4 existing clips (sounds a bit choppy; a full recording would replace it). ===== */
 (function(){
   window.B1_AUDIO = {
+
     "At rotsa kafe?": ["at-rotza-kafe_q.mp3"],
     "Lo, ani rotsa te.": ["lo-ani-rotza-te.mp3"],
     "Atem rotsim le'ekhol uga?": ["atem-rotzim-leechol-uga_q.mp3"],
@@ -449,7 +450,26 @@
     "Yesh lakhem glida?": ["s6_05.mp3", "glida.mp3"],
     "Yesh lo kafe. Ein la te.": ["s6_02.mp3", "kafe.mp3", "s6_10.mp3", "te.mp3"],
     "Yesh lakh uga?": ["s6_13.mp3", "uga.mp3"],
-    "Yesh lekha uga?": ["s6_12.mp3", "uga.mp3"]
+    "Yesh lekha uga?": ["s6_12.mp3", "uga.mp3"],
+    "Lo, ein lanu glida.": ["lo-ein-lanu-glida.mp3"],
+    "Ma atem rotsim lishtot?": ["ma-atem-rotsim-lishtot_q.mp3"],
+    "Ma at rotsa lishtot?": ["ma-at-rotsa-lishtot_q.mp3"],
+    "Ma aten rotsot lishtot?": ["ma-aten-rotsot-lishtot_q.mp3"],
+    "Lo, anakhnu rotsim lishtot.": ["lo-anakhnu-rotsim-lishtot.mp3"],
+    "Efshar kafe katan, bevakasha.": ["efshar-kafe-katan-bevakasha.mp3"],
+    "Efshar pitsa gdola, bevakasha.": ["efshar-pitsa-gdola-bevakasha.mp3"],
+    "Hen rotsot le'ekhol pitsa.": ["hen-rotsot-leekhol-pitsa.mp3"],
+    "Ein pitsa. Aten rotsot uga?": ["ein-pitsa-aten-rotsot-uga_q.mp3"],
+    "Ein lakhen sukar.": ["ein-lakhen-sukar.mp3"],
+    "ha-kafe ha-gadol": ["ha-kafe-ha-gadol.mp3"],
+    "ha-kafe tov": ["ha-kafe-tov.mp3"],
+    "ha-kafe tov!": ["ha-kafe-tov.mp3"],
+    "Kama ze ole?": ["kama-ze-ole_q.mp3"],
+    "Yesh lahem te.": ["yesh-lahem-te.mp3"],
+    "Ze ha-kafe sheli.": ["ze-ha-kafe-sheli.mp3"],
+    "Ze ha-kafe sheli!": ["ze-ha-kafe-sheli.mp3"],
+    "Zot ha-glida shelakh?": ["zot-ha-glida-shelakh_q.mp3"],
+    "Be-seder, ve-at?": ["be-seder-ve-at_q.mp3"],
   };
   window.B1_AUDIO_STITCHED = ["Ani mi-Kanada.", "Yesh lakhem glida?", "Yesh lo kafe. Ein la te.", "Yesh lakh uga?", "Yesh lekha uga?"];
   HH64.b1Auto = function(){};
