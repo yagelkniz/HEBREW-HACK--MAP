@@ -24,6 +24,8 @@
   V.playSeq = playSeq;
   function stopAudio(){ tok++; try{ player.onended = null; player.pause(); }catch(e){} }
   function heOn(){ return typeof A !== "undefined" && A && A.showHe; }
+  function t(k, vars){ return (window.HH_I18N && HH_I18N.t) ? HH_I18N.t(k, vars) : k; }
+  function ctry(c){ return (window.HH_I18N && HH_I18N.country) ? HH_I18N.country(c) : ((typeof PC_C !== "undefined" && PC_C[c] && PC_C[c].en) || c); }
 
   /* the game lives inside the old section: the old children are hidden while the minimal board is up */
   function mount(secId, boxId){
@@ -46,7 +48,7 @@
     var b = el("div", "v64-board v64-banner");
     b.append(el("div", "v64-bbig", big));
     if (small) b.append(el("p", "v64-bsmall", small));
-    var btn = el("button", "v64-next show", label || "Go"); btn.type = "button";
+    var btn = el("button", "v64-next show", label || t("go")); btn.type = "button";
     btn.addEventListener("click", function(){ try{ sfx("tap"); }catch(e){} go(); });
     b.append(btn); box.append(b);
   }
@@ -61,7 +63,8 @@
   var EN = { hu:"he", hi:"she", hem:"they (men or mixed)", hen:"they (women)", ata:"you (to a man)", at:"you (to a woman)", atem:"you (to a group, men or mixed)", aten:"you (to a group of women)" };
   var HE = { hu:"הוּא", hi:"הִיא", hem:"הֵם", hen:"הֵן", ata:"אַתָּה", at:"אַתְּ", atem:"אַתֶּם", aten:"אַתֶּן" };
   var CLIP = { hu:"hu.mp3", hi:"hi.mp3", hem:"hem.mp3", hen:"hen.mp3", ata:"ata.mp3", at:"at.mp3", atem:"atem.mp3", aten:"aten.mp3" };
-  var ABOUT_Q = "Who are we talking ABOUT?", TO_Q = "Who am I talking TO?";
+  function ABOUT_Q(){ return t("snap.about_q"); }
+  function TO_Q(){ return t("snap.to_q"); }
   /* figures: m = one man, f = one woman, mix = a mixed group, ff = a group of women; "to" = facing you with 💬 */
   function face(g, emo){ return '<span class="v64-who ' + g + '"><span class="v64-face">' + emo + "</span></span>"; }
   function fig(kind, to){
@@ -88,7 +91,8 @@
     stopAudio();
     S9 = V.snap = { r:snapPlan(), i:0, first:0, missed:false, said:0 };
     var box = mount("g9", "v64snap");
-    banner(box, "Part 1: talking ABOUT someone", "Hu, hi, hem, hen. Hear the word, tap who it is.", "Start", snapRound);
+    S9.banner = "about";
+    banner(box, t("snap.p1"), t("snap.p1s"), t("start"), function(){ S9.banner = null; snapRound(); });
   }
   function snapRound(){
     var s = S9, r = s.r[s.i], box = $id("v64snap");
@@ -96,21 +100,21 @@
     box.innerHTML = "";
     var dots = el("div", "v64-dots", dotsHTML(s.r.length, s.i));
     var b = el("div", "v64-board");
-    var play = el("button", "v64-play", PLAY_SVG); play.type = "button"; play.setAttribute("aria-label", "Play the word again");
+    var play = el("button", "v64-play", PLAY_SVG); play.type = "button"; play.setAttribute("aria-label", t("play_word"));
     play.addEventListener("click", function(){ playSeq([CLIP[r.p]], play); });
-    var q = el("div", "v64-q" + (isTo(r.p) ? " to" : ""), isTo(r.p) ? TO_Q + " 💬" : ABOUT_Q);
+    var q = el("div", "v64-q" + (isTo(r.p) ? " to" : ""), isTo(r.p) ? TO_Q() + " 💬" : ABOUT_Q());
     var rev = el("div", "v64-reveal");
     var ch = el("div", "v64-choices");
     shuffle(r.ch).forEach(function(k){
       var c = el("button", "v64-pic", fig(KEY[k][0], KEY[k][1])); c.type = "button"; c.dataset.k = k;
-      c.setAttribute("aria-label", (KEY[k][1] ? "talking to: " : "") + ({ m:"a man", f:"a woman", mix:"a mixed group", ff:"a group of women" })[KEY[k][0]]);
+      c.setAttribute("aria-label", (KEY[k][1] ? t("talking_to") : "") + ({ m:t("kind_m"), f:t("kind_f"), mix:t("kind_mix"), ff:t("kind_ff") })[KEY[k][0]]);
       c.addEventListener("click", function(){ snapPick(c); });
       ch.append(c);
     });
-    var next = el("button", "v64-next", s.i === s.r.length - 1 ? "Done" : "Next"); next.type = "button"; next.id = "v64snapNext";
+    var next = el("button", "v64-next", s.i === s.r.length - 1 ? t("done") : t("next")); next.type = "button"; next.id = "v64snapNext";
     next.addEventListener("click", snapNext);
     var top = el("div", "v64-top"); top.append(play, q);
-    var ask = el("div", "v64-askline", "Who is it? Listen and tap 👆");   /* v65 (T-16 #1): one prompt line above the cards */
+    var ask = el("div", "v64-askline", t("snap.ask"));   /* v65 (T-16 #1): one prompt line above the cards */
     b.append(top, rev, ask, ch, next);
     box.append(dots, b);
     setTimeout(function(){ if (S9 === s && s.r[s.i] === r) playSeq([CLIP[r.p]], play); }, 250);
@@ -119,21 +123,21 @@
     var s = S9, r = s.r[s.i]; if (s.locked) return;
     if (btn.dataset.k !== r.p){
       shake(btn); try{ sfx("tap"); }catch(e){}
-      if (!s.missed){ s.missed = true; missNote(r.p, EN[r.p]); }
+      if (!s.missed){ s.missed = true; missNote(r.p, t("pro." + r.p)); }
       return;
     }
     s.locked = true; if (!s.missed) s.first++;
     [].slice.call(document.querySelectorAll("#v64snap .v64-pic")).forEach(function(b){ b.classList.add(b === btn ? "yes" : "fade"); });
     var rev = document.querySelector("#v64snap .v64-reveal");
-    rev.innerHTML = '<b>' + r.p + "</b> = " + EN[r.p] + (heOn() ? ' <span lang="he" dir="rtl">' + HE[r.p] + "</span>" : "");
+    rev.innerHTML = '<b>' + r.p + "</b> = " + t("pro." + r.p) + (heOn() ? ' <span lang="he" dir="rtl">' + HE[r.p] + "</span>" : "");
     rev.classList.add("show"); $id("v64snapNext").classList.add("show"); goodSfx();
   }
   function snapNext(){
     var s = S9; s.i++;
-    if (s.i >= s.r.length) return endGame(9, s.first, s.r.length, "right on the first try");
+    if (s.i >= s.r.length) return endGame(9, s.first, s.r.length, t("first_try"));
     var st = s.r[s.i].stage, prev = s.r[s.i - 1].stage, box = $id("v64snap");
-    if (st !== prev && st === "to") return banner(box, "Part 2: talking TO someone 💬", "Ata, at, atem, aten. The people look at you: you are talking to them.", "Go", snapRound);
-    if (st !== prev && st === "mix") return banner(box, "Part 3: mixed", "ABOUT or TO? Read the question, then tap.", "Go", snapRound);
+    if (st !== prev && st === "to"){ S9.banner = "to"; return banner(box, t("snap.p2"), t("snap.p2s"), t("go"), function(){ S9.banner = null; snapRound(); }); }
+    if (st !== prev && st === "mix"){ S9.banner = "mix"; return banner(box, t("snap.p3"), t("snap.p3s"), t("go"), function(){ S9.banner = null; snapRound(); }); }
     snapRound();
   }
   starters[9] = snapStart;
@@ -141,7 +145,7 @@
 
   /* ================= PASSPORT CHECK (minimal) ================= */
   var FLAG = { israel:"il", meksiko:"mx", kanada:"ca", artsot:"us", tsarfat:"fr", angliya:"gb-eng", sfarad:"es", italya:"it", brazil:"br", argentina:"ar", rusya:"ru" };
-  function flagImg(c){ return '<img class="v64-flag" src="flags/' + FLAG[c] + '.svg" alt="' + PC_C[c].en + ' flag" draggable="false">'; }
+  function flagImg(c){ return '<img class="v64-flag" src="flags/' + FLAG[c] + '.svg" alt="' + t("flag_of", { country:ctry(c) }) + '" draggable="false">'; }
   var NOTE = "Quick note: mi- or me-? 'From' in Hebrew is mi-, attached to the place: mi-Mexico, mi-Israel. Before a, e, h, kh or r it often becomes me-: me-Amerika, me-Anglia, me-Rusya. Israelis mix these up all the time in everyday speech, so don't worry about it. Everyone will understand you either way.";
   var PRO = { ani:{ clip:"ani.mp3", tag:"ani", kind:"me", emo:"🙋", en:"I" }, hu:{ clip:"hu.mp3", tag:"hu", kind:"masc", emo:"👨🏽", en:"he" },
               hi:{ clip:"hi.mp3", tag:"hi", kind:"fem", emo:"👩🏻", en:"she" }, anakhnu:{ clip:"anachnu.mp3", tag:"anakhnu", kind:"me", emo:"👫", en:"we" },
@@ -166,28 +170,27 @@
   function pcKey(){
     var box = mount("g18", "v64pass");
     var b = el("div", "v64-board v64-key");
-    b.append(el("div", "v64-q", "Flags and countries"));
-    b.append(el("p", "v64-bsmall", "Tap ▶ to hear each country."));
+    b.append(el("div", "v64-q", t("pass.key")));
+    b.append(el("p", "v64-bsmall", t("pass.keys")));
     var grid = el("div", "v64-kgrid");
     Object.keys(PC_C).forEach(function(c){
       var row = el("div", "v64-krow");
-      var pl = el("button", "v64-play sm", PLAY_SVG); pl.type = "button"; pl.setAttribute("aria-label", "Hear " + PC_C[c].lat);
+      var pl = el("button", "v64-play sm", PLAY_SVG); pl.type = "button"; pl.setAttribute("aria-label", t("hear_x", { name: PC_C[c].lat }));
       pl.addEventListener("click", function(){ playSeq([bareClip(c)], pl); });
       row.append(el("span", "v64-kflag", flagImg(c)));
-      row.append(el("span", "v64-kname", "<b>" + PC_C[c].lat + "</b><small>" + PC_C[c].en + "</small>" + (heOn() ? '<small lang="he" dir="rtl">' + PC_C[c].he + "</small>" : "")));
+      row.append(el("span", "v64-kname", "<b>" + PC_C[c].lat + "</b><small>" + ctry(c) + "</small>" + (heOn() ? '<small lang="he" dir="rtl">' + PC_C[c].he + "</small>" : "")));
       row.append(pl); grid.append(row);
     });
     b.append(grid);
-    b.append(el("p", "v64-note", NOTE));
-    var go = el("button", "v64-next show", "I know them, start"); go.type = "button"; go.id = "v64passGo";
-    go.addEventListener("click", function(){ try{ sfx("tap"); }catch(e){} S18.phase = "quiz"; S18.i = 0;
-      banner(box, "Part 1: which flag?", "Hear the country, tap its flag.", "Go", pcRound); });
+    b.append(el("p", "v64-note", t("pass.note")));
+    var go = el("button", "v64-next show", t("pass.go")); go.type = "button"; go.id = "v64passGo";
+    go.addEventListener("click", function(){ try{ sfx("tap"); }catch(e){} S18.phase = "quiz"; S18.i = 0; S18.banner = "quiz";
+      banner(box, t("pass.p1"), t("pass.p1s"), t("go"), function(){ S18.banner = null; pcRound(); }); });
     b.append(go); box.append(b);
   }
   function pcList(){ return S18.phase === "quiz" ? S18.quiz : S18.badge; }
   function pcIndex(){ return S18.phase === "quiz" ? S18.i : S18.quiz.length + S18.i; }
-  var EN_BE = { ani:["I","am"], hu:["He","is"], hi:["She","is"], anakhnu:["We","are"], hem:["They","are"], hen:["They (women)","are"] };
-  function enSent(p, c){ var e = EN_BE[p]; return e[0] + " " + e[1] + " from " + PC_C[c].en; }
+  function enSent(p, c){ return t("from." + p, { country: ctry(c) }); }
   var EN_ALT = { ani:["hu","hi"], hu:["hi","hem"], hi:["hu","hen"], anakhnu:["hem","hen"], hem:["hen","hu"], hen:["hem","hi"] };
   /* 3 options: the right one, same country + another pronoun, same pronoun + another country (as in Eli's example) */
   function enOpts(r){
@@ -202,11 +205,11 @@
     s.missed = false; s.locked = false; box.innerHTML = "";
     var dots = el("div", "v64-dots", dotsHTML(s.total, pcIndex()));
     var b = el("div", "v64-board");
-    var play = el("button", "v64-play", PLAY_SVG); play.type = "button"; play.setAttribute("aria-label", "Play again");
+    var play = el("button", "v64-play", PLAY_SVG); play.type = "button"; play.setAttribute("aria-label", t("play_again"));
     var files = s.phase === "quiz" ? [bareClip(r.c)] : [PRO[r.p].clip, fromClip(r.c)];
     play.addEventListener("click", function(){ playSeq(files, play); });
     var top = el("div", "v64-top"); top.append(play);
-    if (s.phase === "quiz") top.append(el("div", "v64-q", "Which flag?"));
+    if (s.phase === "quiz") top.append(el("div", "v64-q", t("pass.quiz_q")));
     else {
       var P = PRO[r.p];
       var badge = el("div", "v64-badge " + P.kind, '<span class="v64-bface">' + P.emo + '</span><span class="v64-btag">' + P.tag + "</span>");
@@ -214,7 +217,7 @@
       /* v65 (T-16 #2): the pronoun stage is AUDIO ONLY. The Hebrew sentence is hidden; a small "Show text" button reveals it (and it shows after answering). */
       var sent = el("div", "v64-sent v65-sent", (r.p === "anakhnu" ? "Anakhnu" : r.p.charAt(0).toUpperCase() + r.p.slice(1)) + " " + pcFromText(r.c) + ".");
       sent.id = "v65sent"; sent.hidden = true;
-      var showT = el("button", "v65-showtext", "Show text"); showT.type = "button"; showT.id = "v65showtext";
+      var showT = el("button", "v65-showtext", t("pass.show")); showT.type = "button"; showT.id = "v65showtext";
       showT.addEventListener("click", function(){ sent.hidden = false; showT.hidden = true; });
       top.append(sent, showT);
     }
@@ -223,7 +226,7 @@
     if (s.phase === "quiz"){
       ch = el("div", "v64-choices flags n" + r.ch.length);
       r.ch.forEach(function(c){
-        var f = el("button", "v64-pic v64-fl", flagImg(c)); f.type = "button"; f.dataset.k = c; f.setAttribute("aria-label", PC_C[c].en);
+        var f = el("button", "v64-pic v64-fl", flagImg(c)); f.type = "button"; f.dataset.k = c; f.setAttribute("aria-label", ctry(c));
         f.addEventListener("click", function(){ pcPick(f); });
         ch.append(f);
       });
@@ -237,7 +240,7 @@
         ch.append(f);
       });
     }
-    var next = el("button", "v64-next", "Next"); next.type = "button"; next.id = "v64passNext";
+    var next = el("button", "v64-next", t("next")); next.type = "button"; next.id = "v64passNext";
     next.addEventListener("click", pcNext);
     b.append(top, rev, ch, next); box.append(dots, b);
     setTimeout(function(){ if (S18 === s && pcList()[s.i] === r) playSeq(files, play); }, 250);
@@ -246,39 +249,74 @@
     var s = S18, r = pcList()[s.i]; if (s.locked) return;
     if (btn.dataset.k !== r.c || (btn.dataset.p && btn.dataset.p !== r.p)){
       shake(btn); try{ sfx("tap"); }catch(e){}
-      if (!s.missed){ s.missed = true; missNote(s.phase === "quiz" ? PC_C[r.c].lat : pcFromText(r.c), PC_C[r.c].en); }
+      if (!s.missed){ s.missed = true; missNote(s.phase === "quiz" ? PC_C[r.c].lat : pcFromText(r.c), ctry(r.c)); }
       return;
     }
     s.locked = true; if (!s.missed) s.first++;
     [].slice.call(document.querySelectorAll("#v64pass .v64-pic")).forEach(function(b){ b.classList.add(b === btn ? "yes" : "fade"); });
     var rev = document.querySelector("#v64pass .v64-reveal");
-    rev.innerHTML = s.phase === "quiz" ? "<b>" + PC_C[r.c].lat + "</b> = " + PC_C[r.c].en + (heOn() ? ' <span lang="he" dir="rtl">' + PC_C[r.c].he + "</span>" : "")
-                                       : "<b>" + pcFromText(r.c) + "</b> = from " + PC_C[r.c].en + (heOn() ? ' <span lang="he" dir="rtl">' + pcFrom(r.c).he + "</span>" : "");
+    rev.innerHTML = s.phase === "quiz" ? "<b>" + PC_C[r.c].lat + "</b> = " + ctry(r.c) + (heOn() ? ' <span lang="he" dir="rtl">' + PC_C[r.c].he + "</span>" : "")
+                                       : "<b>" + pcFromText(r.c) + "</b> = " + t("from_short", { country: ctry(r.c) }) + (heOn() ? ' <span lang="he" dir="rtl">' + pcFrom(r.c).he + "</span>" : "");
     rev.classList.add("show");
     if (s.phase === "badge"){ var st = $id("v65sent"), sb = $id("v65showtext"); if (st) st.hidden = false; if (sb) sb.hidden = true; }
     var last = s.phase === "badge" && s.i === s.badge.length - 1;
-    $id("v64passNext").textContent = last ? "Done" : "Next";
+    $id("v64passNext").textContent = last ? t("done") : t("next");
     $id("v64passNext").classList.add("show"); goodSfx();
   }
   function pcNext(){
     var s = S18; s.i++;
-    if (s.phase === "quiz" && s.i >= s.quiz.length){ s.phase = "badge"; s.i = 0;
-      return banner($id("v64pass"), "Part 2: where are they from?", "The badge says who. Listen, then tap the English sentence.", "Go", pcRound); }
-    if (s.phase === "badge" && s.i >= s.badge.length) return endGame(18, s.first, s.total, "right on the first try");
+    if (s.phase === "quiz" && s.i >= s.quiz.length){ s.phase = "badge"; s.i = 0; s.banner = "badge";
+      return banner($id("v64pass"), t("pass.p2"), t("pass.p2s"), t("go"), function(){ s.banner = null; pcRound(); }); }
+    if (s.phase === "badge" && s.i >= s.badge.length) return endGame(18, s.first, s.total, t("first_try"));
     pcRound();
   }
   starters[18] = pcStart64;
   V.passState = function(){ var s = S18; if (!s) return null; var r = s.phase === "key" ? null : pcList()[s.i]; return { phase:s.phase, i:s.i, c:r && r.c, p:r && r.p, first:s.first, total:s.total }; };
 
-  /* how-to texts on the lesson card */
-  try{
-    HH40_HOW[9] = ["Tap ▶ and listen to the word.", "Read the question: talking ABOUT someone, or talking TO someone 💬?", "Tap the right picture."];
-    HH40_HOW[18] = ["First, meet the flags: tap ▶ to hear each country.", "Hear a country, tap its flag.", "The badge says who. Listen to the sentence and tap the English sentence."];
-    (LESSONS.step3.parts || []).forEach(function(p){
-      if (p.g === 9){ p.sub = "Who is it? Talking about, or talking to"; p.how = "Hear a word and tap the right picture."; }
-      if (p.g === 18){ p.sub = "Flags and where people are from"; p.how = "Meet the flags, then hear a country and tap its flag."; }
-    });
-  }catch(e){}
+  /* how-to texts on the lesson card follow the current language */
+  try{ if (window.HH_I18N && HH_I18N.applyLessonCopy) HH_I18N.applyLessonCopy(); }catch(e){}
+
+  function snapRedraw(){
+    var box = $id("v64snap"); if (!S9 || !box || box.hidden) return;
+    if (S9.banner === "about") return banner(box, t("snap.p1"), t("snap.p1s"), t("start"), function(){ S9.banner = null; snapRound(); });
+    if (S9.banner === "to") return banner(box, t("snap.p2"), t("snap.p2s"), t("go"), function(){ S9.banner = null; snapRound(); });
+    if (S9.banner === "mix") return banner(box, t("snap.p3"), t("snap.p3s"), t("go"), function(){ S9.banner = null; snapRound(); });
+    snapRound();
+  }
+  function pcRedraw(){
+    var box = $id("v64pass"); if (!S18 || !box || box.hidden) return;
+    if (S18.phase === "key") return pcKey();
+    if (S18.banner === "quiz") return banner(box, t("pass.p1"), t("pass.p1s"), t("go"), function(){ S18.banner = null; pcRound(); });
+    if (S18.banner === "badge") return banner(box, t("pass.p2"), t("pass.p2s"), t("go"), function(){ S18.banner = null; pcRound(); });
+    pcRound();
+  }
+  function jumpTo(stage, i){
+    for (var k = 0; k < S9.r.length; k++) if (S9.r[k].stage === stage){ if (i-- <= 0) return k; }
+    return 0;
+  }
+  /* helpers so a language change (and the local screenshot script) can show a given screen */
+  V.gotoSnap = function(screen){
+    if (!S9) snapStart();
+    var box = $id("v64snap"); if (!box) return;
+    if (screen === "p1"){ S9.i = jumpTo("about", 0); S9.banner = "about"; return snapRedraw(); }
+    if (screen === "about"){ S9.banner = null; S9.i = jumpTo("about", 0); return snapRound(); }
+    if (screen === "p2"){ S9.i = jumpTo("to", 0); S9.banner = "to"; return snapRedraw(); }
+    if (screen === "to"){ S9.banner = null; S9.i = jumpTo("to", 0); return snapRound(); }
+    if (screen === "p3"){ S9.i = jumpTo("mix", 0); S9.banner = "mix"; return snapRedraw(); }
+    if (screen === "mix"){ S9.banner = null; S9.i = jumpTo("mix", 0); return snapRound(); }
+  };
+  V.gotoPass = function(screen){
+    if (!S18) pcStart64();
+    var box = $id("v64pass"); if (!box) return;
+    if (screen === "key"){ S18.phase = "key"; S18.banner = null; return pcKey(); }
+    if (screen === "p1"){ S18.phase = "quiz"; S18.i = 0; S18.banner = "quiz"; return pcRedraw(); }
+    if (screen === "quiz"){ S18.phase = "quiz"; S18.i = 0; S18.banner = null; return pcRound(); }
+    if (screen === "p2"){ S18.phase = "badge"; S18.i = 0; S18.banner = "badge"; return pcRedraw(); }
+    if (screen === "badge"){ S18.phase = "badge"; S18.i = 0; S18.banner = null; return pcRound(); }
+  };
+  if (window.HH_I18N && HH_I18N.on){
+    HH_I18N.on(function(){ try{ snapRedraw(); }catch(e){} try{ pcRedraw(); }catch(e){} });
+  }
 })();
 
 /* v64 (Eli): the WHO badge also shows the person who speaks (FIRST CHAT: Dana, pink "she") and every named person a gendered form depends on.
@@ -498,4 +536,4 @@
   if (document.readyState === "complete") setTimeout(boot, 50); else window.addEventListener("load", function(){ setTimeout(boot, 50); });
 })();
 /* v64: SNAP has no camera any more, so its end ranks lose the photo words */
-(function(){ try{ HH_RANKS[9] = ["Pronoun pro", "Good ear", "Keep listening"]; }catch(e){} })();
+(function(){ try{ if (window.HH_I18N && HH_I18N.applyLessonCopy) HH_I18N.applyLessonCopy(); else HH_RANKS[9] = ["Pronoun pro", "Good ear", "Keep listening"]; }catch(e){} })();
