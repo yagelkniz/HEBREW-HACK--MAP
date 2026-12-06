@@ -6037,7 +6037,7 @@ function paintConj(){
 /* STEP 3 page header: all 10 pronouns with their Latin letters and English (STEP 4 sheets keep the 8 that go with the verb table) */
 const PRONOUNS_ALL = [
   ["אֲנִי","ani","I","mf"], ["אַתָּה","ata","you (m)","m"], ["אַתְּ","at","you (f)","f"], ["הוּא","hu","he","m"], ["הִיא","hi","she","f"],
-  ["אֲנַחְנוּ","anakhnu","we","pl"], ["אַתֶּם","atem","you (pl, m)","pl"], ["אַתֶּן","aten","you (pl, f)","pl"], ["הֵם","hem","they (m)","pl"], ["הֵן","hen","they (f)","pl"]
+  ["אֲנַחְנוּ","anakhnu","we","pl"], ["אַתֶּם","atem","you (pl, m)","pl m"], ["אַתֶּן","aten","you (pl, f)","pl f"], ["הֵם","hem","they (m)","pl m"], ["הֵן","hen","they (f)","pl f"]
 ];
 function paintPronTable(){
   const tb = $("cjTable"); tb.innerHTML = "";
@@ -10420,8 +10420,9 @@ const V39_GLYPH = {
 };
 /* word tables (Latin letters + English) for the drafted lessons; the 5 new lessons use Claude's tables (PLAN39.words) */
 const V39_WORDS = {
-  "L1.8":[["shalom","hello"],["eikh korim lekha? / lakh?","what's your name? (to a man / woman)"],["korim li…","my name is…"],["me-eifo ata? / at?","where are you from? (to a man / woman)"],
-    ["ani mi-… / me-…","I'm from…"],["na'im me'od","nice to meet you"],["ve-ata? / ve-at?","and you? (to a man / woman)"]],
+  "L1.8":[["shalom","hello"],["eikh korim lekha?","what's your name? (m)"],["eikh korim lakh?","what's your name? (f)"],["korim li…","my name is…"],
+    ["me-eifo ata?","where are you from? (m)"],["me-eifo at?","where are you from? (f)"],["ani mi-…","I'm from…"],["na'im me'od","nice to meet you"],
+    ["ve-ata?","and you? (m)"],["ve-at?","and you? (f)"]],
   "L1.9":[["ze","this (he-word)"],["zot","this (she-word)"],["ha-","the"],["sheli","my, mine"],["shelkha","your, yours (to a man)"],["shelakh","your, yours (to a woman)"],
     ["ze ha-kafe sheli","this is my coffee"],["zot ha-glida shelakh?","is this your ice cream? (to a woman)"]],
   "L1.10":[["efshar…, bevakasha?","can I have…, please?"],["kheshbon","the bill"],["kama ze ole?","how much is it?"],["kama ole ha-kafe ha-gadol?","how much is the big coffee?"],
@@ -13694,7 +13695,7 @@ const pcSlug = s => s.toLowerCase().replace(/\s+/g, "-");
 const pcFileBare = c => "pc_" + pcSlug(PC_C[c].lat) + ".mp3";      // pc_israel.mp3 ... pc_artsot-ha-brit.mp3
 const pcFileFrom = c => "pc_" + pcFrom(c).pre + "-" + pcSlug(PC_C[c].lat) + ".mp3";     // pc_mi-israel.mp3 ... pc_me-angliya.mp3 (v62: the me- clips are NEW, see NEW-CLIPS.md)
 /* v62: the clips recorded so far all say "mi": they are right for mi- countries only. A me- country plays its own pc_me- clip once it is in audio/, otherwise the bare country name. */
-const pcFileFromPlay = c => pcFrom(c).pre === "me" && !pcHas(pcFileFrom(c)) ? pcFileBare(c) : pcFileFrom(c);
+const pcFileFromPlay = c => pcFrom(c).pre === "me" && !pcHas(pcFileFrom(c)) ? "pc_mi-" + pcSlug(PC_C[c].lat) + ".mp3" : pcFileFrom(c);   // v68: no me- clip yet, so play the recorded mi- clip (never the bare name)
 const PC_FILES = Object.keys(PC_C).flatMap(c => [pcFileBare(c), pcFileFrom(c)]);
 const pcFromText = c => pcFrom(c).lat;                      // v62: me- / mi- by the rule, one helper
 const pcMiHTML = c => '<span class="hh-ppc-mi">' + pcFrom(c).pre.toUpperCase() + '-</span><span class="hh-ppc-cty">' + PC_C[c].lat + "</span>";

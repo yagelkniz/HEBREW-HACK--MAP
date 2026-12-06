@@ -82,7 +82,7 @@
     var r = [];
     shuffle(Object.keys(ABOUT)).forEach(function(p){ r.push({ p:p, ch:ABOUT[p], stage:"about" }); });
     shuffle(Object.keys(TO)).forEach(function(p){ r.push({ p:p, ch:TO[p], stage:"to" }); });
-    shuffle(Object.keys(HARD)).forEach(function(p){ r.push({ p:p, ch:HARD[p], stage:"mix" }); });
+    shuffle(Object.keys(HARD)).slice(0, 4).forEach(function(p){ r.push({ p:p, ch:HARD[p], stage:"mix" }); });
     return r;
   }
   var S9 = null;
@@ -356,13 +356,16 @@
     ["hem", "they (men or mixed)", "👨‍👩‍👦", "הֵם", "hem.mp3", ""], ["hen", "they (women)", "👭", "הֵן", "hen.mp3", ""]
   ];
   W.meet = [
-    ["shalom", "hello", "👋", "שָׁלוֹם", "", ""],
-    ["eikh korim lekha? / lakh?", "what's your name? (to a man / woman)", "❓", "אֵיךְ קוֹרְאִים לְךָ? / לָךְ?", "", ""],
-    ["korim li…", "my name is…", "🙋", "קוֹרְאִים לִי…", "", ""],
-    ["me-eifo ata? / at?", "where are you from? (to a man / woman)", "📍", "מֵאֵיפֹה אַתָּה? / אַתְּ?", "", ""],
-    ["ani mi-… / me-…", "I'm from…", "🌍", "אֲנִי מִ… / מֵ…", "", ""],
-    ["na'im me'od", "nice to meet you", "🤝", "נָעִים מְאֹד", "", ""],
-    ["ve-ata? / ve-at?", "and you? (to a man / woman)", "↩️", "וְאַתָּה? / וְאַתְּ?", "", ""]
+    ["shalom", "hello", "👋", "שָׁלוֹם", "kw-shalom.mp3", "", ""],
+    ["eikh korim lekha?", "what's your name? (m)", "❓", "אֵיךְ קוֹרְאִים לְךָ?", "kw-eikh-korim-lekha_q.mp3", "", "m"],
+    ["eikh korim lakh?", "what's your name? (f)", "❓", "אֵיךְ קוֹרְאִים לָךְ?", "kw-eikh-korim-lakh_q.mp3", "", "f"],
+    ["korim li…", "my name is…", "🙋", "קוֹרְאִים לִי…", "kw-korim-li.mp3", "", ""],
+    ["me-eifo ata?", "where are you from? (m)", "📍", "מֵאֵיפֹה אַתָּה?", "kw-me-eifo-ata_q.mp3", "", "m"],
+    ["me-eifo at?", "where are you from? (f)", "📍", "מֵאֵיפֹה אַתְּ?", "kw-me-eifo-at_q.mp3", "", "f"],
+    ["ani mi-…", "I'm from…", "🌍", "אֲנִי מִ…", "kw-ani-mi.mp3", "", ""],
+    ["na'im me'od", "nice to meet you", "🤝", "נָעִים מְאֹד", "kw-naim-meod.mp3", "", ""],
+    ["ve-ata?", "and you? (m)", "↩️", "וְאַתָּה?", "kw-ve-ata_q.mp3", "", "m"],
+    ["ve-at?", "and you? (f)", "↩️", "וְאַתְּ?", "kw-ve-at_q.mp3", "", "f"]
   ];
   W.thanks = [
     ["toda / toda raba", "thanks / thanks a lot", "🙏", "תּוֹדָה / תּוֹדָה רַבָּה", "", ""],
@@ -398,7 +401,8 @@
   window.HH64_WORDS = W;
   function norm(t){ return String(t || "").toLowerCase().replace(/[.,!?;:…"’]/g, "").replace(/\s+/g, " ").trim(); }
   var CLIP = {}, HEB = {};
-  Object.keys(W).forEach(function(k){ W[k].forEach(function(r){ if (r[4]) CLIP[norm(r[0])] = [r[4]]; HEB[norm(r[0])] = r[3]; }); });
+  var GEND = {};
+  Object.keys(W).forEach(function(k){ W[k].forEach(function(r){ if (r[4]) CLIP[norm(r[0])] = [r[4]]; HEB[norm(r[0])] = r[3]; if (r[6]) GEND[norm(r[0])] = r[6]; }); });
   try{ Object.keys(SAY_SETS).forEach(function(k){ (SAY_SETS[k] || []).forEach(function(x){ var n = norm(x.tr); if (n && !CLIP[n]) CLIP[n] = [x.id + ".mp3"]; }); }); }catch(e){}
   CLIP["pitsa gdola"] = CLIP["pitsa gdola"] || CLIP["pitza gdola"];
   var missing = {};
@@ -410,6 +414,9 @@
       var trs = r.querySelectorAll(".hh-cj-tr"); if (!trs.length) return;
       var lat = trs[0].textContent, he = r.querySelector('[lang="he"]');
       if (!he && HEB[norm(lat)]){ he = document.createElement("span"); he.lang = "he"; he.textContent = HEB[norm(lat)]; trs[0].parentNode.insertBefore(he, trs[0]); }
+      var gg = GEND[norm(lat)];
+      if (gg && he) he.classList.add(gg);
+      else if (gg) trs[0].classList.add(gg);
       if (trs.length > 1) return; /* The Magic Four verb table is a conjugation chart, not a word list: its words have their own Key words page */
       var clip = CLIP[norm(lat)];
       var label = [].slice.call(trs).map(function(x){ return x.textContent; }).join(" ");

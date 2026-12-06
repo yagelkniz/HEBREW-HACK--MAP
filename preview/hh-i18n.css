@@ -65,3 +65,29 @@
   background:#FF6FA5; color:#24121A;
   cursor:pointer;
 }
+
+/* v68: toggle on every main screen, including the lesson top bar next to Latin letters */
+#sStep .hh-top{ flex-wrap:wrap; align-items:center; }
+#sStep .hh-stats{
+  width:100%; justify-content:flex-end; flex-wrap:nowrap;
+  margin:6px 0 0; gap:6px;
+}
+#sStep .hh-stats .hh-lang{ margin:0; flex:none; }
+#sStep .hh-stats .hh-lang button{ min-height:32px; padding:3px 8px; font-size:12px; }
+#sDone .hh-topright{ display:flex; align-items:center; gap:8px; justify-content:flex-end; }
+#sDone .hh-topright .hh-lang{ margin:0; }
+.hh-embed .hh-lang-row.in-play,
+.hh40-page .hh-lang-row.in-play,
+#sLesson .hh-lang-row.in-play{ margin:4px 0 8px; }
+#sStep .hh-lang button[aria-pressed="true"]{ background:#EFE4CC; color:#1E4A3A; }
+
+/* gender pills on word keys: class wins over the old pronoun nth-child colors */
+html.theme-invert #sStep .hh-table tr:has(.m) .hh-en-pill{
+  background:#9CC9F5 !important; color:#1E4A3A !important; border-color:transparent !important;
+}
+html.theme-invert #sStep .hh-table tr:has(.f) .hh-en-pill{
+  background:#FFA8D2 !important; color:#1E4A3A !important; border-color:transparent !important;
+}
+html.theme-invert #sStep .hh-table tr:not(:has(.m)):not(:has(.f)) .hh-en-pill{
+  background:#EFE4CC !important; color:#1E4A3A !important; border:1.5px solid #1E4A3A !important;
+}
