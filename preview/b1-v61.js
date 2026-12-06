@@ -14,6 +14,7 @@
 
   /* Canonical drop-in filenames (student kh/ts spelling). Not played in this preview. */
   const B1_FILES = {
+
     "At rotsa kafe?": "at-rotsa-kafe_q.mp3",
     "Lo, ani rotsa te.": "lo-ani-rotsa-te.mp3",
     "Yesh lakhem glida?": "yesh-lakhem-glida_q.mp3",
@@ -38,7 +39,17 @@
     "Ein lanu pitsa. Yesh lanu uga.": "ein-lanu-pitsa-yesh-lanu-uga.mp3",
     "Ein pitsa. Aten rotsot uga?": "ein-pitsa-aten-rotsot-uga_q.mp3",
     "Ze kafe katan.": "ze-kafe-katan.mp3",
-    "Zot glida ktana.": "zot-glida-ktana.mp3"
+    "Zot glida ktana.": "zot-glida-ktana.mp3",
+    "Ein lakhen sukar.": "ein-lakhen-sukar.mp3",
+    "ha-kafe ha-gadol": "ha-kafe-ha-gadol.mp3",
+    "ha-kafe tov": "ha-kafe-tov.mp3",
+    "ha-kafe tov!": "ha-kafe-tov.mp3",
+    "Kama ze ole?": "kama-ze-ole_q.mp3",
+    "Yesh lahem te.": "yesh-lahem-te.mp3",
+    "Ze ha-kafe sheli.": "ze-ha-kafe-sheli.mp3",
+    "Ze ha-kafe sheli!": "ze-ha-kafe-sheli.mp3",
+    "Zot ha-glida shelakh?": "zot-ha-glida-shelakh_q.mp3",
+    "Be-seder, ve-at?": "be-seder-ve-at_q.mp3",
   };
   window.B1_FILES = B1_FILES;
   window.B1_PLACEHOLDER_LINES = [
