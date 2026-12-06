@@ -187,6 +187,7 @@
     go.addEventListener("click", function(){ try{ sfx("tap"); }catch(e){} S18.phase = "quiz"; S18.i = 0; S18.banner = "quiz";
       banner(box, t("pass.p1"), t("pass.p1s"), t("go"), function(){ S18.banner = null; pcRound(); }); });
     b.append(go); box.append(b);
+    try{ if (window.HH_I18N && HH_I18N.maybeKhNote) HH_I18N.maybeKhNote(); }catch(e){}
   }
   function pcList(){ return S18.phase === "quiz" ? S18.quiz : S18.badge; }
   function pcIndex(){ return S18.phase === "quiz" ? S18.i : S18.quiz.length + S18.i; }

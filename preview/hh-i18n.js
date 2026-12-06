@@ -167,7 +167,9 @@
       "pass.rank1": "As del pasaporte",
       "pass.rank2": "Buen ojo",
       "pass.rank3": "Sigue explorando",
-      "pass.note": "Nota rápida: ¿mi- o me-? «De» en hebreo es mi-, pegado al lugar: mi-Mexico, mi-Israel. Antes de a, e, h, kh o r suele volverse me-: me-Amerika, me-Anglia, me-Rusya. Los israelíes los mezclan todo el tiempo al hablar, así que no te preocupes. Te van a entender de las dos formas."
+      "pass.note": "Nota rápida: ¿mi- o me-? «De» en hebreo es mi-, pegado al lugar: mi-Mexico, mi-Israel. Antes de a, e, h, kh o r suele volverse me-: me-Amerika, me-Anglia, me-Rusya. Los israelíes los mezclan todo el tiempo al hablar, así que no te preocupes. Te van a entender de las dos formas.",
+      kh_note: "Nota: escribimos el hebreo con letras latinas. La «kh» suena como la j en español (como en «jamón»), y la «ts» como en «tsunami».",
+      kh_note_ok: "Listo"
     }
   };
 
@@ -260,6 +262,59 @@
       }
     }catch(e){}
     listeners.forEach(function(fn){ try{ fn(lang); }catch(err){} });
+    maybeKhNote();
+  }
+
+  var NOTE_KEY = "hh-es-kh-note";
+  function khSeen(){ try{ return localStorage.getItem(NOTE_KEY) === "1"; }catch(e){ return false; } }
+  function markKhSeen(){ try{ localStorage.setItem(NOTE_KEY, "1"); }catch(e){} }
+  function dismissKhNote(){
+    markKhSeen();
+    var wrap = document.getElementById("hhKhNoteWrap"); if (wrap) wrap.remove();
+    document.querySelectorAll(".hh-kh-note").forEach(function(n){ n.remove(); });
+  }
+  function khNoteEl(){
+    var box = document.createElement("div");
+    box.className = "v64-note hh-kh-note";
+    box.setAttribute("role", "note");
+    var p = document.createElement("p");
+    p.textContent = t("kh_note");
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "hh-kh-note-ok";
+    btn.textContent = t("kh_note_ok");
+    btn.addEventListener("click", function(e){
+      e.preventDefault(); e.stopPropagation();
+      try{ sfx("tap"); }catch(err){}
+      dismissKhNote();
+    });
+    box.append(p, btn);
+    return box;
+  }
+  function maybeKhNote(){
+    if (lang !== "es" || khSeen()){
+      var leftover = document.getElementById("hhKhNoteWrap"); if (leftover) leftover.remove();
+      document.querySelectorAll(".hh-kh-note").forEach(function(n){ n.remove(); });
+      return;
+    }
+    var key = document.querySelector("#v64pass .v64-key");
+    if (key){
+      var wrap = document.getElementById("hhKhNoteWrap"); if (wrap) wrap.remove();
+      if (!key.querySelector(".hh-kh-note")){
+        var note = khNoteEl();
+        var grid = key.querySelector(".v64-kgrid");
+        if (grid) key.insertBefore(note, grid);
+        else key.append(note);
+      }
+      return;
+    }
+    if (document.getElementById("hhKhNoteWrap")) return;
+    var wrap = document.createElement("div");
+    wrap.id = "hhKhNoteWrap";
+    wrap.className = "hh-kh-note-wrap";
+    wrap.addEventListener("click", function(e){ if (e.target === wrap) dismissKhNote(); });
+    wrap.append(khNoteEl());
+    document.body.append(wrap);
   }
 
   window.HH_I18N = {
@@ -270,9 +325,11 @@
     country: country,
     applyLessonCopy: applyLessonCopy,
     mount: mount,
+    maybeKhNote: maybeKhNote,
+    dismissKhNote: dismissKhNote,
     strings: STR
   };
-  function boot(){ mount(); applyLessonCopy(); }
+  function boot(){ mount(); applyLessonCopy(); maybeKhNote(); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
 })();
