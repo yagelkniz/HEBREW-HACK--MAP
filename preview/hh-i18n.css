@@ -36,3 +36,32 @@
   margin:6px 0 0;
   justify-content:flex-end;
 }
+
+
+/* one-time Spanish kh / ts spelling note (same look as .v64-note) */
+.hh-kh-note-wrap{
+  position:fixed; inset:0; z-index:80;
+  display:flex; align-items:flex-end; justify-content:center;
+  background:rgba(23,58,45,.5);
+  padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));
+}
+.hh-kh-note, .v64-note.hh-kh-note{
+  background:#F6EDD8;
+  border-left:5px solid #FF6FA5;
+  border-radius:12px;
+  padding:12px 14px 14px;
+  font-size:15.5px;
+  line-height:1.45;
+  color:#3B4A43;
+  margin:0;
+  font-weight:600;
+}
+.hh-kh-note-wrap .hh-kh-note{ width:100%; max-width:420px; }
+.hh-kh-note p{ margin:0 0 12px; }
+.hh-kh-note-ok{
+  font:inherit; font-weight:800; font-size:16px;
+  min-height:44px; width:100%;
+  border:0; border-radius:14px;
+  background:#FF6FA5; color:#24121A;
+  cursor:pointer;
+}

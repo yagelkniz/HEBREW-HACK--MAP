@@ -5129,13 +5129,13 @@ const GD2_ROUNDS = [
   { view:"about", who:["noa"], t:"uga", no:true, clip:["s6_10"] },
   { view:"me", who:[], t:"khalav", no:true, clip:["s6_09"] },
   { view:"to", who:["dani"], t:"khalav", no:false, chips:["khalav","lekhem","pitza","uga"], clip:["s6_12","khalav"] },   /* v65 (T-16 #8): model = existing "Yesh lekha." + khalav */
-  { view:"to", who:["maya"], t:"kafe", no:true, chips:["kafe","uga","lekhem","sukar"] },
+  { view:"to", who:["maya"], t:"kafe", no:true, chips:["kafe","uga","lekhem","sukar"], clip:["ein-lakh-kafe"] },
   { view:"about", who:["noa"], t:"uga", no:false, chips:["uga","khalav","pitza","te"], clip:["s6_03","uga"] },
-  { view:"to", who:["yonatan"], t:"pitza", no:true, chips:["pitza","kafe","te","lekhem"] },
+  { view:"to", who:["yonatan"], t:"pitza", no:true, chips:["pitza","kafe","te","lekhem"], clip:["ein-lekha-pitsa"] },
   { view:"us", who:["noa"], t:"te", no:false, chips:["te","kafe","khalav","mayim"], clip:["s6_04","te"] },
   { view:"to", who:["dani","maya"], t:"khalav", no:false, chips:["khalav","mayim","te","kafe"], clip:["s6_05","khalav"] },
   { view:"about", who:["dani","yosi"], t:"sukar", no:true, chips:["sukar","uga","lekhem","pitza"], clip:["s6_11","sukar"] },
-  { view:"us", who:["yonatan"], t:"mayim", no:true, chips:["mayim","khalav","te","kafe"] }
+  { view:"us", who:["yonatan"], t:"mayim", no:true, chips:["mayim","khalav","te","kafe"], clip:["ein-lanu-mayim"] }
 ];
 function gd2Form(o){
   if (o.view === "me") return "li"; if (o.view === "us") return "lanu";
