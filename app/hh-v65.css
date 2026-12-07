@@ -1,0 +1,108 @@
+/* HEBREW HACK v65: offer-response build (Boss 1 round 7), yesh / ein two-tap split (Boss 1 round 3), audio slots for recordings-v65-ALL */
+/* ---- offer-response round ---- */
+.v65-offertag{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:3px 10px 3px 4px;border-radius:99px;background:#EDE0FF;color:#7A1F45;font-size:13px;font-weight:800}
+.v65-offertag i{font-style:normal;font-size:10px;letter-spacing:.12em;font-weight:900;background:#FAACCC;color: #173A2D;border-radius:99px;padding:2px 7px}
+.b1-scene.v65-scene{margin-top:4px}
+.b1-scene.v65-scene .b1-card.want{outline:3px solid #9CC9F5;background:#E6F1FD;max-width:240px}
+.b1-scene.v65-scene .b1-card.want::before{content:"YOU";display:block;font-size:10px;letter-spacing:.14em;font-weight:900;color:#fff;background:#3E86D6;border-radius:99px;padding:2px 8px;width:max-content;margin:0 auto 6px}
+.v65-instr{margin:6px 0 8px;text-align:center;font-weight:800;font-size:15px;line-height:1.3;color:var(--cream)}
+html #g17card .v65-tile[data-c="pink"],html #g17card .v39-slot[data-c="pink"],.v65-tile[data-c="pink"],.v39-slot[data-c="pink"]{background:#EDE0FF !important;border-color:#FAACCC !important;color:#3A2460 !important}
+html #g17card .v65-tile[data-c="blue"],html #g17card .v39-slot[data-c="blue"],.v65-tile[data-c="blue"],.v39-slot[data-c="blue"]{background:#D6E9FB !important;border-color:#3E86D6 !important;color:#143A63 !important}
+html #g17card .v65-tile.used{opacity:.3 !important;border-style:dashed !important}
+.v65-slots .v39-slot{min-width:58px}
+
+/* ---- yesh / ein two-tap split ---- */
+.v65-built{display:flex;justify-content:center;align-items:center;gap:8px;margin:10px 0 6px;flex-wrap:wrap}
+.v65-bp{min-width:72px;padding:8px 12px;border-radius:12px;border:2px dashed rgba(245,235,214,.45);font-size:20px;font-weight:900;text-align:center;color:var(--cream-dim)}
+.v65-bp.full{border-style:solid;background:#EFE4CC;color:#1E4A3A}
+.v65-bp.who.full{background:#EDE0FF;border-color:#FAACCC;color:#3A2460}
+.v65-bp.hv.full{background:#D6E9FB;border-color:#3E86D6;color:#143A63}
+.v65-steps{display:flex;justify-content:center;gap:8px;margin:4px 0 8px}
+.v65-step{padding:3px 10px;border-radius:99px;font-size:12px;font-weight:900;letter-spacing:.06em;border:1.5px solid rgba(245,235,214,.35);color:var(--cream-dim)}
+.v65-step.on{background:var(--cream);color:#1E4A3A;border-color:var(--cream)}
+.v65-step.ok::after{content:" ✓"}
+.v65-splitopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.v65-steplab{grid-column:1/-1;text-align:center;font-weight:800;font-size:14px;color:var(--cream)}
+html #g17card .v65-splitopt.who{border:2px solid #FAACCC !important}
+html #g17card .v65-splitopt.hv{border:2px solid #3E86D6 !important}
+
+/* ---- audio slots: a dimmed 🔊 until the listed mp3 is dropped into audio/ ---- */
+.v65-slot{display:inline-flex;align-items:center;justify-content:center;border:0;background:transparent;font:inherit;font-size:18px;line-height:1;padding:4px 6px;border-radius:10px;cursor:pointer;vertical-align:middle}
+.v65-slot.is-dim{opacity:.35;cursor:default}
+.hh40-bub .v65-slot,.hh40-model .v65-slot{margin-left:6px}
+.v39-bub .v65-slot{margin-left:4px}
+.v39-say-btns .v65-slot.pill{font-size:15px}
+/* slots holding a placed tile: beat the arena slot colours in invert-theme.css */
+html.theme-invert #g17card .v39-slot.full[data-c="pink"], html #g17card .v39-slot.full[data-c="pink"]{background:#EDE0FF !important;border:2px solid #FAACCC !important;color:#3A2460 !important}
+html.theme-invert #g17card .v39-slot.full[data-c="blue"], html #g17card .v39-slot.full[data-c="blue"]{background:#D6E9FB !important;border:2px solid #3E86D6 !important;color:#143A63 !important}
+
+/* ===== v65 rest of L1 notes (T-16) ===== */
+/* #1 SNAP: one prompt line above the cards */
+.v64-askline{ text-align:center; font-weight:800; font-size:18px; color:#1E4A3A; margin:2px 0 -4px; }
+
+/* #2 PASSPORT pronoun stage: audio only + Show text + English sentence options */
+.v65-showtext{ font:inherit; font-size:14px; font-weight:800; color:#1E4A3A; background:#fff; border:2px solid #6F8A7D; border-radius:999px; padding:4px 14px; cursor:pointer; }
+.v65-showtext[hidden]{ display:none; }
+.v64-sent.v65-sent[hidden]{ display:none; }
+.v64-choices.v65-enopts{ flex-direction:column; gap:10px; width:100%; }
+.v64-choices.v65-enopts .v65-enopt{ display:flex; align-items:center; gap:12px; width:100%; min-height:64px; padding:10px 16px; text-align:left; }
+.v65-enopt .v65-enface{ font-size:30px; line-height:1; flex:0 0 auto; }
+.v65-enopt .v65-enflag{ flex:0 0 auto; width:40px; display:flex; }
+.v65-enopt .v65-enflag .v64-flag{ width:40px; height:auto; border-radius:4px; box-shadow:0 0 0 1px rgba(0,0,0,.15); }
+.v65-enopt b{ font-size:20px; font-weight:800; color:#1E4A3A; }
+
+/* ===== #6 Boss 1 contrast ===== */
+/* menu board: dark green on cream, bold, bigger */
+html.theme-invert #g17 .b1-menu, html.theme-invert .b1-menu{ background:#F6EDD8 !important; border:2px solid #D9CBA8 !important; color:#1E4A3A !important; }
+html.theme-invert .b1-menu h4{ color:#1E4A3A !important; font-size:13px !important; font-weight:900 !important; }
+html.theme-invert .b1-menu li, html.theme-invert .b1-menu li span{ color:#1E4A3A !important; font-weight:800 !important; font-size:16px !important; }
+html.theme-invert .b1-menu li{ gap:6px; }
+/* sold-out glida: thick red strikethrough, red SOLD OUT tag right next to the item */
+html.theme-invert .b1-menu li.sold{ opacity:1 !important; }
+html.theme-invert .b1-menu li.sold > span:nth-child(2){ text-decoration:line-through !important; text-decoration-color:#F2A65A !important; text-decoration-thickness:3px !important; color:#4A554F !important; }
+html.theme-invert .b1-menu li.sold .b1-sold{ margin-left:2px !important; background:#F2A65A !important; color: #173A2D !important; font-size:9.5px !important; padding:2px 6px !important; white-space:nowrap; transform:rotate(-6deg); }
+.v65-soldhint{ text-align:center; font-weight:800; font-size:15px; color:#F4F1E8; margin:-2px 0 8px; }
+html.theme-invert #g17 .v65-soldhint{ color:#F4F1E8 !important; }
+/* coin counter */
+.v65-coin{ width:1.05em; height:1.05em; vertical-align:-.15em; display:inline-block; }
+/* l- hint strip: light card, dark bold text, pink l- */
+html.theme-invert .b1-hook, .b1-hook{ background:#F6EDD8 !important; color:#1E4A3A !important; font-weight:800 !important; font-size:16px !important; border:2px solid #D9CBA8; padding:8px 12px !important; }
+html.theme-invert .b1-hook b, .b1-hook b{ color:#D6336C !important; font-size:19px !important; font-weight:900 !important; }
+/* "Say it in Hebrew" English prompt: single prompt in a light card */
+html.theme-invert #g17 p.hint.v65-enprompt, p.hint.v65-enprompt{ display:block; width:fit-content; max-width:100%; margin:4px auto 10px !important; padding:8px 18px; border-radius:14px; background:#F6EDD8 !important; color:#1E4A3A !important; font-weight:900 !important; font-size:22px !important; line-height:1.25; text-align:center; border:2px solid #D9CBA8; }
+html.theme-invert .b1-menu ul{ grid-template-columns:repeat(3,auto) !important; justify-content:space-between; }
+html.theme-invert .b1-menu ul{ display:grid !important; grid-template-columns:1fr 1fr !important; gap:6px 14px !important; }
+html.theme-invert .b1-menu li.sold{ flex-wrap:nowrap; }
+
+/* ===== #5 dialogue + options: chat bubbles ===== */
+#g17round.v65-dlg .b1-ph.v65-bub{ width:fit-content; max-width:82%; align-items:flex-end; gap:8px; padding:0; background:none !important; border:0; box-shadow:none; margin:10px 0; }
+#g17round.v65-dlg .b1-ph.v65-bub > .b1-ph-ic{ order:3; align-self:center; }
+#g17round.v65-dlg .b1-ph.v65-bub > div{ padding:8px 14px 9px; border-radius:18px; background:#DCEBFA; border:2px solid #8FB8DE; color:#1E4A3A; border-bottom-left-radius:5px; }
+#g17round.v65-dlg .v65-av{ flex:0 0 auto; width:42px; height:42px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:26px; line-height:1; background:#BFD9F2; border:2px solid #8FB8DE; }
+#g17round.v65-dlg .b1-ph.v65-r{ margin-left:auto; flex-direction:row-reverse; }
+#g17round.v65-dlg .b1-ph.v65-r > div{ background:#FFD9E8; border-color:#F29BC0; border-bottom-left-radius:18px; border-bottom-right-radius:5px; text-align:left; }
+#g17round.v65-dlg .b1-ph.v65-r .v65-av{ background:#FFC2DA; border-color:#F29BC0; }
+#g17round.v65-dlg .b1-ph.v65-w-eilai > div{ background:#FFF1C9; border-color:#E2BE62; }
+#g17round.v65-dlg .b1-ph.v65-w-eilai .v65-av{ background:#FBE3A0; border-color:#E2BE62; }
+#g17round.v65-dlg .b1-ph.v65-bub small{ color:#1E4A3A !important; }
+.v65-divider{ height:0; border-top:2px dashed rgba(244,241,232,.55); margin:18px 0 12px; }
+#g17round.v65-dlg .b1-ask.v65-q{ text-align:center; margin:0 0 10px; }
+#g17round .v65-emojiopts .v39-opt.v65-hasemo{ display:flex; align-items:center; gap:12px; text-align:left; }
+#g17round .v65-oemo{ font-size:26px; line-height:1; flex:0 0 auto; }
+#g17round.v65-dlg .b1-ph.v65-bub > div{ display:grid; grid-template-columns:1fr auto; column-gap:10px; align-items:center; }
+#g17round.v65-dlg .b1-ph.v65-bub > div > small{ grid-column:1; }
+#g17round.v65-dlg .b1-ph.v65-bub > div > .b1-ph-line{ grid-column:1; }
+#g17round.v65-dlg .b1-ph.v65-bub > div > .b1-ph-ic{ grid-column:2; grid-row:1 / span 2; margin:0; }
+#g17round.v65-dlg .b1-ph.v65-bub.v65-r > div{ grid-template-columns:auto 1fr; }
+#g17round.v65-dlg .b1-ph.v65-bub.v65-r > div > small, #g17round.v65-dlg .b1-ph.v65-bub.v65-r > div > .b1-ph-line{ grid-column:2; }
+#g17round.v65-dlg .b1-ph.v65-bub.v65-r > div > .b1-ph-ic{ grid-column:1; }
+
+/* ===== #4 BIG / SMALL by scale + pill below the picture ===== */
+.v65-pt2-col{ display:flex; flex-direction:column; align-items:center; gap:8px; }
+.v65-pt2-col .hh-pt2-photo{ width:170px; height:140px; overflow:visible; }
+.v65-pt2-col .hh-pt2-pic{ font-size:64px; letter-spacing:0; }
+.v65-pt2-col .hh-pt2-pic.big{ font-size:112px; }
+.v65-pt2-col .hh-pt2-pic.small{ font-size:24px; }
+.hh-pt2-badge.v65-sizepill{ position:static; display:inline-block; padding:4px 16px; border-radius:999px; font-size:16px; font-weight:900; letter-spacing:.06em; background:#1E4A3A; color:#F6EDD8 !important; border:2px solid #1E4A3A; }
+html.theme-invert .hh-pt2-badge.v65-sizepill{ background:#F6EDD8 !important; color:#1E4A3A !important; border-color:#1E4A3A; }
+html.theme-invert .hh-pt2-badge.v65-sizepill.big{ background:#1E4A3A !important; color:#F6EDD8 !important; }
