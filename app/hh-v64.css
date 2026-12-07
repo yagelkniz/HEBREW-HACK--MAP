@@ -1,0 +1,103 @@
+/* HEBREW HACK v64: minimal SNAP / PASSPORT boards, tester hub. Palette as v60+ (cream boards on green). */
+.v64-game{ --b64:#EFE4CC; --c64:#F6EDD8; --l64:#D9CBA8; --ink64:#1E4A3A; --pk64:#FAACCC; --ok64:#DDFB49; --m64:#9CC9F5; --f64:#FFA8D2;
+  max-width:460px; margin:0 auto; padding:6px 0 18px; color:var(--ink64); }
+.v64-dots{ display:flex; justify-content:center; flex-wrap:wrap; gap:7px; min-height:18px; align-items:center; margin:2px 0 12px; }
+.v64-dots i{ width:8px; height:8px; border-radius:50%; background:rgba(246,237,216,.28); display:block; }
+.v64-dots i.on{ background:var(--pk64); transform:scale(1.2); }
+.v64-dots i.done{ background:rgba(246,237,216,.75); }
+.v64-board{ background:var(--b64); border-radius:28px; padding:18px 16px 16px; display:flex; flex-direction:column; gap:12px; }
+.v64-top{ display:flex; flex-direction:column; align-items:center; gap:10px; }
+button.v64-play{ width:96px; height:96px; border-radius:50%; border:0; background:var(--c64); box-shadow:0 2px 0 var(--l64),0 8px 20px rgba(36,18,26,.12);
+  display:grid; place-items:center; cursor:pointer; padding:0; color:var(--ink64); }
+button.v64-play svg{ width:38px; height:38px; margin-left:5px; fill:var(--ink64); }
+button.v64-play.sm{ width:48px; height:48px; box-shadow:0 2px 0 var(--l64); flex:0 0 auto; }
+button.v64-play.sm svg{ width:20px; height:20px; margin-left:3px; }
+button.v64-play.busy{ box-shadow:0 0 0 6px rgba(250, 172, 204,.35),0 8px 20px rgba(36,18,26,.12); }
+button.v64-play:active{ transform:scale(.96); }
+.v64-q{ font-weight:800; font-size:24px; line-height:1.2; text-align:center; color:var(--ink64); }
+.v64-q.to{ color:#A92C61; }
+.v64-q.sm{ font-size:18px; font-weight:700; }
+.v64-reveal{ display:none; text-align:center; font-size:20px; font-weight:700; color:var(--ok64); }
+.v64-reveal b{ font-size:30px; font-weight:800; }
+.v64-reveal span[lang=he]{ font-family:"Noto Sans Hebrew","Noto Sans",sans-serif; font-size:22px; margin-left:6px; }
+.v64-reveal.show{ display:block; }
+.v64-choices{ display:flex; flex-direction:column; gap:12px; }
+button.v64-pic{ min-height:132px; border-radius:22px; background:var(--c64); border:2px solid var(--l64); display:flex; align-items:center; justify-content:center;
+  cursor:pointer; padding:10px; transition:opacity .2s, border-color .2s, box-shadow .2s; }
+button.v64-pic.yes{ border-color:var(--ok64); box-shadow:0 0 0 4px rgba(30,122,78,.25); }
+button.v64-pic.fade{ opacity:.35; }
+button.v64-pic.wrong{ animation:v64shake .4s; }
+@keyframes v64shake{ 0%,100%{transform:translateX(0)} 20%{transform:translateX(-10px)} 40%{transform:translateX(9px)} 60%{transform:translateX(-6px)} 80%{transform:translateX(4px)} }
+.v64-fig{ position:relative; display:inline-flex; align-items:center; justify-content:center; }
+.v64-who{ width:88px; height:88px; border-radius:50%; display:inline-grid; place-items:center; }
+.v64-who.masc{ background:var(--m64); } .v64-who.fem{ background:var(--f64); } .v64-who.me{ background:#FFE08A; }
+.v64-face{ font-size:54px; line-height:1; }
+.v64-group{ display:inline-flex; } .v64-group .v64-who{ width:74px; height:74px; margin-left:-14px; border:3px solid var(--c64); } .v64-group .v64-who:first-child{ margin-left:0; }
+.v64-group .v64-face{ font-size:44px; }
+.v64-fig.to .v64-who{ box-shadow:0 0 0 4px #fff; }
+.v64-bub{ position:absolute; top:-14px; left:-22px; font-size:34px; z-index:2; filter:drop-shadow(0 2px 2px rgba(0,0,0,.15)); }
+button.v64-next{ display:none; align-self:stretch; min-height:56px; border-radius:18px; border:0; background:var(--pk64); color:#24121A; font-weight:800; font-size:19px; cursor:pointer; }
+button.v64-next.show{ display:block; }
+.v64-banner{ align-items:center; text-align:center; padding:34px 18px 18px; gap:14px; }
+.v64-bbig{ font-size:26px; font-weight:800; line-height:1.2; }
+.v64-bsmall{ font-size:17px; line-height:1.4; color:#3B4A43; margin:0; text-align:center; }
+/* passport */
+.v64-flag{ display:block; width:100%; height:100%; object-fit:cover; border-radius:8px; box-shadow:0 0 0 1px rgba(30,74,58,.25); }
+.v64-choices.flags{ flex-direction:row; flex-wrap:wrap; }
+.v64-choices.flags .v64-pic{ flex:1 1 40%; min-height:0; padding:12px; aspect-ratio:4/3.3; }
+.v64-choices.flags.n3 .v64-pic{ flex:1 1 30%; }
+.v64-choices.flags .v64-flag{ height:auto; aspect-ratio:4/3; }
+.v64-badge{ display:flex; align-items:center; gap:10px; background:var(--c64); border:2px solid var(--l64); border-radius:999px; padding:6px 18px 6px 6px; }
+.v64-badge .v64-bface{ width:64px; height:64px; border-radius:50%; display:grid; place-items:center; font-size:34px; }
+.v64-badge.masc .v64-bface{ background:var(--m64); } .v64-badge.fem .v64-bface{ background:var(--f64); } .v64-badge.me .v64-bface{ background:#FFE08A; }
+.v64-btag{ font-weight:800; font-size:30px; }
+.v64-sent{ font-size:24px; font-weight:700; text-align:center; }
+.v64-key .v64-q{ font-size:24px; }
+.v64-kgrid{ display:flex; flex-direction:column; gap:8px; }
+.v64-krow{ display:flex; align-items:center; gap:12px; background:var(--c64); border:1px solid var(--l64); border-radius:16px; padding:8px 10px; }
+.v64-kflag{ width:64px; height:48px; flex:0 0 auto; }
+.v64-kname{ flex:1; display:flex; flex-direction:column; }
+.v64-kname b{ font-size:19px; } .v64-kname small{ font-size:14px; color:#3B4A43; }
+.v64-note{ background:var(--c64); border-left:5px solid var(--pk64); border-radius:12px; padding:12px 14px; font-size:15.5px; line-height:1.45; color:#3B4A43; margin:0; }
+@media (min-width:700px){ .v64-choices:not(.flags){ flex-direction:row; } .v64-choices:not(.flags) .v64-pic{ flex:1; min-height:180px; } }
+.hh40-play.v64-noclip{ opacity:.38; }
+/* v64: lesson header board was squeezed to 40px (flex child + overflow:hidden from v62). Never shrink it. */
+#sStep .hh-hero, #sStep .hh-hero.hh-conj { flex-shrink: 0 !important; min-height: min-content; }
+/* v64 Boss 1: phone lines with a clip can be tapped to hear them again */
+.b1-ph.b1-ph-play{ cursor:pointer; }
+.b1-ph.b1-ph-play .b1-ph-ic{ filter:none; }
+.b1-ph.b1-ph-noclip .b1-ph-ic{ opacity:.35; }
+.b1-ph.busy{ outline:3px solid #FAACCC; outline-offset:2px; }
+/* v64 tester hub (?test=1) */
+#v64hub{ position:fixed; inset:0; z-index:9000; overflow:auto; background:#1E4A3A; -webkit-overflow-scrolling:touch; }
+#v64hub[hidden]{ display:none; }
+.v64-hub-in{ max-width:720px; margin:0 auto; padding:22px 16px 60px; color:#F4F1E8; }
+.v64-hub-in h1{ font-size:30px; margin:0 0 4px; color:#F4F1E8; }
+.v64-hub-in h2{ font-size:20px; margin:26px 0 10px; color:#FAACCC; letter-spacing:.02em; }
+.v64-hub-sub{ color:rgba(244,241,232,.8); margin:0 0 8px; font-size:15px; }
+.v64-hub-l{ background:#EFE4CC; border:2px dashed #6F8A7D; border-radius:18px; padding:12px 14px; margin:0 0 12px; color:#1E4A3A; }
+.v64-hub-l h3{ margin:0 0 8px; font-size:17px; color:#1E4A3A; }
+.v64-hub-l h3 small{ font-weight:600; opacity:.55; font-size:12px; margin-left:6px; }
+.v64-hub-g{ display:flex; align-items:center; gap:10px; padding:8px 0; border-top:1px solid #D9CBA8; }
+.v64-hub-g:first-of-type{ border-top:0; }
+.v64-hub-t{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.v64-hub-t b{ font-size:16px; }
+.v64-hub-t span{ font-size:13.5px; color:#3B4A43; }
+.v64-hub-play{ flex:none; border:0; border-radius:999px; background:#FAACCC; color:#1E4A3A; font-weight:800; font-size:15px; padding:10px 18px; cursor:pointer; }
+#v64hubBtn{ position:fixed; right:10px; top:64px; font-size:13px; z-index:8999; border:2px solid #1E4A3A; border-radius:999px; background:#FAACCC; color:#1E4A3A; font-weight:800; padding:8px 14px; box-shadow:0 6px 18px rgba(0,0,0,.25); }
+#v64hubBtn[hidden]{ display:none; }
+/* v64 Key Words: a ▶ on every row of the lesson word table */
+#cjTable td.v64-rowplay{ width:44px; padding-left:4px; padding-right:0; text-align:right; vertical-align:middle; }
+#cjTable td.v64-rowplay .hh40-play{ width:38px; height:38px; min-width:38px; font-size:15px; }
+#cjTable .hh-cj-tr{ overflow-wrap:normal; word-break:keep-all; hyphens:none; }
+/* v64 desktop: three equal picture cards that stay inside the board */
+@media (min-width:700px){
+  .v64-choices:not(.flags) .v64-pic{ flex:1 1 0; min-width:0; overflow:hidden; }
+  .v64-choices:not(.flags) .v64-pic .v64-fig, .v64-choices:not(.flags) .v64-pic > *{ max-width:100%; }
+}
+@media (min-width:700px){
+  .v64-choices:not(.flags) .v64-group .v64-who{ width:62px; height:62px; margin-left:-12px; }
+  .v64-choices:not(.flags) .v64-group .v64-who:first-child{ margin-left:0; }
+  .v64-choices:not(.flags) .v64-group .v64-face{ font-size:36px; }
+}
+@media (min-width:700px){ .v64-game{ max-width:640px; width:100%; } }

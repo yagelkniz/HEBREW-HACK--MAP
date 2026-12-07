@@ -1,0 +1,93 @@
+/* HEBREW HACK v66-es pilot: EN/ES language toggle */
+.hh-lang{
+  display:inline-flex;align-items:center;gap:0;
+  border-radius:99px;border:1.5px solid var(--divider, #33604C);
+  background:var(--green-soft, #26543F);overflow:hidden;flex:none;
+}
+.hh-lang button{
+  font:inherit;font-size:13px;font-weight:800;letter-spacing:.04em;
+  min-height:34px;padding:4px 10px;border:0;background:transparent;
+  color:var(--cream, #F4F1E8);cursor:pointer;line-height:1;
+}
+.hh-lang button[aria-pressed="true"]{
+  background:var(--cream, #F4F1E8);color:var(--green, #1E4A3A);
+}
+#hhStrip .hh-lang{ margin-left:4px; }
+#hhStrip .hh-lang button{ min-height:32px;padding:3px 9px;font-size:12px; }
+.v64-board .hh-lang, .v64-game > .hh-lang{
+  position:absolute;top:8px;right:8px;z-index:3;
+}
+/* invert/cream boards: keep the pill readable on cream */
+.v64-board .hh-lang, html.theme-invert .v64-board .hh-lang{
+  background:#1E4A3A;border-color:#33604C;
+}
+
+.hh-lang-row{display:flex;justify-content:flex-end;align-items:center;margin:8px 0 0;flex:none}
+#sHome .hh-lang-row,#sOnb .hh-lang-row{margin:8px 0 0}
+.hh-lang-row.in-play{margin:0 0 10px}
+
+/* keep the toggle inside the sticky home header, on its own row */
+#sHome header.hh-top, #sOnb .hh-top.hh-sticky, #sOnb > .hh-top{
+  flex-wrap:wrap;
+}
+#sHome header.hh-top .hh-lang-row,
+#sOnb > .hh-top .hh-lang-row{
+  width:100%;
+  margin:6px 0 0;
+  justify-content:flex-end;
+}
+
+
+/* one-time Spanish kh / ts spelling note (same look as .v64-note) */
+.hh-kh-note-wrap{
+  position:fixed; inset:0; z-index:80;
+  display:flex; align-items:flex-end; justify-content:center;
+  background:rgba(23,58,45,.5);
+  padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));
+}
+.hh-kh-note, .v64-note.hh-kh-note{
+  background:#F6EDD8;
+  border-left:5px solid #FAACCC;
+  border-radius:12px;
+  padding:12px 14px 14px;
+  font-size:15.5px;
+  line-height:1.45;
+  color:#3B4A43;
+  margin:0;
+  font-weight:600;
+}
+.hh-kh-note-wrap .hh-kh-note{ width:100%; max-width:420px; }
+.hh-kh-note p{ margin:0 0 12px; }
+.hh-kh-note-ok{
+  font:inherit; font-weight:800; font-size:16px;
+  min-height:44px; width:100%;
+  border:0; border-radius:14px;
+  background:#FAACCC; color: #173A2D;
+  cursor:pointer;
+}
+
+/* v68: toggle on every main screen, including the lesson top bar next to Latin letters */
+#sStep .hh-top{ flex-wrap:wrap; align-items:center; }
+#sStep .hh-stats{
+  width:100%; justify-content:flex-end; flex-wrap:nowrap;
+  margin:6px 0 0; gap:6px;
+}
+#sStep .hh-stats .hh-lang{ margin:0; flex:none; }
+#sStep .hh-stats .hh-lang button{ min-height:32px; padding:3px 8px; font-size:12px; }
+#sDone .hh-topright{ display:flex; align-items:center; gap:8px; justify-content:flex-end; }
+#sDone .hh-topright .hh-lang{ margin:0; }
+.hh-embed .hh-lang-row.in-play,
+.hh40-page .hh-lang-row.in-play,
+#sLesson .hh-lang-row.in-play{ margin:4px 0 8px; }
+#sStep .hh-lang button[aria-pressed="true"]{ background:#EFE4CC; color:#1E4A3A; }
+
+/* gender pills on word keys: class wins over the old pronoun nth-child colors */
+html.theme-invert #sStep .hh-table tr:has(.m) .hh-en-pill{
+  background:#9CC9F5 !important; color:#1E4A3A !important; border-color:transparent !important;
+}
+html.theme-invert #sStep .hh-table tr:has(.f) .hh-en-pill{
+  background:#FFA8D2 !important; color:#1E4A3A !important; border-color:transparent !important;
+}
+html.theme-invert #sStep .hh-table tr:not(:has(.m)):not(:has(.f)) .hh-en-pill{
+  background:#E4E2DC !important; color:#1E4A3A !important; border:1.5px solid #E4E2DC !important;
+}
