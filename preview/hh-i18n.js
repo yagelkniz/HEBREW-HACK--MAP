@@ -733,6 +733,16 @@
   /* Exact English → Spanish for titles, parts, instructions, and word-key glosses.
      Hebrew in Latin letters (kh/ts) is never a key here and must stay unchanged. */
   var TXT = {
+    /* v72: recall phase A */
+    "Say it first": "Dilo primero",
+    "Recall it before you hear it": "Recuérdalo antes de oírlo",
+    "You see the English. Say it in Hebrew before the ring closes. Then hear the model and rate yourself.": "Ves la frase en español. Dila en hebreo antes de que se cierre el círculo. Luego escucha el modelo y califícate.",
+    "Warm-up": "Calentamiento",
+    "2 minutes from earlier lessons": "2 minutos de lecciones anteriores",
+    "Six lines from earlier lessons. The ones you found hard come first.": "Seis frases de lecciones anteriores. Primero van las que te costaron.",
+    "Now you can…": "Ahora puedes…",
+    "What you can say now": "Lo que ya puedes decir",
+    "Finish": "Final",
     "First Words, Real Sentences": "Primeras palabras, frases de verdad",
     "Café Life": "Vida de café",
     "My People, My Week": "Mi gente, mi semana",

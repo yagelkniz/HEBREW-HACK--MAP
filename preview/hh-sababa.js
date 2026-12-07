@@ -462,6 +462,8 @@
     starters[19] = start;
     window.sbdDebug = function(){ return { st:S.st, rounds:S.rounds, cur:cur }; };
     window.sbdBuild = build;
+    /* v72: the speech pieces are shared with Say it first (hh-recall.js) */
+    window.HH_SBD = { listen:listen, matches:matches, stopListen:stopListen, speechOk:function(){ return speech.ok; }, speechBusy:function(){ return speech.busy; }, playFiles:playFiles, stopAudio:stopAudio, norm:norm };
     var _stop = stopGame; stopGame = function(){ cleanup(); return _stop.apply(this, arguments); };
   }
   register();

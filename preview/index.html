@@ -1574,7 +1574,7 @@ main section > .top > .back{display:none}
   <div class="hh-toggle"><span>Show English letters<small>The pronunciation in English letters under the Hebrew</small></span>
     <button class="hh-switch" id="oTr" type="button" role="switch" aria-checked="true" aria-label="Show English letters"></button></div>
   <div class="push"><button class="btn" id="oGo" type="button" disabled>Start learning</button></div>
-  <p class="hh-ver" id="oVer">Version hh-v71</p>
+  <p class="hh-ver" id="oVer">Version hh-v72</p>
 </div>
 
 <!-- STEP OVERVIEW -->
@@ -2560,7 +2560,7 @@ function unlockAudio(){
 
 function show(id){
   cancelAnimationFrame(raf); clearTimeout(timer); recStop(true); streak = 0;
-  ["home","g1","g2","g3","g4","g5","g6","g7","g8","g9","g10","g11","g12","g13","g14","g15","g16","g17","g18","g19","words","setup","stage","done"].forEach(s => { if ($(s)) $(s).hidden = (s !== id); });
+  ["home","g1","g2","g3","g4","g5","g6","g7","g8","g9","g10","g11","g12","g13","g14","g15","g16","g17","g18","g19","g20","g21","words","setup","stage","done"].forEach(s => { if ($(s)) $(s).hidden = (s !== id); });
   document.querySelectorAll(".card").forEach(c => c.classList.toggle("speak-track", S.track === "speak"));
 }
 function showKeep(id){ show(id); }
@@ -10730,13 +10730,18 @@ if ("serviceWorker" in navigator){
   // ready: a worker is already controlling this page. The first controllerchange on a
   // fresh visit is the initial claim — don't reload for that. Later changes are updates.
   let ready = !!navigator.serviceWorker.controller; let reloaded = false;
+  // v72: a new worker took over -> reload ONCE so nobody stays on an old version. Right away when the learner is idle
+  // (no lesson or game open, no tap in the last 2.5 s); otherwise when the tab goes to the background or the learner is back home.
+  let lastTap = 0; document.addEventListener("pointerdown", () => { lastTap = Date.now(); }, { capture:true, passive:true });
+  const idle = () => { try{ return !L && $("play").hidden && Date.now() - lastTap > 2500; }catch(e){ return false; } };
   navigator.serviceWorker.addEventListener("controllerchange", () => {
     if (!ready){ ready = true; return; }
     if (reloaded) return;
     const reload = () => { if (reloaded) return; reloaded = true; location.reload(); };
-    if (document.visibilityState === "hidden") reload();
-    else document.addEventListener("visibilitychange", function onHide(){
-      if (document.visibilityState === "hidden"){ document.removeEventListener("visibilitychange", onHide); reload(); }
+    if (document.visibilityState === "hidden" || idle()) return reload();
+    const iv = setInterval(() => { if (idle()){ clearInterval(iv); reload(); } }, 1500);
+    document.addEventListener("visibilitychange", function onHide(){
+      if (document.visibilityState === "hidden"){ document.removeEventListener("visibilitychange", onHide); clearInterval(iv); reload(); }
     });
   });
 }
@@ -14266,6 +14271,7 @@ window.PC_FILES = PC_FILES;
 <link rel="stylesheet" href="hh-v70.css">
 <link rel="stylesheet" href="hh-v71.css">
 <link rel="stylesheet" href="hh-sababa.css">
+<link rel="stylesheet" href="hh-recall.css">
 <script src="hh-games-l123.js"></script>
 <script src="hh-v62.js"></script>
 <script src="hh-i18n.js"></script>
@@ -14274,6 +14280,9 @@ window.PC_FILES = PC_FILES;
 <script src="hh-v69.js"></script>
 <script src="hh-v70.js"></script>
 <script src="hh-sababa.js"></script>
+<script src="hh-recall-data.js"></script>
+<script src="hh-recall-es.js"></script>
+<script src="hh-recall.js"></script>
 
 </body>
 </html>
