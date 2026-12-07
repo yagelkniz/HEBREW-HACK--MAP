@@ -23,7 +23,7 @@
   :root{
     --green:#1E4A3A; --green-deep:#173A2D; --green-soft:#2A5E4B;
     --cream:#F4F1E8; --cream-dim:rgba(244,241,232,.68); --line:rgba(244,241,232,.22);
-    --coral:#FF6FA5;
+    --coral:#FAACCC; --lime:#DDFB49; --oops:#F2A65A; --she:#FFA8D2;
     color-scheme:dark;
   }
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -35,7 +35,7 @@
   [hidden]{display:none!important}
   button{font-family:inherit;cursor:pointer}
   button:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
-  .brand{font-size:12px;letter-spacing:.18em;font-weight:800;color:var(--coral)}
+  .brand{font-size:12px;letter-spacing:.18em;font-weight:800;color:var(--cream)}
   h1{font-size:28px;font-weight:800;line-height:1.15;margin-top:6px}
   .sub{color:var(--cream-dim);font-size:15px;margin-top:4px;line-height:1.45}
   .label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream-dim);margin:16px 0 8px}
@@ -57,7 +57,7 @@
     background:var(--green-soft);border:1.5px solid transparent;color:var(--cream)}
   .game b{display:block;font-size:19px;font-weight:800}
   .game span{display:block;font-size:14px;color:var(--cream-dim);margin-top:3px;line-height:1.4}
-  .game em{font-style:normal;color:var(--coral);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+  .game em{font-style:normal;color:var(--cream);font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
   .mic{margin-top:10px;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--cream-dim)}
   .mic button{min-height:40px;padding:6px 14px;border-radius:99px;border:1.5px solid var(--line);background:transparent;color:var(--cream);font-weight:600}
   .mic button[aria-pressed="true"]{background:var(--coral);border-color:var(--coral);color:var(--green-deep)}
@@ -66,11 +66,11 @@
   .top{display:flex;align-items:center;gap:10px}
   .back{min-width:44px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--cream);font-size:18px}
   .bar{flex:1;height:8px;border-radius:99px;background:var(--green-deep);overflow:hidden}
-  .bar i{display:block;height:100%;width:0;background:var(--coral);border-radius:99px;transition:width .35s}
+  .bar i{display:block;height:100%;width:0;background:var(--lime);border-radius:99px;transition:width .35s}
   .count{font-size:13px;color:var(--cream-dim);min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
   .card{flex:1;margin-top:14px;background:var(--green-soft);border-radius:22px;padding:20px 16px;display:flex;
     flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:300px}
-  .tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);font-weight:800}
+  .tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);font-weight:800}
   .en{font-size:26px;font-weight:800;line-height:1.2;margin-top:8px}
   .hint{font-size:14px;color:var(--cream-dim);margin-top:4px;min-height:18px}
   .he{font-size:36px;font-weight:800;line-height:1.7;direction:rtl}
@@ -89,7 +89,7 @@
   .ring{position:relative;width:116px;height:116px;margin:16px auto 6px}
   .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
   .ring circle{fill:none;stroke-width:9}
-  .ring .bg{stroke:var(--green-deep)} .ring .fg{stroke:var(--coral);stroke-linecap:round}
+  .ring .bg{stroke:var(--green-deep)} .ring .fg{stroke:var(--lime);stroke-linecap:round}
   .ring span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800}
   .say{font-size:16px;font-weight:600}
   .recdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--coral);margin-right:6px;animation:blink 1s infinite}
@@ -98,7 +98,7 @@
   /* game 2 */
   .slots{width:100%;min-height:74px;margin-top:16px;padding:10px;border-radius:14px;border:1.5px dashed var(--line);
     display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
-  .slots.ok{border-style:solid;border-color:var(--coral)}
+  .slots.ok{border-style:solid;border-color:var(--lime)}
   .bank{width:100%;margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
   .rtl{direction:rtl}
   .tile{min-height:50px;padding:6px 14px;border-radius:12px;border:0;background:#EFE4CC;color:var(--green);font-weight:800;font-size:19px}
@@ -110,7 +110,7 @@
   .who{display:flex;gap:10px;margin-top:12px}
   .who button{flex:1;min-height:92px;border-radius:18px;border:1.5px solid var(--line);background:transparent;color:var(--cream);font-weight:800;font-size:20px}
   .who button small{display:block;font-weight:400;font-size:13px;color:var(--cream-dim);margin-top:2px}
-  .who button.right{background:var(--coral);border-color:var(--coral);color:var(--green-deep)}
+  .who button.right{background:#F6EDD8;border-color:#1E4A3A;color:var(--green-deep)}
   .who button.right small{color:var(--green-deep)}
   .who button.wrong{opacity:.35}
   .verb.mark{color:var(--coral)}
@@ -118,14 +118,14 @@
 
   /* game 4 */
   .base{font-size:17px;color:var(--cream-dim);margin-top:10px;min-height:24px;line-height:1.6}
-  .cue{font-size:25px;font-weight:800;color:var(--coral);margin-top:10px;line-height:1.2}
+  .cue{font-size:25px;font-weight:800;color:var(--cream);margin-top:10px;line-height:1.2}
 
   /* game 5 */
   .chat{width:100%;display:flex;flex-direction:column;gap:12px}
   .bub{max-width:90%;padding:10px 14px;border-radius:16px}
   .bub small{display:block;font-size:12px;color:var(--cream-dim);letter-spacing:.08em;text-transform:uppercase}
   .bub.them{align-self:flex-start;text-align:left;background:var(--green-deep)}
-  .bub.me{align-self:flex-end;text-align:right;border:1.5px solid var(--coral)}
+  .bub.me{align-self:flex-end;text-align:right;border:1.5px solid var(--line)}
   .bub .he{font-size:26px}
   .bub .tr{font-size:17px}
   .speak-track .bub .tr{font-size:22px}
@@ -159,7 +159,7 @@
   .opt:active{transform:scale(.98)}
   #g5say{width:100%}
   .fuse{height:6px;border-radius:99px;background:var(--green-deep);overflow:hidden;margin-top:12px}
-  .fuse i{display:block;height:100%;background:var(--coral);transform-origin:left}
+  .fuse i{display:block;height:100%;background:var(--lime);transform-origin:left}
   .fuse.run i{animation:fuse 4.5s linear forwards}
   @keyframes fuse{to{transform:scaleX(0)}}
   .ticket{margin-top:12px;background:#EFE4CC;color:var(--green);border-radius:14px;padding:12px 14px}
@@ -249,7 +249,8 @@
 /* ===== HEBREW HACK app shell (on top of the Magic Four game styles) ===== */
 :root{
   --green:#1E4A3A; --green-soft:#26543F; --green-deep:#173A2D; --divider:#33604C;
-  --cream:#F4F1E8; --cream-dim:#9FB7AD; --line:#33604C; --coral:#FF6FA5;
+  --cream:#F4F1E8; --cream-dim:#9FB7AD; --line:#33604C; --coral:#FAACCC;
+  --lime:#DDFB49; --oops:#F2A65A;
   --he:#9CC9F5; --she:#FFA8D2;
 }
 html{background:var(--green)}
@@ -263,7 +264,7 @@ body{min-height:100dvh;overscroll-behavior-y:none}
 /* header */
 .hh-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .hh-brand{font-weight:900;font-size:20px;letter-spacing:.04em;color:var(--cream)}
-.hh-brand span{color:var(--coral)}
+.hh-brand span{color:var(--cream)}
 .hh-stats{display:flex;align-items:center;gap:6px}
 .hh-chip{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:4px 10px;border-radius:99px;background:var(--green-soft);
   border:1.5px solid var(--divider);font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
@@ -274,7 +275,7 @@ body{min-height:100dvh;overscroll-behavior-y:none}
 .hh-hello small{display:block;color:var(--cream-dim);font-size:14px;margin-top:2px}
 
 /* path map */
-.hh-unit{margin-top:18px;padding:12px 16px;border-radius:16px;background:var(--coral);color:var(--green-deep)}
+.hh-unit{margin-top:18px;padding:12px 16px;border-radius:16px;background:#EFE4CC;color:var(--green-deep);border:1.5px solid #D9CBA8}
 .hh-unit small{display:block;font-size:12px;letter-spacing:.14em;font-weight:800}
 .hh-unit b{display:block;font-size:19px;font-weight:900}
 .hh-map{list-style:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:16px 0 24px;position:relative}
@@ -284,8 +285,8 @@ body{min-height:100dvh;overscroll-behavior-y:none}
 .hh-node .hh-glyph{font-size:24px;line-height:1;direction:rtl;font-family:"Noto Sans Hebrew",sans-serif}
 .hh-node .hh-lock{position:absolute;right:-2px;bottom:-2px;width:28px;height:28px;border-radius:50%;background:var(--green-deep);
   border:2px solid var(--divider);font-size:13px;display:flex;align-items:center;justify-content:center}
-.hh-node.live{background:var(--coral);color:var(--green-deep);box-shadow:0 6px 0 #c94f80}
-.hh-node.live:active{transform:translateY(4px);box-shadow:0 2px 0 #c94f80}
+.hh-node.live{background:var(--coral);color:var(--green-deep);box-shadow:0 6px 0 #C86B8C}
+.hh-node.live:active{transform:translateY(4px);box-shadow:0 2px 0 #C86B8C}
 .hh-node.done{background:#EFE4CC;color:var(--green);box-shadow:0 6px 0 #C9B88F}
 .hh-ring{position:absolute;left:-14px;top:-14px;width:104px;height:104px;transform:rotate(-90deg);pointer-events:none}
 .hh-ring circle{fill:none;stroke-width:6}
@@ -356,7 +357,7 @@ body{min-height:100dvh;overscroll-behavior-y:none}
 .hh-done{align-items:center;text-align:center;justify-content:center}
 .hh-done img{width:140px;border-radius:24px}
 .hh-done h1{font-size:32px;font-weight:900;margin-top:16px}
-.hh-xp{font-size:72px;font-weight:900;color:var(--coral);line-height:1;margin-top:18px;font-variant-numeric:tabular-nums}
+.hh-xp{font-size:72px;font-weight:900;color:var(--lime);line-height:1;margin-top:18px;font-variant-numeric:tabular-nums}
 .hh-xp small{display:block;font-size:14px;letter-spacing:.14em;color:var(--cream-dim);margin-top:6px}
 .hh-tiles{display:flex;gap:10px;width:100%;margin-top:22px}
 .hh-tiles div{flex:1;padding:12px 8px;border-radius:16px;border:1.5px solid var(--divider)}
@@ -394,7 +395,7 @@ body{min-height:100dvh;overscroll-behavior-y:none}
 .hh-mode-demo{font-size:17px;font-weight:800;color:var(--cream-dim);line-height:1.5}
 .hh-mode-demo.hh-he{font-size:22px;font-weight:900}
 .hh-mode small{font-size:12px;color:var(--cream-dim);line-height:1.3}
-.hh-mode button[aria-pressed="true"]{border-color:var(--coral);background:rgba(255,111,165,.14)}
+.hh-mode button[aria-pressed="true"]{border-color:var(--coral);background:rgba(250, 172, 204,.14)}
 .hh-mode button[aria-pressed="true"] .hh-mode-demo{color:var(--cream)}
 .hh-mode button:active,.hh-gender button:active{transform:scale(.98)}
 
@@ -422,7 +423,8 @@ body{min-height:100dvh;overscroll-behavior-y:none}
 /* Genially slides: Genially letterboxes its 16:9 slide inside the iframe and puts its round ← → arrows on the
    iframe's left/right edges. Making the iframe WIDER than 16:9 leaves ~56px side margins for the arrows,
    so they no longer cover the slide text. Videos are not affected. */
-:root{--hh-arrow-gap:112px}   /* both side margins together */
+:root{--hh-arrow-gap:112px --lime:#DDFB49; --oops:#F2A65A; --oops-text:#8A4A00; --ink-on-coral:#173A2D; --coral-text:#9A4468;
+}   /* both side margins together */
 .hh-frame.is-wide.is-slides{aspect-ratio:auto;height:calc((100vw - var(--hh-arrow-gap)) * 9 / 16);background:#1E4A3A}
 .hh-frame.is-wide.is-slides iframe{background:#1E4A3A}
 @media (orientation:landscape){ .hh-frame.is-wide.is-slides{height:auto} }
@@ -588,11 +590,11 @@ body{min-height:100dvh;overscroll-behavior-y:none}
 /* tip card under videos, phones only */
 .hh-vtip{display:none}
 @media (pointer:coarse) and (max-width:899px){
-  .hh-vtip:not([hidden]){display:flex;flex-direction:column;gap:8px;margin:10px 0 auto;padding:12px 14px;border-radius:16px;background:#26543F;border:2px solid #FF6FA5}
+  .hh-vtip:not([hidden]){display:flex;flex-direction:column;gap:8px;margin:10px 0 auto;padding:12px 14px;border-radius:16px;background:#26543F;border:2px solid #FAACCC}
   
 }
 .hh-vtip-row{display:flex;align-items:center;gap:12px}
-.hh-vtip-row svg{flex:none;width:34px;height:34px;color:#FF6FA5}
+.hh-vtip-row svg{flex:none;width:34px;height:34px;color:#FAACCC}
 .hh-vtip-row b{font-weight:800;font-size:16px;line-height:1.25;color: var(--cream)}
 @media (orientation:landscape) and (max-height:500px){ .hh-vtip{display:none!important} }
 
@@ -600,10 +602,10 @@ body{min-height:100dvh;overscroll-behavior-y:none}
 .hh-brandbox{display:flex;align-items:center;gap:8px;min-width:0}
 .hh-mascot{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--coral);background:#EFE4CC;flex:none}
 .hh-brandtxt{font-family:"Noto Sans Hebrew",system-ui,sans-serif;font-weight:900;font-size:21px;letter-spacing:.03em;color:var(--cream);white-space:nowrap}
-.hh-brandtxt span{color:var(--coral)}
+.hh-brandtxt span{color:var(--cream)}
 .hh-logo{height:40px;width:auto;max-width:200px;object-fit:contain;display:block}
 .hh-brand .hh-brandtxt{color:var(--cream);font-size:18px}
-.hh-brand .hh-brandtxt span{color:var(--coral)}
+.hh-brand .hh-brandtxt span{color:var(--cream)}
 #sHome .hh-mascot{width:34px;height:34px}
 #sHome .hh-chip{white-space:nowrap}
 #sHome .hh-top{gap:6px}
@@ -611,14 +613,14 @@ body{min-height:100dvh;overscroll-behavior-y:none}
 .hh-cf{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,25,19,0);transition:background .2s}
 .hh-cf[hidden]{display:none}
 .hh-cf.is-open{background:rgba(10,25,19,.6)}
-.hh-cf-card{width:100%;max-width:480px;box-sizing:border-box;background:#26543F;border:2px solid #FF6FA5;border-bottom:0;border-radius:24px 24px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px;transform:translateY(100%);transition:transform .22s ease-out}
+.hh-cf-card{width:100%;max-width:480px;box-sizing:border-box;background:#26543F;border:2px solid #FAACCC;border-bottom:0;border-radius:24px 24px 0 0;padding:10px 20px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:12px;transform:translateY(100%);transition:transform .22s ease-out}
 .hh-cf.is-open .hh-cf-card{transform:none}
 .hh-cf-grip{width:44px;height:5px;border-radius:3px;background:rgba(244,241,232,.3)}
-.hh-cf-av{width:56px;height:56px;border-radius:50%;border:2px solid #FF6FA5}
+.hh-cf-av{width:56px;height:56px;border-radius:50%;border:2px solid #FAACCC}
 .hh-cf-card h2{margin:0 0 4px;font-size:21px;font-weight:800;color: var(--cream);text-align:center}
 .hh-cf-card .btn{width:100%}
 .hh-cf-no{width:100%;min-height:50px;border-radius:999px;background:transparent;border:2px solid rgba(244,241,232,.35);color: var(--cream);font:inherit;font-weight:700;font-size:16px;cursor:pointer}
-@media (min-width:900px) and (min-height:501px){ .hh-cf{align-items:center} .hh-cf-card{border-radius:24px;border-bottom:2px solid #FF6FA5;max-width:420px} }
+@media (min-width:900px) and (min-height:501px){ .hh-cf{align-items:center} .hh-cf-card{border-radius:24px;border-bottom:2px solid #FAACCC;max-width:420px} }
 @media (orientation:landscape) and (max-height:500px){ .hh-cf-card{max-width:420px;gap:8px;padding-top:8px} .hh-cf-av{display:none} }
 
 /* v14 Back button: small secondary pill left of the pink button */
@@ -634,7 +636,7 @@ body{min-height:100dvh;overscroll-behavior-y:none}
 .hh-frame.is-wide{margin-bottom:0}
 .hh-under{flex:none;display:flex;flex-direction:column;margin-bottom:auto}
 .hh-under .hh-vtip:not([hidden]){margin:10px 0 0}
-.hh-fullbig{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:12px;border:0;border-radius:999px;background:#FF6FA5;color:#173A2D;font:inherit;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.hh-fullbig{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:54px;margin-top:12px;border:0;border-radius:999px;background:#FAACCC;color:#173A2D;font:inherit;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.18)}
 .hh-fullbig svg{width:24px;height:24px;flex:none}
 .hh-fullbig:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(0,0,0,.18)}
 @media (orientation:landscape) and (max-height:500px){
@@ -745,7 +747,7 @@ p.hh-vtip svg{width:15px;height:15px;flex:none;color:var(--cream-dim)}
 .hh-sn-person.in{border-style:solid;border-color:var(--coral);background:rgba(255,124,150,.16)}
 .hh-sn-tip{font-size:12.5px;color:var(--cream);opacity:.8;text-align:center}
 .hh-sn-msg{min-height:0;margin:0;font-weight:700}
-.hh-sn-msg.bad{color:#ffb4c0}
+.hh-sn-msg.bad{color:#F2A65A}
 .hh-sn-msg.good{color: var(--cream-dim)}
 .hh-sn-say{display:flex;flex-direction:column;align-items:center;gap:8px}
 .hh-sn-shutter{font-size:18px}
@@ -789,7 +791,7 @@ p.hh-vtip svg{width:15px;height:15px;flex:none;color:var(--cream-dim)}
 .hh-rp-opts[hidden]{display:none}
 .hh-rp-opt{min-height:52px;border-radius:14px;border:2px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:var(--cream);font:inherit;font-size:16px;font-weight:900;cursor:pointer}
 .hh-rp-opt.right{background:#F6EDD8;border-color:#9fe0c8;color:#1E4A3A}
-.hh-rp-opt.wrong{background:#ffb4c0;border-color:#ffb4c0;color:#1E4A3A}
+.hh-rp-opt.wrong{background:#F2A65A;border-color:#F2A65A;color:#1E4A3A}
 .hh-rp-opt:disabled{cursor:default}
 .hh-rp-guests{flex-wrap:nowrap;gap:6px 8px}
 .hh-rp-guests .hh-sn-face b{font-size:40px}
@@ -829,7 +831,7 @@ p.hh-vtip svg{width:15px;height:15px;flex:none;color:var(--cream-dim)}
 .hh-cb-chips{flex:1;display:flex;flex-wrap:wrap;gap:6px}
 .hh-cb-chip{min-height:40px;padding:6px 12px;border-radius:99px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.07);color:var(--cream);font:inherit;font-size:15px;font-weight:800;cursor:pointer}
 .hh-cb-chip.on{background:#F6EDD8;border-color:#f6efe2;color:#1E4A3A}
-.hh-cb-chip.bad{background:#ffb4c0;border-color:#ffb4c0;color:#1E4A3A;animation:shake .35s}
+.hh-cb-chip.bad{background:#F2A65A;border-color:#F2A65A;color:#1E4A3A;animation:shake .35s}
 #g11card.shake{animation:shake .35s}
 /* v25: CHAT BACK emoji key + emoji messages */
 .hh-cb-key{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:5px 6px;background:rgba(0,0,0,.25);border-bottom:1px solid rgba(255,255,255,.08)}
@@ -853,7 +855,7 @@ p.hh-vtip svg{width:15px;height:15px;flex:none;color:var(--cream-dim)}
 .hh-cb-mopt{min-height:52px;border-radius:14px;border:2px solid rgba(244,241,232,.22);background:rgba(244,241,232,.08);color: var(--cream);font:inherit;font-weight:800;font-size:20px;cursor:pointer}
 .hh-cb-mopt.emo{font-size:34px;line-height:1;padding:10px 12px}
 .hh-cb-mopt.ok{background:#EFE4CC;color:#1E4A3A;border-color:#7dcea0;outline:2px solid #7dcea0}
-.hh-cb-mopt.bad{background:#ffb4c0;color:#1E4A3A;border-color:#ffb4c0;animation:shake .35s}
+.hh-cb-mopt.bad{background:#F2A65A;color:#1E4A3A;border-color:#F2A65A;animation:shake .35s}
 
 /* ---------- v25: labeled top-bar buttons (Eli): "‹ Lesson" = the lesson parts, "⌂ Menu" = the map ---------- */
 .hh-toparts,.hh-tohome,#hhStrip .hh-home,#hhStrip .hh-squit,.hh-lbar .back,.hh-lbar .hh-home,#stBack,#oHome,.hh-topright .hh-home{
@@ -870,7 +872,7 @@ p.hh-vtip svg{width:15px;height:15px;flex:none;color:var(--cream-dim)}
 }
 /* ---------- v25: one clear "turn your phone sideways" tip under every video (all lessons) ---------- */
 @media (orientation:portrait), (max-width:700px){
-  p.hh-vtip:not([hidden]){display:flex!important;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;margin:12px 0 0;padding:12px 14px;border-radius:16px;background:#26543F;border:2px solid #FF6FA5;text-align:left}
+  p.hh-vtip:not([hidden]){display:flex!important;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;margin:12px 0 0;padding:12px 14px;border-radius:16px;background:#26543F;border:2px solid #FAACCC;text-align:left}
 }
 p.hh-vtip svg{display:none}
 .hh-vphone{flex:none;font-style:normal;font-size:30px;line-height:1;display:inline-block;animation:hhTurn 2.4s ease-in-out infinite}
@@ -892,7 +894,7 @@ main section > .top > .back{display:none}
 .hh-gd-scene[hidden]{display:none}
 .hh-gd-view{align-self:flex-start;display:flex;align-items:center;gap:8px;padding:5px 12px 5px 8px;border-radius:99px;background:#F6EDD8;color:#1E4A3A;font-weight:800;font-size:14px}
 .hh-gd-view b{font-size:22px;line-height:1}
-.hh-gd-view[data-view="to"]{background:#FF6FA5;color:#1E4A3A}
+.hh-gd-view[data-view="to"]{background:#FAACCC;color:#1E4A3A}
 .hh-gd-view[data-view="about"]{background:#F6EDD8}
 .hh-gd-view[data-view="us"]{background:#ffd27a}
 .hh-gd-stage{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:96px}
@@ -913,7 +915,7 @@ main section > .top > .back{display:none}
 @keyframes hhGot{0%{transform:scale(1)}50%{transform:scale(1.45)}100%{transform:scale(1)}}
 @keyframes hhBounce{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px) rotate(-12deg)}40%{transform:translateX(10px) rotate(10deg)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
 .hh-gd-draft{align-self:center;font-size:20px}
-.hh-gd-streak{font-size:12px;font-weight:800;color:#ffd27a;white-space:nowrap}
+.hh-gd-streak{font-size:12px;font-weight:800;color:var(--lime);white-space:nowrap}
 .hh-gd .hh-cb-row small{width:64px}
 /* v29 INTERROGATION ROOM (game 14): the suspect file */
 .hh-iv-file{position:relative;display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:18px;background:#F6EDD8;color:#1E4A3A;border:2px solid #C9B88F;box-shadow:inset 0 0 0 4px rgba(30,74,58,.06)}
@@ -924,9 +926,9 @@ main section > .top > .back{display:none}
 .hh-iv-sus span{font-weight:900;font-size:18px;letter-spacing:.02em}
 .hh-iv-file.unknown .hh-iv-sus b{filter:grayscale(1) brightness(.6)}
 .hh-iv-facts{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.hh-iv-blank{display:flex;align-items:center;gap:6px;padding:6px 10px;border:2.5px dashed #FF6FA5;border-radius:12px;font-weight:900;font-size:14px}
+.hh-iv-blank{display:flex;align-items:center;gap:6px;padding:6px 10px;border:2.5px dashed #FAACCC;border-radius:12px;font-weight:900;font-size:14px}
 .hh-iv-blank b{font-size:24px;line-height:1}
-.hh-iv-blank i{font-style:normal;font-size:24px;min-width:28px;text-align:center;color:#FF6FA5}
+.hh-iv-blank i{font-style:normal;font-size:24px;min-width:28px;text-align:center;color:#FAACCC}
 .hh-iv-file.cracked .hh-iv-blank{border-style:solid;border-color:#3aa57a;background:rgba(58,165,122,.12)}
 .hh-iv-act{display:flex;gap:6px;font-size:34px;line-height:1}
 .hh-iv-key{border-radius:10px;background:rgba(30,74,58,.12);border:0}
@@ -947,7 +949,7 @@ main section > .top > .back{display:none}
 .hh-node .hh-glyph.tr-first b{font-size:11px;opacity:.8;font-weight:800}
 /* ---------- v30: one game shell (Claude review) ---------- */
 .hh-cb-key small{font-size:12px;opacity:.9;font-weight:800}
-.hh-end-rank{margin-top:14px;display:inline-block;background:var(--coral);color:#1E4A3A;font-weight:900;font-size:20px;border-radius:99px;padding:6px 18px}
+.hh-end-rank{margin-top:14px;display:inline-block;background:var(--lime);color:#173A2D;font-weight:900;font-size:20px;border-radius:99px;padding:6px 18px}
 .hh-sn-end .hint{margin-top:4px}
 .hh-endov{position:fixed;left:0;right:0;top:60px;bottom:0;z-index:60;background:#1E4A3A;display:flex;flex-direction:column;gap:12px;padding:10px 12px calc(12px + env(safe-area-inset-bottom));overflow:auto}
 .hh-endov[hidden]{display:none!important}
@@ -982,7 +984,7 @@ main section > .top > .back{display:none}
 .hh-bg-sent{font-size:24px;font-weight:900;color:var(--cream);text-align:center}
 .hh-bg-say .hint{color:var(--cream-dim);font-size:14px;text-align:center}
 .hh-bg-view{align-self:flex-start;padding:5px 12px;border-radius:99px;background:#F6EDD8;color:#1E4A3A;font-weight:800;font-size:14px}
-.hh-bg-view[data-view="to"]{background:#FF6FA5} .hh-bg-view[data-view="about"]{background:#F6EDD8} .hh-bg-view[data-view="us"]{background:#ffd27a}
+.hh-bg-view[data-view="to"]{background:#FAACCC} .hh-bg-view[data-view="about"]{background:#F6EDD8} .hh-bg-view[data-view="us"]{background:#ffd27a}
 .hh-bg-stage{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:84px}
 .hh-bg-who{display:flex;gap:6px}
 .hh-bg-face{display:flex;flex-direction:column;align-items:center;gap:2px}
@@ -1069,7 +1071,7 @@ main section > .top > .back{display:none}
 .hh-vctl{flex:none;display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px;border-radius:16px;background:#26543F;color:#F4F1E8}
 .hh-vctl[hidden]{display:none!important}
 .hh-vbtn{flex:none;min-height:46px;padding:0 14px;border-radius:12px;border:2px solid rgba(244,241,232,.28);background:#1E4A3A;color:#F4F1E8;font:inherit;font-size:15px;font-weight:900;cursor:pointer;white-space:nowrap}
-.hh-vbtn.on{background:#FF6FA5;border-color:#FF6FA5;color:#173A2D}
+.hh-vbtn.on{background:#FAACCC;border-color:#FAACCC;color:#173A2D}
 .hh-vplay{min-width:96px}
 .hh-vsp{flex:1;display:flex;align-items:center;justify-content:flex-end;gap:4px}
 .hh-vsp::before{content:"Speed";flex:none;margin-right:4px;font-size:13px;font-weight:800;color: var(--cream-dim)}
@@ -1096,7 +1098,7 @@ main section > .top > .back{display:none}
 .hh-vseek{order:5;flex:1 1 100%;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 4px;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
 .hh-vtrack{position:relative;flex:1;height:10px;margin:17px 0;border-radius:99px;background:rgba(244,241,232,.25)}
 .hh-vtrack::before{content:"";position:absolute;left:0;right:0;top:-17px;bottom:-17px}
-.hh-vtrack i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:#FF6FA5}
+.hh-vtrack i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:#FAACCC}
 .hh-vtrack b{position:absolute;top:50%;left:0;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:#EFE4CC;box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .hh-vtime{flex:none;min-width:84px;text-align:right;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;color: var(--cream)}
 .hh-vsp{order:6}
@@ -1119,7 +1121,7 @@ main section > .top > .back{display:none}
 .hh-vctl.vfs .hh-vback{order:2;min-width:56px}
 .hh-vctl.vfs .hh-vseek{order:3;flex:1 1 auto;min-width:120px;min-height:44px}
 .hh-vctl.vfs .hh-vcc{order:4}
-.hh-vctl.vfs .hh-vcc.on{background:#FF6FA5;border-color:#FF6FA5;color:#1E4A3A}
+.hh-vctl.vfs .hh-vcc.on{background:#FAACCC;border-color:#FAACCC;color:#1E4A3A}
 .hh-vctl.vfs .hh-vccl{display:none}
 .hh-vctl.vfs #eSpeed{display:none}
 .hh-vctl.vfs #eSpd{display:inline-flex;align-items:center;justify-content:center;order:5;min-width:56px}
@@ -1128,7 +1130,7 @@ main section > .top > .back{display:none}
 .hh-fbtn.hh-fclose.vfs{z-index:63;padding:0;min-width:0;width:48px;height:48px;justify-content:center;font-size:0;gap:0;border-radius:50%;
   background:rgba(0,0,0,.5);color:#F4F1E8;border:2px solid rgba(244,241,232,.6);box-shadow:none;transition:opacity .25s}
 .hh-fbtn.hh-fclose.vfs span{font-size:22px}
-.hh-vctl.vfs .hh-vplay.on{background:#FF6FA5;border-color:#FF6FA5;color:#1E4A3A}
+.hh-vctl.vfs .hh-vplay.on{background:#FAACCC;border-color:#FAACCC;color:#1E4A3A}
 
 /* v38: hidden ?testvideo= screen: just the video, its bar and full screen (no lesson buttons) */
 #sEmbed.is-test #eQuit,#sEmbed.is-test .hh-ego,#sEmbed.is-test .hh-lxp,#sEmbed.is-test .hh-lbar .bar{display:none!important}
@@ -1161,7 +1163,7 @@ main section > .top > .back{display:none}
 /* ---------- the round player (game 16 + game 17) ---------- */
 .v39-card{position:relative}
 .v39-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.v39-stage{font-size:11px;letter-spacing:.1em;font-weight:900;text-transform:uppercase;color:var(--coral)}
+.v39-stage{font-size:11px;letter-spacing:.1em;font-weight:900;text-transform:uppercase;color:var(--green)}
 .v39-label{font-size:12px;font-weight:800;color:var(--cream-dim);margin-left:auto}
 .v39-intro{text-align:center;padding:6px 2px 4px}
 .v39-gicon{font-size:56px;line-height:1.1}
@@ -1301,7 +1303,7 @@ main section > .top > .back{display:none}
 .hh40-row .hh40-ic{flex:none;width:34px;font-size:26px;text-align:center}
 .hh40-sp{display:inline-block;font-size:11px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
 .hh40-sp.m{color:var(--he)} .hh40-sp.f{color:var(--she)}
-.hh40-row.cur{background:rgba(255,111,165,.12);border-radius:12px;padding-left:8px;padding-right:8px}
+.hh40-row.cur{background:rgba(250, 172, 204,.12);border-radius:12px;padding-left:8px;padding-right:8px}
 .hh40-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .hh40-pill{min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(244,241,232,.4);background:transparent;color:var(--cream);font:inherit;font-size:14px;font-weight:800;cursor:pointer}
 .hh40-pill.solid{background:#EFE4CC;color:var(--green-deep);border-color:var(--cream)}
@@ -1326,7 +1328,7 @@ main section > .top > .back{display:none}
 .hh40-seg button.ch[aria-pressed="true"]{background:var(--coral);color:var(--green-deep)}
 .hh40-mode small{display:block;margin-top:8px;font-size:13px;color:var(--cream-dim);line-height:1.4}
 /* #13 trial: lessons 1-2 open, the rest locked */
-.hh40-trial{margin-top:12px;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:linear-gradient(135deg,#26543F,#2A5E4B);border:1.5px solid rgba(255,111,165,.55)}
+.hh40-trial{margin-top:12px;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;background:linear-gradient(135deg,#26543F,#2A5E4B);border:1.5px solid rgba(250, 172, 204,.55)}
 .hh40-trial div{flex:1;min-width:0}
 .hh40-trial b{display:block;font-size:16px;font-weight:900}
 .hh40-trial small{display:block;font-size:13px;color:var(--cream-dim);margin-top:2px;line-height:1.35}
@@ -1359,9 +1361,9 @@ main section > .top > .back{display:none}
 .hh40-bub{flex:1;background:var(--green-deep);border-radius:4px 18px 18px 18px;padding:10px 12px}
 .hh40-bub .hh40-lat{font-size:20px;font-weight:800;display:block}
 .hh40-bub .hh40-en{font-size:13px;color:var(--cream-dim);display:block;margin-top:2px}
-.hh40-cue{margin-top:12px;padding:10px 12px;border-radius:14px;border:1.5px dashed rgba(255,111,165,.7);font-size:16px;font-weight:800;text-align:center}
+.hh40-cue{margin-top:12px;padding:10px 12px;border-radius:14px;border:1.5px dashed rgba(250, 172, 204,.7);font-size:16px;font-weight:800;text-align:center}
 .hh40-recbtn{display:block;width:100%;margin-top:12px;min-height:54px;border-radius:999px;border:0;background:#EFE4CC;color:var(--green-deep);font:inherit;font-size:17px;font-weight:900;cursor:pointer}
-.hh40-recbtn.on{background:#ff4d6d;color:#fff}
+.hh40-recbtn.on{background:#E890B0;color:#173A2D}
 .hh40-model{margin-top:12px;padding:12px;border-radius:14px;background:rgba(0,0,0,.2)}
 .hh40-model small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--coral);font-weight:900}
 .hh40-model .hh40-lat{display:block;font-size:20px;font-weight:800;margin-top:4px}
@@ -1373,13 +1375,13 @@ main section > .top > .back{display:none}
 
 /* ===================== v41: unified how-to (3-step card, ghost-hand, ?) ===================== */
 .hh41-how{width:100%;max-width:360px;margin:14px auto 0;background:#26543F;border:1.5px solid rgba(244,241,232,.16);border-radius:20px;padding:16px 14px 12px;text-align:left;box-shadow:0 8px 0 rgba(0,0,0,.12)}
-.hh41-how h3{margin:0 0 12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#FF6FA5;font-weight:900;text-align:center;font-family:"Noto Sans Hebrew",system-ui,sans-serif}
+.hh41-how h3{margin:0 0 12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#FAACCC;font-weight:900;text-align:center;font-family:"Noto Sans Hebrew",system-ui,sans-serif}
 .hh41-how ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .hh41-how li{display:flex;align-items:flex-start;gap:12px}
-.hh41-ico{flex:none;width:40px;height:40px;border-radius:14px;background:#1E4A3A;display:grid;place-items:center;color:#FF6FA5}
+.hh41-ico{flex:none;width:40px;height:40px;border-radius:14px;background:#1E4A3A;display:grid;place-items:center;color:#FAACCC}
 .hh41-ico svg{width:22px;height:22px;display:block}
 .hh41-how li p{margin:0;padding-top:8px;font-size:15px;line-height:1.35;font-weight:700;color: var(--cream)}
-.hh41-how li b{color:#FF6FA5;font-weight:900;margin-right:6px}
+.hh41-how li b{color:#FAACCC;font-weight:900;margin-right:6px}
 .hh41-ov{position:fixed;inset:0;z-index:80;background:rgba(23,58,45,.78);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px calc(16px + env(safe-area-inset-bottom));}
 .hh41-ov[hidden]{display:none!important}
 .hh41-ov .hh41-how{margin:0 auto}
@@ -1420,7 +1422,7 @@ main section > .top > .back{display:none}
 .hh-ppc-new .en{font-size:14px;font-weight:700;opacity:.8;margin-top:2px}
 .hh-ppc-new .from{display:inline-block;margin-top:10px;background:#1E4A3A;color:#F4F1E8;border-radius:99px;padding:4px 14px;font-weight:900;font-size:17px}
 .hh-ppc-new .hint{color:#1E4A3A;opacity:.8;margin:10px 0 0}
-.hh-ppc-play{border:0;background:#FF6FA5;color:#1E4A3A;border-radius:99px;padding:6px 14px;font:inherit;font-weight:900;font-size:14px;cursor:pointer;margin-top:10px}
+.hh-ppc-play{border:0;background:#FAACCC;color:#1E4A3A;border-radius:99px;padding:6px 14px;font:inherit;font-weight:900;font-size:14px;cursor:pointer;margin-top:10px}
 .hh-ppc-desk{position:relative;background:linear-gradient(#F6EDD8,#F6EDD8);border-radius:18px;padding:10px 10px 8px;color:#1E4A3A}
 .hh-ppc-pass{display:flex;align-items:center;gap:10px;background:#1E4A3A;color:#F4F1E8;border-radius:12px;padding:6px 10px;width:max-content;margin:0 auto 6px}
 .hh-ppc-pass svg{width:66px;height:44px;border-radius:5px;box-shadow:0 1px 4px rgba(0,0,0,.35)}
@@ -1432,7 +1434,7 @@ main section > .top > .back{display:none}
 .hh-ppc-p span{font-size:11.5px;font-weight:800;background:#F6EDD8;border-radius:99px;padding:1px 7px;color:#1E4A3A}
 .hh-ppc-p.you{opacity:.75}
 .hh-ppc-p.you b{font-size:30px}
-.hh-ppc-p.you span{background:#FF6FA5}
+.hh-ppc-p.you span{background:#FAACCC}
 .hh-ppc-p.t.m{border-color:#9CC9F5;background:rgba(156,201,245,.35)}
 .hh-ppc-p.t.f{border-color:#FFA8D2;background:rgba(255,168,210,.35)}
 .hh-ppc-p .fl{position:absolute;top:-6px;right:-8px}
@@ -1454,7 +1456,7 @@ main section > .top > .back{display:none}
 .hh-ppc-judge{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .hh-ppc-judge button,.hh-ppc-opts button{min-height:54px;border-radius:14px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:var(--cream);font:inherit;font-size:16px;font-weight:900;cursor:pointer}
 .hh-ppc-judge button.yes{border-color:#9fe0c8}
-.hh-ppc-judge button.no{border-color:#ffb4c0}
+.hh-ppc-judge button.no{border-color:#F2A65A}
 .hh-ppc-fix p{margin:2px 0 8px;text-align:center;font-weight:800;color:#1E4A3A}
 .hh-ppc-opts.two button{min-height:64px;padding:10px 8px;white-space:normal;line-height:1.25;font-size:15px;text-align:center;background:#F6EDD8;border:1.5px solid #D9CBA8;color:#1E4A3A}
 .hh-ppc-opts.two button .hh-ppc-fixlab{display:block;font-weight:900;color:#1E4A3A}
@@ -1466,14 +1468,14 @@ main section > .top > .back{display:none}
 .hh-ppc-opts button.m{border-color:#9CC9F5}
 .hh-ppc-opts button.f{border-color:#FFA8D2}
 .hh-ppc-opts button.right,.hh-ppc-judge button.right{background:#F6EDD8;border-color:#9fe0c8;color:#1E4A3A}
-.hh-ppc-opts button.wrong,.hh-ppc-judge button.wrong{background:#ffb4c0;border-color:#ffb4c0;color:#1E4A3A}
+.hh-ppc-opts button.wrong,.hh-ppc-judge button.wrong{background:#F2A65A;border-color:#F2A65A;color:#1E4A3A}
 .hh-ppc-opts button:disabled,.hh-ppc-judge button:disabled{cursor:default}
 .hh-ppc-rev{background:#EFE4CC;color:#1E4A3A;border-radius:18px;padding:14px;text-align:center}
 .hh-ppc-rev .lab{font-size:12px;font-weight:900;letter-spacing:1.5px;color:#c2477c}
 .hh-ppc-rev svg.big{width:140px;height:93px;border-radius:8px;box-shadow:0 3px 10px rgba(0,0,0,.25);margin:10px auto;display:block}
 .hh-ppc-rev .hh-ppc-opts button{color:#1E4A3A;border-color:#1E4A3A;background:#F6EDD8}
 .hh-ppc-rev .hh-ppc-opts button.right{background:#F6EDD8}
-.hh-ppc-rev .hh-ppc-opts button.wrong{background:#ffb4c0}
+.hh-ppc-rev .hh-ppc-opts button.wrong{background:#F2A65A}
 @media (max-width:380px){.hh-ppc-p b{font-size:34px}.hh-ppc-p{min-width:46px}.hh-ppc-arrow{font-size:22px}}
 
 /* v52: one fixed narrator (guard / traveler), neutral figures with blue / pink rings */
@@ -1572,7 +1574,7 @@ main section > .top > .back{display:none}
   <div class="hh-toggle"><span>Show English letters<small>The pronunciation in English letters under the Hebrew</small></span>
     <button class="hh-switch" id="oTr" type="button" role="switch" aria-checked="true" aria-label="Show English letters"></button></div>
   <div class="push"><button class="btn" id="oGo" type="button" disabled>Start learning</button></div>
-  <p class="hh-ver" id="oVer">Version hh-v69</p>
+  <p class="hh-ver" id="oVer">Version hh-v71</p>
 </div>
 
 <!-- STEP OVERVIEW -->
@@ -1704,12 +1706,12 @@ main section > .top > .back{display:none}
     <em>speed</em><b>5 · Rush Hour</b>
     <span>The café opens at 8:00. Customers walk in and say what they want; you say it in Hebrew. It speeds up.</span>
   </button>
-  <!-- retired from the menu (Say It First, Build It, Dana or Yoni): kept in the file, not shown -->
+  <!-- retired from the menu (Say It First, Build It, Noa or Yonatan): kept in the file, not shown -->
   <div hidden>
     <button class="game" type="button" data-game="1">Say It First</button>
     <div class="mic"><button type="button" id="micBtn" aria-pressed="false">Record me</button><span id="micNote"></span></div>
     <button class="game" type="button" data-game="2">Build It</button>
-    <button class="game" type="button" data-game="3">Dana or Yoni?</button>
+    <button class="game" type="button" data-game="3">Noa or Yonatan?</button>
   </div>
 </section>
 
@@ -1758,7 +1760,7 @@ main section > .top > .back{display:none}
   </div>
 </section>
 
-<!-- GAME 3: DANA OR YONI -->
+<!-- GAME 3: Noa OR Yonatan -->
 <section id="g3" hidden>
   <div class="top"><button class="back" type="button" aria-label="Back to the lesson">←</button>
     <div class="bar"><i id="g3bar"></i></div><div class="count" id="g3count"></div></div>
@@ -1770,8 +1772,8 @@ main section > .top > .back{display:none}
     <div class="streak" id="g3streak" aria-live="polite"></div>
   </div>
   <div class="who">
-    <button type="button" id="g3m">Yoni<small>he</small></button>
-    <button type="button" id="g3f">Dana<small>she</small></button>
+    <button type="button" id="g3m">Yonatan<small>he</small></button>
+    <button type="button" id="g3f">Noa<small>she</small></button>
   </div>
 </section>
 
@@ -1930,8 +1932,8 @@ main section > .top > .back{display:none}
 
   <div class="label">I'm speaking as</div>
   <div class="seg" data-group="gender">
-    <button type="button" data-value="m">Yoni (he)</button>
-    <button type="button" data-value="f">Dana (she)</button>
+    <button type="button" data-value="m">Yonatan (he)</button>
+    <button type="button" data-value="f">Noa (she)</button>
   </div>
   <div class="label">I want to</div>
   <div class="seg" data-group="track">
@@ -2118,7 +2120,7 @@ main section > .top > .back{display:none}
       <div class="tr" id="g12tr"></div>
       <div class="hint" id="g12en"></div>
     </div>
-    <div class="hh-rep" id="g12rep"><button class="hh-recbtn" id="g12rec" type="button">🎙 Record yourself</button><div class="hh-reprow" id="g12cmp" hidden><button class="pill" id="g12mine" type="button">▶ My voice</button><button class="pill" id="g12orig" type="button">▶ Dana</button><button class="pill" id="g12again" type="button">↻ Try again</button><button class="pill" id="g12said" type="button" hidden>I said it</button></div><div class="hint" id="g12recnote" aria-live="polite"></div></div>
+    <div class="hh-rep" id="g12rep"><button class="hh-recbtn" id="g12rec" type="button">🎙 Record yourself</button><div class="hh-reprow" id="g12cmp" hidden><button class="pill" id="g12mine" type="button">▶ My voice</button><button class="pill" id="g12orig" type="button">▶ Noa</button><button class="pill" id="g12again" type="button">↻ Try again</button><button class="pill" id="g12said" type="button" hidden>I said it</button></div><div class="hint" id="g12recnote" aria-live="polite"></div></div>
   </div>
   <div class="row" id="g12nextRow"><button class="btn" id="g12next" type="button">Next</button></div>
 </section>
@@ -2143,7 +2145,7 @@ const LEX = {
   im:{he:"עִם",tr:"im"}, bli:{he:"בְּלִי",tr:"bli"}, od:{he:"עוֹד",tr:"od"},
   chazak:{he:"חָזָק",tr:"khazak"}, chalash:{he:"חַלָּשׁ",tr:"khalash"},
   gdola:{he:"גְּדוֹלָה",tr:"gdola"}, ktana:{he:"קְטַנָּה",tr:"ktana"},
-  yoni:{he:"יוֹנִי",tr:"Yoni"}, dana:{he:"דָּנָה",tr:"Dana"},
+  yoni:{he:"יוֹנִי",tr:"Yonatan"}, dana:{he:"דָּנָה",tr:"Noa"},
   bruchim:{he:"בְּרוּכִים",tr:"brukhim"}, habaim:{he:"הַבָּאִים",tr:"haba'im"}, toda:{he:"תּוֹדָה",tr:"toda"}
 };
 
@@ -2506,7 +2508,7 @@ function toast(text){
 }
 function confetti(){
   const box = document.createElement("div"); box.className = "confetti";
-  const colors = ["#FF6FA5", "#F4F1E8", "#2A5E4B", "#FFC2D9"];
+  const colors = ["#FAACCC", "#F4F1E8", "#2A5E4B", "#FFC2D9"];
   for (let i = 0; i < 46; i++){
     const c = document.createElement("i");
     c.style.left = Math.random() * 100 + "%";
@@ -2558,7 +2560,7 @@ function unlockAudio(){
 
 function show(id){
   cancelAnimationFrame(raf); clearTimeout(timer); recStop(true); streak = 0;
-  ["home","g1","g2","g3","g4","g5","g6","g7","g8","g9","g10","g11","g12","g13","g14","g15","g16","g17","g18","words","setup","stage","done"].forEach(s => { if ($(s)) $(s).hidden = (s !== id); });
+  ["home","g1","g2","g3","g4","g5","g6","g7","g8","g9","g10","g11","g12","g13","g14","g15","g16","g17","g18","g19","words","setup","stage","done"].forEach(s => { if ($(s)) $(s).hidden = (s !== id); });
   document.querySelectorAll(".card").forEach(c => c.classList.toggle("speak-track", S.track === "speak"));
 }
 function showKeep(id){ show(id); }
@@ -2838,7 +2840,7 @@ function answerWho(g){
   $("g3" + cur3.g).className = "right";
   if (!ok) $("g3" + g).className = "wrong";
   document.querySelectorAll("#g3 .verb").forEach(s => s.classList.add("mark"));
-  $("g3streak").textContent = (ok ? "Yes: " : "It was ") + (cur3.g === "m" ? "Yoni" : "Dana") + " says “" + LEX[cur3.ids[1]].tr + "”";
+  $("g3streak").textContent = (ok ? "Yes: " : "It was ") + (cur3.g === "m" ? "Yonatan" : "Noa") + " says “" + LEX[cur3.ids[1]].tr + "”";
   timer = setTimeout(nextWho, ok ? 1100 : 2000);
 }
 $("g3m").addEventListener("click", () => answerWho("m"));
@@ -2990,7 +2992,7 @@ function beginOrder(){
   if (o5.phase !== "intro") return;
   o5.t0 = performance.now(); o5.phase = "idle";
   $("g5intro").hidden = true; $("g5chat").hidden = false; $("g5ticket").hidden = false; $("g5gloss").hidden = false;
-  $("g5who").textContent = (S.gender === "m" ? "Dana" : "Yoni") + " asks";
+  $("g5who").textContent = (S.gender === "m" ? "Noa" : "Yonatan") + " asks";
   $("g5final").hidden = true; $("g5ask").hidden = false;
   drawTicket(); askStep(ORDER.start);
   (function tick(){
@@ -3002,7 +3004,7 @@ function askStep(id){
   if (id === "end") return finalOrder();
   o5.step = id; o5.pick = null;
   const st = ORDER.steps[id], q = res5(st.q);
-  $("g5who").textContent = st.note || ((S.gender === "m" ? "Dana" : "Yoni") + " asks");
+  $("g5who").textContent = st.note || ((S.gender === "m" ? "Noa" : "Yonatan") + " asks");
   $("g5card").classList.toggle("nogloss", S.gloss === false || HH_CH(5));
   $("g5qhe").textContent = heOf(q, true); $("g5qtr").textContent = trOf(q, true); $("g5qen").textContent = st.en;
   const box = $("g5opts"); box.innerHTML = "";
@@ -3660,7 +3662,7 @@ function hhEndHide(){ const ov = $("hhEnd"); if (ov){ ov.hidden = true; ov.__go 
 Object.assign(LEX, { atem:{he:"אַתֶּם",tr:"atem"}, aten:{he:"אַתֶּן",tr:"aten"} });
 Object.assign(AUDIO, { ani:"ani.mp3", ata:"ata.mp3", at:"at.mp3", hu:"hu.mp3", hi:"hi.mp3", anachnu:"anachnu.mp3", atem:"atem.mp3", aten:"aten.mp3", hem:"hem.mp3", hen:"hen.mp3" });
 const SNAP_PEOPLE = [
-  { id:"yonatan", name:"Yoni", g:"m", face:"👨🏽" }, { id:"noa", name:"Dana", g:"f", face:"👩🏻" },
+  { id:"yonatan", name:"Yonatan", g:"m", face:"👨🏽" }, { id:"noa", name:"Noa", g:"f", face:"👩🏻" },
   { id:"dani", name:"Ben", g:"m", face:"👦🏼" },      { id:"maya", name:"Maya", g:"f", face:"👧🏽" },
   { id:"yosi", name:"Yosi", g:"m", face:"👴🏻" }
 ];
@@ -4655,14 +4657,14 @@ const SAY_SETS = {
   { id:"hem", sp:"Teacher Eilai", tr:"Hem.", en:"They (boys / mixed)", emo:"👬" },
   { id:"hen", sp:"Teacher Eilai", tr:"Hen.", en:"They (girls)", emo:"👭" } ],
   step5:[
-  { id:"s5_01", sp:"Dana", tr:"Ani ohevet le'ekhol pitza.", en:"I (f) love to eat pizza.", emo:"🍕" },
-  { id:"s5_02", sp:"Yoni", tr:"Ani rotze lishtot kafe.", en:"I (m) want to drink coffee.", emo:"☕" },
-  { id:"s5_03", sp:"Dana", tr:"Ani yekhola lehazmin glida.", en:"I (f) can order ice cream.", emo:"🍦" },
-  { id:"s5_04", sp:"Yoni", tr:"Ani tzarikh leshalem.", en:"I (m) need to pay.", emo:"💳" },
-  { id:"s5_06", sp:"Yoni", tr:"Ani ohev lesakhek kaduregel.", en:"I (m) love to play soccer.", emo:"⚽" },
-  { id:"s5_08", sp:"Yoni", tr:"Ani rotze lenasot levashel pasta.", en:"I (m) want to try to cook pasta.", emo:"🍝" },
-  { id:"s5_10", sp:"Yoni", tr:"Ani yakhol ledaber ivrit.", en:"I (m) can speak Hebrew.", emo:"🗣️" },
-  { id:"s5_13", sp:"Yoni", tr:"Ani tzarikh lishon.", en:"I (m) need to sleep.", emo:"😴" } ],
+  { id:"s5_01", sp:"Noa", tr:"Ani ohevet le'ekhol pitza.", en:"I (f) love to eat pizza.", emo:"🍕" },
+  { id:"s5_02", sp:"Yonatan", tr:"Ani rotze lishtot kafe.", en:"I (m) want to drink coffee.", emo:"☕" },
+  { id:"s5_03", sp:"Noa", tr:"Ani yekhola lehazmin glida.", en:"I (f) can order ice cream.", emo:"🍦" },
+  { id:"s5_04", sp:"Yonatan", tr:"Ani tzarikh leshalem.", en:"I (m) need to pay.", emo:"💳" },
+  { id:"s5_06", sp:"Yonatan", tr:"Ani ohev lesakhek kaduregel.", en:"I (m) love to play soccer.", emo:"⚽" },
+  { id:"s5_08", sp:"Yonatan", tr:"Ani rotze lenasot levashel pasta.", en:"I (m) want to try to cook pasta.", emo:"🍝" },
+  { id:"s5_10", sp:"Yonatan", tr:"Ani yakhol ledaber ivrit.", en:"I (m) can speak Hebrew.", emo:"🗣️" },
+  { id:"s5_13", sp:"Yonatan", tr:"Ani tzarikh lishon.", en:"I (m) need to sleep.", emo:"😴" } ],
   // v49: s6_12 yesh lekha, s6_13 yesh lakh, s6_06 yesh lakhen, s6_08 yesh lahen — Eli's Nov 21 recordings
   // STEP 6-8: the existing KNIZ Speak clips (/workspace/kniz-have-audio/fixed, kniz-questions-audio, kniz-gender-audio), one voice
   step6:[
@@ -4719,7 +4721,7 @@ const SAY4 = [
 SAY_SETS.step4 = () => SAY4.map(([m, f, tm, tf, en, emo]) => { const she = A.gender === "f" && f; return { id:she ? f : m, sp:"Teacher Eilai", tr:she ? tf : tm, en, emo }; });
 SAY4.forEach(r => { if (r[0]) AUDIO[r[0]] = AUDIO[r[0]] || r[0] + ".mp3"; if (r[1]) AUDIO[r[1]] = AUDIO[r[1]] || r[1] + ".mp3"; });
 /* v30 (Claude review C7): the speaker is on every card, and the lines in the learner's own gender come first */
-const SAY_SPG = { Dana:"f", Yoni:"m" };
+const SAY_SPG = { Noa:"f", Yonatan:"m" };
 function saySet(id){
   let set = SAY_SETS[id] || SAY5; if (typeof set === "function") set = set();
   const g = A.gender === "m" ? "m" : "f", rank = x => SAY_SPG[x.sp] ? (SAY_SPG[x.sp] === g ? 0 : 1) : 0;
@@ -5101,7 +5103,7 @@ window.bgState = g => { const G = BG[g]; return G && G.st ? { i:G.st.i, phase:G.
   fastOn:!!G.fastOn, skip:!bgE(G, "skip").hidden, how:!bgE(G, "how").hidden, book:!bgE(G, "book").hidden, lab:bgE(G, "lab").hidden ? "" : bgE(G, "lab").textContent } : null; };
 
 /* ---------- v31: the three build games, exactly per Claude's specs E1-E3 (claude-review/claude_response.md) ---------- */
-const BG_PEOPLE = { yonatan:["Yoni","m","👨🏽"], noa:["Dana","f","👩🏻"], dani:["Ben","m","👦🏼"], maya:["Maya","f","👧🏽"], yosi:["Yosi","m","👴🏻"] };
+const BG_PEOPLE = { yonatan:["Yonatan","m","👨🏽"], noa:["Noa","f","👩🏻"], dani:["Ben","m","👦🏼"], maya:["Maya","f","👧🏽"], yosi:["Yosi","m","👴🏻"] };
 const bgP = id => ({ id, name:BG_PEOPLE[id][0], g:BG_PEOPLE[id][1], face:BG_PEOPLE[id][2] });
 const bgMe = () => (A.gender === "m" ? "🙋🏻‍♂️" : "🙋🏻‍♀️");
 const bgEsc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
@@ -5202,11 +5204,11 @@ const GD2 = {
     { stage:1, round:{ view:"me", who:[], t:"pitza", no:false, clip:["s6_01"] }, steps:[
       { lab:"👀 Look: it's you, and it's there", wait:2200 }, { lab:"Tap yesh", tap:[0, "yesh"] }, { lab:"It's you: tap li", tap:[1, "li"] }, { lab:"Tap Drop the gift", go:true } ] },
     { stage:2, round:{ view:"about", who:["noa"], t:"uga", no:true, chips:["uga","khalav","pitza","te"], clip:["s6_10","uga"] }, steps:[
-      { lab:"👀 Empty, and you're talking ABOUT Dana", wait:2400 }, { lab:"Tap ein", tap:[0, "ein"] }, { lab:"About her: tap la", tap:[1, "la"] },
+      { lab:"👀 Empty, and you're talking ABOUT Noa", wait:2400 }, { lab:"Tap ein", tap:[0, "ein"] }, { lab:"About her: tap la", tap:[1, "la"] },
       { lab:"🍰 is uga: tap uga", tap:[2, "uga"] }, { lab:"Tap Drop the gift", go:true } ] }
   ],
   guided:{ stage:2, round:{ view:"about", who:["yonatan"], t:"te", no:false, chips:["te","kafe","khalav","mayim"], clip:["s6_02","te"] },
-    labs:["Your turn: yesh or ein?", "Who? You're talking ABOUT Yoni", "🍵 is…?", "Drop the gift!"] }
+    labs:["Your turn: yesh or ein?", "Who? You're talking ABOUT Yonatan", "🍵 is…?", "Drop the gift!"] }
 };
 
 /* ===================== E2. INTERROGATION ROOM v2 (STEP 7) ===================== */
@@ -5294,7 +5296,7 @@ const IV2 = {
   },
   demo:[
     { stage:1, round:{ who:["noa"], q:"eifo", opts:"🏨 / 🏠", v:"rotze", inf:"lishon", en:"Where do you (f) want to sleep?" }, steps:[
-      { lab:"👀 The file is missing WHERE", wait:2200 }, { lab:"Tap eifo", tap:[0, "eifo"] }, { lab:"You ask Dana: tap at", tap:[1, "at"] },
+      { lab:"👀 The file is missing WHERE", wait:2200 }, { lab:"Tap eifo", tap:[0, "eifo"] }, { lab:"You ask Noa: tap at", tap:[1, "at"] },
       { lab:"💭 want, for a woman: tap rotza", tap:[2, "rotza"] }, { lab:"Tap Ask the question", go:true } ] },
     { stage:2, round:{ who:["yosi"], q:"ma", opts:"🥗 / 🍔", v:"ohev", v2:"rotze", inf:"le'ekhol", to:["le'ekhol","lishtot","lilmod"], en:"What do you (m) like to eat?" }, steps:[
       { lab:"👀 Missing: a thing", wait:2200 }, { lab:"Tap ma", tap:[0, "ma"] }, { lab:"Yosi is a man: tap ata", tap:[1, "ata"] },
@@ -5466,6 +5468,17 @@ const STEP8_EMBEDS = {
   video2:   "https://player.vimeo.com/video/1248844562",   // v39c: "At the Café" (Gender / gdola-ktana). Old: 1239342799 (L8 Gender - Speak)
   wordwall1:"https://wordwall.net/embed/40dc4e02bcaf4976b6b0f0144a7b1968?themeId=51&templateId=2&fontStackId=0",   // GENDER GAME 1 (group sort)
   wordwall2:"https://wordwall.net/embed/9111640840c8456798b876c95276d98c?themeId=51&templateId=3&fontStackId=0"    // Matching pairs (match up)
+};
+
+/* v71: L1.8 Meet & Greet (Korim li) Wordwall practice (Eli, Dec 6). */
+const L18_EMBEDS = {
+  wordwall1:"https://wordwall.net/embed/ef377d39b10e4d479ebba0f0d61a47d4?themeId=65&templateId=88&fontStackId=0",  // Match it fast — resource 125565285; current template is Pair or No Pair (id 88), not Match up (id 3)
+  wordwall2:"https://wordwall.net/embed/587a3dafc65b4150bf267460c089bcba?themeId=65&templateId=2&fontStackId=0"   // Man or woman? — resource 125565431, Group sort (id 2)
+};
+
+/* v71: L1.7 Thanks, Sorry, Sababa Wordwall practice (Eli, Dec 6). wordwall1 reserved for Match up "The quick words". */
+const L17_EMBEDS = {
+  wordwall2:"https://wordwall.net/embed/64b2c17dee6046ad98b9e2d7372e6380?themeId=45&templateId=5&fontStackId=0"  // What do you say? — resource 125565649, Quiz (id 5). Wordwall title is "Hebrew Greetings and Everyday Phrases"
 };
 
 /* TODO (access control, not active in the pilot).
@@ -5708,7 +5721,7 @@ const LESSON_STEP6 = [
   { type:"food", sec:"Learn", icon:"📋", key:"Have word key", name:"Word key", sub:"Yesh li, ein li", xp:5, list:"have",
     how:"Hear each phrase, then watch the animation." },
   { type:"video", sec:"Watch",    icon:"🎬", name:"Have / don't have dialogue", url:STEP6_EMBEDS.video2, xp:5, cc:false,   // text is on screen; no captions track
-    how:"Dana and Yoni check what they have in the kitchen. Say each line with them." },
+    how:"Noa and Yonatan check what they have in the kitchen. Say each line with them." },
   { type:"game",  sec:"Play", g:13, icon:"🎁", name:"GIFT DROP", sub:"Say who has it, your way", xp:10,
     how:"Look at the scene: who has the gift, and is it there or empty? Build the sentence, drop the gift, then say it." },
   { type:"embed", sec:"Practice", icon:"🧩", name:"Who has it?", sub:"Pick the right one", url:STEP6_EMBEDS.wordwall1, xp:5, how:"Who has it? Pick the right answer." },
@@ -5723,7 +5736,7 @@ const LESSON_STEP7 = [
   { type:"food", sec:"Learn", icon:"📋", key:"Question word key", name:"Word key", sub:"Tap to hear each question word", xp:5, list:"qw",
     how:"Hear each question word, then watch the dialogue." },
   { type:"video", sec:"Watch",    icon:"🎬", name:"Question words dialogue", url:STEP7_EMBEDS.video2, xp:5, cc:false,
-    how:"Dana and Yoni meet and ask each other questions. Say each line with them." },
+    how:"Noa and Yonatan meet and ask each other questions. Say each line with them." },
   /* v62 (Eli): INTERROGATION ROOM removed from the lesson flow (unclear feedback). Code kept; paste this part back after "Question words dialogue" to restore it.
   { type:"game",  sec:"Play", g:14, icon:"🔦", name:"INTERROGATION ROOM", sub:"Ask the suspect the right question", xp:10,
     how:"Every file is missing one thing. Build the question for it, ask the suspect, then say it." },
@@ -7060,8 +7073,8 @@ const PLAN39 = {
 "who is this?"
 ],
 [
-"ze ani / ze Dana",
-"it's me / it's Dana"
+"ze ani / ze Noa",
+"it's me / it's Noa"
 ],
 [
 "ata panuy? / at pnuya?",
@@ -7109,7 +7122,7 @@ const PLAN39 = {
 "engine": "chatback",
 "meta": {
 "skill": "the right one-word reaction in one second. Trap: answering \"toda\" with \"toda\", and mixing slikha (sorry) with bevakasha (you're welcome).",
-"theme": "Dana and Yoni text you through one day. Design cue: 💬 bubbles that pop in fast · label \"Reply in one second\".",
+"theme": "Noa and Yonatan text you through one day. Design cue: 💬 bubbles that pop in fast · label \"Reply in one second\".",
 "stages": "1 pick the reaction · 2 build a two-part reply (with ve-at / ve-ata) · 3 build, with a polite trap reply in the chips."
 },
 "rounds": [
@@ -7117,7 +7130,7 @@ const PLAN39 = {
 "n": 1,
 "stage": 1,
 "kind": "",
-"prompt": "Dana: \"Toda!\"",
+"prompt": "Noa: \"Toda!\"",
 "answer": "Bevakasha!",
 "en": "You're welcome!",
 "wrong": [
@@ -7131,7 +7144,7 @@ const PLAN39 = {
 "n": 2,
 "stage": 1,
 "kind": "",
-"prompt": "Yoni: \"Boker tov!\" 🌅",
+"prompt": "Yonatan: \"Boker tov!\" 🌅",
 "answer": "Boker tov!",
 "en": "Good morning!",
 "wrong": [
@@ -7145,7 +7158,7 @@ const PLAN39 = {
 "n": 3,
 "stage": 2,
 "kind": "",
-"prompt": "Dana: \"Ma nishma?\"",
+"prompt": "Noa: \"Ma nishma?\"",
 "answer": "Be-seder, ve-at?",
 "en": "Fine, and you?",
 "wrong": [
@@ -7153,13 +7166,13 @@ const PLAN39 = {
 "toda",
 "slikha"
 ],
-"hint": "👧 Person: you ask Dana back, a woman → ve-at."
+"hint": "👧 Person: you ask Noa back, a woman → ve-at."
 },
 {
 "n": 4,
 "stage": 2,
 "kind": "",
-"prompt": "You bump into Yoni 💥",
+"prompt": "You bump into Yonatan 💥",
 "answer": "Slikha!",
 "en": "Sorry!",
 "wrong": [
@@ -7173,7 +7186,7 @@ const PLAN39 = {
 "n": 5,
 "stage": 3,
 "kind": "",
-"prompt": "Yoni: \"Slikha!\"",
+"prompt": "Yonatan: \"Slikha!\"",
 "answer": "Ein ba'aya, lehitraot!",
 "en": "No problem, see you!",
 "wrong": [
@@ -7187,7 +7200,7 @@ const PLAN39 = {
 "n": 6,
 "stage": 3,
 "kind": "",
-"prompt": "Dana: \"Hine kafe!\" ☕",
+"prompt": "Noa: \"Hine!\" ☕",
 "answer": "Yofi, toda raba!",
 "en": "Great, thanks a lot!",
 "wrong": [
@@ -7205,7 +7218,7 @@ const PLAN39 = {
 "engine": "chatback",
 "meta": {
 "skill": "say your name and where you're from, and ask back. Trap: lekha vs lakh (asking a man vs a woman), and me-eifo (from where) vs eifo (where).",
-"theme": "a rooftop party; Yoni and Dana come over to say hi. Design cue: 🏷️ name tags · label \"Say hi\".",
+"theme": "a rooftop party; Yonatan and Noa come over to say hi. Design cue: 🏷️ name tags · label \"Say hi\".",
 "stages": "1 pick your answer · 2 build the question back · 3 build, with na'im me'od.",
 "note": "v63: the ben / bat kama round was dropped, numbers are not taught yet."
 },
@@ -7214,7 +7227,7 @@ const PLAN39 = {
 "n": 1,
 "stage": 1,
 "kind": "",
-"prompt": "Yoni: \"Eikh korim lekha / lakh?\"",
+"prompt": "Yonatan: \"Eikh korim lekha / lakh?\"",
 "answer": "Korim li {name}.",
 "en": "My name is {name}.",
 "wrong": [
@@ -7228,7 +7241,7 @@ const PLAN39 = {
 "n": 2,
 "stage": 1,
 "kind": "",
-"prompt": "Dana: \"Me-eifo ata / at?\" 🇺🇸",
+"prompt": "Noa: \"Me-eifo ata / at?\" 🇺🇸",
 "answer": "Ani me-Amerika.",
 "en": "I'm from America.",
 "wrong": [
@@ -7242,7 +7255,7 @@ const PLAN39 = {
 "n": 3,
 "stage": 2,
 "kind": "",
-"prompt": "You meet Dana: ask her name",
+"prompt": "You meet Noa: ask her name",
 "answer": "Eikh korim lakh?",
 "en": "What's your name?",
 "wrong": [
@@ -7250,13 +7263,13 @@ const PLAN39 = {
 "lekha",
 "li"
 ],
-"hint": "👧 Person: Dana is a woman → lakh."
+"hint": "👧 Person: Noa is a woman → lakh."
 },
 {
 "n": 4,
 "stage": 2,
 "kind": "",
-"prompt": "Ask Yoni where he's from",
+"prompt": "Ask Yonatan where he's from",
 "answer": "Me-eifo ata?",
 "en": "Where are you from?",
 "wrong": [
@@ -7270,7 +7283,7 @@ const PLAN39 = {
 "n": 5,
 "stage": 3,
 "kind": "",
-"prompt": "Yoni: \"Korim li Yoni, ani mi-Tel Aviv.\"",
+"prompt": "Yonatan: \"Korim li Yonatan, ani mi-Tel Aviv.\"",
 "answer": "Na'im me'od! Korim li {name}.",
 "en": "Nice to meet you! My name is {name}.",
 "wrong": [
@@ -7308,7 +7321,7 @@ const PLAN39 = {
 "n": 2,
 "stage": 1,
 "kind": "",
-"prompt": "🍦 You hold up an ice cream and ask Dana",
+"prompt": "🍦 You hold up an ice cream and ask Noa",
 "answer": "Zot ha-glida shelakh?",
 "en": "Is this your ice cream?",
 "wrong": [
@@ -7320,7 +7333,7 @@ const PLAN39 = {
 "n": 3,
 "stage": 2,
 "kind": "",
-"prompt": "You point at a cup, ask Yoni",
+"prompt": "You point at a cup, ask Yonatan",
 "answer": "Ze ha-kafe shelkha?",
 "en": "Is this your coffee?",
 "wrong": [
@@ -7329,13 +7342,13 @@ const PLAN39 = {
 "shelakh",
 "sheli"
 ],
-"hint": "🏷️ Word: one specific cup → ha-kafe. / 👦 Person: Yoni is a man → shelkha."
+"hint": "🏷️ Word: one specific cup → ha-kafe. / 👦 Person: Yonatan is a man → shelkha."
 },
 {
 "n": 4,
 "stage": 2,
 "kind": "",
-"prompt": "You point at a pizza, ask Dana",
+"prompt": "You point at a pizza, ask Noa",
 "answer": "Zot ha-pitza shelakh?",
 "en": "Is this your pizza?",
 "wrong": [
@@ -7349,7 +7362,7 @@ const PLAN39 = {
 "n": 5,
 "stage": 3,
 "kind": "",
-"prompt": "Yoni holds your cup: \"Ze ha-kafe sheli?\"",
+"prompt": "Yonatan holds your cup: \"Ze ha-kafe sheli?\"",
 "answer": "Lo, ze ha-kafe sheli!",
 "en": "No, this is my coffee!",
 "wrong": [
@@ -7363,7 +7376,7 @@ const PLAN39 = {
 "n": 6,
 "stage": 3,
 "kind": "",
-"prompt": "Dana holds your ice cream: \"Zot ha-glida shelkha / shelakh?\"",
+"prompt": "Noa holds your ice cream: \"Zot ha-glida shelkha / shelakh?\"",
 "answer": "Ken, zot ha-glida sheli. Toda!",
 "en": "Yes, this is my ice cream. Thanks!",
 "wrong": [
@@ -7381,7 +7394,7 @@ const PLAN39 = {
 "engine": "chatback",
 "meta": {
 "skill": "order, ask the price, ask for the bill. Trap: \"ha-kafe tov\" (the coffee is good) vs \"ha-kafe ha-tov\" (the good coffee): ha- on the describing word changes the meaning.",
-"theme": "Yoni is the barista at rush hour. Design cue: 🧾 an order ticket that grows · label \"Your order\".",
+"theme": "Yonatan is the barista at rush hour. Design cue: 🧾 an order ticket that grows · label \"Your order\".",
 "stages": "1 pick the polite order · 2 build with ha- … ha- · 3 build a sentence vs a description."
 },
 "rounds": [
@@ -7389,7 +7402,7 @@ const PLAN39 = {
 "n": 1,
 "stage": 1,
 "kind": "",
-"prompt": "Yoni: \"Ma ata rotze / at rotza?\" ☕",
+"prompt": "Yonatan: \"Ma ata rotze / at rotza?\" ☕",
 "answer": "Efshar kafe, bevakasha.",
 "en": "Can I have a coffee, please?",
 "wrong": [
@@ -7445,7 +7458,7 @@ const PLAN39 = {
 "n": 5,
 "stage": 3,
 "kind": "",
-"prompt": "Dana: \"Ma nishma?\" You sip, 👍",
+"prompt": "Noa: \"Ma nishma?\" You sip, 👍",
 "answer": "Ha-kafe tov!",
 "en": "The coffee is good!",
 "wrong": [
@@ -7477,7 +7490,7 @@ const PLAN39 = {
 "engine": "quickpick",
 "meta": {
 "skill": "numbers 1-10 for prices and counting things. Trap: shtayim (counting) vs shney / shtey (before a thing), and the sound-alikes shesh / sheva / shmone.",
-"theme": "Yoni's café price board. Design cue: 🏷️ price tags · label \"Read the tag\".",
+"theme": "Yonatan's café price board. Design cue: 🏷️ price tags · label \"Read the tag\".",
 "stages": "1 tag → say the price, no timer · 2 ask and hear prices · 3 timer 8 s, listen rounds.",
 "numbers": "akhat, shtayim, shalosh, arba, khamesh, shesh, sheva, shmone, tesha, eser."
 },
@@ -7528,7 +7541,7 @@ const PLAN39 = {
 "n": 4,
 "stage": 2,
 "kind": "",
-"prompt": "🔊 Yoni: \"Ze ole eser shekel.\" Pick the tag",
+"prompt": "🔊 Yonatan: \"Ze ole eser shekel.\" Pick the tag",
 "answer": "₪10 (eser)",
 "en": "It costs ten shekels.",
 "wrong": [
@@ -7555,7 +7568,7 @@ const PLAN39 = {
 "n": 6,
 "stage": 3,
 "kind": "",
-"prompt": "🔊 Dana: \"Kama ze ole?\" Tag ₪8",
+"prompt": "🔊 Noa: \"Kama ze ole?\" Tag ₪8",
 "answer": "Ze ole shmone shekel.",
 "en": "It costs eight shekels.",
 "wrong": [
@@ -7573,8 +7586,8 @@ const PLAN39 = {
 "engine": "buildgame",
 "meta": {
 "skill": "where you live, work and study. Trap: be- (in a / in a city) vs ba- (in the), and the verb's he / she form.",
-"theme": "Dana and Yoni fill in their profile cards, then you do yours. Design cue: 🪪 a profile card that fills line by line · label \"Build your profile\".",
-"stages": "1 pick the verb form · 2 add the place with be- / ba- · 3 answer Dana or Yoni about yourself."
+"theme": "Noa and Yonatan fill in their profile cards, then you do yours. Design cue: 🪪 a profile card that fills line by line · label \"Build your profile\".",
+"stages": "1 pick the verb form · 2 add the place with be- / ba- · 3 answer Noa or Yonatan about yourself."
 },
 "rounds": [
 {
@@ -7595,20 +7608,20 @@ const PLAN39 = {
 "n": 2,
 "stage": 1,
 "kind": "",
-"prompt": "Dana · 💼",
+"prompt": "Noa · 💼",
 "answer": "Hi ovedet.",
 "en": "She works.",
 "wrong": [
 "oved",
 "lomedet"
 ],
-"hint": "💼 Verb: 💼 = work, for Dana → ovedet."
+"hint": "💼 Verb: 💼 = work, for Noa → ovedet."
 },
 {
 "n": 3,
 "stage": 2,
 "kind": "",
-"prompt": "Yoni · 🎓 university",
+"prompt": "Yonatan · 🎓 university",
 "answer": "Hu lomed ba-universita.",
 "en": "He studies at the university.",
 "wrong": [
@@ -7622,7 +7635,7 @@ const PLAN39 = {
 "n": 4,
 "stage": 2,
 "kind": "",
-"prompt": "Dana · 🏙️ Eilat",
+"prompt": "Noa · 🏙️ Eilat",
 "answer": "Hi gara be-Eilat.",
 "en": "She lives in Eilat.",
 "wrong": [
@@ -7635,7 +7648,7 @@ const PLAN39 = {
 "n": 5,
 "stage": 3,
 "kind": "",
-"prompt": "Dana: \"Eifo ata oved / at ovedet?\" 🏠💻",
+"prompt": "Noa: \"Eifo ata oved / at ovedet?\" 🏠💻",
 "answer": "Ani oved / ovedet ba-bayit.",
 "en": "I work at home.",
 "wrong": [
@@ -7649,7 +7662,7 @@ const PLAN39 = {
 "n": 6,
 "stage": 3,
 "kind": "",
-"prompt": "Yoni: \"Ma ata lomed / at lomedet?\" 🇮🇱",
+"prompt": "Yonatan: \"Ma ata lomed / at lomedet?\" 🇮🇱",
 "answer": "Ani lomed / lomedet ivrit!",
 "en": "I'm studying Hebrew!",
 "wrong": [
@@ -7667,7 +7680,7 @@ const PLAN39 = {
 "engine": "quickpick",
 "meta": {
 "skill": "tell the time and how often. Trap: af pa'am needs lo (\"af pa'am lo\"), and va-khetzi comes after the number.",
-"theme": "Dana is always late; you read the clock for her. Design cue: 🕰️ a big clock face · label \"What time is it?\"",
+"theme": "Noa is always late; you read the clock for her. Design cue: 🕰️ a big clock face · label \"What time is it?\"",
 "stages": "1 clock → time, no timer · 2 ask the time, how-often words · 3 timer 8 s, a listen round."
 },
 "rounds": [
@@ -7728,9 +7741,9 @@ const PLAN39 = {
 "n": 5,
 "stage": 3,
 "kind": "",
-"prompt": "Yoni · 🚫 🍵",
-"answer": "Yoni af pa'am lo rotze te.",
-"en": "Yoni never wants tea.",
+"prompt": "Yonatan · 🚫 🍵",
+"answer": "Yonatan af pa'am lo rotze te.",
+"en": "Yonatan never wants tea.",
 "wrong": [
 "tamid",
 "rotza",
@@ -7742,7 +7755,7 @@ const PLAN39 = {
 "n": 6,
 "stage": 3,
 "kind": "",
-"prompt": "🔊 Dana: \"Ma ha-sha'a?\" 🕥 10:30",
+"prompt": "🔊 Noa: \"Ma ha-sha'a?\" 🕥 10:30",
 "answer": "Ha-sha'a eser va-khetzi.",
 "en": "It's half past ten.",
 "wrong": [
@@ -7759,7 +7772,7 @@ const PLAN39 = {
 "engine": "chatback",
 "meta": {
 "skill": "say where you're going and when you're coming. Trap: habayta (to home) vs ba-bayit (at home), and le-an (where to) vs eifo (where).",
-"theme": "Yoni and Dana text you on a Friday afternoon. Design cue: 🧭 arrows on the chat bubbles · label \"Where are you headed?\"",
+"theme": "Yonatan and Noa text you on a Friday afternoon. Design cue: 🧭 arrows on the chat bubbles · label \"Where are you headed?\"",
 "stages": "1 pick the answer · 2 build the question · 3 build, with group forms and a time."
 },
 "rounds": [
@@ -7767,7 +7780,7 @@ const PLAN39 = {
 "n": 1,
 "stage": 1,
 "kind": "",
-"prompt": "Yoni: \"Le-an ata holekh / at holekhet?\" 🏠",
+"prompt": "Yonatan: \"Le-an ata holekh / at holekhet?\" 🏠",
 "answer": "Ani holekh / holekhet habayta.",
 "en": "I'm going home.",
 "wrong": [
@@ -7780,7 +7793,7 @@ const PLAN39 = {
 "n": 2,
 "stage": 1,
 "kind": "",
-"prompt": "Dana: \"Ata ba / at ba'a?\"",
+"prompt": "Noa: \"Ata ba / at ba'a?\"",
 "answer": "Ken, ani ba / ba'a!",
 "en": "Yes, I'm coming!",
 "wrong": [
@@ -7793,7 +7806,7 @@ const PLAN39 = {
 "n": 3,
 "stage": 2,
 "kind": "",
-"prompt": "Ask Dana where she's going",
+"prompt": "Ask Noa where she's going",
 "answer": "Le-an at holekhet?",
 "en": "Where are you going?",
 "wrong": [
@@ -7807,7 +7820,7 @@ const PLAN39 = {
 "n": 4,
 "stage": 2,
 "kind": "",
-"prompt": "Yoni: \"Holkhim?\" You want coffee first ☕",
+"prompt": "Yonatan: \"Holkhim?\" You want coffee first ☕",
 "answer": "Kodem kafe!",
 "en": "Coffee first!",
 "wrong": [
@@ -7820,7 +7833,7 @@ const PLAN39 = {
 "n": 5,
 "stage": 3,
 "kind": "",
-"prompt": "Yoni: \"Le-an atem holkhim?\" (you + Dana)",
+"prompt": "Yonatan: \"Le-an atem holkhim?\" (you + Noa)",
 "answer": "Anakhnu holkhim habayta.",
 "en": "We're going home.",
 "wrong": [
@@ -7828,13 +7841,13 @@ const PLAN39 = {
 "holkhot",
 "ba-bayit"
 ],
-"hint": "👫 Form: you and Dana, a mixed group → anakhnu holkhim."
+"hint": "👫 Form: you and Noa, a mixed group → anakhnu holkhim."
 },
 {
 "n": 6,
 "stage": 3,
 "kind": "",
-"prompt": "Dana: \"Matai ata ba / at ba'a?\" 🕖",
+"prompt": "Noa: \"Matai ata ba / at ba'a?\" 🕖",
 "answer": "Ani ba / ba'a be-sheva.",
 "en": "I'm coming at seven.",
 "wrong": [
@@ -7851,7 +7864,7 @@ const PLAN39 = {
 "engine": "buildgame",
 "meta": {
 "skill": "join two short sentences with the right small word. Trap: ki (because) vs az (so), and im (if) vs kshe (when, every time).",
-"theme": "Dana sends half-sentences; you glue them. Design cue: 🧩 two halves that snap together · label \"Glue the halves\".",
+"theme": "Noa sends half-sentences; you glue them. Design cue: 🧩 two halves that snap together · label \"Glue the halves\".",
 "stages": "1 pick the link between two pictures · 2 link two given halves · 3 build both halves around the link."
 },
 "rounds": [
@@ -7913,9 +7926,9 @@ const PLAN39 = {
 "n": 5,
 "stage": 3,
 "kind": "",
-"prompt": "Maybe Dana comes 🤔",
-"answer": "Im Dana ba'a, gam ani ba / ba'a.",
-"en": "If Dana comes, I'm coming too.",
+"prompt": "Maybe Noa comes 🤔",
+"answer": "Im Noa ba'a, gam ani ba / ba'a.",
+"en": "If Noa comes, I'm coming too.",
 "wrong": [
 "kshe",
 "ki",
@@ -7945,7 +7958,7 @@ const PLAN39 = {
 "engine": "buildgame",
 "meta": {
 "skill": "the me- verbs in the present (medaber, meshalem, mevashel, mesakhek, menase). Trap: me- form after a Magic Four verb; after rotze / ohev / menase it must be the TO-word (ledaber).",
-"theme": "what Dana and Yoni are doing right now. Design cue: 🔀 a ME ⇄ LE switch on each chip · label \"ME or LE?\"",
+"theme": "what Noa and Yonatan are doing right now. Design cue: 🔀 a ME ⇄ LE switch on each chip · label \"ME or LE?\"",
 "stages": "1 pick the person's form · 2 decide me- or le- · 3 full sentence, group forms.",
 "forms": "medaber / medaberet / medabrim / medabrot; mesakhek / mesakheket / mesakhakim / mesakhakot; menase / menasa."
 },
@@ -7954,27 +7967,27 @@ const PLAN39 = {
 "n": 1,
 "stage": 1,
 "kind": "",
-"prompt": "Dana 🗣️ 🇮🇱",
-"answer": "Dana medaberet ivrit.",
-"en": "Dana speaks Hebrew.",
+"prompt": "Noa 🗣️ 🇮🇱",
+"answer": "Noa medaberet ivrit.",
+"en": "Noa speaks Hebrew.",
 "wrong": [
 "medaber",
 "ledaber"
 ],
-"hint": "👧 Form: Dana → medaberet."
+"hint": "👧 Form: Noa → medaberet."
 },
 {
 "n": 2,
 "stage": 1,
 "kind": "",
-"prompt": "Yoni 🍳",
-"answer": "Yoni mevashel.",
-"en": "Yoni is cooking.",
+"prompt": "Yonatan 🍳",
+"answer": "Yonatan mevashel.",
+"en": "Yonatan is cooking.",
 "wrong": [
 "mevashelet",
 "levashel"
 ],
-"hint": "👦 Form: Yoni → mevashel."
+"hint": "👦 Form: Yonatan → mevashel."
 },
 {
 "n": 3,
@@ -7993,7 +8006,7 @@ const PLAN39 = {
 "n": 4,
 "stage": 2,
 "kind": "",
-"prompt": "Dana 💳",
+"prompt": "Noa 💳",
 "answer": "Hi meshalemet.",
 "en": "She's paying.",
 "wrong": [
@@ -8006,7 +8019,7 @@ const PLAN39 = {
 "n": 5,
 "stage": 3,
 "kind": "",
-"prompt": "Dana + Yoni ⚽",
+"prompt": "Noa + Yonatan ⚽",
 "answer": "Hem mesakhakim kaduregel.",
 "en": "They're playing soccer.",
 "wrong": [
@@ -8037,15 +8050,15 @@ const PLAN39 = {
 "engine": "quickpick",
 "meta": {
 "skill": "name your family and say who you have. Trap: akh (brother) vs akhot (sister), and \"ima sheli\" (my mom) vs \"ima shelkha\" (your mom).",
-"theme": "Dana shows her family album, then asks about yours. Design cue: 🖼️ a photo frame with a tag on one face · label \"Who's in the photo?\"",
-"stages": "1 tap the face → the word, no timer · 2 build \"this is my…\" and yesh li · 3 timer 8 s, Dana and Yoni ask, you answer."
+"theme": "Noa shows her family album, then asks about yours. Design cue: 🖼️ a photo frame with a tag on one face · label \"Who's in the photo?\"",
+"stages": "1 tap the face → the word, no timer · 2 build \"this is my…\" and yesh li · 3 timer 8 s, Noa and Yonatan ask, you answer."
 },
 "rounds": [
 {
 "n": 1,
 "stage": 1,
 "kind": "",
-"prompt": "Dana's album, tag on 👩",
+"prompt": "Noa's album, tag on 👩",
 "answer": "Ima.",
 "en": "Mom.",
 "wrong": [
@@ -8101,7 +8114,7 @@ const PLAN39 = {
 "n": 5,
 "stage": 3,
 "kind": "",
-"prompt": "🔊 Yoni: \"Yesh lekha / lakh akh?\" Your card: 👦 crossed out, 👧 shown",
+"prompt": "🔊 Yonatan: \"Yesh lekha / lakh akh?\" Your card: 👦 crossed out, 👧 shown",
 "answer": "Lo, ein li akh. Yesh li akhot.",
 "en": "No, I don't have a brother. I have a sister.",
 "wrong": [
@@ -8114,7 +8127,7 @@ const PLAN39 = {
 "n": 6,
 "stage": 3,
 "kind": "",
-"prompt": "🔊 Dana: \"Eifo ima shelkha / shelakh gara?\" 🏙️ Eilat",
+"prompt": "🔊 Noa: \"Eifo ima shelkha / shelakh gara?\" 🏙️ Eilat",
 "answer": "Ima sheli gara be-Eilat.",
 "en": "My mom lives in Eilat.",
 "wrong": [
@@ -8132,7 +8145,7 @@ const PLAN39 = {
 "engine": "chatback",
 "meta": {
 "skill": "say how you feel and what the weather is. Trap: \"Ani kham\" instead of \"kham li\", and answering \"kar lekha?\" with \"kar lekha\" instead of \"kar li\".",
-"theme": "Dana and Yoni check in on you through a hot, then rainy, week. Design cue: 🌡️ weather and mood stickers in the chat · label \"How are you, really?\"",
+"theme": "Noa and Yonatan check in on you through a hot, then rainy, week. Design cue: 🌡️ weather and mood stickers in the chat · label \"How are you, really?\"",
 "stages": "1 pick the feeling · 2 build weather + feeling · 3 build, with the mirror trap (lekha → li)."
 },
 "rounds": [
@@ -8154,7 +8167,7 @@ const PLAN39 = {
 "n": 2,
 "stage": 1,
 "kind": "",
-"prompt": "Dana: \"Ma shlomkha / shlomekh?\" You 😴",
+"prompt": "Noa: \"Ma shlomkha / shlomekh?\" You 😴",
 "answer": "Ani ayef / ayefa.",
 "en": "I'm tired.",
 "wrong": [
@@ -8167,7 +8180,7 @@ const PLAN39 = {
 "n": 3,
 "stage": 2,
 "kind": "",
-"prompt": "Dana: \"Ma nishma?\" 🌧️ outside",
+"prompt": "Noa: \"Ma nishma?\" 🌧️ outside",
 "answer": "Yored geshem!",
 "en": "It's raining!",
 "wrong": [
@@ -8180,7 +8193,7 @@ const PLAN39 = {
 "n": 4,
 "stage": 2,
 "kind": "",
-"prompt": "Yoni: \"Ma nishma?\" You 🍕 + 🥤",
+"prompt": "Yonatan: \"Ma nishma?\" You 🍕 + 🥤",
 "answer": "Ani raev / raeva ve-tzame / tzme'a.",
 "en": "I'm hungry and thirsty.",
 "wrong": [
@@ -8193,7 +8206,7 @@ const PLAN39 = {
 "n": 5,
 "stage": 3,
 "kind": "",
-"prompt": "Dana: \"Ma nishma?\" ☀️ 😄",
+"prompt": "Noa: \"Ma nishma?\" ☀️ 😄",
 "answer": "Yesh shemesh, ani sameakh / smekha!",
 "en": "It's sunny, I'm happy!",
 "wrong": [
@@ -8206,7 +8219,7 @@ const PLAN39 = {
 "n": 6,
 "stage": 3,
 "kind": "",
-"prompt": "Dana: \"Kar lekha / lakh?\" ❄️",
+"prompt": "Noa: \"Kar lekha / lakh?\" ❄️",
 "answer": "Ken, kar li!",
 "en": "Yes, I'm cold!",
 "wrong": [
@@ -8223,8 +8236,8 @@ const PLAN39 = {
 "name": "HOBBY HUNT",
 "engine": "quickpick",
 "meta": {
-"skill": "say what you love to do: ohev / ohevet + TO-word. Trap: the verb follows the person, the hobby stays a TO-word (\"Dana ohevet lirkod\", never \"ohev\").",
-"theme": "Dana and Yoni's weekend photos. Design cue: 🎯 hobby icons on a board · label \"What do you love to do?\"",
+"skill": "say what you love to do: ohev / ohevet + TO-word. Trap: the verb follows the person, the hobby stays a TO-word (\"Noa ohevet lirkod\", never \"ohev\").",
+"theme": "Noa and Yonatan's weekend photos. Design cue: 🎯 hobby icons on a board · label \"What do you love to do?\"",
 "stages": "1 icon → TO-word, no timer · 2 true / false about a photo, then fix it · 3 timer 8 s, ask and answer.",
 "words": "lirkod, lashir, liskhot, likro, lirot seret, la'asot (likro, liskhot, la'asot: confirm they are in the 3.5 script)."
 },
@@ -8260,22 +8273,22 @@ const PLAN39 = {
 "n": 3,
 "stage": 2,
 "kind": "",
-"prompt": "Dana's photo 💃 ❤️ · line: \"Dana ohevet lashir.\"",
-"answer": "Lo! Dana ohevet lirkod.",
-"en": "No! Dana loves to dance.",
+"prompt": "Noa's photo 💃 ❤️ · line: \"Noa ohevet lashir.\"",
+"answer": "Lo! Noa ohevet lirkod.",
+"en": "No! Noa loves to dance.",
 "wrong": [
 "Ken!",
-"Dana ohev lirkod."
+"Noa ohev lirkod."
 ],
-"hint": "💃 Check: Dana's photo is 💃 → lirkod, not lashir."
+"hint": "💃 Check: Noa's photo is 💃 → lirkod, not lashir."
 },
 {
 "n": 4,
 "stage": 2,
 "kind": "",
-"prompt": "Yoni's photo 🏊 ❤️",
-"answer": "Yoni ohev liskhot.",
-"en": "Yoni loves to swim.",
+"prompt": "Yonatan's photo 🏊 ❤️",
+"answer": "Yonatan ohev liskhot.",
+"en": "Yonatan loves to swim.",
 "wrong": [
 "ohevet",
 "lirkod"
@@ -8286,7 +8299,7 @@ const PLAN39 = {
 "n": 5,
 "stage": 3,
 "kind": "",
-"prompt": "Ask Dana what she loves to do",
+"prompt": "Ask Noa what she loves to do",
 "answer": "Ma at ohevet la'asot?",
 "en": "What do you love to do?",
 "wrong": [
@@ -8294,13 +8307,13 @@ const PLAN39 = {
 "ata",
 "ohev"
 ],
-"hint": "👧 Person: Dana → at ohevet."
+"hint": "👧 Person: Noa → at ohevet."
 },
 {
 "n": 6,
 "stage": 3,
 "kind": "",
-"prompt": "🔊 Yoni: \"Ma ata ohev / at ohevet la'asot?\" You 📖 💃",
+"prompt": "🔊 Yonatan: \"Ma ata ohev / at ohevet la'asot?\" You 📖 💃",
 "answer": "Ani ohev / ohevet likro ve-lirkod.",
 "en": "I love to read and to dance.",
 "wrong": [
@@ -8317,7 +8330,7 @@ const PLAN39 = {
 "engine": "chatback",
 "meta": {
 "skill": "agree on a day, a time and a plan, with a reason. Trap: ba-bayit (where you meet) vs habayta (where you go), and hayom vs makhar.",
-"theme": "Yoni wants to meet this week; Dana joins the chat. Design cue: 📅 a week strip that fills as you agree · label \"Plan your week\".",
+"theme": "Yonatan wants to meet this week; Noa joins the chat. Design cue: 📅 a week strip that fills as you agree · label \"Plan your week\".",
 "stages": "1 pick yes / no answers · 2 build with ki and a TO-word · 3 build the place and close the chat.",
 "new word": "makhar (tomorrow) — confirm it is in the 3.6 dialogue script."
 },
@@ -8326,7 +8339,7 @@ const PLAN39 = {
 "n": 1,
 "stage": 1,
 "kind": "",
-"prompt": "Yoni: \"Ata yakhol / at yekhola hayom?\" 💼",
+"prompt": "Yonatan: \"Ata yakhol / at yekhola hayom?\" 💼",
 "answer": "Lo, ani oved / ovedet hayom.",
 "en": "No, I'm working today.",
 "wrong": [
@@ -8339,7 +8352,7 @@ const PLAN39 = {
 "n": 2,
 "stage": 1,
 "kind": "",
-"prompt": "Yoni: \"Makhar?\" 📅 tomorrow is open",
+"prompt": "Yonatan: \"Makhar?\" 📅 tomorrow is open",
 "answer": "Ken, makhar ani yakhol / yekhola!",
 "en": "Yes, tomorrow I can!",
 "wrong": [
@@ -8352,7 +8365,7 @@ const PLAN39 = {
 "n": 3,
 "stage": 2,
 "kind": "",
-"prompt": "Yoni: \"Makhar be-shmone?\" You can at 8:30 💼",
+"prompt": "Yonatan: \"Makhar be-shmone?\" You can at 8:30 💼",
 "answer": "Be-shmone va-khetzi, ki ani oved / ovedet.",
 "en": "At half past eight, because I'm working.",
 "wrong": [
@@ -8365,7 +8378,7 @@ const PLAN39 = {
 "n": 4,
 "stage": 2,
 "kind": "",
-"prompt": "Yoni: \"Ma ata rotze / at rotza la'asot?\" 🎬",
+"prompt": "Yonatan: \"Ma ata rotze / at rotza la'asot?\" 🎬",
 "answer": "Ani rotze / rotza lirot seret.",
 "en": "I want to watch a movie.",
 "wrong": [
@@ -8378,7 +8391,7 @@ const PLAN39 = {
 "n": 5,
 "stage": 3,
 "kind": "",
-"prompt": "Dana: \"Eifo?\" 🏠 your place",
+"prompt": "Noa: \"Eifo?\" 🏠 your place",
 "answer": "Ba-bayit sheli, be-sheva.",
 "en": "At my place, at seven.",
 "wrong": [
@@ -8392,7 +8405,7 @@ const PLAN39 = {
 "n": 6,
 "stage": 3,
 "kind": "",
-"prompt": "Dana: \"Gam ani ba'a!\"",
+"prompt": "Noa: \"Gam ani ba'a!\"",
 "answer": "Sababa, lehitraot makhar!",
 "en": "Great, see you tomorrow!",
 "wrong": [
@@ -8409,7 +8422,7 @@ const PLAN39 = {
 "engine": "buildgame",
 "meta": {
 "skill": "plurals and prices at the market. Trap: -im vs -ot follows the thing's gender, and the describing word follows in the plural too (agvaniyot yekarot).",
-"theme": "Yoni runs a stall at the Carmel market. Design cue: 🧺 a stall with price signs · label \"Shout your order\".",
+"theme": "Yonatan runs a stall at the Carmel market. Design cue: 🧺 a stall with price signs · label \"Shout your order\".",
 "stages": "1 pick the plural · 2 build a price question or a comment · 3 build, with plural agreement and shney / shtey."
 },
 "rounds": [
@@ -8483,7 +8496,7 @@ const PLAN39 = {
 "n": 6,
 "stage": 3,
 "kind": "",
-"prompt": "Yoni: \"Ma ata rotze / at rotza?\" ⚖️ 2 × 🍊",
+"prompt": "Yonatan: \"Ma ata rotze / at rotza?\" ⚖️ 2 × 🍊",
 "answer": "Shney kilo tapuzim, bevakasha.",
 "en": "Two kilos of oranges, please.",
 "wrong": [
@@ -8500,7 +8513,7 @@ const PLAN39 = {
 "engine": "buildgame",
 "meta": {
 "skill": "name clothes, ask to try on, say how it fits. Trap: \"ktana li\" instead of \"ktana alay\", and mikhnasayim (pants) is plural.",
-"theme": "Dana and Yoni shop for a wedding outfit. Design cue: 🪞 a mirror that shows the fit · label \"How does it fit?\"",
+"theme": "Noa and Yonatan shop for a wedding outfit. Design cue: 🪞 a mirror that shows the fit · label \"How does it fit?\"",
 "stages": "1 pick the item · 2 build try-on and fit sentences · 3 build, with plural items and size requests."
 },
 "rounds": [
@@ -8548,7 +8561,7 @@ const PLAN39 = {
 "n": 4,
 "stage": 2,
 "kind": "",
-"prompt": "Dana in a tight 👗",
+"prompt": "Noa in a tight 👗",
 "answer": "Ha-simla ktana alay.",
 "en": "The dress is small on me.",
 "wrong": [
@@ -8561,7 +8574,7 @@ const PLAN39 = {
 "n": 5,
 "stage": 3,
 "kind": "",
-"prompt": "Yoni in huge 👖",
+"prompt": "Yonatan in huge 👖",
 "answer": "Ha-mikhnasayim gdolim alay.",
 "en": "The pants are big on me.",
 "wrong": [
@@ -8592,7 +8605,7 @@ const PLAN39 = {
 "engine": "chatback",
 "meta": {
 "skill": "get a table, ask for advice, order, react to the food. Trap: \"ani rotze\" works, but \"ani mazmin / mazmina\" is the restaurant order; and answering be-te'avon with be-te'avon.",
-"theme": "Yoni is the waiter; you and Dana are out to dinner. Design cue: 🍽️ an order pad that fills · label \"Your table is ready\".",
+"theme": "Yonatan is the waiter; you and Noa are out to dinner. Design cue: 🍽️ an order pad that fills · label \"Your table is ready\".",
 "stages": "1 pick the request · 2 build a question or an order · 3 build a full order and the reaction."
 },
 "rounds": [
@@ -8600,7 +8613,7 @@ const PLAN39 = {
 "n": 1,
 "stage": 1,
 "kind": "",
-"prompt": "Yoni: \"Shalom! Kama atem?\" You + Dana",
+"prompt": "Yonatan: \"Shalom! Kama atem?\" You + Noa",
 "answer": "Shulkhan le-shnayim, bevakasha.",
 "en": "A table for two, please.",
 "wrong": [
@@ -8626,7 +8639,7 @@ const PLAN39 = {
 "n": 3,
 "stage": 2,
 "kind": "",
-"prompt": "Ask Yoni what's good",
+"prompt": "Ask Yonatan what's good",
 "answer": "Ma ata mamlitz?",
 "en": "What do you recommend?",
 "wrong": [
@@ -8634,20 +8647,20 @@ const PLAN39 = {
 "at",
 "mamlitza"
 ],
-"hint": "👦 Form: Yoni is a man → ata mamlitz."
+"hint": "👦 Form: Yonatan is a man → ata mamlitz."
 },
 {
 "n": 4,
 "stage": 2,
 "kind": "",
-"prompt": "Dana orders 🥗, no meat",
+"prompt": "Noa orders 🥗, no meat",
 "answer": "Ani tzimkhonit. Salat, bevakasha.",
 "en": "I'm vegetarian. A salad, please.",
 "wrong": [
 "tzimkhoni",
 "of"
 ],
-"hint": "👧 Form: Dana → tzimkhonit."
+"hint": "👧 Form: Noa → tzimkhonit."
 },
 {
 "n": 5,
@@ -8666,7 +8679,7 @@ const PLAN39 = {
 "n": 6,
 "stage": 3,
 "kind": "",
-"prompt": "Yoni: \"Be-te'avon!\" You taste 😋",
+"prompt": "Yonatan: \"Be-te'avon!\" You taste 😋",
 "answer": "Toda! Ze ta'im!",
 "en": "Thanks! It's tasty!",
 "wrong": [
@@ -8683,7 +8696,7 @@ const PLAN39 = {
 "engine": "quickpick",
 "meta": {
 "skill": "ask the way and follow it. Trap: yamina (right) vs smola (left), and tipne (to a man) vs tifni (to a woman).",
-"theme": "Dana guides you to the beach in Tel Aviv. Design cue: 🗺️ a street map with a moving pin · label \"Which way?\"",
+"theme": "Noa guides you to the beach in Tel Aviv. Design cue: 🗺️ a street map with a moving pin · label \"Which way?\"",
 "stages": "1 arrow → word, no timer · 2 ask and give one turn · 3 timer 8 s, listen to a 2-step route.",
 "new word": "ha-yam / la-yam (the sea / to the sea) — add to 4.2 if it is not there."
 },
@@ -8731,20 +8744,20 @@ const PLAN39 = {
 "n": 4,
 "stage": 2,
 "kind": "",
-"prompt": "Tell Yoni to turn left",
+"prompt": "Tell Yonatan to turn left",
 "answer": "Tipne smola.",
 "en": "Turn left.",
 "wrong": [
 "tifni",
 "yamina"
 ],
-"hint": "👦 Form: talking to Yoni, a man → tipne."
+"hint": "👦 Form: talking to Yonatan, a man → tipne."
 },
 {
 "n": 5,
 "stage": 3,
 "kind": "",
-"prompt": "🔊 Dana: \"Tifni yamina ve-az yashar.\" Pick the route",
+"prompt": "🔊 Noa: \"Tifni yamina ve-az yashar.\" Pick the route",
 "answer": "➡️ then ⬆️",
 "en": "Turn right and then go straight.",
 "wrong": [
@@ -8758,7 +8771,7 @@ const PLAN39 = {
 "n": 6,
 "stage": 3,
 "kind": "",
-"prompt": "🔊 Yoni: \"Ze rakhok?\" Map: 2 minutes away",
+"prompt": "🔊 Yonatan: \"Ze rakhok?\" Map: 2 minutes away",
 "answer": "Lo, ze karov!",
 "en": "No, it's close!",
 "wrong": [
@@ -8775,7 +8788,7 @@ const PLAN39 = {
 "engine": "quickpick",
 "meta": {
 "skill": "buses, trains, tickets, numbers 11-20 and minutes. Trap: khamesh (5) vs khamesh-esre (15), and daka (1 minute) vs dakot.",
-"theme": "Dana and Yoni catch a train to Haifa. Design cue: 🚉 a departure board · label \"Catch your ride\".",
+"theme": "Noa and Yonatan catch a train to Haifa. Design cue: 🚉 a departure board · label \"Catch your ride\".",
 "stages": "1 picture or number → word, no timer · 2 build a ticket and a time question · 3 timer 8 s, listen rounds.",
 "numbers": "akhat-esre, shtem-esre, shlosh-esre, arba-esre, khamesh-esre, shesh-esre, shva-esre, shmone-esre, tsha-esre, esrim."
 },
@@ -8836,7 +8849,7 @@ const PLAN39 = {
 "n": 5,
 "stage": 3,
 "kind": "",
-"prompt": "🔊 Yoni: \"Esrim dakot.\" Pick the time",
+"prompt": "🔊 Yonatan: \"Esrim dakot.\" Pick the time",
 "answer": "20 min (esrim dakot)",
 "en": "Twenty minutes.",
 "wrong": [
@@ -8850,7 +8863,7 @@ const PLAN39 = {
 "n": 6,
 "stage": 3,
 "kind": "",
-"prompt": "🔊 Dana: \"Kama zman ba-rakevet?\" ⏱️ 10",
+"prompt": "🔊 Noa: \"Kama zman ba-rakevet?\" ⏱️ 10",
 "answer": "Eser dakot.",
 "en": "Ten minutes.",
 "wrong": [
@@ -8867,7 +8880,7 @@ const PLAN39 = {
 "engine": "buildgame",
 "meta": {
 "skill": "the full shel- set and \"with me / you / him…\". Trap: \"im ani\" instead of iti, and ze / zot following the owner instead of the thing.",
-"theme": "Dana and Yoni pack for a day out. Design cue: 🤝 two hands linking · label \"Who's it with?\"",
+"theme": "Noa and Yonatan pack for a day out. Design cue: 🤝 two hands linking · label \"Who's it with?\"",
 "stages": "1 pick the shel- form · 2 build bo / boi + iti · 3 build, with ito / ita / itanu.",
 "new nouns": "telefon, tik (bag) — add to 4.3 if not there."
 },
@@ -8876,33 +8889,33 @@ const PLAN39 = {
 "n": 1,
 "stage": 1,
 "kind": "",
-"prompt": "Yoni's 📱",
+"prompt": "Yonatan's 📱",
 "answer": "Ze ha-telefon shelo.",
 "en": "This is his phone.",
 "wrong": [
 "shela",
 "sheli"
 ],
-"hint": "👦 Owner: Yoni is a man → shelo."
+"hint": "👦 Owner: Yonatan is a man → shelo."
 },
 {
 "n": 2,
 "stage": 1,
 "kind": "",
-"prompt": "Dana's 👜",
+"prompt": "Noa's 👜",
 "answer": "Ze ha-tik shela.",
 "en": "This is her bag.",
 "wrong": [
 "zot",
 "shelo"
 ],
-"hint": "👜 Form: ze follows tik (a he-word); shela follows Dana."
+"hint": "👜 Form: ze follows tik (a he-word); shela follows Noa."
 },
 {
 "n": 3,
 "stage": 2,
 "kind": "",
-"prompt": "Ask Yoni to come with you",
+"prompt": "Ask Yonatan to come with you",
 "answer": "Bo iti!",
 "en": "Come with me!",
 "wrong": [
@@ -8916,35 +8929,35 @@ const PLAN39 = {
 "n": 4,
 "stage": 2,
 "kind": "",
-"prompt": "Ask Dana to come with you",
+"prompt": "Ask Noa to come with you",
 "answer": "Boi iti!",
 "en": "Come with me!",
 "wrong": [
 "bo",
 "itakh"
 ],
-"hint": "👧 Form: talking to Dana → boi."
+"hint": "👧 Form: talking to Noa → boi."
 },
 {
 "n": 5,
 "stage": 3,
 "kind": "",
-"prompt": "Dana: \"Ata ba / at ba'a im Yoni?\"",
+"prompt": "Noa: \"Ata ba / at ba'a im Yonatan?\"",
 "answer": "Ken, ani ba / ba'a ito.",
 "en": "Yes, I'm coming with him.",
 "wrong": [
 "ita",
 "iti"
 ],
-"hint": "👦 Who: with Yoni, a man → ito."
+"hint": "👦 Who: with Yonatan, a man → ito."
 },
 {
 "n": 6,
 "stage": 3,
 "kind": "",
-"prompt": "Dana and Yoni join you and your friend",
-"answer": "Dana ve-Yoni ba'im itanu.",
-"en": "Dana and Yoni are coming with us.",
+"prompt": "Noa and Yonatan join you and your friend",
+"answer": "Noa ve-Yonatan ba'im itanu.",
+"en": "Noa and Yonatan are coming with us.",
 "wrong": [
 "ba",
 "iti"
@@ -8959,7 +8972,7 @@ const PLAN39 = {
 "engine": "chatback",
 "meta": {
 "skill": "answer the phone, check if someone is available, set a place and time. Trap: panuy / pnuya and bo / boi follow the person you talk to; and \"ani ba-derekh\" (on my way) vs \"ani ba-bayit\" (at home).",
-"theme": "Dana calls, then texts; Yoni is waiting for you. Design cue: 📱 a phone screen with a missed-call badge · label \"Pick up!\"",
+"theme": "Noa calls, then texts; Yonatan is waiting for you. Design cue: 📱 a phone screen with a missed-call badge · label \"Pick up!\"",
 "stages": "1 pick the phone phrase · 2 build the invite · 3 build place + time, and a late message."
 },
 "rounds": [
@@ -8994,7 +9007,7 @@ const PLAN39 = {
 "n": 3,
 "stage": 2,
 "kind": "",
-"prompt": "Ask Dana if she's available today",
+"prompt": "Ask Noa if she's available today",
 "answer": "At pnuya hayom?",
 "en": "Are you available today?",
 "wrong": [
@@ -9002,26 +9015,26 @@ const PLAN39 = {
 "panuy",
 "makhar"
 ],
-"hint": "👧 Form: asking Dana → at pnuya."
+"hint": "👧 Form: asking Noa → at pnuya."
 },
 {
 "n": 4,
 "stage": 2,
 "kind": "",
-"prompt": "Suggest meeting to Dana",
+"prompt": "Suggest meeting to Noa",
 "answer": "Boi nipagesh!",
 "en": "Let's meet!",
 "wrong": [
 "bo",
 "nidaber"
 ],
-"hint": "👧 Form: to Dana → boi nipagesh."
+"hint": "👧 Form: to Noa → boi nipagesh."
 },
 {
 "n": 5,
 "stage": 3,
 "kind": "",
-"prompt": "Dana: \"Eifo nipagesh? Be-eizo sha'a?\" 🧺 🕖",
+"prompt": "Noa: \"Eifo nipagesh? Be-eizo sha'a?\" 🧺 🕖",
 "answer": "Ba-shuk, be-sheva.",
 "en": "At the market, at seven.",
 "wrong": [
@@ -9034,7 +9047,7 @@ const PLAN39 = {
 "n": 6,
 "stage": 3,
 "kind": "",
-"prompt": "You're late 🏃; text Yoni",
+"prompt": "You're late 🏃; text Yonatan",
 "answer": "Slikha, ani me'akher / me'akheret! Ani ba-derekh.",
 "en": "Sorry, I'm running late! I'm on my way.",
 "wrong": [
@@ -9051,7 +9064,7 @@ const PLAN39 = {
 "engine": "buildgame",
 "meta": {
 "skill": "say what you're going to do: holekh / holekhet + TO-word. Trap: \"holekh metayel\" (two present verbs) instead of \"holekh letayel\", and le- (to a city) vs be- (in a city).",
-"theme": "Dana and Yoni pin their weekend plans. Design cue: 📌 a corkboard with pins · label \"Pin your weekend\".",
+"theme": "Noa and Yonatan pin their weekend plans. Design cue: 📌 a corkboard with pins · label \"Pin your weekend\".",
 "stages": "1 pick the TO-word · 2 build holekh + TO-word + place · 3 build, with az (so)."
 },
 "rounds": [
@@ -9098,9 +9111,9 @@ const PLAN39 = {
 "n": 4,
 "stage": 2,
 "kind": "",
-"prompt": "Dana · 🏙️ Eilat visit",
-"answer": "Dana holekhet levaker be-Eilat.",
-"en": "Dana is going to visit Eilat.",
+"prompt": "Noa · 🏙️ Eilat visit",
+"answer": "Noa holekhet levaker be-Eilat.",
+"en": "Noa is going to visit Eilat.",
 "wrong": [
 "holekh",
 "le-Eilat"
@@ -9111,7 +9124,7 @@ const PLAN39 = {
 "n": 5,
 "stage": 3,
 "kind": "",
-"prompt": "Yoni: \"Ma ba-sof shavua?\" You + Dana 🚗 Eilat",
+"prompt": "Yonatan: \"Ma ba-sof shavua?\" You + Noa 🚗 Eilat",
 "answer": "Anakhnu holkhim linsoa le-Eilat!",
 "en": "We're going to drive to Eilat!",
 "wrong": [
@@ -9141,8 +9154,8 @@ const PLAN39 = {
 "engine": "quickpick",
 "meta": {
 "skill": "the past for I / you / she. Trap: -ti (I) vs -ta (you, to a man) vs -t (you, to a woman) vs -a (she); and haya kef never changes.",
-"theme": "Dana and Yoni's photos from yesterday. Design cue: 📸 a photo strip with yesterday's date · label \"What did you do?\"",
-"stages": "1 photo → past form, no timer · 2 build a past sentence or question · 3 timer 8 s, Dana and Yoni ask, you answer.",
+"theme": "Noa and Yonatan's photos from yesterday. Design cue: 📸 a photo strip with yesterday's date · label \"What did you do?\"",
+"stages": "1 photo → past form, no timer · 2 build a past sentence or question · 3 timer 8 s, Noa and Yonatan ask, you answer.",
 "new word": "etmol (yesterday) for scene captions — add to 4.5 if not there."
 },
 "rounds": [
@@ -9164,9 +9177,9 @@ const PLAN39 = {
 "n": 2,
 "stage": 1,
 "kind": "",
-"prompt": "Dana's photo 🛍️ 👕",
-"answer": "Dana kanta khultza.",
-"en": "Dana bought a shirt.",
+"prompt": "Noa's photo 🛍️ 👕",
+"answer": "Noa kanta khultza.",
+"en": "Noa bought a shirt.",
 "wrong": [
 "kaniti",
 "kana"
@@ -9177,14 +9190,14 @@ const PLAN39 = {
 "n": 3,
 "stage": 2,
 "kind": "",
-"prompt": "Ask Yoni if he saw a movie 🎬",
+"prompt": "Ask Yonatan if he saw a movie 🎬",
 "answer": "Ra'ita seret?",
 "en": "Did you see a movie?",
 "wrong": [
 "ra'it",
 "raiti"
 ],
-"hint": "👦 Ending: asking Yoni → -ta: ra'ita."
+"hint": "👦 Ending: asking Yonatan → -ta: ra'ita."
 },
 {
 "n": 4,
@@ -9204,7 +9217,7 @@ const PLAN39 = {
 "n": 5,
 "stage": 3,
 "kind": "",
-"prompt": "🔊 Dana: \"Eikh haya?\" 🏖️ 🎉",
+"prompt": "🔊 Noa: \"Eikh haya?\" 🏖️ 🎉",
 "answer": "Haya kef! Halakhti la-yam.",
 "en": "It was fun! I went to the beach.",
 "wrong": [
@@ -9217,7 +9230,7 @@ const PLAN39 = {
 "n": 6,
 "stage": 3,
 "kind": "",
-"prompt": "🔊 Yoni: \"Ma akhalta / akhalt?\" 🥗 ☕",
+"prompt": "🔊 Yonatan: \"Ma akhalta / akhalt?\" 🥗 ☕",
 "answer": "Akhalti salat ve-shatiti kafe.",
 "en": "I ate a salad and drank coffee.",
 "wrong": [
@@ -9234,7 +9247,7 @@ const PLAN39 = {
 "engine": "chatback",
 "meta": {
 "skill": "tell a friend about your weekend and make the next plan, in one chat. Trap: mixing past and present endings, and itkha (with you) vs iti (with me).",
-"theme": "Sunday morning; Yoni and Dana want the full story. Design cue: 🗞️ a weekend recap card that fills · label \"Tell them everything\".",
+"theme": "Sunday morning; Yonatan and Noa want the full story. Design cue: 🗞️ a weekend recap card that fills · label \"Tell them everything\".",
 "stages": "1 pick the past answer · 2 build two past actions · 3 build the next plan with iti / itkha."
 },
 "rounds": [
@@ -9242,7 +9255,7 @@ const PLAN39 = {
 "n": 1,
 "stage": 1,
 "kind": "",
-"prompt": "Yoni: \"Ma nishma? Eikh haya sof ha-shavua?\" 🎉",
+"prompt": "Yonatan: \"Ma nishma? Eikh haya sof ha-shavua?\" 🎉",
 "answer": "Haya kef!",
 "en": "It was fun!",
 "wrong": [
@@ -9255,7 +9268,7 @@ const PLAN39 = {
 "n": 2,
 "stage": 1,
 "kind": "",
-"prompt": "Dana: \"Eifo hayita / hayit?\" 🏙️ Eilat",
+"prompt": "Noa: \"Eifo hayita / hayit?\" 🏙️ Eilat",
 "answer": "Hayiti be-Eilat.",
 "en": "I was in Eilat.",
 "wrong": [
@@ -9281,7 +9294,7 @@ const PLAN39 = {
 "n": 4,
 "stage": 2,
 "kind": "",
-"prompt": "Yoni: \"Eikh nasata / nasat?\" 🚆",
+"prompt": "Yonatan: \"Eikh nasata / nasat?\" 🚆",
 "answer": "Nasati ba-rakevet.",
 "en": "I went by train.",
 "wrong": [
@@ -9294,7 +9307,7 @@ const PLAN39 = {
 "n": 5,
 "stage": 3,
 "kind": "",
-"prompt": "Dana: \"Bo / boi nipagesh makhar?\"",
+"prompt": "Noa: \"Bo / boi nipagesh makhar?\"",
 "answer": "Ken! Be-eizo sha'a?",
 "en": "Yes! At what time?",
 "wrong": [
@@ -9307,14 +9320,14 @@ const PLAN39 = {
 "n": 6,
 "stage": 3,
 "kind": "",
-"prompt": "Yoni: \"Ata ba / at ba'a iti la-shuk?\"",
+"prompt": "Yonatan: \"Ata ba / at ba'a iti la-shuk?\"",
 "answer": "Ken, ani ba / ba'a itkha!",
 "en": "Yes, I'm coming with you!",
 "wrong": [
 "iti",
 "ito"
 ],
-"hint": "🤝 Who: with Yoni, the one you're talking to → itkha."
+"hint": "🤝 Who: with Yonatan, the one you're talking to → itkha."
 }
 ]
 }
@@ -9324,7 +9337,7 @@ const PLAN39 = {
 "n": 1,
 "name": "CAFÉ SHIFT",
 "after": "L1.10",
-"arena": "Yoni's café at the Friday rush, Dana at your table. Every right answer serves one order; the queue empties as you win.",
+"arena": "Yonatan's café at the Friday rush, Noa at your table. Every right answer serves one order; the queue empties as you win.",
 "ranks": [
 "Café Legend",
 "Regular",
@@ -9335,7 +9348,7 @@ const PLAN39 = {
 "n": 1,
 "stage": 1,
 "kind": "pick",
-"prompt": "👋 Talking TO Dana + Yoni",
+"prompt": "👋 Talking TO Noa + Yonatan",
 "answer": "atem",
 "en": "you (a group)",
 "wrong": [
@@ -9362,7 +9375,7 @@ const PLAN39 = {
 "n": 3,
 "stage": 1,
 "kind": "pick",
-"prompt": "👉 About Dana · 🍰 crossed out",
+"prompt": "👉 About Noa · 🍰 crossed out",
 "answer": "Ein la uga.",
 "en": "She doesn't have cake.",
 "wrong": [
@@ -9370,13 +9383,13 @@ const PLAN39 = {
 "ein lakh",
 "ein lo"
 ],
-"hint": "🚫 Has it: crossed out, about Dana → ein la."
+"hint": "🚫 Has it: crossed out, about Noa → ein la."
 },
 {
 "n": 4,
 "stage": 1,
 "kind": "pick",
-"prompt": "Yoni: \"Toda!\"",
+"prompt": "Yonatan: \"Toda!\"",
 "answer": "Bevakasha!",
 "en": "You're welcome!",
 "wrong": [
@@ -9389,7 +9402,7 @@ const PLAN39 = {
 "n": 5,
 "stage": 2,
 "kind": "build",
-"prompt": "Ask Dana what she wants to drink",
+"prompt": "Ask Noa what she wants to drink",
 "answer": "Ma at rotza lishtot?",
 "en": "What do you want to drink?",
 "wrong": [
@@ -9398,7 +9411,7 @@ const PLAN39 = {
 "rotze",
 "le'ekhol"
 ],
-"hint": "👧 Person: Dana → at rotza."
+"hint": "👧 Person: Noa → at rotza."
 },
 {
 "n": 6,
@@ -9431,7 +9444,7 @@ const PLAN39 = {
 "n": 8,
 "stage": 2,
 "kind": "build",
-"prompt": "Ask Yoni where he's from",
+"prompt": "Ask Yonatan where he's from",
 "answer": "Me-eifo ata?",
 "en": "Where are you from?",
 "wrong": [
@@ -9444,7 +9457,7 @@ const PLAN39 = {
 "n": 9,
 "stage": 3,
 "kind": "listen",
-"prompt": "🔊 Yoni: \"Ma ata rotze / at rotza?\"",
+"prompt": "🔊 Yonatan: \"Ma ata rotze / at rotza?\"",
 "answer": "Efshar kafe, bevakasha.",
 "en": "Can I have a coffee, please?",
 "wrong": [
@@ -9457,7 +9470,7 @@ const PLAN39 = {
 "n": 10,
 "stage": 3,
 "kind": "listen",
-"prompt": "🔊 Dana: \"Yesh lekha / lakh uga?\" You hold 🍰",
+"prompt": "🔊 Noa: \"Yesh lekha / lakh uga?\" You hold 🍰",
 "answer": "Ken, yesh li uga!",
 "en": "Yes, I have cake!",
 "wrong": [
@@ -9471,7 +9484,7 @@ const PLAN39 = {
 "n": 11,
 "stage": 3,
 "kind": "listen",
-"prompt": "🔊 Yoni: \"Ha-kafe tov?\" 👍",
+"prompt": "🔊 Yonatan: \"Ha-kafe tov?\" 👍",
 "answer": "Ken, ha-kafe tov!",
 "en": "Yes, the coffee is good!",
 "wrong": [
@@ -9484,14 +9497,14 @@ const PLAN39 = {
 "n": 12,
 "stage": 3,
 "kind": "listen",
-"prompt": "🔊 Dana: \"Ma nishma?\"",
+"prompt": "🔊 Noa: \"Ma nishma?\"",
 "answer": "Be-seder, ve-at?",
 "en": "Fine, and you?",
 "wrong": [
 "ve-ata",
 "toda"
 ],
-"hint": "👧 Person: you ask Dana back → ve-at."
+"hint": "👧 Person: you ask Noa back → ve-at."
 }
 ]
 },
@@ -9499,7 +9512,7 @@ const PLAN39 = {
 "n": 2,
 "name": "THE BIG FRIDAY DINNER",
 "after": "L2.10",
-"arena": "Friday dinner with Dana's family; Yoni is there too, and questions come from all sides of the table. Every right answer passes a dish; the table fills as you win.",
+"arena": "Friday dinner with Noa's family; Yonatan is there too, and questions come from all sides of the table. Every right answer passes a dish; the table fills as you win.",
 "ranks": [
 "Part of the Family",
 "Welcome Guest",
@@ -9536,7 +9549,7 @@ const PLAN39 = {
 "n": 3,
 "stage": 1,
 "kind": "pick",
-"prompt": "Tag on 👵 in Dana's photo",
+"prompt": "Tag on 👵 in Noa's photo",
 "answer": "Savta.",
 "en": "Grandma.",
 "wrong": [
@@ -9588,7 +9601,7 @@ const PLAN39 = {
 "n": 7,
 "stage": 2,
 "kind": "build",
-"prompt": "Dana + Yoni 🗣️ 🇮🇱",
+"prompt": "Noa + Yonatan 🗣️ 🇮🇱",
 "answer": "Hem medabrim ivrit.",
 "en": "They speak Hebrew.",
 "wrong": [
@@ -9615,7 +9628,7 @@ const PLAN39 = {
 "n": 9,
 "stage": 3,
 "kind": "listen",
-"prompt": "🔊 Dana: \"Ma ata ohev / at ohevet la'asot?\" 💃",
+"prompt": "🔊 Noa: \"Ma ata ohev / at ohevet la'asot?\" 💃",
 "answer": "Ani ohev / ohevet lirkod.",
 "en": "I love to dance.",
 "wrong": [
@@ -9628,7 +9641,7 @@ const PLAN39 = {
 "n": 10,
 "stage": 3,
 "kind": "listen",
-"prompt": "🔊 Yoni: \"Le-an ata holekh / at holekhet?\" 🏠",
+"prompt": "🔊 Yonatan: \"Le-an ata holekh / at holekhet?\" 🏠",
 "answer": "Ani holekh / holekhet habayta.",
 "en": "I'm going home.",
 "wrong": [
@@ -9641,7 +9654,7 @@ const PLAN39 = {
 "n": 11,
 "stage": 3,
 "kind": "listen",
-"prompt": "🔊 Dana: \"Kar lekha / lakh?\" You 🥵",
+"prompt": "🔊 Noa: \"Kar lekha / lakh?\" You 🥵",
 "answer": "Lo, kham li!",
 "en": "No, I'm hot!",
 "wrong": [
@@ -9654,7 +9667,7 @@ const PLAN39 = {
 "n": 12,
 "stage": 3,
 "kind": "listen",
-"prompt": "🔊 Yoni: \"Makhar be-shmone?\" You work until 9 💼",
+"prompt": "🔊 Yonatan: \"Makhar be-shmone?\" You work until 9 💼",
 "answer": "Lo, be-tesha, ki ani oved / ovedet.",
 "en": "No, at nine, because I work.",
 "wrong": [
@@ -9669,7 +9682,7 @@ const PLAN39 = {
 "n": 3,
 "name": "THE GRAND TOUR",
 "after": "L3.10",
-"arena": "one day across Israel with Dana and Yoni: the shuk, a fitting room, the bus, the beach, dinner, a phone call. Every right answer moves your pin one stop on the map.",
+"arena": "one day across Israel with Noa and Yonatan: the shuk, a fitting room, the bus, the beach, dinner, a phone call. Every right answer moves your pin one stop on the map.",
 "ranks": [
 "Local Legend",
 "Smooth Traveler",
@@ -9758,14 +9771,14 @@ const PLAN39 = {
 "n": 7,
 "stage": 2,
 "kind": "build",
-"prompt": "Ask Dana to come with you",
+"prompt": "Ask Noa to come with you",
 "answer": "Boi iti!",
 "en": "Come with me!",
 "wrong": [
 "bo",
 "im ani"
 ],
-"hint": "👧 Form: to Dana → boi; with me → iti."
+"hint": "👧 Form: to Noa → boi; with me → iti."
 },
 {
 "n": 8,
@@ -9784,7 +9797,7 @@ const PLAN39 = {
 "n": 9,
 "stage": 3,
 "kind": "listen",
-"prompt": "🔊 Yoni (waiter): \"Kama atem?\" You + Dana",
+"prompt": "🔊 Yonatan (waiter): \"Kama atem?\" You + Noa",
 "answer": "Shulkhan le-shnayim, bevakasha.",
 "en": "A table for two, please.",
 "wrong": [
@@ -9797,20 +9810,20 @@ const PLAN39 = {
 "n": 10,
 "stage": 3,
 "kind": "listen",
-"prompt": "🔊 Dana: \"Eikh magi'im la-yam?\" Map: ➡️ then ⬆️",
+"prompt": "🔊 Noa: \"Eikh magi'im la-yam?\" Map: ➡️ then ⬆️",
 "answer": "Tifni yamina ve-az yashar.",
 "en": "Turn right and then go straight.",
 "wrong": [
 "tipne",
 "smola"
 ],
-"hint": "👧 Form: talking to Dana → tifni."
+"hint": "👧 Form: talking to Noa → tifni."
 },
 {
 "n": 11,
 "stage": 3,
 "kind": "listen",
-"prompt": "🔊 Yoni: \"Eifo hayita / hayit etmol?\" 🧺",
+"prompt": "🔊 Yonatan: \"Eifo hayita / hayit etmol?\" 🧺",
 "answer": "Hayiti ba-shuk!",
 "en": "I was at the market!",
 "wrong": [
@@ -9823,7 +9836,7 @@ const PLAN39 = {
 "n": 12,
 "stage": 3,
 "kind": "listen",
-"prompt": "🔊 Dana on the phone: \"Halo! Bo / boi nipagesh?\"",
+"prompt": "🔊 Noa on the phone: \"Halo! Bo / boi nipagesh?\"",
 "answer": "Ken! Be-eizo sha'a?",
 "en": "Yes! At what time?",
 "wrong": [
@@ -9921,7 +9934,7 @@ const V39 = (() => {
     let p = String(prompt).trim(), listen = false;
     if (p.startsWith("🔊")){ listen = true; p = p.replace(/^🔊\s*/, ""); }
     const m = p.match(/^([^":]{1,40}?):\s*"([^"]+)"\s*(.*)$/);
-    if (m){ const who = m[1].trim(), sp = /\bDana\b/.test(who) ? "Dana" : /\bYoni\b/.test(who) ? "Yoni" : "";
+    if (m){ const who = m[1].trim(), sp = /\bDana\b/.test(who) ? "Noa" : /\bYoni\b/.test(who) ? "Yonatan" : "";
       return { listen, who, sp, line:fill(m[2], ctx), rest:fill(m[3], ctx).trim(), text:"" }; }
     return { listen, who:"", sp:"", line:"", rest:"", text:fill(p, ctx) };
   }
@@ -10029,9 +10042,9 @@ if (typeof module !== "undefined") module.exports = V39;
 const V39_AUDIO = (typeof HH_AUDIO_FILES !== "undefined") ? HH_AUDIO_FILES : [];
 const v39Ctx = () => ({ g:A.gender === "f" ? "f" : "m", name:(A.name || "").trim() });
 const v39El = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
-const V39_FACE = { Dana:"👧", Yoni:"👦" };
+const V39_FACE = { Noa:"👧", Yonatan:"👦", Dana:"👧", Yoni:"👦" };
 /* v62 (Eli): WHO the sentence is about / for, big and clear. Pink = she, blue = he, dark ink text. Shown wherever the right form depends on that person's gender (shelkha/shelakh, ata/at, ben/bat, shelo/shela...). */
-const HH_PEOPLE = { Dana:{ g:"f", face:"👧🏻" }, Noa:{ g:"f", face:"👧🏽" }, Maya:{ g:"f", face:"👧🏽" }, Yoni:{ g:"m", face:"👦🏽" }, Yonatan:{ g:"m", face:"👦🏻" }, Ben:{ g:"m", face:"👦🏼" } };
+const HH_PEOPLE = { Noa:{ g:"f", face:"👧🏻" }, Maya:{ g:"f", face:"👧🏽" }, Yonatan:{ g:"m", face:"👦🏻" }, Ben:{ g:"m", face:"👦🏼" }, Dana:{ g:"f", face:"👧🏻" }, Yoni:{ g:"m", face:"👦🏽" } };
 function hhWhoBadge(p){
   const b = document.createElement("div"); b.className = "hh62-who " + (p.g === "f" ? "is-she" : "is-he"); b.setAttribute("role", "note");
   b.setAttribute("aria-label", p.name + " is a " + (p.g === "f" ? "woman, she" : "man, he"));
@@ -10214,7 +10227,7 @@ function v39Player(host, opts){
   P.sayIt = () => {
     const o = P.r; P.clip = V39.clipFor(o.say, V39_AUDIO);
     q(".v39-say-tr").textContent = v39Cap(o.say); q(".v39-say-en").textContent = o.sayEn;
-    q(".v39-clip").hidden = !P.clip; q(".v39-clip").textContent = "▶ " + (o.scene.sp === "Dana" || o.scene.sp === "Yoni" ? "Hear it" : "Hear it");
+    q(".v39-clip").hidden = !P.clip; q(".v39-clip").textContent = "▶ " + (o.scene.sp === "Noa" || o.scene.sp === "Yonatan" ? "Hear it" : "Hear it");
     q(".v39-mine").hidden = true; q(".v39-said").disabled = false; q(".v39-said").textContent = "I said it";
     q(".v39-rec").hidden = v39Mic.failed; q(".v39-rec").textContent = "🎙 Record"; q(".v39-rec").classList.remove("on");
     q(".v39-say-note").textContent = v39Mic.failed ? "Say it out loud, then tap I said it." : "Say it out loud: record yourself, or just say it and tap I said it.";
@@ -10581,6 +10594,89 @@ function v63MigrateParts(id, oldKeys){
 }
 v63MigrateParts("step8", ["Watch & learn","Watch & learn, part 2","Explore on your own","Gender dialogue","PICTURE TRUTH","Gender game","Matching pairs","Say them out loud"]);
 v63MigrateParts("l1_10", ["Watch & learn","Explore on your own","AT THE COUNTER","Say them out loud"]);
+
+/* v71: Korim li (L1.8 Meet & Greet) — Match it fast after FIRST CHAT, Man or woman? at the end of the lesson. */
+(function v71KorimLiWordwall(){
+  const L8 = LESSONS.l1_8;
+  if (!L8 || !L8.parts) return;
+  if (!L8.parts.some(p => p.key === "L1.8 Match")){
+    const match = { type:"embed", sec:"Practice", icon:"🧩", key:"L1.8 Match", name:"Match it fast", sub:"Hebrew and English",
+      url:L18_EMBEDS.wordwall1, xp:5, how:"Match each Hebrew line to what it means." };
+    const afterChat = L8.parts.findIndex(p => p.type === "game" && (p.game === "L1.8" || p.name === "FIRST CHAT"));
+    if (afterChat >= 0) L8.parts.splice(afterChat + 1, 0, match);
+    else L8.parts.push(match);
+  }
+  if (!L8.parts.some(p => p.key === "L1.8 Sort")){
+    L8.parts.push({ type:"embed", sec:"Practice", icon:"🧩", key:"L1.8 Sort", name:"Man or woman?", sub:"Sort the lines",
+      url:L18_EMBEDS.wordwall2, xp:5, how:"Talking to a man, or to a woman? Sort each line." });
+  }
+  const st = A.l1_8;
+  if (st && !st.mv71ww){
+    st.mv71ww = 1;
+    if ((st.parts && st.parts.length) || st.pos > 0){
+      const oldKeys = ["Watch & learn","Explore on your own","FIRST CHAT","Say them out loud"];
+      const keys = L8.parts.map(partKey);
+      st.parts = [...new Set((st.parts || []).map(i => keys.indexOf(oldKeys[i])).filter(k => k >= 0))].sort((a, b) => a - b);
+      st.parts = [...new Set(st.parts.concat(oldKeys.slice(0, st.pos || 0).map(n => keys.indexOf(n)).filter(k => k >= 0)))].sort((a, b) => a - b);
+      let i = Math.min(st.pos || 0, oldKeys.length);
+      while (i < oldKeys.length && keys.indexOf(oldKeys[i]) < 0) i++;
+      let pos = i >= oldKeys.length ? L8.parts.length : keys.indexOf(oldKeys[i]);
+      const gap = L8.parts.findIndex((p, k) => k < pos && !st.parts.includes(k)); if (gap >= 0) pos = gap;
+      if (pos >= L8.parts.length){ const n = L8.parts.findIndex((p, k) => !st.parts.includes(k)); pos = n < 0 ? 0 : n; }
+      st.pos = pos;
+    }
+    try{ localStorage.setItem(AKEY, JSON.stringify(A)); }catch(e){}
+  }
+})();
+
+/* v71: Thanks, Sorry, Sababa (L1.7) — Quiz "What do you say?" late in the lesson, before Say them out loud (Match up will sit after QUICK REPLY when the link arrives). */
+(function v71ThanksWordwall(){
+  const L7 = LESSONS.l1_7;
+  if (!L7 || !L7.parts) return;
+  if (!L7.parts.some(p => p.key === "L1.7 Quiz")){
+    const quiz = { type:"embed", sec:"Practice", icon:"🧩", key:"L1.7 Quiz", name:"What do you say?", sub:"Pick the right line",
+      url:L17_EMBEDS.wordwall2, xp:5, how:"Read the moment. Pick what you say." };
+    const beforeSpeak = L7.parts.findIndex(p => p.name === "Say them out loud");
+    if (beforeSpeak >= 0) L7.parts.splice(beforeSpeak, 0, quiz);
+    else L7.parts.push(quiz);
+  }
+  /* v71: SABABA DAY (in-app, audio first, speak step, ve-ata / ve-at by voice). Goes after the Match up slot (when it exists), before the Quiz. */
+  const wasMigrated = !!(A.l1_7 && A.l1_7.mv71ww);
+  let sbdAt = -1;
+  if (!L7.parts.some(p => p.key === "SABABA DAY")){
+    const sbd = { type:"game", sec:"Play", g:19, icon:"🗣️", key:"SABABA DAY", name:"SABABA DAY", sub:"Hear it, say it", xp:10,
+      trains:"the right line for the moment, by ear",
+      how:"Listen to Noa and Yonatan, pick what you say, then say it out loud. The words show up after you answer." };
+    const m = L7.parts.findIndex(p => p.key === "L1.7 Match"), q = L7.parts.findIndex(p => p.key === "L1.7 Quiz"), sp = L7.parts.findIndex(p => p.name === "Say them out loud");
+    sbdAt = m >= 0 ? m + 1 : q >= 0 ? q : sp >= 0 ? sp : L7.parts.length;
+    L7.parts.splice(sbdAt, 0, sbd);
+  }
+  const st = A.l1_7;
+  if (st && !wasMigrated && !st.mv71sbd) st.mv71sbd = 1;   /* first run of v71: the Wordwall migration below already maps by part name, nothing to shift */
+  if (st && wasMigrated && sbdAt >= 0 && !st.mv71sbd){   /* progress saved after the Wordwall migration: shift the parts that moved down by one */
+    st.mv71sbd = 1;
+    st.parts = (st.parts || []).map(i => i >= sbdAt ? i + 1 : i);
+    if ((st.pos || 0) >= sbdAt) st.pos = (st.pos || 0) + 1;
+    try{ localStorage.setItem(AKEY, JSON.stringify(A)); }catch(e){}
+  }
+  if (st && !st.mv71ww){
+    st.mv71ww = 1;
+    if ((st.parts && st.parts.length) || st.pos > 0){
+      const oldKeys = ["Watch & learn","Explore on your own","QUICK REPLY","Say them out loud"];
+      const keys = L7.parts.map(partKey);
+      st.parts = [...new Set((st.parts || []).map(i => keys.indexOf(oldKeys[i])).filter(k => k >= 0))].sort((a, b) => a - b);
+      st.parts = [...new Set(st.parts.concat(oldKeys.slice(0, st.pos || 0).map(n => keys.indexOf(n)).filter(k => k >= 0)))].sort((a, b) => a - b);
+      let i = Math.min(st.pos || 0, oldKeys.length);
+      while (i < oldKeys.length && keys.indexOf(oldKeys[i]) < 0) i++;
+      let pos = i >= oldKeys.length ? L7.parts.length : keys.indexOf(oldKeys[i]);
+      const gap = L7.parts.findIndex((p, k) => k < pos && !st.parts.includes(k)); if (gap >= 0) pos = gap;
+      if (pos >= L7.parts.length){ const n = L7.parts.findIndex((p, k) => !st.parts.includes(k)); pos = n < 0 ? 0 : n; }
+      st.pos = pos;
+    }
+    try{ localStorage.setItem(AKEY, JSON.stringify(A)); }catch(e){}
+  }
+})();
+
 if (!A.mapv63){ A.mapv63 = 1; delete A.level; try{ localStorage.setItem(AKEY, JSON.stringify(A)); }catch(e){} }   // the old level tab no longer points at the same lessons
 
 const V39_ALL = () => V39_LEVELS.flatMap(lv => lv.items);
@@ -10985,8 +11081,8 @@ const ORDER_CHALLENGE = { start:"drink", steps:{
   drink: {"q": ["YOU", "WANT", "kafe"], "en": "Do you want coffee?", "opts": [{"icon": "🥛", "label": "Yes, with milk", "a": ["ken", "ani", "WANT", "kafe", "im", "chalav"], "en": "Yes, I want coffee with milk", "tk": ["kafe", "im", "chalav"], "next": "strong"}, {"icon": "🍵", "label": "No, tea without sugar", "a": ["lo", "ani", "WANT", "te", "bli", "sukar"], "en": "No, I want tea without sugar", "tk": ["te", "bli", "sukar"], "next": "friend"}, {"icon": "💧", "label": "No, water", "a": ["lo", "ani", "WANT", "mayim"], "en": "No, I want water", "tk": ["mayim"], "next": "friend"}, {"icon": "🙅", "label": "No coffee", "a": ["lo", "ani", "lo", "WANT", "kafe"], "en": "No, I don't want coffee", "tk": [], "lb": ["lo"], "next": "friend"}]},
   strong: {"q": ["YOU", "LOVE", "kafe", "chazak"], "en": "Do you love strong coffee?", "opts": [{"icon": "💪", "label": "Strong", "a": ["ken", "ani", "LOVE", "kafe", "chazak"], "en": "Yes, I love strong coffee", "tk": ["chazak"], "next": "sugar"}, {"icon": "🪶", "label": "Weak", "a": ["lo", "ani", "LOVE", "kafe", "chalash"], "en": "No, I love weak coffee", "tk": ["chalash"], "next": "sugar"}]},
   sugar: {"q": ["YOU", "NEED", "sukar"], "en": "Do you need sugar?", "opts": [{"icon": "🍬", "label": "Sugar", "a": ["ken", "ani", "NEED", "sukar"], "en": "Yes, I need sugar", "tk": ["im", "sukar"], "next": "friend"}, {"icon": "🚫", "label": "No sugar", "a": ["lo", "ani", "lo", "NEED", "sukar"], "en": "No, I don't need sugar", "tk": ["bli", "sukar"], "next": "friend"}]},
-  friend: {"q": ["hi", "rotza", "te", "im", "chalav"], "en": "Does she want tea with milk?", "note": "👩 Maya, your friend, is with you. Answer for her.", "opts": [{"icon": "👩🍵", "label": "Yes, with milk", "a": ["ken", "hi", "rotza", "te", "im", "chalav"], "en": "Yes, she wants tea with milk", "tk": ["te", "im", "chalav"], "next": "group"}, {"icon": "👩🚫", "label": "No, without milk", "a": ["lo", "hi", "rotza", "te", "bli", "chalav"], "en": "No, she wants tea without milk", "tk": ["te", "bli", "chalav"], "next": "group"}, {"icon": "👩💧", "label": "No, water", "a": ["lo", "hi", "rotza", "mayim"], "en": "No, she wants water", "tk": ["mayim"], "next": "group"}]},
-  group: {"q": ["atem", "rotzim", "leechol", "uga"], "en": "Do you (both) want to eat cake?", "note": "👥 Now the barista asks you and Maya together.", "opts": [{"icon": "🍰", "label": "Yes, cake", "a": ["ken", "anachnu", "rotzim", "leechol", "uga"], "en": "Yes, we want to eat cake", "tk": ["uga"], "next": "end"}, {"icon": "🍕", "label": "No, pizza", "a": ["lo", "anachnu", "rotzim", "leechol", "pitza"], "en": "No, we want to eat pizza", "tk": ["pitza"], "next": "end"}, {"icon": "🙅", "label": "Nothing", "a": ["lo", "anachnu", "lo", "rotzim", "leechol"], "en": "No, we don't want to eat", "tk": [], "lb": ["lo"], "next": "end"}]}
+  friend: {"q": ["hi", "rotza", "te", "im", "chalav"], "en": "Does she want tea with milk?", "note": "👩 Noa, your friend, is with you. Answer for her.", "opts": [{"icon": "👩🍵", "label": "Yes, with milk", "a": ["ken", "hi", "rotza", "te", "im", "chalav"], "en": "Yes, she wants tea with milk", "tk": ["te", "im", "chalav"], "next": "group"}, {"icon": "👩🚫", "label": "No, without milk", "a": ["lo", "hi", "rotza", "te", "bli", "chalav"], "en": "No, she wants tea without milk", "tk": ["te", "bli", "chalav"], "next": "group"}, {"icon": "👩💧", "label": "No, water", "a": ["lo", "hi", "rotza", "mayim"], "en": "No, she wants water", "tk": ["mayim"], "next": "group"}]},
+  group: {"q": ["atem", "rotzim", "leechol", "uga"], "en": "Do you (both) want to eat cake?", "note": "👥 Now the barista asks you and Noa together.", "opts": [{"icon": "🍰", "label": "Yes, cake", "a": ["ken", "anachnu", "rotzim", "leechol", "uga"], "en": "Yes, we want to eat cake", "tk": ["uga"], "next": "end"}, {"icon": "🍕", "label": "No, pizza", "a": ["lo", "anachnu", "rotzim", "leechol", "pitza"], "en": "No, we want to eat pizza", "tk": ["pitza"], "next": "end"}, {"icon": "🙅", "label": "Nothing", "a": ["lo", "anachnu", "lo", "rotzim", "leechol"], "en": "No, we don't want to eat", "tk": [], "lb": ["lo"], "next": "end"}]}
 } };
 const ORDER_STEPS_CHALLENGE = 5, CAFE_FUSE_CHALLENGE = { baseMs:2000, perWordMs:600 };   // Easy: 3000 + 800 per word
 /* Lesson 2 (step4): RUSH HOUR (game 7). RUSH settings + fixed orders in the shape makeOrder() returns ({ g, ids, en, icon, third, traps }) */
@@ -11967,7 +12063,7 @@ async function hh41MaybeDemo(P, id, sec){
 .hh42-diff-lab{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:8px}
 .hh42-seg{display:flex;gap:8px}
 .hh42-seg button{flex:1;min-height:44px;border-radius:12px;border:2px solid var(--divider);background:var(--green-soft);color:var(--cream);font-weight:800;cursor:pointer}
-.hh42-seg button[aria-pressed="true"]{border-color:var(--coral);background:rgba(255,111,165,.16);color: var(--cream)}
+.hh42-seg button[aria-pressed="true"]{border-color:var(--coral);background:rgba(250, 172, 204,.16);color: var(--cream)}
 .hh42-seg button:disabled{opacity:.45;cursor:not-allowed}
 .hh42-diff-note{display:block;margin-top:8px;font-size:12px;color:var(--cream-dim);line-height:1.35}
 .hh42-gender{margin:12px 0 4px;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.16);border:1px solid var(--divider);text-align:left}
@@ -11975,7 +12071,7 @@ async function hh41MaybeDemo(P, id, sec){
 .hh42-gate-go{margin-top:8px;width:100%}
 .hh42-wait{margin:8px 0 0;padding:8px 12px;border-radius:14px;background:rgba(0,0,0,.18);border:1px dashed var(--divider);color:var(--cream);text-align:left}
 .hh42-wait small{display:block;font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:2px}
-.hh42-status{margin:0 0 8px;padding:8px 12px;border-radius:12px;background:rgba(255,111,165,.14);border:1px solid var(--coral);color: var(--cream);font-weight:700;font-size:14px;text-align:left}
+.hh42-status{margin:0 0 8px;padding:8px 12px;border-radius:12px;background:rgba(250, 172, 204,.14);border:1px solid var(--coral);color: var(--cream);font-weight:700;font-size:14px;text-align:left}
 .hh42-scene{margin:4px 0 10px;padding:12px;border-radius:16px;background:rgba(0,0,0,.16);text-align:center}
 .hh42-faces{display:flex;justify-content:center;gap:16px;margin-bottom:6px}
 .hh42-face{display:inline-flex;flex-direction:column;align-items:center;gap:2px}
@@ -11990,23 +12086,23 @@ async function hh41MaybeDemo(P, id, sec){
 .hh42-sort{display:grid!important;grid-template-columns:repeat(3,1fr);gap:8px}
 .hh42-food{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:76px}
 .hh42-food .hh42-fp{font-size:28px}
-.hh42-food.on{border-color:var(--coral);box-shadow:0 0 0 2px rgba(255,111,165,.35)}
+.hh42-food.on{border-color:var(--coral);box-shadow:0 0 0 2px rgba(250, 172, 204,.35)}
 .hh42-food.fem{background:rgba(255,168,210,.18)}
 .hh42-food.masc{background:rgba(156,201,245,.18)}
 .hh42-sent{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:8px 0 12px;font-size:22px;font-weight:800;color: var(--cream)}
 .hh42-word{border:0;background:rgba(244,241,232,.1);color: var(--cream);border-radius:10px;padding:6px 10px;font:inherit;font-weight:800;cursor:pointer}
-.hh42-word.pick{background:rgba(255,111,165,.3);outline:2px solid var(--coral)}
+.hh42-word.pick{background:rgba(250, 172, 204,.3);outline:2px solid var(--coral)}
 .hh42-match{display:flex;flex-direction:column;gap:8px;margin:8px 0}
 .hh42-mrow{display:flex;align-items:center;gap:10px}
 .hh42-mp{font-size:28px;width:42px;text-align:center}
 .hh42-mn{font-weight:800;color: var(--cream);min-width:64px}
 .hh42-mslot{flex:1}
-.hh42-chtag{display:inline-block;margin:6px 0;padding:2px 8px;border-radius:999px;background:rgba(255,111,165,.2);border:1px solid var(--coral);font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.hh42-chtag{display:inline-block;margin:6px 0;padding:2px 8px;border-radius:999px;background:rgba(250, 172, 204,.2);border:1px solid var(--coral);font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
 .hh42-type{margin-top:10px;text-align:left}
 .hh42-type-lab{display:block;font-size:12px;font-weight:800;color:var(--cream-dim);margin-bottom:6px}
 .hh42-input{width:100%;box-sizing:border-box;min-height:48px;border-radius:12px;border:2px solid var(--divider);background:#EFE4CC;color:#1E4A3A;padding:8px 12px;font:inherit;font-weight:700}
 .hh42-timer{height:8px;border-radius:99px;background:rgba(0,0,0,.25);overflow:hidden;margin:10px 0}
-.hh42-timer b{display:block;height:100%;width:100%;background:var(--coral);border-radius:99px}
+.hh42-timer b{display:block;height:100%;width:100%;background:var(--lime);border-radius:99px}
 #g15.hh42-noch .hh-bg-face.m small,
 #g15.hh42-noch .hh-bg-face.f small,
 #g15.hh42-noch .m,
@@ -12019,14 +12115,14 @@ async function hh41MaybeDemo(P, id, sec){
 .b1-menu ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px 8px}
 .b1-menu li{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color: var(--cream)}
 .b1-menu li.sold{opacity:.45;text-decoration:none;position:relative}
-.b1-menu li.sold .b1-sold{margin-left:auto;font-size:8px;font-weight:900;letter-spacing:.06em;color:#1E4A3A;background:#FF6FA5;padding:1px 5px;border-radius:999px;transform:rotate(-8deg)}
+.b1-menu li.sold .b1-sold{margin-left:auto;font-size:8px;font-weight:900;letter-spacing:.06em;color:#1E4A3A;background:#FAACCC;padding:1px 5px;border-radius:999px;transform:rotate(-8deg)}
 .b1-ph{display:flex;align-items:flex-start;gap:8px;margin:6px 0;padding:8px 10px;border-radius:14px;background:#EFE4CC;color:#1E4A3A;text-align:left}
 .b1-ph-ic{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#26543F;color:#F4F1E8;display:flex;align-items:center;justify-content:center;font-size:12px;margin-top:1px}
 .b1-ph small{display:block;font-weight:800;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#26543F}
 .b1-ph-line{font-weight:800;font-size:16px;line-height:1.25}
 .b1-chip{display:inline-block;margin:6px 0;padding:6px 12px;border-radius:999px;background:rgba(244,241,232,.12);font-size:22px}
 .b1-hook{margin:6px 0 8px;padding:6px 10px;border-radius:12px;background:rgba(244,241,232,.08);font-size:12px;font-weight:700;color: var(--cream-dim);text-align:left}
-.b1-hook b{color:#FF6FA5}
+.b1-hook b{color:#FAACCC}
 .b1-flip{display:flex;justify-content:center;gap:14px;margin:8px 0 12px;min-height:78px}
 .b1-person{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 10px;border-radius:16px;background:rgba(244,241,232,.1);min-width:72px;transition:transform .35s, opacity .35s}
 .b1-person b{font-size:34px;line-height:1;font-style:normal}
@@ -12055,7 +12151,7 @@ async function hh41MaybeDemo(P, id, sec){
 .b1-card{flex:1 1 140px;max-width:176px;background:#EFE4CC;color:#1E4A3A;border-radius:16px;padding:12px 8px 10px;text-align:center}
 .b1-card b{display:block;font-size:52px;line-height:1;font-style:normal}
 .b1-card span{display:block;margin-top:6px;font-weight:800;font-size:13px;line-height:1.25}
-.b1-card.offer{outline:2px solid rgba(255,111,165,.65)}
+.b1-card.offer{outline:2px solid rgba(250, 172, 204,.65)}
 .b1-card.want{outline:2px solid #9CC9F5}
 .b1-qemo{font-size:42px;line-height:1;margin:8px 0 4px}
 .b1-qline{font-weight:700;font-size:14px;color: var(--cream-dim);margin:0 0 8px}
@@ -12064,10 +12160,10 @@ async function hh41MaybeDemo(P, id, sec){
 .b1-adj-noun span{font-weight:800;font-size:22px}
 
 .b1-rw{border:0;background:rgba(244,241,232,.12);color: var(--cream);border-radius:12px;padding:8px 12px;font:inherit;font-weight:800;font-size:20px;cursor:pointer}
-.b1-rw.on{background:rgba(255,111,165,.3);outline:2px solid #FF6FA5}
+.b1-rw.on{background:rgba(250, 172, 204,.3);outline:2px solid #FAACCC}
 .b1-rw.flip{background:#EFE4CC;color:#1E4A3A;animation:b1Pop .4s ease}
-.b1-rw.ok{outline:2px solid #7dcea0}
-.b1-ways{margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(255,111,165,.12);border:1px dashed #FF6FA5;text-align:center}
+.b1-rw.ok{outline:2px solid #1E4A3A;background:#F6EDD8;color:#1E4A3A}
+.b1-ways{margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(250, 172, 204,.12);border:1px dashed #FAACCC;text-align:center}
 .b1-ways p{margin:0 0 8px;font-weight:800;color: var(--cream)}
 .b1-after{margin-top:8px;font-size:13px;color: var(--cream-dim);font-weight:600}
 .b1-jar{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:800;color: var(--cream)}
@@ -12394,7 +12490,7 @@ async function hh41MaybeDemo(P, id, sec){
      Boss 1 — CAFÉ SHIFT v6.1
      12 rounds, tip jar /24, audio placeholders (no TTS, no new clips).
      ======================================================================== */
-  const B1_FACE = { Dana:"👧", Yoni:"👦", Eilai:"👨‍🍳", "Table 2":"👭", "Two women":"👭" };
+  const B1_FACE = { Noa:"👧", Yonatan:"👦", Eilai:"👨‍🍳", "Table 2":"👭", "Two women":"👭" };
   const B1_MENU = [
     { id:"kafe", ico:"☕" }, { id:"te", ico:"🍵" }, { id:"pitsa", ico:"🍕" },
     { id:"uga", ico:"🍰" }, { id:"shokolad", ico:"🍫" }, { id:"glida", ico:"🍦" }
@@ -12584,34 +12680,34 @@ async function hh41MaybeDemo(P, id, sec){
     const yeshYou = fem ? "Yesh lakh uga?" : "Yesh lekha uga?";
     const askName = fem ? "Eikh korim lakh?" : "Eikh korim lekha?";
     return [
-      { n:1, type:"listen", prompt:"What does Dana want?",
-        lines:[{ who:"Yoni", text:"At rotsa kafe?" }, { who:"Dana", text:"Lo, ani rotsa te." }],
+      { n:1, type:"listen", prompt:"What does Noa want?",
+        lines:[{ who:"Yonatan", text:"At rotsa kafe?" }, { who:"Noa", text:"Lo, ani rotsa te." }],
         options:["Tea","Coffee","Nothing"], correct:"Tea",
         fb:{ Coffee:"She said lo, then: te.", Nothing:"Lo… ani rotsa te. She still wants something." } },
 
       { n:2, type:"texts", prompt:"Who is this about?",
         items:[
-          { text:"Ani tsrikha lishon!", correct:"Dana", opts:["Dana","Yoni"], miss:"tsrikha ends in -a: a she." },
-          { text:"Ani lo yakhol lishtot khalav.", correct:"Yoni", opts:["Dana","Yoni"], miss:"yakhol, not yekhola: a he." },
-          { text:"Ani ohev le'ekhol pitsa gdola!", correct:"Yoni", opts:["Dana","Yoni"], miss:"Gdola is about the pizza. Ohev is about Yoni." },
-          { text:"Ani yekhola ledaber ivrit!", correct:"Dana", opts:["Dana","Yoni"], miss:"yekhola ends in -a: a she." },
-          { text:"Hem tsrikhim leshalem.", correct:"The guys", opts:["Dana","Yoni","The guys","The women"], miss:"Hem tsrikhim: they (men)." },
-          { text:"Hen yekholot lavo.", correct:"The women", opts:["Dana","Yoni","The guys","The women"], miss:"Hen yekholot: they (women)." }
+          { text:"Ani tsrikha lishon!", correct:"Noa", opts:["Noa","Yonatan"], miss:"tsrikha ends in -a: a she." },
+          { text:"Ani lo yakhol lishtot khalav.", correct:"Yonatan", opts:["Noa","Yonatan"], miss:"yakhol, not yekhola: a he." },
+          { text:"Ani ohev le'ekhol pitsa gdola!", correct:"Yonatan", opts:["Noa","Yonatan"], miss:"Gdola is about the pizza. Ohev is about Yonatan." },
+          { text:"Ani yekhola ledaber ivrit!", correct:"Noa", opts:["Noa","Yonatan"], miss:"yekhola ends in -a: a she." },
+          { text:"Hem tsrikhim leshalem.", correct:"The guys", opts:["Noa","Yonatan","The guys","The women"], miss:"Hem tsrikhim: they (men)." },
+          { text:"Hen yekholot lavo.", correct:"The women", opts:["Noa","Yonatan","The guys","The women"], miss:"Hen yekholot: they (women)." }
         ] },
 
       { n:3, type:"set", menu:true, prompt:"Answer",
         items:[
-          { prompt:"Answer Yoni", speak:true,
-            lines:[{ who:"Yoni", text:"Yesh lakhem glida?" }],
+          { prompt:"Answer Yonatan", speak:true,
+            lines:[{ who:"Yonatan", text:"Yesh lakhem glida?" }],
             options:["Lo, ein lanu glida.","Lo, ein lakhem glida.","Ken, yesh lanu glida.","Lo, ein li glida."],
             correct:"Lo, ein lanu glida.",
             accept:["Ein lanu glida.","Lo, ein lanu."],
             fb:{ "Lo, ein lakhem glida.":"He asked about you all. You answer for us: lanu.",
                  "Ken, yesh lanu glida.":"Look at the board: glida is sold out.",
                  "Lo, ein li glida.":"You speak for the café: lanu." } },
-          { prompt:"Answer Dana",
+          { prompt:"Answer Noa",
             ico:"🍰", line:"You have cake.",
-            lines:[{ who:"Dana", text: yeshYou }],
+            lines:[{ who:"Noa", text: yeshYou }],
             options:["Ken, yesh li uga!","Ken, yesh lekha uga!","Ken, yesh lakh uga!","Lo, ein li uga."],
             correct:"Ken, yesh li uga!",
             accept:["Yesh li uga.","Ken, yesh li."],
@@ -12636,8 +12732,8 @@ async function hh41MaybeDemo(P, id, sec){
 
       { n:4, type:"set", prompt:"Listen, then pick",
         items:[
-          { prompt:"What does Yoni need to do?",
-            lines:[{ who:"Yoni", text:"Ani lo rotse lishon. Ani tsarikh lilmod." }],
+          { prompt:"What does Yonatan need to do?",
+            lines:[{ who:"Yonatan", text:"Ani lo rotse lishon. Ani tsarikh lilmod." }],
             options:["Study","Sleep","Eat","Go"], correct:"Study",
             fb:{ Sleep:"Lo rotse lishon = he doesn't want to sleep.", Eat:"Le'ekhol = to eat. He said lilmod = to study.", Go:"Lalekhet = to go. He said lilmod." } },
           { prompt:"Pick the question word.", ico:"📍", line:"You can't see the milk. Ask where.",
@@ -12646,13 +12742,13 @@ async function hh41MaybeDemo(P, id, sec){
           { prompt:"Pick the question word.", ico:"👤", line:"Someone wants cake. You don't know who.",
             options:["Mi?","Ma?","Eifo?"], correct:"Mi?",
             fb:{ "Ma?":"Ma = what. Who is mi.", "Eifo?":"Eifo = where. Who is mi." } },
-          { prompt:"Pick the question word.", ico:"📅", line:"Ask Yoni when he can come.",
+          { prompt:"Pick the question word.", ico:"📅", line:"Ask Yonatan when he can come.",
             options:["Matai?","Eifo?","Lama?"], correct:"Matai?",
             fb:{ "Eifo?":"Eifo = where. When is matai.", "Lama?":"Lama = why. When is matai." } },
-          { prompt:"Pick the question word.", ico:"🤔", line:"Dana said no to cake. Ask why.",
+          { prompt:"Pick the question word.", ico:"🤔", line:"Noa said no to cake. Ask why.",
             options:["Lama?","Matai?","Mi?"], correct:"Lama?",
             fb:{ "Matai?":"Matai = when. Why is lama.", "Mi?":"Mi = who. Why is lama." } },
-          { prompt:"Pick the question word.", ico:"🛠️", line:"Ask Dana how she likes her coffee.",
+          { prompt:"Pick the question word.", ico:"🛠️", line:"Ask Noa how she likes her coffee.",
             options:["Eikh?","Ma?","Kama?"], correct:"Eikh?",
             fb:{ "Ma?":"Ma = what. How is eikh.", "Kama?":"Kama = how much. How is eikh." } },
           { prompt:"Pick the question word.", ico:"🔢", line:"Ask how much the tea is.",
@@ -12662,10 +12758,10 @@ async function hh41MaybeDemo(P, id, sec){
 
       { n:5, type:"corners", prompt:"Ask them what they want to drink",
         flips:[
-          { who:["Dana"], correct:"Ma at rotsa lishtot?",
+          { who:["Noa"], correct:"Ma at rotsa lishtot?",
             wrong:["Ma ata rotse lishtot?","Ma at rotsa le'ekhol?"],
-            fb:{ "Ma ata rotse lishtot?":"Dana is a she: at rotsa.", "Ma at rotsa le'ekhol?":"To drink: lishtot." } },
-          { who:["Dana","Yoni"], correct:"Ma atem rotsim lishtot?",
+            fb:{ "Ma ata rotse lishtot?":"Noa is a she: at rotsa.", "Ma at rotsa le'ekhol?":"To drink: lishtot." } },
+          { who:["Noa","Yonatan"], correct:"Ma atem rotsim lishtot?",
             wrong:["Ma hem rotsim lishtot?","Ma atem rotsim le'ekhol?"],
             fb:{ "Ma hem rotsim lishtot?":"You're talking to them: atem.", "Ma atem rotsim le'ekhol?":"To drink: lishtot." } },
           { who:["Two women"], correct:"Ma aten rotsot lishtot?",
@@ -12675,9 +12771,9 @@ async function hh41MaybeDemo(P, id, sec){
 
       { n:6, type:"listen", menu:true, prompt:"Who is still waiting?", hook:true,
         lines:[{ who:"Eilai", text:"Yesh lo kafe. Ein la te." }],
-        options:["Dana","Yoni","Both"], correct:"Dana",
+        options:["Noa","Yonatan","Both"], correct:"Noa",
         faces:true,
-        fb:{ Yoni:"Lo here is the l-hook: to him. Yesh lo = he has.", Both:"Yesh lo: he has his coffee. Ein la: she doesn't have her tea." },
+        fb:{ Yonatan:"Lo here is the l-hook: to him. Yesh lo = he has.", Both:"Yesh lo: he has his coffee. Ein la: she doesn't have her tea." },
         after:"He has coffee. She doesn't have tea." },
 
       { n:7, type:"talk", prompt:"Answer Eilai", speak:true,
@@ -12722,38 +12818,38 @@ async function hh41MaybeDemo(P, id, sec){
       { n:9, type:"set", prompt:"Meet & Greet",
         items:[
           { prompt:"Say hi back",
-            lines:[{ who:"Yoni", text:"Shalom!" }],
+            lines:[{ who:"Yonatan", text:"Shalom!" }],
             options:["Shalom!","Toda!","Slikha!"], correct:"Shalom!",
             fb:{ "Toda!":"He said hello. Say hi back: shalom.", "Slikha!":"Slikha = sorry / excuse me. Say hi: shalom." } },
-          { prompt:"Ask Dana her name",
-            lines:[{ who:"Dana", text:"Shalom!" }],
+          { prompt:"Ask Noa her name",
+            lines:[{ who:"Noa", text:"Shalom!" }],
             options:["Eikh korim lakh?","Eikh korim lekha?","Me-eifo at?"],
             correct:"Eikh korim lakh?",
-            fb:{ "Eikh korim lekha?":"Dana is a she: lakh.", "Me-eifo at?":"That's 'where are you from?'. Her name: eikh korim lakh?" } },
-          { prompt:"Answer Yoni",
-            lines:[{ who:"Yoni", text: askName }],
+            fb:{ "Eikh korim lekha?":"Noa is a she: lakh.", "Me-eifo at?":"That's 'where are you from?'. Her name: eikh korim lakh?" } },
+          { prompt:"Answer Yonatan",
+            lines:[{ who:"Yonatan", text: askName }],
             options:[korim, "Korim lekha " + (my || "…") + ".", "Shalom " + (my || "…") + "."],
             correct: korim,
             accept: my ? ["Korim li " + my, "Korim li " + my + "!"] : ["Korim li.","Korim li…"],
             miss:"He asked about you: korim li." },
-          { prompt:"Answer Yoni",
-            lines:[{ who:"Yoni", text:"Korim li Yoni." }],
+          { prompt:"Answer Yonatan",
+            lines:[{ who:"Yonatan", text:"Korim li Yonatan." }],
             options:["Na'im me'od!","Bevakasha!","Slikha!"], correct:"Na'im me'od!",
             fb:{ "Bevakasha!":"He told you his name. Nice to meet you: na'im me'od.", "Slikha!":"He introduced himself: na'im me'od." } },
-          { prompt:"Ask Yoni where he is from",
+          { prompt:"Ask Yonatan where he is from",
             options:["Me-eifo ata?","Eifo ata?","Me-eifo at?"], correct:"Me-eifo ata?",
-            fb:{ "Eifo ata?":"Eifo = where (now). From where: me-eifo.", "Me-eifo at?":"Yoni is a he: ata." } },
-          { prompt:"Where is Dana from?",
-            lines:[{ who:"Yoni", text:"Me-eifo at?" }, { who:"Dana", text:"Ani mi-Kanada." }],
+            fb:{ "Eifo ata?":"Eifo = where (now). From where: me-eifo.", "Me-eifo at?":"Yonatan is a he: ata." } },
+          { prompt:"Where is Noa from?",
+            lines:[{ who:"Yonatan", text:"Me-eifo at?" }, { who:"Noa", text:"Ani mi-Kanada." }],
             options:["Canada","Israel","Mexico"], correct:"Canada",
             fb:{ Israel:"Mi-Kanada = from Canada.", Mexico:"Mi- = from. Then: Kanada." } },
-          { prompt:"Answer Dana",
-            lines:[{ who:"Dana", text:"Ma nishma?" }],
+          { prompt:"Answer Noa",
+            lines:[{ who:"Noa", text:"Ma nishma?" }],
             options:["Be-seder, ve-at?","Be-seder, ve-ata?","Toda!"],
             correct:"Be-seder, ve-at?",
-            fb:{ "Be-seder, ve-ata?":"Dana is a she: ve-at?", "Toda!":"She asked how you are: be-seder, ve-at?" } },
-          { prompt:"Answer Yoni",
-            lines:[{ who:"Yoni", text:"Toda!" }],
+            fb:{ "Be-seder, ve-ata?":"Noa is a she: ve-at?", "Toda!":"She asked how you are: be-seder, ve-at?" } },
+          { prompt:"Answer Yonatan",
+            lines:[{ who:"Yonatan", text:"Toda!" }],
             options:["Bevakasha!","Toda!","Slikha!"], correct:"Bevakasha!",
             fb:{ "Toda!":"He thanked you. You're welcome: bevakasha.", "Slikha!":"He said thanks. You're welcome: bevakasha." } }
         ] },
@@ -12779,8 +12875,8 @@ async function hh41MaybeDemo(P, id, sec){
 
       { n:11, type:"set", prompt:"At the counter",
         items:[
-          { prompt:"What does Dana ask for?",
-            lines:[{ who:"Dana", text:"Efshar kheshbon, bevakasha?" }, { who:"Eilai", text:"Hine." }],
+          { prompt:"What does Noa ask for?",
+            lines:[{ who:"Noa", text:"Efshar kheshbon, bevakasha?" }, { who:"Eilai", text:"Hine." }],
             options:["The bill","A coffee","A small pizza"], correct:"The bill",
             fb:{ "A coffee":"Kheshbon = the bill. Coffee is kafe.", "A small pizza":"Kheshbon = the bill. A small pizza is pitsa ktana." } },
           { prompt:"Ask the price",
@@ -12794,12 +12890,12 @@ async function hh41MaybeDemo(P, id, sec){
             fb:{ "Zot ha-kafe sheli.":"Kafe is a he-word: ze.",
                  "Ze ha-kafe shelkha.":"It's yours: sheli.",
                  "Ze kafe sheli.":"A specific cup: ha-kafe." } },
-          { prompt:"Ask Dana",
+          { prompt:"Ask Noa",
             ico:"🍦", line:"Ask if this is her ice cream.",
             options:["Zot ha-glida shelakh?","Ze ha-glida shelakh?","Zot ha-glida shelkha?","Zot ha-glida sheli?"],
             correct:"Zot ha-glida shelakh?",
             fb:{ "Ze ha-glida shelakh?":"Glida is a she-word: zot.",
-                 "Zot ha-glida shelkha?":"Dana is a she: shelakh.",
+                 "Zot ha-glida shelkha?":"Noa is a she: shelakh.",
                  "Zot ha-glida sheli?":"You're asking her: shelakh." } },
           { prompt:"Get Eilai's attention",
             options:["Slikha!","Toda!","Sababa!"], correct:"Slikha!",
@@ -12852,9 +12948,9 @@ async function hh41MaybeDemo(P, id, sec){
 
   /* v65 (T-16 #5): dialogue + options screens. The phone lines become chat bubbles with an avatar (left / right, one colour per speaker),
      then a divider, and the question moves right above the options. Options get an emoji in front. */
-  const V65_SIDE = { Yoni:"l", Dana:"r", Eilai:"r", "Table 2":"l", "Two women":"l" };
+  const V65_SIDE = { Yonatan:"l", Noa:"r", Eilai:"r", "Table 2":"l", "Two women":"l" };
   const V65_ANS_EMO = { "Tea":"🍵", "Coffee":"☕", "Nothing":"🚫", "Go":"🚶", "Study":"📚", "Sleep":"😴", "Eat":"🍽️", "The bill":"🧾", "A coffee":"☕", "A small pizza":"🍕",
-    "Yoni":"👦", "Dana":"👧", "Both":"👫", "The guys":"👬", "The women":"👭", "Shalom!":"👋", "Toda!":"🙏", "Slikha!":"🙇" };
+    "Yonatan":"👦", "Noa":"👧", "Both":"👫", "The guys":"👬", "The women":"👭", "Shalom!":"👋", "Toda!":"🙏", "Slikha!":"🙇" };
   function v65Emo(t){
     if (V65_ANS_EMO[t]) return V65_ANS_EMO[t];
     const s = t.toLowerCase();
@@ -12923,7 +13019,7 @@ async function hh41MaybeDemo(P, id, sec){
 
   function b1PlayListen(host, r){
     if (r.faces && r.options){
-      const map = { Dana:["Dana"], Yoni:["Yoni"], Both:["Dana","Yoni"] };
+      const map = { Noa:["Noa"], Yonatan:["Yonatan"], Both:["Noa","Yonatan"] };
       /* avatars come with the options */
     }
     (r.lines || []).forEach(L => host.append(b1Ph(L.who, L.text)));
@@ -13073,7 +13169,7 @@ async function hh41MaybeDemo(P, id, sec){
       const card = v39El("div", "b1-text");
       card.innerHTML = "<small>A text, no name</small><p>" + it.text + "</p>";
       host.append(card);
-      b1Opts(host, r, it.opts || ["Dana","Yoni"], (t, b) => {
+      b1Opts(host, r, it.opts || ["Noa","Yonatan"], (t, b) => {
         if (s._lock) return;
         const ok = t === it.correct;
         if (ok){ s.subOk++; b.classList.add("ok"); sfx("good"); b1Hint(host, "good", "Yes."); }
@@ -14168,6 +14264,8 @@ window.PC_FILES = PC_FILES;
 <link rel="stylesheet" href="hh-i18n.css">
 <link rel="stylesheet" href="hh-v69.css">
 <link rel="stylesheet" href="hh-v70.css">
+<link rel="stylesheet" href="hh-v71.css">
+<link rel="stylesheet" href="hh-sababa.css">
 <script src="hh-games-l123.js"></script>
 <script src="hh-v62.js"></script>
 <script src="hh-i18n.js"></script>
@@ -14175,6 +14273,7 @@ window.PC_FILES = PC_FILES;
 <script src="hh-v65.js"></script>
 <script src="hh-v69.js"></script>
 <script src="hh-v70.js"></script>
+<script src="hh-sababa.js"></script>
 
 </body>
 </html>

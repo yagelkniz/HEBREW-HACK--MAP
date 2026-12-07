@@ -27,6 +27,13 @@
       kind_f: "a woman",
       kind_mix: "a mixed group",
       kind_ff: "a group of women",
+      key_legend: "Color key",
+      key_to_man: "to a man",
+      key_to_woman: "to a woman",
+      key_everyone: "same for everyone · m/f",
+      key_to_man_aria: "Said to a man",
+      key_to_woman_aria: "Said to a woman",
+      key_everyone_aria: "Same for everyone, m/f",
       "pro.hu": "he",
       "pro.hi": "she",
       "pro.hem": "they (men or mixed)",
@@ -227,6 +234,100 @@
       v70_rev_rounds: "{n} rounds, mixed formats. Every round ends with Say It.",
       v70_rev_round: "Review · {i} of {n}",
       v70_rev_done: "Done",
+      sbd_name: "SABABA DAY",
+      sbd_label: "Hear it, say it",
+      sbd_how: "Listen to Noa and Yonatan, pick what you say, then say it out loud. The words show up after you answer.",
+      sbd_theme: "Noa and Yonatan talk to you through one day. Listen first: the line stays hidden until you answer.",
+      sbd_skill: "Pick the right line for the moment, then say it.",
+      sbd_c1: "Listen. The line stays hidden until you answer.",
+      sbd_c2: "Some words do two jobs. Check the moment, not only the word.",
+      sbd_c3: "Say it out loud when you see the mic.",
+      sbd_meta: "4 stages · 16 steps · the clock runs only in the last stage",
+      sbd_s1: "Listen and reply",
+      sbd_s2: "One word, two jobs",
+      sbd_s3: "Whose voice?",
+      sbd_s4: "The pass-by",
+      sbd_i2: "Same word, two jobs. Look at what is happening before you pick.",
+      sbd_i3: "You will not see who is talking. Listen to the voice, then answer it.",
+      sbd_i4: "A real pass-by: the clock runs, so answer fast.",
+      sbd_start: "Start the day",
+      sbd_go: "Go",
+      sbd_next: "Next",
+      sbd_cont: "Continue",
+      sbd_listen: "Listen",
+      sbd_replay: "Hear again",
+      sbd_show: "Show the words",
+      sbd_q_hear: "What do you say back?",
+      sbd_q_scene: "What do you say?",
+      sbd_q_voice: "Listen to the voice. What do you say back?",
+      sbd_mystery: "Someone is talking. Who is it?",
+      sbd_ok1: "Right on the first try",
+      sbd_ok2: "Right",
+      sbd_late: "Time is up. Here is the answer.",
+      sbd_two: "Same word, two jobs",
+      sbd_say: "Say it",
+      sbd_listening: "Listening…",
+      sbd_again: "Try again",
+      sbd_skip: "Skip",
+      sbd_counted: "Counted",
+      sbd_self_first: "Speech check is not available here. Record yourself, then check yourself against the model.",
+      sbd_isaid: "I said it",
+      sbd_heard: "Heard it",
+      sbd_miss: "Not quite caught. Hear the model, then try again.",
+      sbd_nomic: "No microphone here. Say it out loud, then tap I said it.",
+      sbd_blocked: "The microphone is blocked here. Say it out loud, then tap I said it.",
+      sbd_allow: "Allow the microphone…",
+      sbd_rec: "Record",
+      sbd_stop: "Stop",
+      sbd_rec_again: "Record again",
+      sbd_mine: "My voice",
+      sbd_model: "Model",
+      sbd_close: "Close to the model",
+      sbd_self: "Play your voice, then the model. Check yourself.",
+      sbd_rank1: "Sababa!",
+      sbd_rank2: "Be-seder",
+      sbd_rank3: "One more pass-by",
+      sbd_what: "right on the first try",
+      sbd_done_title: "SABABA DAY!",
+      sc_please: "{who} is holding something you want. Ask politely.",
+      sc_excuse: "You need to get past {who} in a doorway.",
+      sc_bump: "You bump into {who}.",
+      sc_hand: "You hand {who} something.",
+      sc_great: "{who} shares a plan for the weekend. It sounds great to you.",
+      sc_ask: "You meet {who}. Ask how things are.",
+      sc_leave: "You are leaving. {who} waves.",
+      h_boker: "Time: it is morning = boker tov back.",
+      h_welcome: "Reply: {who} said thanks = bevakasha, not toda.",
+      h_sorry: "Reply: {who} said sorry = ein ba'aya (no problem).",
+      h_hand: "Reply: {who} handed it to you = toda raba, not bevakasha.",
+      h_please: "Ask: you want it = bevakasha (please), not toda.",
+      h_excuse: "Moment: you need {who} to notice you = slikha (excuse me).",
+      h_bump: "Moment: you bumped into {who} = slikha (sorry).",
+      h_handover: "Moment: you are handing it over = hine.",
+      h_great: "Mood: it sounds great = sababa, not slikha.",
+      h_leave: "Moment: you are leaving = lehitraot.",
+      h_voice_m: "Voice: a man is talking = ve-ata.",
+      h_voice_f: "Voice: a woman is talking = ve-at.",
+      h_ask: "Task: you start the chat = ma nishma?",
+      g_boker: "Good morning!",
+      g_toda: "Thanks!",
+      g_todaraba: "Thanks a lot!",
+      g_slikha: "Sorry! / Excuse me!",
+      g_hine: "Here you go.",
+      g_nishma: "What's up? How are you?",
+      m_boker: "Good morning!",
+      m_bevakasha_welcome: "You're welcome.",
+      m_bevakasha_please: "Please.",
+      m_slikha_sorry: "Sorry!",
+      m_slikha_excuse: "Excuse me!",
+      m_einbaaya: "No problem.",
+      m_todaraba: "Thanks a lot!",
+      m_hine: "Here you go.",
+      m_sababa: "Cool, great!",
+      m_lehitraot: "See you!",
+      m_nishma: "What's up? How are you?",
+      m_bs_ata: "Fine, and you? (to a man)",
+      m_bs_at: "Fine, and you? (to a woman)",
       v70_rev_first: "right on the first try",
       v70_rev_streak: "Best streak: {n} in a row",
       v70_rev_said: "{n} said out loud",
@@ -284,6 +385,13 @@
       kind_f: "una mujer",
       kind_mix: "un grupo mixto",
       kind_ff: "un grupo de mujeres",
+      key_legend: "Clave de colores",
+      key_to_man: "a un hombre",
+      key_to_woman: "a una mujer",
+      key_everyone: "igual para todos · m/f",
+      key_to_man_aria: "Se dice a un hombre",
+      key_to_woman_aria: "Se dice a una mujer",
+      key_everyone_aria: "Igual para todos, m/f",
       "pro.hu": "él",
       "pro.hi": "ella",
       "pro.hem": "ellos (hombres o mixto)",
@@ -486,6 +594,100 @@
       v70_rev_rounds: "{n} rondas, formatos mezclados. Cada ronda termina con Dilo.",
       v70_rev_round: "Repaso · {i} de {n}",
       v70_rev_done: "Listo",
+      sbd_name: "SABABA DAY",
+      sbd_label: "Escúchalo, dilo",
+      sbd_how: "Escucha a Noa y a Yonatan, elige qué decir y dilo en voz alta. Las palabras aparecen después de responder.",
+      sbd_theme: "Noa y Yonatan te hablan durante un día. Escucha primero: la frase queda oculta hasta que respondes.",
+      sbd_skill: "Elige la frase justa para el momento y dila.",
+      sbd_c1: "Escucha. La frase queda oculta hasta que respondes.",
+      sbd_c2: "Algunas palabras hacen dos trabajos. Mira el momento, no solo la palabra.",
+      sbd_c3: "Dilo en voz alta cuando veas el micrófono.",
+      sbd_meta: "4 etapas · 16 pasos · el reloj corre solo en la última etapa",
+      sbd_s1: "Escucha y responde",
+      sbd_s2: "Una palabra, dos trabajos",
+      sbd_s3: "¿De quién es la voz?",
+      sbd_s4: "El encuentro rápido",
+      sbd_i2: "La misma palabra, dos trabajos. Mira qué está pasando antes de elegir.",
+      sbd_i3: "No verás quién habla. Escucha la voz y responde.",
+      sbd_i4: "Un encuentro de verdad: el reloj corre, responde rápido.",
+      sbd_start: "Empezar el día",
+      sbd_go: "Vamos",
+      sbd_next: "Siguiente",
+      sbd_cont: "Continuar",
+      sbd_listen: "Escucha",
+      sbd_replay: "Escuchar otra vez",
+      sbd_show: "Mostrar las palabras",
+      sbd_q_hear: "¿Qué respondes?",
+      sbd_q_scene: "¿Qué dices?",
+      sbd_q_voice: "Escucha la voz. ¿Qué respondes?",
+      sbd_mystery: "Alguien está hablando. ¿Quién es?",
+      sbd_ok1: "Bien a la primera",
+      sbd_ok2: "Correcto",
+      sbd_late: "Se acabó el tiempo. Esta es la respuesta.",
+      sbd_two: "La misma palabra, dos trabajos",
+      sbd_say: "Dilo",
+      sbd_listening: "Escuchando…",
+      sbd_again: "Otra vez",
+      sbd_skip: "Saltar",
+      sbd_counted: "Contado",
+      sbd_self_first: "La comprobación por voz no está disponible aquí. Grábate y compárate con el modelo.",
+      sbd_isaid: "Ya lo dije",
+      sbd_heard: "Te oí",
+      sbd_miss: "No se oyó bien. Escucha el modelo y prueba otra vez.",
+      sbd_nomic: "Aquí no hay micrófono. Dilo en voz alta y toca Ya lo dije.",
+      sbd_blocked: "El micrófono está bloqueado aquí. Dilo en voz alta y toca Ya lo dije.",
+      sbd_allow: "Permite el micrófono…",
+      sbd_rec: "Grabar",
+      sbd_stop: "Parar",
+      sbd_rec_again: "Grabar otra vez",
+      sbd_mine: "Mi voz",
+      sbd_model: "Modelo",
+      sbd_close: "Parecido al modelo",
+      sbd_self: "Escucha tu voz y luego el modelo. Compruébalo tú.",
+      sbd_rank1: "¡Sababa!",
+      sbd_rank2: "Be-seder",
+      sbd_rank3: "Un encuentro más",
+      sbd_what: "bien a la primera",
+      sbd_done_title: "¡SABABA DAY!",
+      sc_please: "{who} tiene algo que quieres. Pídelo con cortesía.",
+      sc_excuse: "Necesitas pasar junto a {who} en una puerta.",
+      sc_bump: "Chocas con {who}.",
+      sc_hand: "Le das algo a {who}.",
+      sc_great: "{who} te cuenta un plan para el fin de semana. Te parece genial.",
+      sc_ask: "Te encuentras con {who}. Pregunta qué tal.",
+      sc_leave: "Te vas. {who} te saluda con la mano.",
+      h_boker: "Momento: es de mañana = boker tov de vuelta.",
+      h_welcome: "Respuesta: {who} dio las gracias = bevakasha, no toda.",
+      h_sorry: "Respuesta: {who} pidió perdón = ein ba'aya (no hay problema).",
+      h_hand: "Respuesta: {who} te lo dio = toda raba, no bevakasha.",
+      h_please: "Pedir: lo quieres = bevakasha (por favor), no toda.",
+      h_excuse: "Momento: necesitas que {who} te note = slikha (permiso).",
+      h_bump: "Momento: chocaste con {who} = slikha (perdón).",
+      h_handover: "Momento: se lo estás dando = hine.",
+      h_great: "Ánimo: suena genial = sababa, no slikha.",
+      h_leave: "Momento: te vas = lehitraot.",
+      h_voice_m: "Voz: habla un hombre = ve-ata.",
+      h_voice_f: "Voz: habla una mujer = ve-at.",
+      h_ask: "Tarea: tú empiezas la charla = ma nishma?",
+      g_boker: "¡Buenos días!",
+      g_toda: "¡Gracias!",
+      g_todaraba: "¡Muchas gracias!",
+      g_slikha: "¡Perdón! / ¡Permiso!",
+      g_hine: "Aquí tienes.",
+      g_nishma: "¿Qué tal? ¿Cómo estás?",
+      m_boker: "¡Buenos días!",
+      m_bevakasha_welcome: "De nada.",
+      m_bevakasha_please: "Por favor.",
+      m_slikha_sorry: "¡Perdón!",
+      m_slikha_excuse: "¡Permiso!",
+      m_einbaaya: "No hay problema.",
+      m_todaraba: "¡Muchas gracias!",
+      m_hine: "Aquí tienes.",
+      m_sababa: "¡Qué bien, genial!",
+      m_lehitraot: "¡Hasta luego!",
+      m_nishma: "¿Qué tal? ¿Cómo estás?",
+      m_bs_ata: "Bien, ¿y tú? (a un hombre)",
+      m_bs_at: "Bien, ¿y tú? (a una mujer)",
       v70_rev_first: "bien a la primera",
       v70_rev_streak: "Mejor racha: {n} seguidas",
       v70_rev_said: "{n} dichas en voz alta",
@@ -542,6 +744,10 @@
     "Pronouns": "Pronombres",
     "Meet & Greet": "Saludos",
     "Thanks, Sorry, Sababa": "Gracias, lo siento, sababa",
+    "SABABA DAY": "SABABA DAY",
+    "Hear it, say it": "Escúchalo, dilo",
+    "the right line for the moment, by ear": "la frase justa para el momento, de oído",
+    "Listen to Noa and Yonatan, pick what you say, then say it out loud. The words show up after you answer.": "Escucha a Noa y a Yonatan, elige qué decir y dilo en voz alta. Las palabras aparecen después de responder.",
     "The Magic Four": "Los cuatro mágicos",
     "The TO-Words": "Las palabras TO",
     "Gender & Adjectives": "Género y adjetivos",
@@ -608,6 +814,15 @@
     "Serve them fast": "Atiéndelos rápido",
     "The barista asks what you want. Pick it, say it in Hebrew, and build your order.": "El barista te pregunta qué quieres. Elige, dilo en hebreo y arma tu pedido.",
     "The café opens at 8:00. Customers walk in; answer each one in Hebrew before the clock runs out.": "El café abre a las 8:00. Entran clientes; responde a cada uno en hebreo antes de que se acabe el tiempo.",
+    "Match it fast": "Únelos rápido",
+    "Hebrew and English": "Hebreo e inglés",
+    "Match each Hebrew line to what it means.": "Une cada frase en hebreo con su significado.",
+    "Man or woman?": "¿Hombre o mujer?",
+    "Sort the lines": "Ordena las frases",
+    "Talking to a man, or to a woman? Sort each line.": "¿Le hablas a un hombre o a una mujer? Ordena cada frase.",
+    "What do you say?": "¿Qué dices?",
+    "Pick the right line": "Elige la frase correcta",
+    "Read the moment. Pick what you say.": "Lee la situación. Elige lo que dices.",
 
     /* ---- Level 1 word-key glosses (Latin keys are looked up separately) ---- */
     "I": "yo",
@@ -1002,7 +1217,8 @@
       var pill = td.querySelector(".hh-en-pill");
       if (!td.getAttribute("data-hh-en")){
         var raw = (pill ? pill.textContent : td.textContent) || "";
-        td.setAttribute("data-hh-en", raw.trim());
+        raw = raw.replace(/\s*m\/f\s*$/i, "").trim();
+        td.setAttribute("data-hh-en", raw);
       }
       var en = td.getAttribute("data-hh-en");
       var latEl = td.parentNode && td.parentNode.querySelector(".hh-cj-tr");
@@ -1025,7 +1241,71 @@
         td.appendChild(pill);
       }
       pill.textContent = out;
+      var tb = document.getElementById("cjTable");
+      var unisex = !(td.parentNode && td.parentNode.querySelector(".m, .f"));
+      /* m/f tag is for addressee word keys (korim li, etc.), not the Magic Four conjugation chart */
+      if (unisex && out && tableUsesAddresseeChips(tb)){
+        pill.appendChild(document.createTextNode(" "));
+        var tag = document.createElement("span");
+        tag.className = "hh-mf-tag";
+        tag.textContent = "m/f";
+        pill.appendChild(tag);
+      }
     });
+  }
+  /* v71: a small color key above word-key tables that use he/she/unisex gloss chips. */
+  function tableUsesAddresseeChips(tb){
+    if (!tb) return false;
+    /* Magic Four is a conjugation chart: .m / .f mark the speaker's form, not who you talk to. */
+    var tabs = document.getElementById("cjTabs");
+    if (tabs && !tabs.hidden) return false;
+    try{ if (typeof CUR !== "undefined" && CUR === "step4") return false; }catch(e){}
+    return !!tb.querySelector(".m, .f");
+  }
+  function paintGenderLegend(){
+    var tb = document.getElementById("cjTable");
+    if (!tb) return;
+    var host = tb.parentNode;
+    if (!host) return;
+    var existing = host.querySelector(":scope > .hh-key-legend");
+    if (!tableUsesAddresseeChips(tb)){
+      if (existing) existing.remove();
+      return;
+    }
+    var leg = existing || document.createElement("div");
+    leg.className = "hh-key-legend";
+    leg.setAttribute("role", "note");
+    leg.setAttribute("aria-label", t("key_legend"));
+    var items = [
+      { cls:"m", key:"key_to_man", aria:"key_to_man_aria" },
+      { cls:"f", key:"key_to_woman", aria:"key_to_woman_aria" },
+      { cls:"all", key:"key_everyone", aria:"key_everyone_aria" }
+    ];
+    leg.innerHTML = "";
+    items.forEach(function(it){
+      var chip = document.createElement("span");
+      chip.className = "hh-en-pill hh-key-leg hh-key-leg-" + it.cls;
+      var label = t(it.key);
+      var tip = t(it.aria);
+      chip.textContent = label;
+      chip.setAttribute("title", tip);
+      chip.setAttribute("aria-label", tip);
+      leg.appendChild(chip);
+    });
+    if (!existing) host.insertBefore(leg, tb);
+  }
+  function hookKeyDeco(){
+    try{
+      if (window.HH64 && typeof HH64.keyDeco === "function" && !HH64.keyDeco._hhLegend){
+        var orig = HH64.keyDeco;
+        HH64.keyDeco = function(){
+          var r = orig.apply(this, arguments);
+          try{ wrapPills(); paintGenderLegend(); }catch(e){}
+          return r;
+        };
+        HH64.keyDeco._hhLegend = 1;
+      }
+    }catch(e){}
   }
   function translateTableHead(){
     wrapPills();
@@ -1034,6 +1314,10 @@
       if (!b.getAttribute("data-hh-en")) b.setAttribute("data-hh-en", (b.textContent || "").trim());
       b.textContent = tx(b.getAttribute("data-hh-en"));
     });
+    hookKeyDeco();
+    wrapPills();
+    paintGenderLegend();
+    setTimeout(function(){ wrapPills(); paintGenderLegend(); }, 0);
   }
 
   function paintToggles(){
@@ -1459,6 +1743,7 @@
   };
   function boot(){
     hookPaints();
+    hookKeyDeco();
     mount();
     applyLessonCopy();
     applyChrome();

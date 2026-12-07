@@ -3,20 +3,20 @@
 (function(){
   "use strict";
   /* "You · …", "Dana 🗣️", "Dana in a tight…", "Yoni's photo" (possessive keeps the noun), "Ask / Tell Dana …" (addressee card, text kept) */
-  var SUBJ = /^\s*(About you|You|Dana\s*\+\s*Yoni|Dana|Yoni)(?=\s*(?:[·:]|in\b|$|[^\w\s']))\s*[·:]?\s*/i;
-  var YOUDANA = /^\s*You\s*\+\s*Dana(?![A-Za-z])\s*/i;
-  var POSS = /^\s*(Dana|Yoni)['’]s(?=\s+photo\b)\s*/i;
-  var ASK = /^\s*(Ask|Tell)\s+(Dana|Yoni)\b/i;
+  var SUBJ = /^\s*(About you|You|Noa\s*\+\s*Yonatan|Dana\s*\+\s*Yoni|Noa|Yonatan|Dana|Yoni)(?=\s*(?:[·:]|in\b|$|[^\w\s']))\s*[·:]?\s*/i;
+  var YOUDANA = /^\s*You\s*\+\s*(?:Dana|Noa)(?![A-Za-z])\s*/i;
+  var POSS = /^\s*(Dana|Yoni|Noa|Yonatan)['’]s(?=\s+photo\b)\s*/i;
+  var ASK = /^\s*(Ask|Tell)\s+(Dana|Yoni|Noa|Yonatan)\b/i;
   function learnerG(){ try{ return (typeof A !== "undefined" && A.gender === "f") ? "f" : "m"; }catch(e){ return "m"; } }
 
   /* ---- A. subject card ---- */
   function card(kind, ask){
     var g = learnerG(), cls, face, name, sub;
     if (kind === "you"){ cls = g; face = g === "f" ? "👧" : "👦"; name = "You"; sub = g === "f" ? "she · (f)" : "he · (m)"; }
-    else if (kind === "dana"){ cls = "f"; face = "👧"; name = "Dana"; sub = "she · (f)"; }
-    else if (kind === "yoni"){ cls = "m"; face = "👦"; name = "Yoni"; sub = "he · (m)"; }
-    else if (kind === "youdana"){ cls = g === "f" ? "f" : "mf"; face = g === "f" ? "👭" : "👫"; name = "You + Dana"; sub = g === "f" ? "we · two women" : "we · a man + a woman"; }
-    else { cls = "mf"; face = "👫"; name = "Dana + Yoni"; sub = "a mixed group"; }
+    else if (kind === "dana"){ cls = "f"; face = "👧"; name = "Noa"; sub = "she · (f)"; }
+    else if (kind === "yoni"){ cls = "m"; face = "👦"; name = "Yonatan"; sub = "he · (m)"; }
+    else if (kind === "youdana"){ cls = g === "f" ? "f" : "mf"; face = g === "f" ? "👭" : "👫"; name = "You + Noa"; sub = g === "f" ? "we · two women" : "we · a man + a woman"; }
+    else { cls = "mf"; face = "👫"; name = "Noa + Yonatan"; sub = "a mixed group"; }
     var row = document.createElement("div"); row.className = "hhg-row";
     var c = document.createElement("div"); c.className = "hhg-subj " + cls; c.setAttribute("data-subj", kind);
     c.innerHTML = '<span class="hhg-av" aria-hidden="true"></span><span class="hhg-nm"><span class="n"></span><small></small></span>';
@@ -30,7 +30,7 @@
       var t = String(text || ""), yd = t.match(YOUDANA), m = yd ? null : (t.match(SUBJ) || t.match(POSS)), kind = "", ask = false, am = !m && !yd && t.match(ASK);
       if (yd){ kind = "youdana"; t = t.slice(yd[0].length); }
       else if (am){ kind = am[2].toLowerCase(); ask = true; }
-      else if (m){ var s = m[1].toLowerCase().replace(/\s+/g, ""); kind = s === "about you" || s === "aboutyou" || s === "you" ? "you" : s === "dana" ? "dana" : s === "yoni" ? "yoni" : "group"; t = t.slice(m[0].length); }
+      else if (m){ var s = m[1].toLowerCase().replace(/\s+/g, ""); kind = s === "about you" || s === "aboutyou" || s === "you" ? "you" : (s === "dana" || s === "noa") ? "dana" : (s === "yoni" || s === "yonatan") ? "yoni" : "group"; t = t.slice(m[0].length); }
       _big(el, t);
       if (kind) el.insertBefore(card(kind, ask), el.firstChild);
     };
@@ -41,7 +41,7 @@
   function paintFaces(root){
     (root || document).querySelectorAll(".v39-msg").forEach(function(m){
       var who = (m.querySelector(".v39-who") || {}).textContent || "", f = m.querySelector(".v39-face"); if (!f) return;
-      f.classList.toggle("hhg-f", /Dana/.test(who)); f.classList.toggle("hhg-m", /Yoni/.test(who));
+      f.classList.toggle("hhg-f", /\b(Dana|Noa)\b/.test(who)); f.classList.toggle("hhg-m", /\b(Yoni|Yonatan)\b/.test(who));
     });
   }
   new MutationObserver(function(){ paintFaces(); }).observe(document.body, { childList:true, subtree:true });
@@ -49,30 +49,30 @@
 
   /* ---- E. one-line instruction per game (intro + a small line above every round) and a guided first move in round 1 ---- */
   var INSTR = {
-    "L1.7":"Read the message from Dana or Yoni, then tap the one-word reply you would say.",
-    "L1.8":"Meet Dana and Yoni: tap or build what you say, then say it out loud.",
+    "L1.7":"Read the message from Noa or Yonatan, then tap the one-word reply you would say.",
+    "L1.8":"Meet Noa and Yonatan: tap or build what you say, then say it out loud.",
     "L1.9":"Check the cup: tap ze or zot, then build the question or answer about whose it is.",
-    "L1.10":"You are at the counter: tap or build the line you say to Yoni.",
+    "L1.10":"You are at the counter: tap or build the line you say to Yonatan.",
     "L2.1":"Read the price tag (or listen), then tap how you say it.",
     "L2.2":"Check who the card is (he or she), then tap the chips to build the sentence.",
     "L2.3":"Read the clock or listen, then tap or build how you say it.",
-    "L2.4":"Dana or Yoni asks where you are going: tap or build your answer.",
+    "L2.4":"Noa or Yonatan asks where you are going: tap or build your answer.",
     "L2.5":"Pick the small word that glues the two ideas together.",
     "L2.6":"Check who the card is, then tap the right form of the verb.",
     "L2.7":"Look at the family photo, then tap the word or build the sentence.",
-    "L2.8":"Tap or build how you feel when Dana or Yoni asks.",
+    "L2.8":"Tap or build how you feel when Noa or Yonatan asks.",
     "L2.9":"Match the picture to the hobby, then build who loves to do what.",
     "L2.10":"Plan the week in the chat: tap or build your reply.",
     "L3.1":"Look at the stall, then tap or build the word or the price question.",
     "L3.2":"Look at the clothes, then tap or build what you say to the seller.",
-    "L3.3":"You are at the restaurant: tap or build what you say to Yoni.",
+    "L3.3":"You are at the restaurant: tap or build what you say to Yonatan.",
     "L3.4":"Look at the arrow or listen, then tap the way to go.",
     "L3.5":"Look at the bus or listen, then tap the number, the time or the ticket line.",
     "L3.6":"Check whose it is, then tap or build the sentence with shel- or iti.",
-    "L3.7":"Answer the phone: tap or build your reply to Dana or Yoni.",
+    "L3.7":"Answer the phone: tap or build your reply to Noa or Yonatan.",
     "L3.8":"Look at the weekend plan, then build what you are going to do.",
     "L3.9":"Look at the photo or listen, then tap what happened in the past.",
-    "L3.10":"Tell Dana and Yoni about your weekend: tap or build each reply.",
+    "L3.10":"Tell Noa and Yonatan about your weekend: tap or build each reply.",
     "B2":"Answer every question at the Friday dinner: tap, build or listen, then say it.",
     "B3":"Pass every stop on the tour: tap, build or listen, then say it."
   };
@@ -187,11 +187,11 @@
   function round(slot, n){ var G = PLAN39.games[slot]; return G && G.rounds[n - 1]; }
   function fix(slot, n, patch){ var r = round(slot, n); if (r) Object.keys(patch).forEach(function(k){ r[k] = patch[k]; }); }
   try {
-    fix("L2.2", 3, { prompt:"Yoni · 🎓 the university", wrong:["lomedet","oved","ha-universita"] });
-    fix("L2.2", 5, { prompt:'Dana: "Eifo ata oved / at ovedet?" 🏠💻 you work at home' });
+    fix("L2.2", 3, { prompt:"Yonatan · 🎓 the university", wrong:["lomedet","oved","ha-universita"] });
+    fix("L2.2", 5, { prompt:'Noa: "Eifo ata oved / at ovedet?" 🏠💻 you work at home' });
     fix("L2.3", 4, { prompt:"You · sometimes 🔁 🍵" });
-    fix("L2.3", 5, { prompt:"Yoni · never 🚫 🍵" });
-    fix("L2.5", 5, { prompt:"If Dana comes, you come too" });
+    fix("L2.3", 5, { prompt:"Yonatan · never 🚫 🍵" });
+    fix("L2.5", 5, { prompt:"If Noa comes, you come too" });
     fix("L3.2", 4, { prompt:"You · tight 👗" });
     fix("L3.2", 5, { prompt:"You · huge 👖" });
     /* plural "we" with Dana: a man + Dana = mixed (-im), two women = -ot, so the form follows the learner */
@@ -204,21 +204,21 @@
 
     /* abstract emoji -> words (the English task banner is the source of truth, pictures only help) */
     fix("L2.3", 4, { prompt:"You · 📅 sometimes 🍵" });
-    fix("L2.3", 5, { prompt:"Yoni · 📅 never 🍵" });
+    fix("L2.3", 5, { prompt:"Yonatan · 📅 never 🍵" });
     fix("L2.5", 1, { prompt:"☕ and 🍰" });
     fix("L2.5", 2, { prompt:"☕ or 🍵" });
     fix("L2.5", 3, { prompt:"sleepy 😴 but study 📚" });
     fix("L2.5", 4, { prompt:"not coming, because 💼 work" });
     fix("L2.5", 6, { prompt:"Every evening: home 🏠, then study 📚" });
-    fix("L2.6", 1, { prompt:"Dana · speaking 🗣️ Hebrew 🇮🇱" });
-    fix("L2.6", 2, { prompt:"Yoni · cooking 🍳" });
+    fix("L2.6", 1, { prompt:"Noa · speaking 🗣️ Hebrew 🇮🇱" });
+    fix("L2.6", 2, { prompt:"Yonatan · cooking 🍳" });
     fix("L2.6", 3, { prompt:"You · want to speak 🗣️ Hebrew" });
-    fix("L2.6", 4, { prompt:"Dana · paying 💳" });
-    fix("L2.6", 5, { prompt:"Dana + Yoni · playing ⚽" });
-    fix("L2.2", 2, { prompt:"Dana · work 💼" });
+    fix("L2.6", 4, { prompt:"Noa · paying 💳" });
+    fix("L2.6", 5, { prompt:"Noa + Yonatan · playing ⚽" });
+    fix("L2.2", 2, { prompt:"Noa · work 💼" });
     fix("L2.9", 1, { prompt:"💃 dancing" });
     fix("L2.9", 2, { prompt:"🎤 singing" });
-    fix("L2.9", 4, { prompt:"Yoni's photo · swimming 🏊, he loves it ❤️" });
+    fix("L2.9", 4, { prompt:"Yonatan's photo · swimming 🏊, he loves it ❤️" });
     fix("L3.4", 1, { prompt:"Road sign: ➡️ right" });
     fix("L3.4", 2, { prompt:"Road sign: ⬆️ straight on" });
     fix("L3.8", 6, { prompt:"No work this weekend, so: hiking 🥾" });
@@ -226,7 +226,7 @@
     fixB(1, 2, { prompt:"You · want ☕" });
     fixB(2, 4, { prompt:"You · hot 🥵" });
     fixB(3, 2, { prompt:"Road sign: ⬅️ left" });
-    fixB(3, 10, { prompt:"🔊 Dana: \"Eikh magi'im la-yam?\" Route: turn right, then go straight on" });
+    fixB(3, 10, { prompt:"🔊 Noa: \"Eikh magi'im la-yam?\" Route: turn right, then go straight on" });
   } catch(e){ if (window.console) console.warn("hhg round fixes", e); }
 
   /* ---- D. audio plumbing: recordings dropped into audio/ play with no code change ----
