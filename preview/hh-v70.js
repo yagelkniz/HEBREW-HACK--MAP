@@ -589,7 +589,9 @@
         }
       }
     }
-    return { items:res, source:pick.some(function(f){ return f.why === "miss"; }) ? "miss" : "recent", latest:latest, hasMiss:hasMiss };
+    /* v72: the Say it first ratings (Almost / Missed) are the same queue for the review card */
+    var recall = []; try{ if (window.HHRecall) recall = HHRecall.reviewQueue(8); }catch(e){}
+    return { items:res, source:pick.some(function(f){ return f.why === "miss"; }) ? "miss" : "recent", latest:latest, hasMiss:hasMiss || recall.length > 0, recall:recall };
   }
 
   var curKey = null;
@@ -598,6 +600,9 @@
 
   function startReview(){
     var pack = buildReview();
+    /* v72: lines rated Almost / Missed in Say it first come first: a speaking review (say it before the ring closes) */
+    if (pack.recall && pack.recall.length >= 3 && window.HHRecall){ HHRecall.startReview(pack.recall); return; }
+    if (!pack.items.length && pack.recall && pack.recall.length && window.HHRecall){ HHRecall.startReview(pack.recall); return; }
     if (!pack.items.length){ say(t("v70_rev_sub_recent")); return; }
     var es = lang() === "es";
     var rounds = pack.items.map(function(f, i){
@@ -724,9 +729,10 @@
   }
   function paintReviewCard(){
     var c = ensureReviewCard(); if (!c) return;
-    var on = totalCompleted() >= 1;
+    var weak = 0; try{ weak = window.HHRecall ? HHRecall.weakCount() : 0; }catch(e){}
+    var on = totalCompleted() >= 1 || weak > 0;
     c.hidden = !on; if (!on) return;
-    var m = missState(), hasMiss = Object.keys(m).some(function(k){ return !!findRound(k); });
+    var m = missState(), hasMiss = weak > 0 || Object.keys(m).some(function(k){ return !!findRound(k); });
     c.querySelector("b").textContent = t("v70_rev_title");
     c.querySelector("small").textContent = t(hasMiss ? "v70_rev_sub_miss" : "v70_rev_sub_recent");
     c.querySelector(".hh70-rev-go").textContent = t("v70_rev_btn");
@@ -783,7 +789,7 @@
     }
     row("hh70RowStart", function(){ openSheet("choice", { from:"settings" }); });
     row("hh70RowSave", function(){ openSave(false); });
-    var ver = $("oVer"); if (ver) ver.textContent = "Version hh-v71";
+    var ver = $("oVer"); if (ver) ver.textContent = "Version hh-v72";
     paintRows();
   }
   function paintRows(){
