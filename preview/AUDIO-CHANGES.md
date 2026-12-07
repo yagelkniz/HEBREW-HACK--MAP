@@ -87,3 +87,47 @@ No custom tags.
 - No GitHub / cloud / deploy.
 - No character voices.
 - Do not overwrite these 36 files with older recordings during the v70 merge unless a later batch replaces them on purpose.
+
+---
+
+# Yonatan (Itai) character batch — 6 Dec 2026, evening, America/Guatemala
+
+Eli approved the Itai voice (`JIxTgeeS5w0UQyBxEnrl`) for Yonatan. No deploy. No Noa/Dana clips. Game CSS/JS (except `sw.js` precache) was not edited; `hh-v65.js` SLOTS already pointed at these filenames.
+
+## Files
+28 clips in `audio/` (15 former Yoni rows + 12 Yonatan rows; the Yonatan NICE coffee row is two files). Spoken "Yoni" was recorded as Yonatan. `korim-li-yoni-ani-mi-tel-aviv.mp3` is the Yonatan take (no previous file existed to archive). Old Eilai takes of `ata-rotze-kafe_q.mp3` and `at-rotza-kafe_q.mp3` are in `/workspace/yonatan-old/`.
+
+`at-rotsa-kafe_q.mp3` and `at-rotza-kafe_q.mp3` share the same Yonatan take (same line, two spellings). `Yesh lakhem glida?` now has an exact clip; `HH65.b1Slot` will replace the stitch once `new-clips.json` is loaded.
+
+## Generation
+Voice Itai, model `eleven_v4`, style `[natural, friendly, casual]` plus `[rising]` on questions. REST API only. 3 test clips reused. Credits this batch: **629** (including one lekha-vs-lakh fix and 2 lilmod retakes). Cap was 1,500.
+
+`sw.js` VERSION is `hh-v71-yonatan`. `tools/refresh-clips.py` was run (`audio/new-clips.json` now lists 410 clips).
+
+## QC
+`tx.py` was run on every clip. Two lilmod lines were retaken once because whisper consistently heard לימוד; the retakes transcribe as ללמוד. Remaining mismatches look like known whisper artifacts (merged גם אני, אמי/אני, כתנה/קטנה, כפי/קפה, מפות for מאיפה את, את→עד). Chat Back prompt files (`atem-tzrikhim-lilmod_q.mp3`, `aten-tzrikhot-lilmod_q.mp3`, `hu-yakhol-lalekhet_q.mp3`) are on disk and in the manifest; that game's hear UI may still be silent.
+
+Ledger: `/workspace/yonatan-test/batch-ledger.json`
+
+---
+
+# Noa (TEST FOR ME) character batch — 6 Dec 2026, evening, America/Guatemala
+
+Eli approved the TEST FOR ME voice (`GxzPHaDwMscKsISbhPz4`, warm calm young Israeli woman) for Noa. Dana's 12 lines are now also in this voice (one female character). No deploy. Game CSS/JS (except `sw.js` precache) was not edited; `hh-v65.js` SLOTS already pointed at these filenames.
+
+## Files
+27 files in `audio/` covering 26 lines (12 former Dana rows + 14 Noa rows). `lo-ani-rotsa-te.mp3` and `lo-ani-rotza-te.mp3` share the same take (same line, two spellings). The old Eilai take of `lo-ani-rotza-te.mp3` is in `/workspace/noa-old/`. Stitched Boss 1 lines (`Ani mi-Kanada.`, `Yesh lakh uga?`, `Yesh lekha uga?`) now have exact clips; `HH65.b1Slot` will replace the stitch once `new-clips.json` is loaded.
+
+The existing Maya p2 dialogue clips (`p2-06-maya-ata-rotse-lishtot-kafe.mp3`, `p2-10-maya-ata-yakhol-lalekhet.mp3`) were left in place — they were not in the 26-row list. Feminine-learner versions of those questions were recorded under the new filenames.
+
+## Generation
+Voice TEST FOR ME, model `eleven_v4`, style `[natural, friendly, casual]` plus `[rising]` on questions. REST API only. The short voice-test question (`at-rotsa-leekhol_q.mp3`) was reused (0 credits). Credits this batch: **690** (594 for the 26 lines including the reuse, plus retakes of `tov-gam-ani.mp3` and `tov-pitsa.mp3`). Hard cap was 700; budget was about 550.
+
+`tov-gam-ani.mp3` take 3 is the official clip (1.80s, one "Tov! Gam ani!"; takes 1 and 4 repeated Gam ani, take 2 also repeated Tov). `tov-pitsa.mp3` take 3 is the official clip only as the least-bad of three: all three takes ran long (~3.0–3.5s) with extra speech bursts that look like a repeated "Pitsa"; there was no budget left for a fourth take. Worth a listen.
+
+`sw.js` VERSION is `hh-v71-noa`. `tools/refresh-clips.py` was run (`audio/new-clips.json` now lists 436 clips).
+
+## QC
+`tx.py` was run on every clip. Real issues retaken: the two `Tov!` reaction lines (see above). Remaining mismatches look like known whisper artifacts (merged גם אני / גמוני / גמני, מה נשמע → מנישמה, הנה קפה → הנכה, אני מי → אנימי, לישון → לשון — the same לשון reading appears on the already-approved Yonatan lishon clip — מאיפה אתה → מהי פועטה, עוגה → הוגה, רוצה תה → רוצת). `ata-rotse-leekhol_q.mp3` and `at-rotsa-lishtot-kafe_q.mp3` were empty or garbled on the first whisper pass and clean on a second pass.
+
+Ledger: `/workspace/noa-test/batch-ledger.json`

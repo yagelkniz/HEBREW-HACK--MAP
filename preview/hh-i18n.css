@@ -47,7 +47,7 @@
 }
 .hh-kh-note, .v64-note.hh-kh-note{
   background:#F6EDD8;
-  border-left:5px solid #FF6FA5;
+  border-left:5px solid #FAACCC;
   border-radius:12px;
   padding:12px 14px 14px;
   font-size:15.5px;
@@ -62,7 +62,7 @@
   font:inherit; font-weight:800; font-size:16px;
   min-height:44px; width:100%;
   border:0; border-radius:14px;
-  background:#FF6FA5; color:#24121A;
+  background:#FAACCC; color: #173A2D;
   cursor:pointer;
 }
 
@@ -89,5 +89,5 @@ html.theme-invert #sStep .hh-table tr:has(.f) .hh-en-pill{
   background:#FFA8D2 !important; color:#1E4A3A !important; border-color:transparent !important;
 }
 html.theme-invert #sStep .hh-table tr:not(:has(.m)):not(:has(.f)) .hh-en-pill{
-  background:#EFE4CC !important; color:#1E4A3A !important; border:1.5px solid #1E4A3A !important;
+  background:#E4E2DC !important; color:#1E4A3A !important; border:1.5px solid #E4E2DC !important;
 }

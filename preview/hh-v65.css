@@ -1,12 +1,12 @@
 /* HEBREW HACK v65: offer-response build (Boss 1 round 7), yesh / ein two-tap split (Boss 1 round 3), audio slots for recordings-v65-ALL */
 /* ---- offer-response round ---- */
-.v65-offertag{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:3px 10px 3px 4px;border-radius:99px;background:#FFE1EC;color:#7A1F45;font-size:13px;font-weight:800}
-.v65-offertag i{font-style:normal;font-size:10px;letter-spacing:.12em;font-weight:900;background:#FF6FA5;color:#fff;border-radius:99px;padding:2px 7px}
+.v65-offertag{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:3px 10px 3px 4px;border-radius:99px;background:#EDE0FF;color:#7A1F45;font-size:13px;font-weight:800}
+.v65-offertag i{font-style:normal;font-size:10px;letter-spacing:.12em;font-weight:900;background:#FAACCC;color: #173A2D;border-radius:99px;padding:2px 7px}
 .b1-scene.v65-scene{margin-top:4px}
 .b1-scene.v65-scene .b1-card.want{outline:3px solid #9CC9F5;background:#E6F1FD;max-width:240px}
 .b1-scene.v65-scene .b1-card.want::before{content:"YOU";display:block;font-size:10px;letter-spacing:.14em;font-weight:900;color:#fff;background:#3E86D6;border-radius:99px;padding:2px 8px;width:max-content;margin:0 auto 6px}
 .v65-instr{margin:6px 0 8px;text-align:center;font-weight:800;font-size:15px;line-height:1.3;color:var(--cream)}
-html #g17card .v65-tile[data-c="pink"],html #g17card .v39-slot[data-c="pink"],.v65-tile[data-c="pink"],.v39-slot[data-c="pink"]{background:#FFD6E5 !important;border-color:#FF6FA5 !important;color:#5E1535 !important}
+html #g17card .v65-tile[data-c="pink"],html #g17card .v39-slot[data-c="pink"],.v65-tile[data-c="pink"],.v39-slot[data-c="pink"]{background:#EDE0FF !important;border-color:#FAACCC !important;color:#3A2460 !important}
 html #g17card .v65-tile[data-c="blue"],html #g17card .v39-slot[data-c="blue"],.v65-tile[data-c="blue"],.v39-slot[data-c="blue"]{background:#D6E9FB !important;border-color:#3E86D6 !important;color:#143A63 !important}
 html #g17card .v65-tile.used{opacity:.3 !important;border-style:dashed !important}
 .v65-slots .v39-slot{min-width:58px}
@@ -15,7 +15,7 @@ html #g17card .v65-tile.used{opacity:.3 !important;border-style:dashed !importan
 .v65-built{display:flex;justify-content:center;align-items:center;gap:8px;margin:10px 0 6px;flex-wrap:wrap}
 .v65-bp{min-width:72px;padding:8px 12px;border-radius:12px;border:2px dashed rgba(245,235,214,.45);font-size:20px;font-weight:900;text-align:center;color:var(--cream-dim)}
 .v65-bp.full{border-style:solid;background:#EFE4CC;color:#1E4A3A}
-.v65-bp.who.full{background:#FFE1EC;border-color:#FF6FA5;color:#5E1535}
+.v65-bp.who.full{background:#EDE0FF;border-color:#FAACCC;color:#3A2460}
 .v65-bp.hv.full{background:#D6E9FB;border-color:#3E86D6;color:#143A63}
 .v65-steps{display:flex;justify-content:center;gap:8px;margin:4px 0 8px}
 .v65-step{padding:3px 10px;border-radius:99px;font-size:12px;font-weight:900;letter-spacing:.06em;border:1.5px solid rgba(245,235,214,.35);color:var(--cream-dim)}
@@ -23,7 +23,7 @@ html #g17card .v65-tile.used{opacity:.3 !important;border-style:dashed !importan
 .v65-step.ok::after{content:" ✓"}
 .v65-splitopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .v65-steplab{grid-column:1/-1;text-align:center;font-weight:800;font-size:14px;color:var(--cream)}
-html #g17card .v65-splitopt.who{border:2px solid #FF6FA5 !important}
+html #g17card .v65-splitopt.who{border:2px solid #FAACCC !important}
 html #g17card .v65-splitopt.hv{border:2px solid #3E86D6 !important}
 
 /* ---- audio slots: a dimmed 🔊 until the listed mp3 is dropped into audio/ ---- */
@@ -33,7 +33,7 @@ html #g17card .v65-splitopt.hv{border:2px solid #3E86D6 !important}
 .v39-bub .v65-slot{margin-left:4px}
 .v39-say-btns .v65-slot.pill{font-size:15px}
 /* slots holding a placed tile: beat the arena slot colours in invert-theme.css */
-html.theme-invert #g17card .v39-slot.full[data-c="pink"], html #g17card .v39-slot.full[data-c="pink"]{background:#FFD6E5 !important;border:2px solid #FF6FA5 !important;color:#5E1535 !important}
+html.theme-invert #g17card .v39-slot.full[data-c="pink"], html #g17card .v39-slot.full[data-c="pink"]{background:#EDE0FF !important;border:2px solid #FAACCC !important;color:#3A2460 !important}
 html.theme-invert #g17card .v39-slot.full[data-c="blue"], html #g17card .v39-slot.full[data-c="blue"]{background:#D6E9FB !important;border:2px solid #3E86D6 !important;color:#143A63 !important}
 
 /* ===== v65 rest of L1 notes (T-16) ===== */
@@ -59,8 +59,8 @@ html.theme-invert .b1-menu li, html.theme-invert .b1-menu li span{ color:#1E4A3A
 html.theme-invert .b1-menu li{ gap:6px; }
 /* sold-out glida: thick red strikethrough, red SOLD OUT tag right next to the item */
 html.theme-invert .b1-menu li.sold{ opacity:1 !important; }
-html.theme-invert .b1-menu li.sold > span:nth-child(2){ text-decoration:line-through !important; text-decoration-color:#D3202F !important; text-decoration-thickness:3px !important; color:#4A554F !important; }
-html.theme-invert .b1-menu li.sold .b1-sold{ margin-left:2px !important; background:#D3202F !important; color:#FFFFFF !important; font-size:9.5px !important; padding:2px 6px !important; white-space:nowrap; transform:rotate(-6deg); }
+html.theme-invert .b1-menu li.sold > span:nth-child(2){ text-decoration:line-through !important; text-decoration-color:#F2A65A !important; text-decoration-thickness:3px !important; color:#4A554F !important; }
+html.theme-invert .b1-menu li.sold .b1-sold{ margin-left:2px !important; background:#F2A65A !important; color: #173A2D !important; font-size:9.5px !important; padding:2px 6px !important; white-space:nowrap; transform:rotate(-6deg); }
 .v65-soldhint{ text-align:center; font-weight:800; font-size:15px; color:#F4F1E8; margin:-2px 0 8px; }
 html.theme-invert #g17 .v65-soldhint{ color:#F4F1E8 !important; }
 /* coin counter */

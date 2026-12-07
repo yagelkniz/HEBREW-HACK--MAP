@@ -15,12 +15,13 @@ html.theme-invert {
   --muted-green: #9FB7AD;
   --line-muted: #C9D2CB;
   --dash: #6F8A7D;
-  --coral: #FF6FA5;
-  --coral-text: #B8326A;
+  --coral: #FAACCC;
+  --coral-text: #9A4468;
   --he: #9CC9F5;
   --she: #FFA8D2;
-  --ink-on-coral: #24121A;
+  --ink-on-coral: #173A2D;
   --font: "Noto Sans Hebrew", system-ui, sans-serif;
+ --lime:#DDFB49; --oops:#F2A65A; --oops-text:#8A4A00; --ink-on-coral:#173A2D; --coral-text:#9A4468;
 }
 
 html.theme-invert,
@@ -63,11 +64,11 @@ html.theme-invert .hh-top .brand,
 html.theme-invert #stN,
 html.theme-invert #eSec,
 html.theme-invert #pSec,
-html.theme-invert #cStepDone { color: #FF6FA5; letter-spacing: 0.12em; font-weight: 800; }
+html.theme-invert #cStepDone { color: #FAACCC; letter-spacing: 0.12em; font-weight: 800; }
 html.theme-invert .hh-brand,
 html.theme-invert .hh-brandtxt { color: #F4F1E8; }
 html.theme-invert .hh-brand span,
-html.theme-invert .hh-brandtxt span { color: #FF6FA5; }
+html.theme-invert .hh-brandtxt span { color: #FAACCC; }
 
 html.theme-invert .hh-chip,
 html.theme-invert .hh-icon,
@@ -170,10 +171,10 @@ html.theme-invert .hh-node {
   box-shadow: 0 6px 0 #173A2D;
 }
 html.theme-invert .hh-node.live {
-  background: #FF6FA5;
-  color: #24121A;
-  border-color: #FF6FA5;
-  box-shadow: 0 6px 0 #c94f80;
+  background: #FAACCC;
+  color: #173A2D;
+  border-color: #FAACCC;
+  box-shadow: 0 6px 0 #C86B8C;
 }
 html.theme-invert .hh-node.done {
   background: #EFE4CC;
@@ -194,17 +195,17 @@ html.theme-invert .hh-bubble {
 }
 html.theme-invert .hh-bubble::after { border-top-color: #F4F1E8; }
 html.theme-invert .hh-map li.is-live .hh-cap b { color: #F4F1E8; }
-html.theme-invert .hh-map li.is-live .hh-cap em { color: #FF6FA5; }
+html.theme-invert .hh-map li.is-live .hh-cap em { color: #FAACCC; }
 html.theme-invert .hh-cap small,
 html.theme-invert .hh-cap em { color: #9FB7AD; }
 html.theme-invert .hh-cap b { color: #F4F1E8; }
 
-/* Coral level banner — keep as accent */
+/* Level banner: cream card, not a pink panel */
 html.theme-invert .hh-unit {
-  background: #FF6FA5;
-  color: #24121A;
-  border: 0;
-  box-shadow: 0 8px 24px rgba(255, 111, 165, 0.25);
+  background: #EFE4CC;
+  color: #1E4A3A;
+  border: 1.5px solid #D9CBA8;
+  box-shadow: 0 8px 20px rgba(30, 74, 58, 0.12);
 }
 html.theme-invert .hh-unit small,
 html.theme-invert .hh-unit b,
@@ -237,8 +238,8 @@ html.theme-invert .hh-part i {
   color: #1E4A3A;
   border: 1.5px solid #D9CBA8;
 }
-html.theme-invert .hh-part.next { border-color: #FF6FA5; box-shadow: 0 8px 20px rgba(255, 111, 165, 0.22); }
-html.theme-invert .hh-part.next i { background: #FF6FA5; color: #24121A; border-color: #FF6FA5; }
+html.theme-invert .hh-part.next { border-color: #FAACCC; box-shadow: 0 8px 20px rgba(250, 172, 204, 0.22); }
+html.theme-invert .hh-part.next i { background: #FAACCC; color: #173A2D; border-color: #FAACCC; }
 html.theme-invert .hh40-trains { color: #A92C61 !important; }
 
 /* Pink primary buttons */
@@ -246,10 +247,10 @@ html.theme-invert .btn,
 html.theme-invert .hh-sn-shutter,
 html.theme-invert #g9shoot,
 html.theme-invert .hh-pverb {
-  background: #FF6FA5;
-  color: #24121A;
+  background: #FAACCC;
+  color: #173A2D;
   border: 0;
-  box-shadow: 0 4px 14px rgba(255, 111, 165, 0.28);
+  box-shadow: 0 4px 14px rgba(250, 172, 204, 0.28);
   font-weight: 800;
 }
 html.theme-invert .btn.ghost,
@@ -263,8 +264,8 @@ html.theme-invert .btn:disabled,
 html.theme-invert .hh-sn-shutter:disabled,
 html.theme-invert .hh-sn-shutter.hh-sn-off,
 html.theme-invert #g9shoot.hh-sn-off {
-  background: #FF6FA5 !important;
-  color: #24121A !important;
+  background: #FAACCC !important;
+  color: #173A2D !important;
   filter: none !important;
   opacity: 0.4 !important;
   box-shadow: none;
@@ -272,7 +273,7 @@ html.theme-invert #g9shoot.hh-sn-off {
 
 html.theme-invert .bar,
 html.theme-invert #hhStrip .bar { background: rgba(244, 241, 232, 0.16) !important; }
-html.theme-invert .bar i { background: #FF6FA5 !important; }
+html.theme-invert .bar i { background: #FAACCC !important; }
 html.theme-invert .count { color: #F4F1E8; }
 
 /* Inputs */
@@ -298,7 +299,7 @@ html.theme-invert .hh-gender button[data-value="m"][aria-pressed="true"] {
   border-color: #9CC9F5; background: rgba(156, 201, 245, 0.35);
 }
 html.theme-invert .hh-gender button[data-value="f"][aria-pressed="true"] {
-  border-color: #FFA8D2; background: rgba(255, 168, 210, 0.35);
+  border-color: #FFA8D2; background: rgba(255,168,210, 0.35);
 }
 html.theme-invert .seg button,
 html.theme-invert .hh42-seg button,
@@ -310,9 +311,9 @@ html.theme-invert .hh-vtabs button {
 html.theme-invert .seg button[aria-pressed="true"],
 html.theme-invert .hh42-seg button[aria-pressed="true"],
 html.theme-invert .hh-vtabs button[aria-selected="true"] {
-  background: #FF6FA5;
-  color: #24121A;
-  border-color: #FF6FA5;
+  background: #FAACCC;
+  color: #173A2D;
+  border-color: #FAACCC;
 }
 
 /* ---------- LESSON INTRO: full dark green slide ---------- */
@@ -369,7 +370,7 @@ html.theme-invert .hh-en-pill {
   vertical-align: middle;
 }
 html.theme-invert #sStep .hh-table tr:nth-child(1) .hh-en-pill,
-html.theme-invert #sStep .hh-table tr:nth-child(6) .hh-en-pill { background: #EFE4CC; color: #1E4A3A; }
+html.theme-invert #sStep .hh-table tr:nth-child(6) .hh-en-pill { background: #E4E2DC; color: #1E4A3A; border-color: #E4E2DC; }
 html.theme-invert #sStep .hh-table tr:has(.m) .hh-en-pill,
 html.theme-invert #sStep .hh-table tr:nth-child(7) .hh-en-pill,
 html.theme-invert #sStep .hh-table tr:nth-child(9) .hh-en-pill { background: #9CC9F5; color: #1E4A3A; border-color: transparent; }
@@ -452,13 +453,13 @@ html.theme-invert .pill:not(.hh-sn-hear) {
 html.theme-invert .hh-sn-modes button { border-radius: 16px; }
 html.theme-invert .hh-sn-modes button small { color: #3B4A43 !important; opacity: 1 !important; }
 html.theme-invert .hh-sn-modes button.on {
-  background: #FF6FA5 !important;
-  border-color: #FF6FA5 !important;
-  color: #24121A !important;
+  background: #FAACCC !important;
+  border-color: #FAACCC !important;
+  color: #173A2D !important;
 }
 html.theme-invert .hh-sn-person.in {
-  border-color: #FF6FA5 !important;
-  background: rgba(255, 111, 165, 0.16) !important;
+  border-color: #FAACCC !important;
+  background: rgba(250, 172, 204, 0.16) !important;
 }
 
 /* Eilai avatar + pink ring (hear). Black round + gray ring (other audio / help) */
@@ -468,11 +469,11 @@ html.theme-invert .hh-sn-hear {
   height: 52px;
   padding: 0;
   border-radius: 50%;
-  border: 3px solid #FF6FA5 !important;
+  border: 3px solid #FAACCC !important;
   background: #1E4A3A url("icons/avatar.webp") center / cover no-repeat !important;
   color: transparent !important;
   font-size: 0 !important;
-  box-shadow: 0 0 0 3px rgba(255, 111, 165, 0.25);
+  box-shadow: 0 0 0 3px rgba(250, 172, 204, 0.25);
   position: relative;
   overflow: visible;
 }
@@ -485,8 +486,8 @@ html.theme-invert .hh-sn-hear::before {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #FF6FA5;
-  color: #24121A;
+  background: #FAACCC;
+  color: #173A2D;
   font-size: 9px;
   font-weight: 900;
   line-height: 20px;
@@ -517,10 +518,10 @@ html.theme-invert button.pill[id*="listen"] {
 html.theme-invert .hh-done img,
 html.theme-invert #cAvatar {
   border-radius: 50%;
-  border: 3px solid #FF6FA5;
-  box-shadow: 0 0 0 4px rgba(255, 111, 165, 0.25);
+  border: 3px solid #FAACCC;
+  box-shadow: 0 0 0 4px rgba(250, 172, 204, 0.25);
 }
-html.theme-invert .hh-xp { color: #FF6FA5; }
+html.theme-invert .hh-xp { color: #FAACCC; }
 html.theme-invert .hh-xp small { color: #9FB7AD; }
 html.theme-invert .hh-end,
 html.theme-invert .hh-sn-end {
@@ -564,9 +565,9 @@ html.theme-invert .hh-ppc-p.t.f { border-color: #FFA8D2; }
 html.theme-invert .hh-ppc-p.guard span { background: #1E4A3A !important; color: #F4F1E8 !important; }
 
 html.theme-invert .game em,
-html.theme-invert .brand { color: #FF6FA5; }
+html.theme-invert .brand { color: #FAACCC; }
 
-html.theme-invert ::selection { background: #FF6FA5; color: #24121A; }
+html.theme-invert ::selection { background: #FAACCC; color: #173A2D; }
 
 /* ---- v57 contrast pass: cream boards must not keep green-soft panels or cream-dim type ---- */
 
@@ -606,7 +607,7 @@ html.theme-invert .hh40-row { border-top-color: #D9CBA8 !important; }
 html.theme-invert .hh40-row .hh40-lat,
 html.theme-invert .hh40-row .hh40-he,
 html.theme-invert .hh40-row .hh40-txt { color: #1E4A3A !important; }
-html.theme-invert .hh40-row.cur { background: rgba(255, 111, 165, 0.16); }
+html.theme-invert .hh40-row.cur { background: rgba(250, 172, 204, 0.16); }
 
 /* Show in Hebrew / tools on cream */
 html.theme-invert #sPage .hh40-pill,
@@ -636,9 +637,9 @@ html.theme-invert .hh40-play {
   box-shadow: none;
 }
 html.theme-invert .hh40-play.on {
-  background: #FF6FA5 !important;
-  color: #24121A !important;
-  border-color: #FF6FA5 !important;
+  background: #FAACCC !important;
+  color: #173A2D !important;
+  border-color: #FAACCC !important;
 }
 
 /* SNAP / Passport stage banners: coral-on-cream fails AA (2.30:1) */
@@ -676,9 +677,9 @@ html.theme-invert .hh42-seg button {
   border-color: #D9CBA8 !important;
 }
 html.theme-invert .hh42-seg button[aria-pressed="true"] {
-  background: #FF6FA5 !important;
-  color: #24121A !important;
-  border-color: #FF6FA5 !important;
+  background: #FAACCC !important;
+  color: #173A2D !important;
+  border-color: #FAACCC !important;
 }
 
 /* Keep boss arena (after intro too) dark: don't let generic card rules wash it out — already excepted */
@@ -743,10 +744,10 @@ html.theme-invert #sHome .hh-node .hh-gl-he { color: inherit; }
 /* Current lesson (the one with START / CONTINUE / PLAY AGAIN): coral */
 html.theme-invert #sHome .hh-map li:has(.hh-bubble) .hh-node,
 html.theme-invert #sHome .hh-map li:has(.hh-bubble) .hh-node.live {
-  background: #FF6FA5 !important;
-  color: #24121A !important;
-  border-color: #FF6FA5 !important;
-  box-shadow: 0 6px 0 #c94f80 !important;
+  background: #FAACCC !important;
+  color: #173A2D !important;
+  border-color: #FAACCC !important;
+  box-shadow: 0 6px 0 #C86B8C !important;
 }
 html.theme-invert #sHome .hh-map li:has(.hh-bubble) .hh-cap em {
   color: #A92C61 !important;
@@ -790,12 +791,12 @@ html.theme-invert #sHome .hh-map li:has(.hh-node.done) .hh-ring .fg { stroke: #F
 
 /* START bubble: coral so it doesn't vanish on cream */
 html.theme-invert #sHome .hh-bubble {
-  background: #FF6FA5 !important;
-  color: #24121A !important;
+  background: #FAACCC !important;
+  color: #173A2D !important;
   border: 0 !important;
-  box-shadow: 0 3px 0 #c94f80;
+  box-shadow: 0 3px 0 #C86B8C;
 }
-html.theme-invert #sHome .hh-bubble::after { border-top-color: #FF6FA5 !important; }
+html.theme-invert #sHome .hh-bubble::after { border-top-color: #FAACCC !important; }
 
 /* Boss node keeps its gold/dark treatment on the cream board */
 html.theme-invert #sHome .hh-node.hh-boss,
@@ -815,8 +816,8 @@ html.theme-invert #sHome .hh-hello {
 html.theme-invert #sHome .hh-hello b { color: #1E4A3A; }
 html.theme-invert #sHome .hh-hello small { color: #3B4A43; }
 html.theme-invert #sHome .hh-hello img {
-  border: 3px solid #FF6FA5;
-  box-shadow: 0 0 0 3px rgba(255, 111, 165, 0.25);
+  border: 3px solid #FAACCC;
+  box-shadow: 0 0 0 3px rgba(250, 172, 204, 0.25);
 }
 
 /* Next-level note stays on the green page */
@@ -878,12 +879,12 @@ html.theme-invert #sStep .hh-table.hh40-lat .hh-v .f + .hh-cj-tr {
   background: none !important;
   padding: 0 !important;
 }
-/* Neutral I / WE pills: cream + green outline on the cream board */
+/* Neutral I / WE pills: light gray fill, dark green text */
 html.theme-invert #sStep .hh-table tr:nth-child(1) .hh-en-pill,
 html.theme-invert #sStep .hh-table tr:nth-child(6) .hh-en-pill {
-  background: #EFE4CC !important;
+  background: #E4E2DC !important;
   color: #1E4A3A !important;
-  border: 1.5px solid #1E4A3A !important;
+  border: 1.5px solid #E4E2DC !important;
 }
 /* Show in Hebrew: green outline, dark text */
 html.theme-invert #sStep .hh40-hebtn,
@@ -910,7 +911,7 @@ html.theme-invert .hh41-how {
 html.theme-invert .hh41-how h3 { color: #A92C61 !important; }
 html.theme-invert .hh41-how li p { color: #1E4A3A !important; }
 html.theme-invert .hh41-how li b { color: #A92C61 !important; }
-html.theme-invert .hh41-ico { background: #1E4A3A !important; color: #FF6FA5 !important; }
+html.theme-invert .hh41-ico { background: #1E4A3A !important; color: #FAACCC !important; }
 
 /* Confirm / word-list sheets (hardcoded #26543F + cream type → cream-on-cream once bg flips) */
 html.theme-invert .hh-cf-card,
@@ -919,7 +920,7 @@ html.theme-invert .hh40-sheet .hh40-card,
 html.theme-invert .hh40-card {
   background: #EFE4CC !important;
   color: #1E4A3A !important;
-  border-color: #FF6FA5 !important;
+  border-color: #FAACCC !important;
 }
 html.theme-invert .hh-cf-card h2,
 html.theme-invert .hh40-card h2 { color: #1E4A3A !important; }
@@ -941,7 +942,7 @@ html.theme-invert .hh40-bub {
 }
 html.theme-invert .hh40-bub .hh40-lat { color: #1E4A3A !important; }
 html.theme-invert .hh40-bub .hh40-en { color: #3B4A43 !important; }
-html.theme-invert .hh40-cue { color: #1E4A3A; background: rgba(255, 111, 165, 0.10); }
+html.theme-invert .hh40-cue { color: #1E4A3A; background: rgba(250, 172, 204, 0.10); }
 
 /* Video / slide blocks + control bar */
 html.theme-invert .hh-frame,
@@ -1065,9 +1066,9 @@ html.theme-invert .hh40-seg button {
 }
 html.theme-invert .hh42-seg button[aria-pressed="true"],
 html.theme-invert .hh40-seg button[aria-pressed="true"] {
-  background: #FF6FA5 !important;
-  color: #24121A !important;
-  border-color: #FF6FA5 !important;
+  background: #FAACCC !important;
+  color: #173A2D !important;
+  border-color: #FAACCC !important;
 }
 html.theme-invert .hh42-status { color: #1E4A3A !important; }
 
@@ -1109,10 +1110,10 @@ html.theme-invert #g17card .hh-sn-msg.bad {
 html.theme-invert .hh-recbtn,
 html.theme-invert .v39-rec,
 html.theme-invert button.hh-recbtn {
-  background: #FF6FA5 !important;
-  color: #24121A !important;
+  background: #FAACCC !important;
+  color: #173A2D !important;
   border: 0 !important;
-  box-shadow: 0 4px 14px rgba(255, 111, 165, 0.28);
+  box-shadow: 0 4px 14px rgba(250, 172, 204, 0.28);
 }
 html.theme-invert .hh-recbtn.on,
 html.theme-invert .v39-rec.on {
@@ -1130,8 +1131,8 @@ html.theme-invert #g9shoot,
 html.theme-invert #g9introGo,
 html.theme-invert #g9legBack,
 html.theme-invert #hhEndGo {
-  background: #FF6FA5 !important;
-  color: #24121A !important;
+  background: #FAACCC !important;
+  color: #173A2D !important;
   border: 0 !important;
 }
 
@@ -1184,12 +1185,12 @@ html.theme-invert .hh-ppc-opts button.wrong,
 html.theme-invert .hh-ppc-judge button.wrong,
 html.theme-invert .hh-cb-chip.bad,
 html.theme-invert .hh-cb-mopt.bad {
-  background: #F7D0DC !important;
+  background: #F8D7B0 !important;
   border-color: #B8326A !important;
   color: #A92C61 !important;
 }
 
-html.theme-invert .hh-cb-draft { color: #1E4A3A !important; border-color: #FF6FA5 !important; }
+html.theme-invert .hh-cb-draft { color: #1E4A3A !important; border-color: #FAACCC !important; }
 html.theme-invert .hh-cb-mkey span {
   color: #1E4A3A !important;
   background: #F6EDD8 !important;
@@ -1250,11 +1251,11 @@ html.theme-invert .card .hh-xp small {
 html.theme-invert .v39-stage,
 html.theme-invert .v39-card .v39-stage,
 html.theme-invert .card .v39-stage {
-  color: #A92C61 !important;
+  color: #1E4A3A !important;
 }
 html.theme-invert .v39-arena .v39-stage,
 html.theme-invert #g17card .v39-stage {
-  color: #FF6FA5 !important;
+  color: #FAACCC !important;
 }
 html.theme-invert .v39-ask,
 html.theme-invert .v39-card .v39-ask {
@@ -1410,8 +1411,9 @@ html.theme-invert .hh-sn-howcam em { color: #3B4A43 !important; opacity: 1 !impo
    ===================================================================== */
 html.theme-invert {
   --board: #EFE4CC; --card: #F6EDD8; --card-line: #D9CBA8; --scene: #E6D7B6;
-  --opt-line: #8E7F55; --neutral: #3B4A43; --good: #1E7A4E; --bad: #B8326A; --bad-text: #A92C61;
-  --pink-on-green: #FFAFD0;
+  --opt-line: #8E7F55; --neutral: #3B4A43; --good: #DDFB49; --bad: #F2A65A; --bad-text: #8A4A00;
+  --pink-on-green: #FAACCC;
+ --lime:#DDFB49; --oops:#F2A65A; --oops-text:#8A4A00; --ink-on-coral:#173A2D; --coral-text:#9A4468;
 }
 
 /* pink on green was 3.8:1 */
@@ -1423,7 +1425,7 @@ html.theme-invert #cStepDone,
 html.theme-invert .hh-pronico { color: var(--pink-on-green) !important; }
 
 /* NEW tag on the cream map */
-html.theme-invert .hh-rtag.hh-newtag { background: #FF6FA5 !important; color: #24121A !important; }
+html.theme-invert .hh-rtag.hh-newtag { background: #FAACCC !important; color: #173A2D !important; }
 
 /* video time (was cream on cream) */
 html.theme-invert .hh-vtime, html.theme-invert #eTime { color: #1E4A3A !important; }
@@ -1463,13 +1465,13 @@ html.theme-invert .opt b, html.theme-invert .opt span { color: #1E4A3A; }
 html.theme-invert .opt.right, html.theme-invert .hh-rp-opt.right, html.theme-invert .hh-cb-mopt.ok,
 html.theme-invert .hh-cb-chip.ok, html.theme-invert .hh-ppc-opts button.right,
 html.theme-invert .v39-opt.ok, html.theme-invert .v39-chip.ok, html.theme-invert #g8opts .opt.right {
-  background: var(--good) !important; border-color: var(--good) !important; color: #FFFFFF !important;
+  background: var(--good) !important; border-color: var(--good) !important; color: #173A2D !important;
 }
 html.theme-invert .opt.right b, html.theme-invert .opt.right span { color: #FFFFFF !important; }
 html.theme-invert .opt.wrong, html.theme-invert .hh-rp-opt.wrong, html.theme-invert .hh-cb-mopt.bad,
 html.theme-invert .hh-cb-chip.bad, html.theme-invert .hh-ppc-opts button.wrong,
 html.theme-invert .v39-opt.bad, html.theme-invert .v39-opt.wrong, html.theme-invert .v39-chip.bad, html.theme-invert #g8opts .opt.wrong {
-  background: var(--bad) !important; border-color: var(--bad) !important; color: #FFFFFF !important; opacity: 1 !important;
+  background: var(--bad) !important; border-color: var(--bad) !important; color: #173A2D !important; opacity: 1 !important;
 }
 html.theme-invert .opt.wrong b, html.theme-invert .opt.wrong span { color: #FFFFFF !important; }
 html.theme-invert .opt.dim { opacity: .55 !important; }
@@ -1482,23 +1484,23 @@ html.theme-invert .hh42-diff button:disabled, html.theme-invert .hh-ppc-seg butt
 
 /* PASSPORT: two-choice judge buttons */
 html.theme-invert #g18yes, html.theme-invert .hh-ppc-judge button.yes {
-  background: var(--good) !important; color: #FFFFFF !important; border: 2px solid var(--good) !important; font-weight: 900;
+  background: var(--good) !important; color: #173A2D !important; border: 2px solid var(--good) !important; font-weight: 900;
 }
 html.theme-invert #g18no, html.theme-invert .hh-ppc-judge button.no {
-  background: var(--bad) !important; color: #FFFFFF !important; border: 2px solid var(--bad) !important; font-weight: 900;
+  background: var(--bad) !important; color: #173A2D !important; border: 2px solid var(--bad) !important; font-weight: 900;
 }
 html.theme-invert .hh-ppc-judge button:disabled { opacity: .55 !important; color: #FFFFFF !important; }
 html.theme-invert .hh-ppc-judge button.right { box-shadow: 0 0 0 3px #1E4A3A; }
-html.theme-invert .hh-ppc-judge button.wrong { box-shadow: 0 0 0 3px #1E4A3A; background: var(--bad) !important; color: #FFFFFF !important; }
+html.theme-invert .hh-ppc-judge button.wrong { box-shadow: 0 0 0 3px #1E4A3A; background: var(--bad) !important; color: #173A2D !important; }
 html.theme-invert .hh-ppc-hint, html.theme-invert #g18hint, html.theme-invert #g18msg.msg { color: #1E4A3A !important; font-weight: 800; }
 html.theme-invert .hh-ppc-say, html.theme-invert .hh-ppc-desk { background: var(--card) !important; border: 1.5px solid var(--card-line); color: #1E4A3A !important; }
 html.theme-invert .hh-ppc-say .who { opacity: 1 !important; color: #3B4A43 !important; }
 html.theme-invert .hh-ppc-say .txt.listen { opacity: 1 !important; }
 html.theme-invert .hh-ppc-p.you { opacity: 1 !important; }
-html.theme-invert .hh-ppc-p.you span { background: #FF6FA5 !important; color: #24121A !important; }
+html.theme-invert .hh-ppc-p.you span { background: #FAACCC !important; color: #173A2D !important; }
 html.theme-invert .hh-ppc-cap, html.theme-invert #g18cap { color: var(--bad-text) !important; }
 html.theme-invert .hh-ppc-stage, html.theme-invert #g18stage { background: var(--scene) !important; color: var(--bad-text) !important; }
-html.theme-invert .hh-ppc-play { background: #FF6FA5 !important; color: #24121A !important; }
+html.theme-invert .hh-ppc-play { background: #FAACCC !important; color: #173A2D !important; }
 
 /* scene panels: warm cream, no mint gradient */
 html.theme-invert .hh-ppc-desk, html.theme-invert .hh-sn-beach, html.theme-invert .hh-rp-scene,
@@ -1551,13 +1553,13 @@ html.theme-invert .hh41-how li, html.theme-invert .hh41-how ol { opacity: 1 !imp
 html.theme-invert .hh41-how li b,
 html.theme-invert #g17intro .hh41-how li b { color: #A92C61 !important; background: none !important; }
 html.theme-invert .hh41-how h3, html.theme-invert #g17intro .hh41-how h3 { color: #A92C61 !important; }
-html.theme-invert .hh41-ico, html.theme-invert #g17intro .hh41-ico { background: #1E4A3A !important; color: #FF9CC4 !important; }
+html.theme-invert .hh41-ico, html.theme-invert #g17intro .hh41-ico { background: #1E4A3A !important; color: #FAACCC !important; }
 /* text selection must never paint a pink block behind dark text */
 html.theme-invert ::selection { background: #1E4A3A; color: #F6EDD8; }
 /* Easy / Challenge panel and any card sitting on the dark Boss intro stays cream with ink text */
 html.theme-invert #g17intro .hh42-diff, html.theme-invert #g17intro .hh42-diff * { color: #1E4A3A !important; }
 html.theme-invert #g17intro .hh42-diff { background: #F6EDD8 !important; }
-html.theme-invert #g17intro .hh42-diff button[aria-pressed="true"] { background: #FF6FA5 !important; color: #24121A !important; }
+html.theme-invert #g17intro .hh42-diff button[aria-pressed="true"] { background: #FAACCC !important; color: #173A2D !important; }
 
 /* v60b */
 html.theme-invert .opt:disabled, html.theme-invert .hh-cb-mopt:disabled:not(.ok):not(.bad),
@@ -1569,13 +1571,14 @@ html.theme-invert #g8play, html.theme-invert .bigplay { color: #24121A !importan
 
 /* v60: MATCH key pills + selected pill */
 html.theme-invert .hh-cb-mkey span { background: #F6EDD8 !important; color: #1E4A3A !important; border: 1.5px solid #D9CBA8 !important; }
-html.theme-invert .hh-cb-mkey span.sel { background: #1E4A3A !important; color: #F6EDD8 !important; border-color: #1E4A3A !important; box-shadow: 0 0 0 3px rgba(255,111,165,.55); }
+html.theme-invert .hh-cb-mkey span.sel { background: #1E4A3A !important; color: #F6EDD8 !important; border-color: #1E4A3A !important; box-shadow: 0 0 0 3px rgba(250, 172, 204,.55); }
 html.theme-invert .hh-cb-mkey span.sel i { color: #F6EDD8 !important; }
 html.theme-invert .hh60-instr { color: #1E4A3A !important; font-weight: 800; opacity: 1 !important; text-align: center; font-size: 16px; }
 html.theme-invert .hh-cb-stem { color: #1E4A3A !important; }
 
 /* v60c: remaining contrast groups from the walk audit */
-html.theme-invert { --good-text: #186B42; }
+html.theme-invert { --good-text: #173A2D;  --lime:#DDFB49; --oops:#F2A65A; --oops-text:#8A4A00; --ink-on-coral:#173A2D; --coral-text:#9A4468;
+}
 html.theme-invert .msg.good, html.theme-invert .hh-sn-msg.good, html.theme-invert .msg.hh-sn-msg.good,
 html.theme-invert .v39-hint.good, html.theme-invert .v39-gap.ok, html.theme-invert .v39-slots.ok .v39-slot { color: var(--good-text) !important; }
 html.theme-invert .v39-arena .v39-hint.good, html.theme-invert #g17card .v39-hint.good { color: #9FE0C8 !important; }
@@ -1586,10 +1589,10 @@ html.theme-invert .v39-slot.full { background: #F6EDD8 !important; color: #1E4A3
 html.theme-invert .v39-slot { border: 2px dashed #8E7F55 !important; }
 html.theme-invert .v39-arena .v39-slot, html.theme-invert #g17card .v39-slot { border: 2px dashed rgba(244,241,232,.6) !important; }
 html.theme-invert .v39-arena .v39-slot.full, html.theme-invert #g17card .v39-slot.full { background: #26543F !important; color: #F4F1E8 !important; border: 2px solid #F4F1E8 !important; }
-html.theme-invert .v39-check { background: #FF6FA5 !important; color: #24121A !important; border: 0 !important; }
+html.theme-invert .v39-check { background: #FAACCC !important; color: #173A2D !important; border: 0 !important; }
 html.theme-invert .v39-check:disabled { background: #E6D7B6 !important; color: #4A5A52 !important; border: 2px dashed #8E7F55 !important; opacity: 1 !important; }
 html.theme-invert .v39-say-tag { color: #A92C61 !important; opacity: 1 !important; }
-html.theme-invert .v39-arena .v39-say-tag, html.theme-invert #g17card .v39-say-tag { color: #FF9CC4 !important; }
+html.theme-invert .v39-arena .v39-say-tag, html.theme-invert #g17card .v39-say-tag { color: #FAACCC !important; }
 html.theme-invert .hh-gd-chip, html.theme-invert .hh-gd-row small, html.theme-invert .hh-gd-lab { color: #A92C61 !important; }
 /* arena keeps light type */
 html.theme-invert #g17, html.theme-invert #g17 * { --cream: #F4F1E8; --cream-dim: rgba(244,241,232,.78); --line: rgba(244,241,232,.25); }
@@ -1604,11 +1607,11 @@ html.theme-invert .hh-ppc-judge button:disabled { opacity: 1 !important; filter:
 html.theme-invert .hh-ppc-opts button.right .hh-ppc-mi, html.theme-invert .hh-ppc-opts button.wrong .hh-ppc-mi,
 html.theme-invert .hh-ppc-opts button.right, html.theme-invert .hh-ppc-opts button.wrong { color: #FFFFFF !important; }
 html.theme-invert .hh-ppc-opts button.right *, html.theme-invert .hh-ppc-opts button.wrong * { color: #FFFFFF !important; }
-html.theme-invert .hh40-recbtn { background: #FF6FA5 !important; color: #24121A !important; border: 0 !important; }
+html.theme-invert .hh40-recbtn { background: #FAACCC !important; color: #173A2D !important; border: 0 !important; }
 /* Café Order bubbles */
 html.theme-invert .bub.them { background: #F6EDD8 !important; color: #1E4A3A !important; border: 1.5px solid #D9CBA8 !important; }
 html.theme-invert .bub.them small, html.theme-invert .bub.them .ord { color: #1E4A3A !important; }
-html.theme-invert .bub.me { background: #FF6FA5 !important; color: #24121A !important; }
+html.theme-invert .bub.me { background: #FAACCC !important; color: #173A2D !important; }
 html.theme-invert .hh-vbtn.on, html.theme-invert .hh-vspeed .on { background: #1E4A3A !important; color: #F4F1E8 !important; border: 1.5px solid #1E4A3A !important; }
 
 /* ===== v60d: last text-contrast groups from the QA walk ===== */
@@ -1616,13 +1619,13 @@ html.theme-invert .hh-sn-face.me span{color:#173A2D !important}
 html.theme-invert .hh-cb-row small,html.theme-invert .hh-bg-face small{color:#A92C61 !important}
 html.theme-invert .hh40-dnext small{opacity:1 !important;color:#173A2D !important}
 html.theme-invert .hh-pt2-stamp,html.theme-invert .hh-pt2-stamp.on{color:#186B42 !important;border-color:#186B42 !important}
-html.theme-invert #g17 .hh-cb-row small,html.theme-invert #g17 .hh-bg-face small{color:#FFAFD0 !important}
+html.theme-invert #g17 .hh-cb-row small,html.theme-invert #g17 .hh-bg-face small{color:#FAACCC !important}
 
 /* ===== v60e: merge with hh-games-l123 – its cream banners inside the dark Boss arenas keep ink text ===== */
 html.theme-invert #g17 .hhg-instr,html.theme-invert #g17 .hhg-instr *{color:#24121A !important}
 html.theme-invert #g17 .hhg-task,html.theme-invert #g17 .hhg-task b{color:#24121A !important}
 html.theme-invert #g17 .hhg-task-tx small{color:#A92C61 !important}
-html.theme-invert #g17 .hhg-start{color:#FFAFD0 !important}
+html.theme-invert #g17 .hhg-start{color:#FAACCC !important}
 
 /* ===== v60f: SNAP "How to play" + every Easy/Challenge card + bottom button pairs (Eli, phone) ===== */
 /* level cards: cream card, cream inner boxes, 1-2px #D9CBA8 border */
@@ -1657,7 +1660,7 @@ html.theme-invert .v39-check:not(:disabled),html.theme-invert .v39-next,html.the
 html.theme-invert #play .card .btn:not(.ghost):not(:disabled),
 html.theme-invert .hh-lcard .btn:not(.ghost):not(:disabled){border:2px solid #A92C61 !important}
 /* pink fills that sit on the dark green page keep their pink edge */
-html.theme-invert #play > section > .row > .btn:not(.ghost):not(:disabled){border:2px solid #FF6FA5 !important}
+html.theme-invert #play > section > .row > .btn:not(.ghost):not(:disabled){border:2px solid #FAACCC !important}
 /* disabled = readable locked state: sand fill, dashed ink-brown edge, #3B4A43 text */
 html.theme-invert .btn:disabled,html.theme-invert .v39-check:disabled,html.theme-invert .hh40-dnext:disabled{background:#E6D7B6 !important;color:#3B4A43 !important;border:2px dashed #7A6B42 !important;opacity:1 !important;filter:none !important}
 html.theme-invert .hh42-seg button:disabled,html.theme-invert .hh42-diff button:disabled{border-color:#7A6B42 !important}

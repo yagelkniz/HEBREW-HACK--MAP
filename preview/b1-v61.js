@@ -2,7 +2,7 @@
      Boss 1 — CAFÉ SHIFT v6.1
      12 rounds, tip jar /24, audio placeholders (no TTS, no new clips).
      ======================================================================== */
-  const B1_FACE = { Dana:"👧", Yoni:"👦", Eilai:"👨‍🍳", "Table 2":"👭", "Two women":"👭" };
+  const B1_FACE = { Noa:"👧", Yonatan:"👦", Dana:"👧", Yoni:"👦", Eilai:"👨‍🍳", "Table 2":"👭", "Two women":"👭" };
   const B1_MENU = [
     { id:"kafe", ico:"☕" }, { id:"te", ico:"🍵" }, { id:"pitsa", ico:"🍕" },
     { id:"uga", ico:"🍰" }, { id:"shokolad", ico:"🍫" }, { id:"glida", ico:"🍦" }
@@ -161,34 +161,34 @@
 
   function b1Rounds(){
     return [
-      { n:1, type:"listen", prompt:"What does Dana want?",
-        lines:[{ who:"Yoni", text:"At rotsa kafe?" }, { who:"Dana", text:"Lo, ani rotsa te." }],
+      { n:1, type:"listen", prompt:"What does Noa want?",
+        lines:[{ who:"Yonatan", text:"At rotsa kafe?" }, { who:"Noa", text:"Lo, ani rotsa te." }],
         options:["Tea","Coffee","Nothing"], correct:"Tea",
         fb:{ Coffee:"She said lo, then: te.", Nothing:"Lo… ani rotsa te. She still wants something." } },
       { n:2, type:"texts", prompt:"Who texted this?",
         items:[
-          { text:"Ani tsrikha lishon!", correct:"Dana", miss:"tsrikha ends in -a: a she." },
-          { text:"Ani lo yakhol lishtot khalav.", correct:"Yoni", miss:"yakhol, not yekhola: a he." },
-          { text:"Ani ohev le'ekhol pitsa gdola!", correct:"Yoni", miss:"Gdola is about the pizza. Ohev is about Yoni." }
+          { text:"Ani tsrikha lishon!", correct:"Noa", miss:"tsrikha ends in -a: a she." },
+          { text:"Ani lo yakhol lishtot khalav.", correct:"Yonatan", miss:"yakhol, not yekhola: a he." },
+          { text:"Ani ohev le'ekhol pitsa gdola!", correct:"Yonatan", miss:"Gdola is about the pizza. Ohev is about Yonatan." }
         ] },
-      { n:3, type:"talk", prompt:"Answer Yoni", speak:true,
-        lines:[{ who:"Yoni", text:"Yesh lakhem glida?" }],
+      { n:3, type:"talk", prompt:"Answer Yonatan", speak:true,
+        lines:[{ who:"Yonatan", text:"Yesh lakhem glida?" }],
         correct:"Lo, ein lanu glida.", accept:["Ein lanu glida.","Lo, ein lanu."],
         distractors:["Lo, ein lakhem glida.","Ken, yesh lanu glida.","Lo, ein li glida."],
         fb:{ "Lo, ein lakhem glida.":"He asked about you all. You answer for us: lanu.",
              "Ken, yesh lanu glida.":"Look at the board: glida is sold out.",
              "Lo, ein li glida.":"You speak for the café: lanu." } },
-      { n:4, type:"listen", prompt:"What does Yoni need to do?",
-        lines:[{ who:"Yoni", text:"Ani lo rotse lishon. Ani tsarikh lilmod." }],
+      { n:4, type:"listen", prompt:"What does Yonatan need to do?",
+        lines:[{ who:"Yonatan", text:"Ani lo rotse lishon. Ani tsarikh lilmod." }],
         options:["Study","Sleep","Eat","Go"], correct:"Study",
         fb:{ Sleep:"Lo rotse lishon = he doesn't want to sleep.", Eat:"Le'ekhol = to eat. He said lilmod = to study.", Go:"Lalekhet = to go. He said lilmod." },
         after:"Ani lo rotse lishon. Ani tsarikh lilmod. = I don't want to sleep. I need to study." },
       { n:5, type:"corners", prompt:"Ask them what they want to drink",
         flips:[
-          { who:["Dana"], correct:"Ma at rotsa lishtot?",
+          { who:["Noa"], correct:"Ma at rotsa lishtot?",
             wrong:["Ma ata rotse lishtot?","Ma at rotsa le'ekhol?"],
-            fb:{ "Ma ata rotse lishtot?":"Dana is a she: at rotsa.", "Ma at rotsa le'ekhol?":"To drink: lishtot." } },
-          { who:["Dana","Yoni"], correct:"Ma atem rotsim lishtot?",
+            fb:{ "Ma ata rotse lishtot?":"Noa is a she: at rotsa.", "Ma at rotsa le'ekhol?":"To drink: lishtot." } },
+          { who:["Noa","Yonatan"], correct:"Ma atem rotsim lishtot?",
             wrong:["Ma hem rotsim lishtot?","Ma atem rotsim le'ekhol?"],
             fb:{ "Ma hem rotsim lishtot?":"You're talking to them: atem.", "Ma atem rotsim le'ekhol?":"To drink: lishtot." } },
           { who:["Two women"], correct:"Ma aten rotsot lishtot?",
@@ -197,9 +197,9 @@
         ] },
       { n:6, type:"listen", prompt:"Who is still waiting?", hook:true,
         lines:[{ who:"Eilai", text:"Yesh lo kafe. Ein la te." }],
-        options:["Dana","Yoni","Both"], correct:"Dana",
+        options:["Noa","Yonatan","Both"], correct:"Noa",
         faces:true,
-        fb:{ Yoni:"Lo here is the l-hook: to him. Yesh lo = he has.", Both:"Yesh lo: he has his coffee. Ein la: she doesn't have her tea." },
+        fb:{ Yonatan:"Lo here is the l-hook: to him. Yesh lo = he has.", Both:"Yesh lo: he has his coffee. Ein la: she doesn't have her tea." },
         after:"He has coffee. She doesn't have tea." },
       { n:7, type:"talk", prompt:"Answer Eilai", speak:true, chip:"🥤",
         lines:[{ who:"Eilai", text:"Atem rotsim le'ekhol?" }],
@@ -219,8 +219,8 @@
           correct:"Efshar pitsa gdola bevakasha",
           accept:["Efshar bevakasha pitsa gdola"],
           fbTile:{ gadol:"Pitsa is a she-word: gdola." } } },
-      { n:9, type:"listen", prompt:"Where is Dana from?",
-        lines:[{ who:"Yoni", text:"Me-eifo at?" }, { who:"Dana", text:"Ani mi-Kanada." }],
+      { n:9, type:"listen", prompt:"Where is Noa from?",
+        lines:[{ who:"Yonatan", text:"Me-eifo at?" }, { who:"Noa", text:"Ani mi-Kanada." }],
         options:["Canada","Israel","Mexico"], correct:"Canada",
         fb:{ Israel:"Mi-Kanada = from Canada.", Mexico:"Mi- = from. Then: Kanada." } },
       { n:10, type:"ripple", prompt:"Fix the sentence",
@@ -231,8 +231,8 @@
         fb:{ onlyKatan:"Ze also follows the noun: zot.",
              glida:"Glida is the new word. Fix the words around it.",
              gdola:"Same size, just the she-form: ktana." } },
-      { n:11, type:"listen", prompt:"How much does Dana pay?",
-        lines:[{ who:"Dana", text:"Efshar kheshbon, bevakasha?" }, { who:"Eilai", text:"Shmone shekel." }],
+      { n:11, type:"listen", prompt:"How much does Noa pay?",
+        lines:[{ who:"Noa", text:"Efshar kheshbon, bevakasha?" }, { who:"Eilai", text:"Shmone shekel." }],
         options:["₪8","₪3","₪7","₪10"], correct:"₪8",
         fb:{ "₪3":"Shalosh = 3. Shmone = 8.", "₪7":"Sheva = 7. Shmone = 8.", "₪10":"Eser = 10. Shmone = 8." } },
       { n:12, type:"finale", prompt1:"Tell Eilai the order", prompt2:"Tell table 2",
@@ -311,7 +311,7 @@
 
   function b1PlayListen(host, r){
     if (r.faces && r.options){
-      const map = { Dana:["Dana"], Yoni:["Yoni"], Both:["Dana","Yoni"] };
+      const map = { Noa:["Noa"], Yonatan:["Yonatan"], Both:["Noa","Yonatan"] };
       /* avatars come with the options */
     }
     (r.lines || []).forEach(L => host.append(b1Ph(L.who, L.text)));
@@ -381,7 +381,7 @@
       const card = v39El("div", "b1-text");
       card.innerHTML = "<small>A text, no name</small><p>" + it.text + "</p>";
       host.append(card);
-      b1Opts(host, r, ["Dana","Yoni"], (t, b) => {
+      b1Opts(host, r, ["Noa","Yonatan"], (t, b) => {
         if (s._lock) return;
         const ok = t === it.correct;
         if (ok){ s.subOk++; b.classList.add("ok"); sfx("good"); b1Hint(host, "good", "Yes."); }
