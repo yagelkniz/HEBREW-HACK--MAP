@@ -11806,8 +11806,8 @@ function hh40HowPanel(p){
   if (p.g === 18) return;   // v51: PASSPORT CHECK explains itself once inside the game
   const card = $("lCard"), box = hh40El("div", "hh40-how"); box.append(hh40El("b", "", "How to play"));
   let steps = HH40_HOW[p.g];
-  if (p.g === 16 && PLAN39.games[p.game] && typeof hh41Steps === "function") steps = hh41Steps(PLAN39.games[p.game].engine).map(s => s.n + " · " + s.line);
-  else if (p.g === 17 && typeof hh41Steps === "function") steps = hh41Steps("boss").map(s => s.n + " · " + s.line);
+  if (p.g === 16 && PLAN39.games[p.game] && typeof hh41Steps === "function") steps = hh41Steps(PLAN39.games[p.game].engine).map(s => s.line);   /* v73 draft2: no "1 · " prefix, the <ol> numbers it */
+  else if (p.g === 17 && typeof hh41Steps === "function") steps = hh41Steps("boss").map(s => s.line);
   else if (p.g === 16 && PLAN39.games[p.game]){ const G = PLAN39.games[p.game];
     steps = [HH40_ENGINE_HOW[G.engine] || p.how].concat(String(G.meta.stages || "").split(/\s*·\s*/).filter(Boolean).map(s => s.replace(/^(\d)\s+/, "Stage $1: ").replace(/, with the [^,]*trap\.?$/i, "").replace(/\s*\(.*?\)\s*/g, " ").trim())); }
   if (steps && steps.length){ const ol = hh40El("ol"); steps.forEach(s => ol.append(hh40El("li", "", s))); box.append(ol); }
@@ -11930,7 +11930,7 @@ function hh41Card(engine){
   hh41Steps(engine).forEach(s => {
     const li = document.createElement("li");
     const ico = v39El("span", "hh41-ico"); ico.innerHTML = HH41_SVG[s.ico] || HH41_SVG.pick; ico.setAttribute("aria-hidden", "true");
-    const p = document.createElement("p"); p.append(v39El("b", "", s.n + " ·"), document.createTextNode(" " + s.line));
+    const p = document.createElement("p"); p.append(document.createTextNode(s.line));   /* v73 draft2: icon only, no "1 ·" */
     li.append(ico, p); ol.append(li);
   });
   box.append(ol);
@@ -14286,6 +14286,8 @@ window.PC_FILES = PC_FILES;
 <script src="hh-recall.js"></script>
 <script src="hh-v73-data.js"></script>
 <script src="hh-v73.js"></script>
+<script src="hh-es-dict.js"></script>
+<script src="hh-es-dyn.js"></script>   <!-- v73 draft2: ES for dynamic UI / instruction text -->
 
 </body>
 </html>

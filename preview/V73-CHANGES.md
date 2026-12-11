@@ -23,3 +23,29 @@ Base: hh-v72-draft2 (cream logo). sw.js VERSION = hh-v73-draft1.
 - /workspace/games-spec/v73-wordkeys-games.md
 - /workspace/games-spec/v73-missing-audio.md
 - /workspace/games-spec/v73-help-scripts.md
+
+# HEBREW HACK v73 — draft3 (local only, NOT deployed)
+
+Base: hh-v73-draft2. sw.js VERSION = hh-v73-draft3.
+
+## Level 2 Word key audio (123 clips)
+Source list: /workspace/games-spec/level2-words-to-record.md. Generated with the ElevenLabs REST API (model eleven_v4, mp3_44100_128), 955 credits total (character-cost header). Ledger: /workspace/wordkey-l2/ledger.json.
+
+Voice split (Eli's decision):
+- 96 single words / short phrases (no ? . !, fewer than 3 words), including feminine forms such as "ani gara": Eli's cloned voice EJtPqYyz0NNmPHR6NCwl, plain text. 94 generated + 2 approved samples reused (ani gar, shalosh). 353 credits.
+- 25 dialogue sentences (? . ! or 3+ words): Yonatan JIxTgeeS5w0UQyBxEnrl, "[natural, friendly, casual] " prefix, plus "[rising] " for questions. 24 generated + 1 approved sample reused (Eifo ata gar?). 556 credits.
+- 2 feminine sentence rows marked Noa (ma shlomekh?, at yekhola?): Noa GxzPHaDwMscKsISbhPz4, same sentence tags. 46 credits.
+
+## Files
+- `audio/` — 123 new mp3s, named by the build's slug convention (lowercase Latin, apostrophes/punctuation removed, spaces -> "-", questions get `_q`), e.g. `akhat.mp3`, `eifo-ata-gar_q.mp3`, `ma-ha-shaa_q.mp3`.
+  - Exception: row "ba-" (בַּ־, prefix) would slug to `ba.mp3`, which is row "ba" (בָּא). The prefix is `audio/ba-prefix.mp3` and is wired explicitly.
+- `hh-v73-data.js` — `clip` filled for 104 Level 2 Word key rows (l2_1–l2_10) and 124 Level 2 game-22 cards. A "man / woman" row has one play button; it plays the first (masculine) form, the feminine form clip is used by the game cards.
+- `audio/new-clips.json` — refreshed (566 clips).
+- `sw.js` — VERSION hh-v73-draft3; the 123 files added to the AUDIO precache list.
+
+## Still without audio in Level 2 Word keys
+- l2_6 "ledaber" and "leshalem": not in the 123-row Level 2 list (they belong to the step5 list), so not recorded.
+
+Not deployed. Repo not touched.
+
+- draft3 update: 21 feminine Word key clips (all srcvoice Noa rows) regenerated in Maya UZzDIQRRTW2Id7YBcbgC per Eli (feminine = Maya only), 128 credits. Previous Eli/Noa versions in /workspace/wordkey-l2/eli-fem-backup.
