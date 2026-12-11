@@ -17,7 +17,7 @@ button.v64-play:active{ transform:scale(.96); }
 .v64-q{ font-weight:800; font-size:24px; line-height:1.2; text-align:center; color:var(--ink64); }
 .v64-q.to{ color:#A92C61; }
 .v64-q.sm{ font-size:18px; font-weight:700; }
-.v64-reveal{ display:none; text-align:center; font-size:20px; font-weight:700; color:var(--ok64); }
+.v64-reveal{ display:none; text-align:center; font-size:20px; font-weight:800; color:#1E4A39; }   /* v73 draft2: was lime #DDFB49, unreadable on cream */
 .v64-reveal b{ font-size:30px; font-weight:800; }
 .v64-reveal span[lang=he]{ font-family:"Noto Sans Hebrew","Noto Sans",sans-serif; font-size:22px; margin-left:6px; }
 .v64-reveal.show{ display:block; }

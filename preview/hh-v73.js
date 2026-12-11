@@ -459,15 +459,56 @@
     "Reply dialogue":{ en:"Yonatan asks you something. Record your answer, compare it with the model, then hear his reply.", es:"Yonatan te pregunta algo. Graba tu respuesta, compárala con el modelo y escucha su reacción." },
     "Now you can":{ en:"This is what you can say now. Hear the model, say it, and share it if you like.", es:"Esto es lo que ya puedes decir. Escucha el modelo, dilo y compártelo si quieres." }
   };
+  /* v73 draft2 (Eli): games that open with their own styled intro (how-to + Start) no longer show the old lesson card (Go) first.
+     Games: 16 (the L1-L3 mini-games), 20 (Warm-up / Say it first), 22 (second games), 11 / 13 / 15 (hh42 gate).
+     Leaving such a game with its back arrow shows the lesson parts list instead of the removed card.
+     Game parts with a help icon (help pilot) keep their card, because the "i" lives on it. */
+  var OWN_INTRO_GAMES = [11, 13, 15, 16, 20, 22];
+  function skipCard(p){
+    if (!p || p.type !== "game" || OWN_INTRO_GAMES.indexOf(p.g) < 0) return false;
+    try{ if (helpFor(p)) return false; }catch(e){}
+    return true;
+  }
+  (function(){
+    var _rc = renderCard;
+    renderCard = function(){
+      var p = null; try{ p = L && LESSON[L.pos]; }catch(e){}
+      if (skipCard(p)){
+        try{ clearEmbed(); paintBar("lBar", "lCount"); }catch(e){}
+        try{ L._cardSkipped = L.pos; }catch(e){}
+        return launchGame(p.g);
+      }
+      try{ if (L) L._cardSkipped = -1; }catch(e){}
+      return _rc.apply(this, arguments);
+    };
+    var _show = show;
+    show = function(id){
+      var p = null, skipped = false;
+      try{ skipped = !!(L && L.mode === "lesson" && L._cardSkipped === L.pos); p = L && LESSON[L.pos]; }catch(e){}
+      var isGame = false; try{ isGame = GAME_SECTIONS.indexOf(id) >= 0; }catch(e){}
+      if (skipped && !isGame && p && p.type === "game"){
+        try{ L._cardSkipped = -1; }catch(e){}
+        try{ closePron(); }catch(e){}
+        var r = _show.apply(this, arguments);
+        try{ stopGame(); }catch(e){}
+        try{ path = null; }catch(e){}
+        try{ if (window.earRelease) window.earRelease(); }catch(e){}
+        try{ L = null; openStep(); }catch(e){}
+        return r;
+      }
+      return _show.apply(this, arguments);
+    };
+  })();
+
   window.HH73_HELP = { lessons:HELP_PILOT_LESSONS, map:HELP };
   var helpAu = new Audio(), helpOk = {};
   function helpKey(k){ return String(k).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
-  function helpFile(k){ return "audio/help/" + helpKey(k) + (lang() === "es" ? "-es" : "") + ".mp3"; }
+  /* v73 draft2: the 14 help clips (pilot, step4) are Eli's cloned voice, recorded in English only: audio/help/<key>.mp3.
+     Both EN and ES play that clip. (Before, ES asked for <key>-es.mp3, which does not exist, so ES learners heard nothing.) */
+  function helpFile(k){ return "audio/help/" + helpKey(k) + ".mp3"; }
   function helpPlay(k){
     var f = helpFile(k);
-    var go = function(){ try{ stopAudio(); helpAu.src = f; var p = helpAu.play(); if (p && p.catch) p.catch(function(){}); }catch(e){} };
-    if (helpOk[f] === true) return go(); if (helpOk[f] === false) return;
-    try{ fetch(f, { method:"HEAD", cache:"no-store" }).then(function(r){ helpOk[f] = !!r.ok; if (r.ok) go(); }).catch(function(){ helpOk[f] = false; }); }catch(e){ helpOk[f] = false; }
+    try{ stopAudio(); helpAu.src = f; var p = helpAu.play(); if (p && p.catch) p.catch(function(){}); }catch(e){}
   }
   function curPart(){ try{ return (L && LESSON[L.pos]) || null; }catch(e){ return null; } }
   function helpFor(p){ if (!p) return null; var inPilot = false; try{ inPilot = HELP_PILOT_LESSONS.indexOf(CUR) >= 0; }catch(e){} if (!inPilot) return null; var k = partKey(p); return HELP[k] ? k : (HELP[p.name] ? p.name : null); }
