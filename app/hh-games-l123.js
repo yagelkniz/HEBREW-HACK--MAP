@@ -18,6 +18,18 @@
     else if (kind === "youdana"){ cls = g === "f" ? "f" : "mf"; face = g === "f" ? "👭" : "👫"; name = "You + Noa"; sub = g === "f" ? "we · two women" : "we · a man + a woman"; }
     else { cls = "mf"; face = "👫"; name = "Noa + Yonatan"; sub = "a mixed group"; }
     var row = document.createElement("div"); row.className = "hhg-row";
+    /* v73 draft2 (Eli): one person = one addressee chip, the same as the top WHO badge (Yonatan blue HE / Noa pink SHE). No half-blue half-pink chip for one person. */
+    if ((kind === "dana" || kind === "yoni") && typeof hhWhoBadge === "function"){
+      var P1 = kind === "dana" ? { name:"Noa", g:"f", face:"👧🏻" } : { name:"Yonatan", g:"m", face:"👦🏻" };
+      var bd = hhWhoBadge(P1); bd.classList.add("hhg-who1"); bd.setAttribute("data-subj", kind);
+      row.classList.add("hhg-who1row"); row.appendChild(bd);
+      setTimeout(function(){ try{
+        var sc = row.closest(".v39-scene"); if (!sc) return;
+        var top = [].slice.call(sc.querySelectorAll(":scope > .hh62-whorow .hh62-who b")).some(function(b){ return b.textContent === P1.name; });
+        if (top && row.parentNode) row.remove();
+      }catch(e){} }, 0);
+      return row;
+    }
     var c = document.createElement("div"); c.className = "hhg-subj " + cls; c.setAttribute("data-subj", kind);
     c.innerHTML = '<span class="hhg-av" aria-hidden="true"></span><span class="hhg-nm"><span class="n"></span><small></small></span>';
     c.querySelector(".hhg-av").textContent = face; c.querySelector(".n").textContent = name; c.querySelector("small").textContent = sub;
@@ -29,7 +41,7 @@
     var patched = function(el, text){
       var t = String(text || ""), yd = t.match(YOUDANA), m = yd ? null : (t.match(SUBJ) || t.match(POSS)), kind = "", ask = false, am = !m && !yd && t.match(ASK);
       if (yd){ kind = "youdana"; t = t.slice(yd[0].length); }
-      else if (am){ kind = am[2].toLowerCase(); ask = true; }
+      else if (am){ var an = am[2].toLowerCase(); kind = (an === "noa" || an === "dana") ? "dana" : "yoni"; ask = true; }   /* v73 draft2: "Ask Yonatan" was falling through to the mixed "Noa + Yonatan" chip */
       else if (m){ var s = m[1].toLowerCase().replace(/\s+/g, ""); kind = s === "about you" || s === "aboutyou" || s === "you" ? "you" : (s === "dana" || s === "noa") ? "dana" : (s === "yoni" || s === "yonatan") ? "yoni" : "group"; t = t.slice(m[0].length); }
       _big(el, t);
       if (kind) el.insertBefore(card(kind, ask), el.firstChild);

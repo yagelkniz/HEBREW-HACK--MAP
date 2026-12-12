@@ -1,0 +1,64 @@
+/* HEBREW HACK v76: one Word key design (legend + gender-colored meaning chips + round Play). See hh-v76-wordkeys.js. */
+.hh76-legend{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:2px 0 10px;padding:0}
+.hh76-leg{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;line-height:1.2;color:#1E4A3A;white-space:nowrap}
+.hh76-leg-m{background:#9CC9F5}
+.hh76-leg-f{background:#FFA8D2}
+.hh76-leg-all{background:#E4E2DC}
+.hh76-mf{display:inline-block;margin-left:3px;font-size:9px;font-weight:800;letter-spacing:.04em;line-height:1;color:#1E4A3A;opacity:.85}
+
+/* colored halves of a pair / adjectives in examples */
+.hh76-pm{color:#1E5E99 !important;font-weight:800}
+.hh76-pf{color:#B03A78 !important;font-weight:800}
+.hh76-pu{color:#1E4A3A !important}
+
+/* round black Play button with a white triangle */
+button.hh76-play, .hh40-play.hh76-play, .v65-slot.hh76-play{
+  width:40px !important;height:40px !important;min-width:40px !important;border-radius:50% !important;
+  background:#111 !important;color:#fff !important;border:2px solid #8A8A8A !important;
+  display:inline-flex !important;align-items:center !important;justify-content:center !important;
+  font-size:15px !important;line-height:1 !important;padding:0 0 0 2px !important;box-shadow:none !important;
+}
+button.hh76-play.v64-noclip, button.hh76-play.is-dim{opacity:.38}
+button.hh76-play.on{background:#FAACCC !important;color:#173A2D !important;border-color:#FAACCC !important}
+
+/* ---------- 1) lesson-page Key words table ---------- */
+#sStep .hh-table.hh76-kt td.hh-en .hh-en-pill.hh76-m,
+html.theme-invert #sStep .hh-table.hh76-kt tr .hh-en-pill.hh76-m{background:#9CC9F5 !important;border:1.5px solid #9CC9F5 !important;color:#1E4A3A !important}
+#sStep .hh-table.hh76-kt td.hh-en .hh-en-pill.hh76-f,
+html.theme-invert #sStep .hh-table.hh76-kt tr .hh-en-pill.hh76-f{background:#FFA8D2 !important;border:1.5px solid #FFA8D2 !important;color:#1E4A3A !important}
+#sStep .hh-table.hh76-kt td.hh-en .hh-en-pill.hh76-u,
+html.theme-invert #sStep .hh-table.hh76-kt tr .hh-en-pill.hh76-u{background:#E4E2DC !important;border:1.5px solid #E4E2DC !important;color:#1E4A3A !important}
+#sStep .hh-table.hh76-kt .hh-p{border-right:1px solid #D9CBA8 !important}
+#sStep .hh-table.hh76-kt td.v64-rowplay{padding-left:6px !important;padding-right:2px !important}
+
+/* ---------- 2) in-lesson Word key rows: word | meaning chip | play ---------- */
+.hh76-wkbox > .hh76-legend{margin-top:6px}
+.hh40-row.hh76-row{display:flex;align-items:center;gap:10px;padding:8px 0}
+.hh40-row.hh76-row .hh40-txt{
+  flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  column-gap:12px;align-items:center;
+}
+.hh40-row.hh76-row .hh40-lat{grid-column:1;grid-row:1;color:#1E4A3A !important;font-weight:800;font-size:18px;overflow-wrap:anywhere}
+.hh40-row.hh76-row .hh40-he{grid-column:1;grid-row:2;font-size:16px}
+.hh40-row.hh76-row .hh40-en.hh76-chip{
+  grid-column:2;grid-row:1 / span 3;justify-self:start;align-self:center;
+  margin:0 0 0 0;padding:3px 10px 3px 10px;border-radius:999px;
+  font-size:12px;font-weight:800;line-height:1.25;color:#1E4A3A !important;
+  border-left:0;position:relative;max-width:100%;overflow-wrap:anywhere;
+}
+.hh40-row.hh76-row .hh40-txt::before{content:none}
+.hh40-row.hh76-row .hh40-en.hh76-chip::before{
+  content:"";position:absolute;left:-7px;top:-6px;bottom:-6px;width:1px;background:#D9CBA8;
+}
+.hh40-row.hh76-row .hh40-en.hh76-m{background:#9CC9F5 !important}
+.hh40-row.hh76-row .hh40-en.hh76-f{background:#FFA8D2 !important}
+.hh40-row.hh76-row .hh40-en.hh76-u{background:#E4E2DC !important}
+.hh40-row.hh76-row .hh40-note, .hh40-row.hh76-row .hh40-txt > .hh40-en:not(.hh76-chip){grid-column:1 / -1}
+.hh40-row.hh76-row .hh40-ic{grid-column:auto}
+.hh40-row.hh76-row > button{flex:none}
+.hh40-row.hh76-row .hh40-mf .m{color:#1E5E99 !important}
+.hh40-row.hh76-row .hh40-mf .f{color:#B03A78 !important}
+@media (max-width:360px){
+  .hh40-row.hh76-row .hh40-lat{font-size:16px}
+  .hh40-row.hh76-row .hh40-en.hh76-chip{font-size:11px;padding:3px 8px}
+}

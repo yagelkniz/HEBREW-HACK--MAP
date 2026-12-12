@@ -1,0 +1,108 @@
+/* HEBREW HACK v72: Say it first / Warm-up / Say it again (#g20) and Now you can… (#g21).
+   v71 palette: green shell, cream card, dark green ink; pink only on action buttons; he = blue #9CC9F5, she = pink #FFA8D2,
+   both / you = gray #E4E2DC with a small m/f tag. UX: thumb-zone dock (48px+ buttons, full width), focus stage during the ring,
+   mask wipe on the answer, pulse on Got it, instant tap feedback. prefers-reduced-motion turns the motion off. */
+.rc-sec{--rc-ink:#1E4A3A;--rc-dim:#4A5F55;--rc-cream:#F6EDD8;--rc-edge:#8E7F55;--rc-m:#9CC9F5;--rc-f:#FFA8D2;--rc-u:#E4E2DC;--rc-good:#1E7A4E;--rc-bad:#B4532A}
+.rc-sec .rc-card{align-items:stretch;justify-content:flex-start;text-align:center;gap:10px;color:var(--rc-ink);padding-bottom:18px}
+.rc-sec .rc-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:26px}
+.rc-sec .rc-stage{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--rc-ink)}
+.rc-sec .rc-mixtag{background:var(--rc-ink);color:var(--rc-cream);border-radius:99px;padding:2px 10px;font-size:12px;font-weight:900;letter-spacing:.06em}
+.rc-sec .rc-intro{display:flex;flex-direction:column;align-items:center;gap:8px}
+.rc-sec .rc-gicon,.rc-sec .rc-canicon{font-size:44px;line-height:1}
+.rc-sec .rc-gname{font-size:26px;font-weight:900;color:var(--rc-ink)}
+.rc-sec .rc-theme{font-size:15px;line-height:1.45;color:var(--rc-dim)}
+.rc-sec .rc-steps{list-style:none;display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;padding:0;margin:4px 0 0}
+.rc-sec .rc-steps li{position:relative;padding:9px 12px 9px 40px;border-radius:12px;background:var(--rc-cream);border:1.5px solid var(--rc-edge);font-size:14px;line-height:1.35}
+.rc-sec .rc-steps li::before{content:attr(data-n);position:absolute;left:10px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:var(--rc-ink);color:var(--rc-cream);font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center}
+.rc-sec .hint{color:var(--rc-dim)}
+.rc-sec .rc-from{font-weight:700;color:var(--rc-ink)}
+/* one item */
+.rc-sec .rc-item{display:flex;flex-direction:column;align-items:center;gap:8px}
+.rc-sec .rc-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:28px}
+.rc-sec .rc-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:99px;font-weight:800;font-size:13px;color:#1E4A3A;border:1.5px solid rgba(30,74,58,.25)}
+.rc-sec .rc-chip.m{background:var(--rc-m)} .rc-sec .rc-chip.f{background:var(--rc-f)} .rc-sec .rc-chip.u{background:var(--rc-u)}
+.rc-sec .rc-mf{font-style:normal;font-size:11px;font-weight:900;background:#fff;border-radius:99px;padding:0 6px;color:#1E4A3A}
+.rc-sec .rc-q{font-size:15px;font-weight:700;color:var(--rc-dim);margin:2px 0 0}
+.rc-sec .rc-en{font-size:25px;line-height:1.25;font-weight:900;color:var(--rc-ink);margin:0;max-width:22ch}
+.rc-sec .rc-ringwrap{position:relative;width:112px;height:112px;margin:4px 0;transition:opacity .25s,transform .25s}
+.rc-sec .rc-ring{width:100%;height:100%;transform:rotate(-90deg)}
+.rc-sec .rc-ring circle{fill:none;stroke-width:9}
+.rc-sec .rc-ring .bg{stroke:rgba(30,74,58,.14)}
+.rc-sec .rc-ring .fg{stroke:var(--rc-ink);stroke-linecap:round}
+.rc-sec .rc-ringwrap b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;color:var(--rc-ink)}
+.rc-sec .rc-ringwrap.done{opacity:0;transform:scale(.8);height:0;margin:0;overflow:hidden}
+.rc-sec .rc-ringhint{font-size:14px;font-weight:700;color:var(--rc-dim);margin:0}
+.rc-sec.rc-think .rc-ringhint{color:var(--rc-ink)}
+/* the answer: Latin + Hebrew, revealed with a wipe (Latin left to right, Hebrew right to left) */
+.rc-sec .rc-ans{width:100%;padding:14px 12px;border-radius:18px;background:var(--rc-cream);border:2px solid var(--rc-edge);display:flex;flex-direction:column;gap:6px}
+.rc-sec .rc-lat{font-size:24px;font-weight:900;color:var(--rc-ink);line-height:1.25}
+.rc-sec .rc-he{font-size:24px;font-family:"Noto Sans Hebrew",system-ui,sans-serif;color:var(--rc-ink);line-height:1.5}
+.rc-sec .rc-ans.rc-wipe .rc-lat{animation:rcWipeL .55s cubic-bezier(.2,.7,.2,1) both}
+.rc-sec .rc-ans.rc-wipe .rc-he{animation:rcWipeR .55s cubic-bezier(.2,.7,.2,1) .18s both}
+@keyframes rcWipeL{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes rcWipeR{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+.rc-sec .rc-note{min-height:20px;font-size:14px;font-weight:700;color:var(--rc-dim)}
+.rc-sec .rc-note.good{color:var(--rc-good)} .rc-sec .rc-note.bad{color:var(--rc-bad)}
+.rc-sec .rc-aux{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.rc-sec .rc-aux .pill{min-height:48px;padding:0 18px;font-weight:800}
+/* pulse to confirm */
+.rc-pulse{animation:rcPulse .42s ease-out}
+@keyframes rcPulse{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
+/* focus stage: during the 4-second ring only the prompt, the ring and the mic stay bright */
+.rc-sec .rc-dim,.rc-sec .rc-chips,.rc-sec .rc-note{transition:opacity .2s}
+.rc-sec.rc-think .rc-dim{opacity:.28}
+body.rc-focus-on #hhStrip,body.rc-focus-on .hh-strip,body.rc-focus-on #gPron{opacity:.28;transition:opacity .2s}
+.rc-sec.rc-think .rc-card{box-shadow:0 0 0 3px rgba(30,74,58,.18),0 10px 30px rgba(0,0,0,.25)}
+/* thumb zone dock */
+.rc-sec .rc-dock{position:sticky;bottom:0;z-index:5;display:flex;flex-direction:column;gap:8px;padding:10px 0 calc(10px + env(safe-area-inset-bottom));margin-top:10px}
+.rc-sec .rc-dock .btn,.rc-sec .rc-dock .pill{width:100%;min-height:56px;font-size:17px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:10px}
+.rc-sec .rc-dock .pill{min-height:48px;font-size:15px}
+.rc-sec .rc-mic{min-height:64px!important;font-size:18px!important}
+.rc-sec .rc-micdot{width:16px;height:16px;border-radius:50%;background:currentColor;opacity:.85;flex:none}
+.rc-sec .rc-mic.on .rc-micdot{background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:rcMic 1s ease-out infinite}
+.rc-sec .rc-mic.on{filter:brightness(.92)}
+@keyframes rcMic{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}100%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
+.rc-sec .rc-rateq{text-align:center;color:#F6EDD8;font-weight:800;font-size:14px}
+.rc-sec .rc-rate{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;width:100%}
+.rc-sec .rc-r{min-height:58px;border-radius:16px;font-size:16px;font-weight:900;border:2px solid transparent;cursor:pointer;padding:6px 4px;line-height:1.15}
+.rc-sec .rc-got{background:var(--rc-good);color:#fff;border-color:var(--rc-good)}
+.rc-sec .rc-almost{background:var(--rc-cream);color:var(--rc-ink);border-color:var(--rc-edge)}
+.rc-sec .rc-missed{background:#fff;color:var(--rc-bad);border-color:var(--rc-bad)}
+.rc-sec .rc-r.rc-hint{box-shadow:0 0 0 3px #CDEB6B}
+.rc-sec .rc-r:disabled:not(.rc-chosen){opacity:.45}
+.rc-sec .rc-r.rc-chosen{box-shadow:0 0 0 3px #F6EDD8}
+/* instant tap feedback (Doherty) */
+.rc-sec button:active,.rc-sec .rc-tapped{transform:scale(.97);filter:brightness(.93);transition:none}
+.btn:active,.pill:active{filter:brightness(.93)}
+/* end card */
+.rc-sec .rc-end{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.rc-sec .rc-endhead{font-size:22px;font-weight:900}
+.rc-sec .rc-endrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.rc-sec .rc-endc{border-radius:14px;padding:10px 4px;display:flex;flex-direction:column;gap:2px;border:2px solid transparent}
+.rc-sec .rc-endc b{font-size:28px;font-weight:900}
+.rc-sec .rc-endc span{font-size:13px;font-weight:800}
+.rc-sec .rc-endh{font-weight:900;text-align:left;margin-top:4px}
+.rc-sec .rc-endlist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;text-align:left}
+.rc-sec .rc-endlist li{background:var(--rc-cream);border:1.5px solid var(--rc-edge);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column}
+.rc-sec .rc-endlist b{font-size:16px} .rc-sec .rc-endlist span{font-size:13px;color:var(--rc-dim)}
+.rc-sec .rc-allgood{font-weight:800;color:var(--rc-good)}
+/* Now you can… */
+.rc-can .rc-cancard{gap:12px}
+.rc-can .rc-cantag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:800}
+.rc-can .rc-canhead{font-size:28px;font-weight:900;margin:0}
+.rc-can .rc-canline{font-size:20px;line-height:1.4;font-weight:800;margin:0;color:var(--rc-ink)}
+.rc-can .rc-model{background:var(--rc-cream);border:2px solid var(--rc-edge);border-radius:18px;padding:12px;text-align:left}
+.rc-can .rc-modelh{font-size:12px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--rc-dim);margin-bottom:6px}
+.rc-can .rc-modelrow{display:flex;gap:12px;align-items:center}
+.rc-can .rc-play{flex:none;width:56px;height:56px;border-radius:50%;border:0;background:var(--rc-ink);color:var(--rc-cream);font-size:22px;cursor:pointer}
+.rc-can .rc-play.busy{animation:rcPulse 1s ease-in-out infinite}
+.rc-can .rc-lat{font-size:20px} .rc-can .rc-he{font-size:20px;text-align:right}
+.rc-can .rc-modelen{font-size:14px;color:var(--rc-dim)}
+.rc-can .rc-canicon{animation:rcPulse .6s ease-out .1s both}
+@media (prefers-reduced-motion: reduce){
+  .rc-sec *,.rc-pulse,.rc-can .rc-canicon{animation:none!important;transition:none!important}
+  .rc-sec .rc-ans.rc-wipe .rc-lat,.rc-sec .rc-ans.rc-wipe .rc-he{clip-path:none}
+}
+.rc-can .rc-modeltx{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.rc-can .rc-modeltx .rc-lat{line-height:1.25}
+.rc-can .rc-modeltx .rc-he{line-height:1.6}
