@@ -253,6 +253,18 @@
   }
   function prompt(it){ var es = lang() === "es"; return es ? (it.es || (window.HH_I18N && HH_I18N.gloss ? HH_I18N.gloss(it.en, it.lat) : it.en)) : it.en; }
   function chip(cls, txt, tag){ var c = el("span", "rc-chip " + cls, txt); if (tag){ var t = el("i", "rc-mf", tag); c.append(t); } return c; }
+  /* v75: v39Record rewrites the mic button with textContent ("■ Stop", "🎙 Record again", ...), which deletes
+     <span id="g20mictx">. Rebuild the button content whenever the span is missing, and never touch a null span. */
+  function micTx(text){
+    var mic = byId("g20mic"); if (!mic) return null;
+    var tx = byId("g20mictx");
+    if (!tx || tx.parentNode !== mic || !mic.querySelector(".rc-micdot")){
+      mic.innerHTML = '<span class="rc-micdot" aria-hidden="true"></span><span id="g20mictx"></span>';
+      tx = byId("g20mictx");
+    }
+    if (tx && text != null) tx.textContent = text;
+    return tx;
+  }
   function showItem(){
     var it = S.items[S.i]; if (!it) return end();
     S.phase = "think"; S.pressed = false; S.rec = false; S.res = null; S.recUrl = null;
@@ -271,7 +283,7 @@
     var canSR = !!(window.HH_SBD && HH_SBD.speechOk() && it.he);
     S.useSR = canSR;
     byId("g20ringhint").hidden = false; byId("g20ringhint").textContent = canSR ? T("ring") : T("ring_rec");
-    var mic = byId("g20mic"); mic.classList.remove("on", "busy"); mic.disabled = false; byId("g20mictx").textContent = T("mic");
+    var mic = byId("g20mic"); mic.classList.remove("on", "busy"); mic.disabled = false; micTx(T("mic"));
     setDock("mic"); focus(true);
     /* the ring: 4 seconds, shrinking */
     var fg = byId("g20ringfg"), wrap = byId("g20ringwrap"); wrap.classList.remove("done");
@@ -295,13 +307,13 @@
     mic.classList.add("on"); try{ sfx("tap"); }catch(e){}
     if (S.useSR){
       if (S.pressed) return;
-      S.pressed = true; byId("g20mictx").textContent = T("listening");
+      S.pressed = true; micTx(T("listening"));
       var spec = { he:[HH_SBD.norm(it.he)] };
       setTimeout(function(){
         HH_SBD.listen(spec, function(res){
           if (S.phase !== "think" || S.items[S.i] !== it) return;
           mic.classList.remove("on");
-          if (res.err){ S.useSR = false; S.pressed = false; byId("g20mictx").textContent = T("mic"); byId("g20ringhint").textContent = T("ring_rec"); return micRecordStart(); }
+          if (res.err){ S.useSR = false; S.pressed = false; micTx(T("mic")); byId("g20ringhint").textContent = T("ring_rec"); return micRecordStart(); }
           S.said++; reveal({ heard:res.ok, tried:true });
         });
       }, 0);
@@ -313,16 +325,16 @@
   function micRecordStart(){
     var mic = byId("g20mic"), it = S.items[S.i];
     if (typeof v39Record !== "function"){ S.pressed = true; byId("g20note").textContent = T("mic_off"); return; }
-    S.pressed = true; S.rec = true; mic.classList.add("on"); byId("g20mictx").textContent = T("recording");
+    S.pressed = true; S.rec = true; mic.classList.add("on"); micTx(T("recording"));
     v39Record(mic, function(url){
       S.rec = false; if (S.phase !== "think" || S.items[S.i] !== it) return;
-      S.recUrl = url; S.said++; reveal({ rec:true });
+      S.recUrl = url; S.said++; setTimeout(function(){ micTx(T("mic")); }, 0); reveal({ rec:true });
     }, function(why){
       S.rec = false; if (S.phase !== "think") return;
       byId("g20note").textContent = T("mic_off"); S.pressed = false; mic.classList.remove("on"); mic.disabled = true;
     });
     /* v39Record writes its own labels into the button; keep ours */
-    setTimeout(function(){ if (S.rec){ mic.innerHTML = '<span class="rc-micdot" aria-hidden="true"></span><span id="g20mictx"></span>'; byId("g20mictx").textContent = T("recording"); } }, 30);
+    setTimeout(function(){ if (S.rec && S.items[S.i] === it) micTx(T("recording")); }, 30);
   }
   function reveal(r){
     if (S.phase !== "think") return;

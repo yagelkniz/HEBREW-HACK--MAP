@@ -789,7 +789,7 @@
     }
     row("hh70RowStart", function(){ openSheet("choice", { from:"settings" }); });
     row("hh70RowSave", function(){ openSave(false); });
-    var ver = $("oVer"); if (ver) ver.textContent = "Version hh-v73";
+    var ver = $("oVer"); if (ver) ver.textContent = "Version hh-v75-preview";
     paintRows();
   }
   function paintRows(){

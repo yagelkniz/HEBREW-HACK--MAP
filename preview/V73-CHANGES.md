@@ -49,3 +49,20 @@ Voice split (Eli's decision):
 Not deployed. Repo not touched.
 
 - draft3 update: 21 feminine Word key clips (all srcvoice Noa rows) regenerated in Maya UZzDIQRRTW2Id7YBcbgC per Eli (feminine = Maya only), 128 credits. Previous Eli/Noa versions in /workspace/wordkey-l2/eli-fem-backup.
+
+
+# HEBREW HACK v73 — draft4 (local only, NOT deployed)
+
+Base: hh-v73-draft3 (with the Maya Level 2 feminine Word key clips). sw.js VERSION = hh-v73-draft4.
+
+## Feminine character clips re-recorded in Maya (Eli's rule, 11 Dec 2026: all feminine audio = Maya only)
+- 29 clips / 30 files that were in the old Noa voice (TEST FOR ME, GxzPHaDwMscKsISbhPz4) were regenerated in Maya UZzDIQRRTW2Id7YBcbgC, model eleven_v4, same Hebrew-with-niqqud text and the same tags ("[natural, friendly, casual] ", plus "[rising] " for questions). Same filenames, so no wiring changed.
+  - 26 lines / 27 files from the Noa/Dana character batch (lo-ani-rotsa-te.mp3 and lo-ani-rotza-te.mp3 share one take).
+  - 3 SABABA DAY clips: boker-tov-noa.mp3, hine-noa.mp3, slikha-noa.mp3.
+- Credits: 687 (669 for the 29 clips + 18 for one retake of tov-pitsa.mp3). Ledger: /workspace/noa-maya/ledger.json.
+- tov-pitsa.mp3: both Maya takes said "Tov! Tov! Pitsa!" (Tov repeated). The repeated second "Tov" was cut out of take 1 with ffmpeg (cut at the silence, short fade), leaving "Tov! Pitsa!" (1.49s). Worth a listen.
+- Previous Gxz takes backed up in /workspace/noa-gxz-backup/ (30 files).
+- Not changed: the 21 Level 2 feminine Word key clips (already Maya), Eli and Yonatan clips, and the older café-scene (cafe-*-noa-*) and reply-dialogue (*-maya-*) clips, which were not made with the Gxz voice.
+- PARTY INTRO is not built, so it has no clips.
+
+Not deployed. Repo not touched.
