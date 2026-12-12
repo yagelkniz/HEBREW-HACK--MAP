@@ -1473,7 +1473,7 @@ window.HH73_DATA = {
 "en": "market",
 "es": "mercado",
 "g": "m",
-"clip": ""
+"clip": "shuk.mp3"
 },
 {
 "lat": "tapuz / tapuzim",
@@ -1481,7 +1481,7 @@ window.HH73_DATA = {
 "en": "orange / oranges",
 "es": "naranja / naranjas",
 "g": "alt",
-"clip": ""
+"clip": "tapuz.mp3"
 },
 {
 "lat": "agvaniya / agvaniyot",
@@ -1489,7 +1489,7 @@ window.HH73_DATA = {
 "en": "tomato / tomatoes",
 "es": "tomate / tomates",
 "g": "alt",
-"clip": ""
+"clip": "agvaniya.mp3"
 },
 {
 "lat": "zol / zola",
@@ -1497,7 +1497,7 @@ window.HH73_DATA = {
 "en": "cheap (he-word / she-word)",
 "es": "barato / barata",
 "g": "mf",
-"clip": ""
+"clip": "zol.mp3"
 },
 {
 "lat": "yakar / yekara",
@@ -1505,7 +1505,7 @@ window.HH73_DATA = {
 "en": "expensive (he-word / she-word)",
 "es": "caro / cara",
 "g": "mf",
-"clip": ""
+"clip": "yakar.mp3"
 },
 {
 "lat": "zolim / zolot",
@@ -1513,7 +1513,7 @@ window.HH73_DATA = {
 "en": "cheap (plural: he-words / she-words)",
 "es": "baratos / baratas",
 "g": "mf",
-"clip": ""
+"clip": "zolim.mp3"
 },
 {
 "lat": "kilo",
@@ -1521,7 +1521,7 @@ window.HH73_DATA = {
 "en": "a kilo",
 "es": "un kilo",
 "g": "",
-"clip": ""
+"clip": "kilo.mp3"
 },
 {
 "lat": "shney kilo",
@@ -1529,7 +1529,7 @@ window.HH73_DATA = {
 "en": "two kilos",
 "es": "dos kilos",
 "g": "",
-"clip": ""
+"clip": "shney-kilo.mp3"
 },
 {
 "lat": "Kama ole kilo agvaniyot?",
@@ -1537,7 +1537,7 @@ window.HH73_DATA = {
 "en": "How much is a kilo of tomatoes?",
 "es": "¿Cuánto cuesta un kilo de tomates?",
 "g": "",
-"clip": ""
+"clip": "kama-ole-kilo-agvaniyot_q.mp3"
 },
 {
 "lat": "Ha-tapuzim zolim!",
@@ -1545,7 +1545,7 @@ window.HH73_DATA = {
 "en": "The oranges are cheap!",
 "es": "¡Las naranjas están baratas!",
 "g": "pl",
-"clip": ""
+"clip": "ha-tapuzim-zolim.mp3"
 },
 {
 "lat": "Ha-agvaniyot yekarot!",
@@ -1553,7 +1553,7 @@ window.HH73_DATA = {
 "en": "The tomatoes are expensive!",
 "es": "¡Los tomates están caros!",
 "g": "pl",
-"clip": ""
+"clip": "ha-agvaniyot-yekarot.mp3"
 },
 {
 "lat": "Shney kilo tapuzim, bevakasha.",
@@ -1561,7 +1561,7 @@ window.HH73_DATA = {
 "en": "Two kilos of oranges, please.",
 "es": "Dos kilos de naranjas, por favor.",
 "g": "",
-"clip": ""
+"clip": "shney-kilo-tapuzim-bevakasha.mp3"
 }
 ],
 "l3_2": [
@@ -1571,7 +1571,7 @@ window.HH73_DATA = {
 "en": "shirt",
 "es": "camisa",
 "g": "f",
-"clip": ""
+"clip": "khultsa.mp3"
 },
 {
 "lat": "simla",
@@ -1579,7 +1579,7 @@ window.HH73_DATA = {
 "en": "dress",
 "es": "vestido",
 "g": "f",
-"clip": ""
+"clip": "simla.mp3"
 },
 {
 "lat": "kova",
@@ -1587,7 +1587,7 @@ window.HH73_DATA = {
 "en": "hat",
 "es": "sombrero, gorra",
 "g": "m",
-"clip": ""
+"clip": "kova.mp3"
 },
 {
 "lat": "mikhnasayim",
@@ -1595,7 +1595,7 @@ window.HH73_DATA = {
 "en": "pants",
 "es": "pantalones",
 "g": "pl",
-"clip": ""
+"clip": "mikhnasayim.mp3"
 },
 {
 "lat": "na'alayim",
@@ -1603,7 +1603,7 @@ window.HH73_DATA = {
 "en": "shoes",
 "es": "zapatos",
 "g": "pl",
-"clip": ""
+"clip": "naalayim.mp3"
 },
 {
 "lat": "mida",
@@ -1611,7 +1611,7 @@ window.HH73_DATA = {
 "en": "size",
 "es": "talla",
 "g": "f",
-"clip": ""
+"clip": "mida.mp3"
 },
 {
 "lat": "Efshar limdod?",
@@ -1619,7 +1619,7 @@ window.HH73_DATA = {
 "en": "Can I try it on?",
 "es": "¿Me lo puedo probar?",
 "g": "",
-"clip": ""
+"clip": "efshar-limdod_q.mp3"
 },
 {
 "lat": "ze katan alay / zot ktana alay",
@@ -1627,7 +1627,7 @@ window.HH73_DATA = {
 "en": "it's small on me (he-word / she-word)",
 "es": "me queda pequeño / pequeña",
 "g": "mf",
-"clip": ""
+"clip": "ze-katan-alay.mp3"
 },
 {
 "lat": "ze gadol alay / zot gdola alay",
@@ -1635,7 +1635,7 @@ window.HH73_DATA = {
 "en": "it's big on me (he-word / she-word)",
 "es": "me queda grande (masculino / femenino)",
 "g": "mf",
-"clip": ""
+"clip": "ze-gadol-alay.mp3"
 },
 {
 "lat": "Yesh mida yoter ktana?",
@@ -1643,7 +1643,7 @@ window.HH73_DATA = {
 "en": "Is there a smaller size?",
 "es": "¿Hay una talla más pequeña?",
 "g": "",
-"clip": ""
+"clip": "yesh-mida-yoter-ktana_q.mp3"
 },
 {
 "lat": "ze yafe alekha / alayikh",
@@ -1651,7 +1651,7 @@ window.HH73_DATA = {
 "en": "it looks nice on you (to a man / to a woman)",
 "es": "te queda bien (a un hombre / a una mujer)",
 "g": "mf",
-"clip": ""
+"clip": "ze-yafe-alekha.mp3"
 },
 {
 "lat": "ani lokeakh / lokakhat",
@@ -1659,7 +1659,7 @@ window.HH73_DATA = {
 "en": "I'll take it (a man / a woman)",
 "es": "me lo llevo (hombre / mujer)",
 "g": "mf",
-"clip": ""
+"clip": "ani-lokeakh.mp3"
 }
 ],
 "l3_3": [
@@ -1669,7 +1669,7 @@ window.HH73_DATA = {
 "en": "A table for two, please.",
 "es": "Una mesa para dos, por favor.",
 "g": "",
-"clip": ""
+"clip": "shulkhan-le-shnayim-bevakasha.mp3"
 },
 {
 "lat": "tafrit",
@@ -1677,7 +1677,7 @@ window.HH73_DATA = {
 "en": "menu",
 "es": "menú",
 "g": "m",
-"clip": ""
+"clip": "tafrit.mp3"
 },
 {
 "lat": "meltsar / meltsarit",
@@ -1685,7 +1685,7 @@ window.HH73_DATA = {
 "en": "waiter / waitress",
 "es": "mesero / mesera",
 "g": "mf",
-"clip": ""
+"clip": "meltsar.mp3"
 },
 {
 "lat": "ma ata mamlits? / ma at mamlitsa?",
@@ -1693,7 +1693,7 @@ window.HH73_DATA = {
 "en": "what do you recommend? (to a man / to a woman)",
 "es": "¿qué me recomiendas? (a un hombre / a una mujer)",
 "g": "mf",
-"clip": ""
+"clip": "ma-ata-mamlits_q.mp3"
 },
 {
 "lat": "ani mazmin / mazmina",
@@ -1701,7 +1701,7 @@ window.HH73_DATA = {
 "en": "I'll have, I'm ordering (a man / a woman)",
 "es": "quiero, voy a pedir (hombre / mujer)",
 "g": "mf",
-"clip": ""
+"clip": "ani-mazmin.mp3"
 },
 {
 "lat": "ani tsimkhoni / tsimkhonit",
@@ -1709,7 +1709,7 @@ window.HH73_DATA = {
 "en": "I'm vegetarian (a man / a woman)",
 "es": "soy vegetariano / vegetariana",
 "g": "mf",
-"clip": ""
+"clip": "ani-tsimkhoni.mp3"
 },
 {
 "lat": "bli",
@@ -1725,7 +1725,7 @@ window.HH73_DATA = {
 "en": "salad",
 "es": "ensalada",
 "g": "m",
-"clip": ""
+"clip": "salat.mp3"
 },
 {
 "lat": "of",
@@ -1733,7 +1733,7 @@ window.HH73_DATA = {
 "en": "chicken",
 "es": "pollo",
 "g": "m",
-"clip": ""
+"clip": "of.mp3"
 },
 {
 "lat": "od",
@@ -1741,7 +1741,7 @@ window.HH73_DATA = {
 "en": "more, another",
 "es": "más, otro",
 "g": "",
-"clip": ""
+"clip": "od.mp3"
 },
 {
 "lat": "ta'im!",
@@ -1749,7 +1749,7 @@ window.HH73_DATA = {
 "en": "tasty!",
 "es": "¡rico!",
 "g": "",
-"clip": ""
+"clip": "taim.mp3"
 },
 {
 "lat": "be-te'avon!",
@@ -1757,7 +1757,7 @@ window.HH73_DATA = {
 "en": "enjoy your meal!",
 "es": "¡buen provecho!",
 "g": "",
-"clip": ""
+"clip": "be-teavon.mp3"
 }
 ],
 "l3_4": [
@@ -1767,7 +1767,7 @@ window.HH73_DATA = {
 "en": "How do you get to the beach?",
 "es": "¿Cómo se llega a la playa?",
 "g": "",
-"clip": ""
+"clip": "eikh-magiim-la-yam_q.mp3"
 },
 {
 "lat": "yamina",
@@ -1775,7 +1775,7 @@ window.HH73_DATA = {
 "en": "to the right",
 "es": "a la derecha",
 "g": "",
-"clip": ""
+"clip": "yamina.mp3"
 },
 {
 "lat": "smola",
@@ -1783,7 +1783,7 @@ window.HH73_DATA = {
 "en": "to the left",
 "es": "a la izquierda",
 "g": "",
-"clip": ""
+"clip": "smola.mp3"
 },
 {
 "lat": "yashar",
@@ -1791,7 +1791,7 @@ window.HH73_DATA = {
 "en": "straight on",
 "es": "todo recto",
 "g": "",
-"clip": ""
+"clip": "yashar.mp3"
 },
 {
 "lat": "karov",
@@ -1799,7 +1799,7 @@ window.HH73_DATA = {
 "en": "close",
 "es": "cerca",
 "g": "",
-"clip": ""
+"clip": "karov.mp3"
 },
 {
 "lat": "rakhok",
@@ -1807,7 +1807,7 @@ window.HH73_DATA = {
 "en": "far",
 "es": "lejos",
 "g": "",
-"clip": ""
+"clip": "rakhok.mp3"
 },
 {
 "lat": "tipne / tifni",
@@ -1815,7 +1815,7 @@ window.HH73_DATA = {
 "en": "turn (to a man / to a woman)",
 "es": "gira (a un hombre / a una mujer)",
 "g": "mf",
-"clip": ""
+"clip": "tipne.mp3"
 },
 {
 "lat": "ha-yam",
@@ -1823,7 +1823,7 @@ window.HH73_DATA = {
 "en": "the sea, the beach",
 "es": "el mar, la playa",
 "g": "",
-"clip": ""
+"clip": "ha-yam.mp3"
 },
 {
 "lat": "ve-az",
@@ -1831,7 +1831,7 @@ window.HH73_DATA = {
 "en": "and then",
 "es": "y luego",
 "g": "",
-"clip": ""
+"clip": "ve-az.mp3"
 },
 {
 "lat": "Tipne smola.",
@@ -1839,7 +1839,7 @@ window.HH73_DATA = {
 "en": "Turn left. (to a man)",
 "es": "Gira a la izquierda. (a un hombre)",
 "g": "m",
-"clip": ""
+"clip": "tipne-smola.mp3"
 }
 ],
 "l3_5": [
@@ -1849,7 +1849,7 @@ window.HH73_DATA = {
 "en": "bus",
 "es": "autobús",
 "g": "m",
-"clip": ""
+"clip": "otobus.mp3"
 },
 {
 "lat": "rakevet",
@@ -1857,7 +1857,7 @@ window.HH73_DATA = {
 "en": "train",
 "es": "tren",
 "g": "f",
-"clip": ""
+"clip": "rakevet.mp3"
 },
 {
 "lat": "monit",
@@ -1865,7 +1865,7 @@ window.HH73_DATA = {
 "en": "taxi",
 "es": "taxi",
 "g": "f",
-"clip": ""
+"clip": "monit.mp3"
 },
 {
 "lat": "kartis",
@@ -1873,7 +1873,7 @@ window.HH73_DATA = {
 "en": "ticket",
 "es": "boleto",
 "g": "m",
-"clip": ""
+"clip": "kartis.mp3"
 },
 {
 "lat": "akhat-esre",
@@ -1881,7 +1881,7 @@ window.HH73_DATA = {
 "en": "eleven (11)",
 "es": "once (11)",
 "g": "",
-"clip": ""
+"clip": "akhat-esre.mp3"
 },
 {
 "lat": "khamesh-esre",
@@ -1889,7 +1889,7 @@ window.HH73_DATA = {
 "en": "fifteen (15)",
 "es": "quince (15)",
 "g": "",
-"clip": ""
+"clip": "khamesh-esre.mp3"
 },
 {
 "lat": "esrim",
@@ -1897,7 +1897,7 @@ window.HH73_DATA = {
 "en": "twenty (20)",
 "es": "veinte (20)",
 "g": "",
-"clip": ""
+"clip": "esrim.mp3"
 },
 {
 "lat": "daka / dakot",
@@ -1905,7 +1905,7 @@ window.HH73_DATA = {
 "en": "a minute / minutes",
 "es": "un minuto / minutos",
 "g": "alt",
-"clip": ""
+"clip": "daka.mp3"
 },
 {
 "lat": "Kama zman ze lokeakh?",
@@ -1913,7 +1913,7 @@ window.HH73_DATA = {
 "en": "How long does it take?",
 "es": "¿Cuánto tarda?",
 "g": "",
-"clip": ""
+"clip": "kama-zman-ze-lokeakh_q.mp3"
 },
 {
 "lat": "Efshar kartis le-Tel Aviv?",
@@ -1921,7 +1921,7 @@ window.HH73_DATA = {
 "en": "Can I have a ticket to Tel Aviv?",
 "es": "¿Me da un boleto a Tel Aviv?",
 "g": "",
-"clip": ""
+"clip": "efshar-kartis-le-tel-aviv_q.mp3"
 },
 {
 "lat": "Esrim dakot.",
@@ -1929,7 +1929,7 @@ window.HH73_DATA = {
 "en": "Twenty minutes.",
 "es": "Veinte minutos.",
 "g": "",
-"clip": ""
+"clip": "esrim-dakot.mp3"
 },
 {
 "lat": "Eser dakot.",
@@ -1937,7 +1937,7 @@ window.HH73_DATA = {
 "en": "Ten minutes.",
 "es": "Diez minutos.",
 "g": "",
-"clip": ""
+"clip": "eser-dakot.mp3"
 }
 ],
 "l3_6": [
@@ -1947,7 +1947,7 @@ window.HH73_DATA = {
 "en": "his",
 "es": "su (de él)",
 "g": "m",
-"clip": ""
+"clip": "shelo.mp3"
 },
 {
 "lat": "shela",
@@ -1955,7 +1955,7 @@ window.HH73_DATA = {
 "en": "her, hers",
 "es": "su (de ella)",
 "g": "f",
-"clip": ""
+"clip": "shela.mp3"
 },
 {
 "lat": "iti",
@@ -1963,7 +1963,7 @@ window.HH73_DATA = {
 "en": "with me",
 "es": "conmigo",
 "g": "u",
-"clip": ""
+"clip": "iti.mp3"
 },
 {
 "lat": "itkha / itakh",
@@ -1971,7 +1971,7 @@ window.HH73_DATA = {
 "en": "with you (to a man / to a woman)",
 "es": "contigo (a un hombre / a una mujer)",
 "g": "mf",
-"clip": ""
+"clip": "itkha.mp3"
 },
 {
 "lat": "ito",
@@ -1979,7 +1979,7 @@ window.HH73_DATA = {
 "en": "with him",
 "es": "con él",
 "g": "m",
-"clip": ""
+"clip": "ito.mp3"
 },
 {
 "lat": "ita",
@@ -1987,7 +1987,7 @@ window.HH73_DATA = {
 "en": "with her",
 "es": "con ella",
 "g": "f",
-"clip": ""
+"clip": "ita.mp3"
 },
 {
 "lat": "itanu",
@@ -1995,7 +1995,7 @@ window.HH73_DATA = {
 "en": "with us",
 "es": "con nosotros",
 "g": "u",
-"clip": ""
+"clip": "itanu.mp3"
 },
 {
 "lat": "bo / boi",
@@ -2003,7 +2003,7 @@ window.HH73_DATA = {
 "en": "come (to a man / to a woman)",
 "es": "ven (a un hombre / a una mujer)",
 "g": "mf",
-"clip": ""
+"clip": "bo.mp3"
 },
 {
 "lat": "telefon",
@@ -2011,7 +2011,7 @@ window.HH73_DATA = {
 "en": "phone",
 "es": "teléfono",
 "g": "m",
-"clip": ""
+"clip": "telefon.mp3"
 },
 {
 "lat": "tik",
@@ -2019,7 +2019,7 @@ window.HH73_DATA = {
 "en": "bag",
 "es": "bolsa",
 "g": "m",
-"clip": ""
+"clip": "tik.mp3"
 },
 {
 "lat": "Ze ha-telefon shelo.",
@@ -2027,7 +2027,7 @@ window.HH73_DATA = {
 "en": "This is his phone.",
 "es": "Este es su teléfono (de él).",
 "g": "",
-"clip": ""
+"clip": "ze-ha-telefon-shelo.mp3"
 },
 {
 "lat": "Bo iti!",
@@ -2035,7 +2035,7 @@ window.HH73_DATA = {
 "en": "Come with me! (to a man)",
 "es": "¡Ven conmigo! (a un hombre)",
 "g": "m",
-"clip": ""
+"clip": "bo-iti.mp3"
 }
 ],
 "l3_7": [
@@ -2045,7 +2045,7 @@ window.HH73_DATA = {
 "en": "Hello? (on the phone)",
 "es": "¿Bueno? (al teléfono)",
 "g": "",
-"clip": ""
+"clip": "halo_q.mp3"
 },
 {
 "lat": "Mi ze?",
@@ -2053,7 +2053,7 @@ window.HH73_DATA = {
 "en": "Who is this?",
 "es": "¿Quién habla?",
 "g": "",
-"clip": ""
+"clip": "mi-ze_q.mp3"
 },
 {
 "lat": "Ze ani.",
@@ -2061,7 +2061,7 @@ window.HH73_DATA = {
 "en": "It's me.",
 "es": "Soy yo.",
 "g": "",
-"clip": ""
+"clip": "ze-ani.mp3"
 },
 {
 "lat": "ata panuy? / at pnuya?",
@@ -2069,7 +2069,7 @@ window.HH73_DATA = {
 "en": "are you available? (to a man / to a woman)",
 "es": "¿estás libre? (a un hombre / a una mujer)",
 "g": "mf",
-"clip": ""
+"clip": "ata-panuy_q.mp3"
 },
 {
 "lat": "bo nipagesh / boi nipagesh",
@@ -2077,7 +2077,7 @@ window.HH73_DATA = {
 "en": "let's meet (to a man / to a woman)",
 "es": "veámonos (a un hombre / a una mujer)",
 "g": "mf",
-"clip": ""
+"clip": "bo-nipagesh.mp3"
 },
 {
 "lat": "Eifo nipagesh?",
@@ -2085,7 +2085,7 @@ window.HH73_DATA = {
 "en": "Where shall we meet?",
 "es": "¿Dónde nos vemos?",
 "g": "",
-"clip": ""
+"clip": "eifo-nipagesh_q.mp3"
 },
 {
 "lat": "Be-eizo sha'a?",
@@ -2093,7 +2093,7 @@ window.HH73_DATA = {
 "en": "At what time?",
 "es": "¿A qué hora?",
 "g": "",
-"clip": ""
+"clip": "be-eizo-shaa_q.mp3"
 },
 {
 "lat": "Ani ba-derekh.",
@@ -2101,7 +2101,7 @@ window.HH73_DATA = {
 "en": "I'm on my way.",
 "es": "Voy en camino.",
 "g": "u",
-"clip": ""
+"clip": "ani-ba-derekh.mp3"
 },
 {
 "lat": "ani me'akher / me'akheret",
@@ -2109,7 +2109,7 @@ window.HH73_DATA = {
 "en": "I'm running late (a man / a woman)",
 "es": "llego tarde (hombre / mujer)",
 "g": "mf",
-"clip": ""
+"clip": "ani-meakher.mp3"
 },
 {
 "lat": "Nidaber!",
@@ -2117,7 +2117,7 @@ window.HH73_DATA = {
 "en": "Talk later!",
 "es": "¡Hablamos!",
 "g": "",
-"clip": ""
+"clip": "nidaber.mp3"
 },
 {
 "lat": "makhar",
@@ -2125,7 +2125,7 @@ window.HH73_DATA = {
 "en": "tomorrow",
 "es": "mañana",
 "g": "",
-"clip": ""
+"clip": "makhar.mp3"
 },
 {
 "lat": "shlakh li hoda'a / shilkhi li hoda'a",
@@ -2133,7 +2133,7 @@ window.HH73_DATA = {
 "en": "send me a message (to a man / to a woman)",
 "es": "mándame un mensaje (a un hombre / a una mujer)",
 "g": "mf",
-"clip": ""
+"clip": "shlakh-li-hodaa.mp3"
 }
 ],
 "l3_8": [
@@ -2143,7 +2143,7 @@ window.HH73_DATA = {
 "en": "weekend",
 "es": "fin de semana",
 "g": "",
-"clip": ""
+"clip": "sof-shavua.mp3"
 },
 {
 "lat": "be-sof shavua",
@@ -2151,7 +2151,7 @@ window.HH73_DATA = {
 "en": "on the weekend",
 "es": "el fin de semana",
 "g": "",
-"clip": ""
+"clip": "be-sof-shavua.mp3"
 },
 {
 "lat": "holekh / holekhet",
@@ -2159,7 +2159,7 @@ window.HH73_DATA = {
 "en": "going to (+ TO-word) (a man / a woman)",
 "es": "voy a (+ verbo) (hombre / mujer)",
 "g": "mf",
-"clip": ""
+"clip": "holekh.mp3"
 },
 {
 "lat": "linsoa",
@@ -2167,7 +2167,7 @@ window.HH73_DATA = {
 "en": "to travel, to drive",
 "es": "viajar, ir en auto",
 "g": "",
-"clip": ""
+"clip": "linsoa.mp3"
 },
 {
 "lat": "levaker",
@@ -2175,7 +2175,7 @@ window.HH73_DATA = {
 "en": "to visit",
 "es": "visitar",
 "g": "",
-"clip": ""
+"clip": "levaker.mp3"
 },
 {
 "lat": "letayel",
@@ -2183,7 +2183,7 @@ window.HH73_DATA = {
 "en": "to hike, to tour",
 "es": "pasear, hacer senderismo",
 "g": "",
-"clip": ""
+"clip": "letayel.mp3"
 },
 {
 "lat": "le-Eilat",
@@ -2191,7 +2191,7 @@ window.HH73_DATA = {
 "en": "to Eilat",
 "es": "a Eilat",
 "g": "",
-"clip": ""
+"clip": "le-eilat.mp3"
 },
 {
 "lat": "be-Eilat",
@@ -2199,7 +2199,7 @@ window.HH73_DATA = {
 "en": "in Eilat",
 "es": "en Eilat",
 "g": "",
-"clip": ""
+"clip": "be-eilat.mp3"
 },
 {
 "lat": "az",
@@ -2207,7 +2207,7 @@ window.HH73_DATA = {
 "en": "so",
 "es": "así que",
 "g": "",
-"clip": ""
+"clip": "az.mp3"
 },
 {
 "lat": "Ani holekh letayel.",
@@ -2215,7 +2215,7 @@ window.HH73_DATA = {
 "en": "I'm going to hike. (a man)",
 "es": "Voy a hacer senderismo. (hombre)",
 "g": "m",
-"clip": ""
+"clip": "ani-holekh-letayel.mp3"
 },
 {
 "lat": "Anakhnu holkhim linsoa le-Eilat!",
@@ -2223,7 +2223,7 @@ window.HH73_DATA = {
 "en": "We're going to drive to Eilat!",
 "es": "¡Vamos a ir en auto a Eilat!",
 "g": "pl",
-"clip": ""
+"clip": "anakhnu-holkhim-linsoa-le-eilat.mp3"
 }
 ],
 "l3_9": [
@@ -2233,7 +2233,7 @@ window.HH73_DATA = {
 "en": "yesterday",
 "es": "ayer",
 "g": "",
-"clip": ""
+"clip": "etmol.mp3"
 },
 {
 "lat": "hayiti",
@@ -2241,7 +2241,7 @@ window.HH73_DATA = {
 "en": "I was",
 "es": "estuve, fui",
 "g": "u",
-"clip": ""
+"clip": "hayiti.mp3"
 },
 {
 "lat": "haya / hayta",
@@ -2249,7 +2249,7 @@ window.HH73_DATA = {
 "en": "he was / she was",
 "es": "él estuvo / ella estuvo",
 "g": "mf",
-"clip": ""
+"clip": "haya.mp3"
 },
 {
 "lat": "hayita / hayit",
@@ -2257,7 +2257,7 @@ window.HH73_DATA = {
 "en": "you were (to a man / to a woman)",
 "es": "estuviste (a un hombre / a una mujer)",
 "g": "mf",
-"clip": ""
+"clip": "hayita.mp3"
 },
 {
 "lat": "akhalti",
@@ -2265,7 +2265,7 @@ window.HH73_DATA = {
 "en": "I ate",
 "es": "comí",
 "g": "u",
-"clip": ""
+"clip": "akhalti.mp3"
 },
 {
 "lat": "shatiti",
@@ -2273,7 +2273,7 @@ window.HH73_DATA = {
 "en": "I drank",
 "es": "tomé, bebí",
 "g": "u",
-"clip": ""
+"clip": "shatiti.mp3"
 },
 {
 "lat": "halakhti",
@@ -2281,7 +2281,7 @@ window.HH73_DATA = {
 "en": "I went",
 "es": "fui",
 "g": "u",
-"clip": ""
+"clip": "halakhti.mp3"
 },
 {
 "lat": "kanta",
@@ -2289,7 +2289,7 @@ window.HH73_DATA = {
 "en": "she bought",
 "es": "ella compró",
 "g": "f",
-"clip": ""
+"clip": "kanta.mp3"
 },
 {
 "lat": "ra'ita? / ra'it?",
@@ -2297,7 +2297,7 @@ window.HH73_DATA = {
 "en": "did you see? (to a man / to a woman)",
 "es": "¿viste? (a un hombre / a una mujer)",
 "g": "mf",
-"clip": ""
+"clip": "raita_q.mp3"
 },
 {
 "lat": "Haya kef!",
@@ -2305,7 +2305,7 @@ window.HH73_DATA = {
 "en": "It was fun!",
 "es": "¡Fue divertido!",
 "g": "",
-"clip": ""
+"clip": "haya-kef.mp3"
 },
 {
 "lat": "Hayiti ba-bayit.",
@@ -2313,7 +2313,7 @@ window.HH73_DATA = {
 "en": "I was at home.",
 "es": "Estuve en casa.",
 "g": "",
-"clip": ""
+"clip": "hayiti-ba-bayit.mp3"
 },
 {
 "lat": "Akhalti pitsa.",
@@ -2321,7 +2321,7 @@ window.HH73_DATA = {
 "en": "I ate pizza.",
 "es": "Comí pizza.",
 "g": "",
-"clip": ""
+"clip": "akhalti-pitsa.mp3"
 }
 ],
 "l3_10": [
@@ -2331,7 +2331,7 @@ window.HH73_DATA = {
 "en": "How was it?",
 "es": "¿Cómo te fue?",
 "g": "",
-"clip": ""
+"clip": "eikh-haya_q.mp3"
 },
 {
 "lat": "Haya kef!",
@@ -2339,7 +2339,7 @@ window.HH73_DATA = {
 "en": "It was fun!",
 "es": "¡Fue divertido!",
 "g": "",
-"clip": ""
+"clip": "haya-kef.mp3"
 },
 {
 "lat": "Hayiti be-Eilat.",
@@ -2347,7 +2347,7 @@ window.HH73_DATA = {
 "en": "I was in Eilat.",
 "es": "Estuve en Eilat.",
 "g": "",
-"clip": ""
+"clip": "hayiti-be-eilat.mp3"
 },
 {
 "lat": "Halakhti la-yam.",
@@ -2355,7 +2355,7 @@ window.HH73_DATA = {
 "en": "I went to the beach.",
 "es": "Fui a la playa.",
 "g": "",
-"clip": ""
+"clip": "halakhti-la-yam.mp3"
 },
 {
 "lat": "Nasati ba-rakevet.",
@@ -2363,7 +2363,7 @@ window.HH73_DATA = {
 "en": "I went by train.",
 "es": "Fui en tren.",
 "g": "",
-"clip": ""
+"clip": "nasati-ba-rakevet.mp3"
 },
 {
 "lat": "bo nipagesh / boi nipagesh",
@@ -2371,7 +2371,7 @@ window.HH73_DATA = {
 "en": "let's meet (to a man / to a woman)",
 "es": "veámonos (a un hombre / a una mujer)",
 "g": "mf",
-"clip": ""
+"clip": "bo-nipagesh.mp3"
 },
 {
 "lat": "Be-eizo sha'a?",
@@ -2379,7 +2379,7 @@ window.HH73_DATA = {
 "en": "At what time?",
 "es": "¿A qué hora?",
 "g": "",
-"clip": ""
+"clip": "be-eizo-shaa_q.mp3"
 },
 {
 "lat": "iti",
@@ -2387,7 +2387,7 @@ window.HH73_DATA = {
 "en": "with me",
 "es": "conmigo",
 "g": "u",
-"clip": ""
+"clip": "iti.mp3"
 },
 {
 "lat": "itkha / itakh",
@@ -2395,7 +2395,7 @@ window.HH73_DATA = {
 "en": "with you (to a man / to a woman)",
 "es": "contigo (a un hombre / a una mujer)",
 "g": "mf",
-"clip": ""
+"clip": "itkha.mp3"
 },
 {
 "lat": "Ken, ani ba itkha!",
@@ -2403,7 +2403,7 @@ window.HH73_DATA = {
 "en": "Yes, I'm coming with you! (a man, to a man)",
 "es": "¡Sí, voy contigo! (hombre, a un hombre)",
 "g": "m",
-"clip": ""
+"clip": "ken-ani-ba-itkha.mp3"
 }
 ]
 },
@@ -4385,7 +4385,7 @@ window.HH73_DATA = {
 "en": "his",
 "es": "su (de él)",
 "g": "m",
-"clip": ""
+"clip": "shelo.mp3"
 },
 {
 "lat": "shela",
@@ -4393,7 +4393,7 @@ window.HH73_DATA = {
 "en": "her, hers",
 "es": "su (de ella)",
 "g": "f",
-"clip": ""
+"clip": "shela.mp3"
 },
 {
 "lat": "iti",
@@ -4401,7 +4401,7 @@ window.HH73_DATA = {
 "en": "with me",
 "es": "conmigo",
 "g": "u",
-"clip": ""
+"clip": "iti.mp3"
 },
 {
 "lat": "itkha",
@@ -4409,7 +4409,7 @@ window.HH73_DATA = {
 "en": "with you (to a man)",
 "es": "contigo (a un hombre)",
 "g": "m",
-"clip": ""
+"clip": "itkha.mp3"
 },
 {
 "lat": "itakh",
@@ -4417,7 +4417,7 @@ window.HH73_DATA = {
 "en": "with you (to a woman)",
 "es": "contigo (a una mujer)",
 "g": "f",
-"clip": ""
+"clip": "itakh.mp3"
 },
 {
 "lat": "ito",
@@ -4425,7 +4425,7 @@ window.HH73_DATA = {
 "en": "with him",
 "es": "con él",
 "g": "m",
-"clip": ""
+"clip": "ito.mp3"
 },
 {
 "lat": "ita",
@@ -4433,7 +4433,7 @@ window.HH73_DATA = {
 "en": "with her",
 "es": "con ella",
 "g": "f",
-"clip": ""
+"clip": "ita.mp3"
 },
 {
 "lat": "itanu",
@@ -4441,7 +4441,7 @@ window.HH73_DATA = {
 "en": "with us",
 "es": "con nosotros",
 "g": "u",
-"clip": ""
+"clip": "itanu.mp3"
 },
 {
 "lat": "bo",
@@ -4449,7 +4449,7 @@ window.HH73_DATA = {
 "en": "come (to a man)",
 "es": "ven (a un hombre)",
 "g": "m",
-"clip": ""
+"clip": "bo.mp3"
 },
 {
 "lat": "boi",
@@ -4457,7 +4457,7 @@ window.HH73_DATA = {
 "en": "come (to a woman)",
 "es": "ven (a una mujer)",
 "g": "f",
-"clip": ""
+"clip": "boi.mp3"
 },
 {
 "lat": "telefon",
@@ -4465,7 +4465,7 @@ window.HH73_DATA = {
 "en": "phone",
 "es": "teléfono",
 "g": "m",
-"clip": ""
+"clip": "telefon.mp3"
 },
 {
 "lat": "tik",
@@ -4473,7 +4473,7 @@ window.HH73_DATA = {
 "en": "bag",
 "es": "bolsa",
 "g": "m",
-"clip": ""
+"clip": "tik.mp3"
 },
 {
 "lat": "Ze ha-telefon shelo.",
@@ -4481,7 +4481,7 @@ window.HH73_DATA = {
 "en": "This is his phone.",
 "es": "Este es su teléfono (de él).",
 "g": "",
-"clip": ""
+"clip": "ze-ha-telefon-shelo.mp3"
 },
 {
 "lat": "Bo iti!",
@@ -4489,7 +4489,7 @@ window.HH73_DATA = {
 "en": "Come with me! (to a man)",
 "es": "¡Ven conmigo! (a un hombre)",
 "g": "m",
-"clip": ""
+"clip": "bo-iti.mp3"
 },
 {
 "lat": "Ze ha-tik shela.",
@@ -4622,7 +4622,7 @@ window.HH73_DATA = {
 "en": "market",
 "es": "mercado",
 "g": "m",
-"clip": ""
+"clip": "shuk.mp3"
 },
 {
 "lat": "tapuz",
@@ -4630,7 +4630,7 @@ window.HH73_DATA = {
 "en": "orange",
 "es": "naranja",
 "g": "",
-"clip": ""
+"clip": "tapuz.mp3"
 },
 {
 "lat": "tapuzim",
@@ -4638,7 +4638,7 @@ window.HH73_DATA = {
 "en": "oranges",
 "es": "naranjas",
 "g": "",
-"clip": ""
+"clip": "tapuzim.mp3"
 },
 {
 "lat": "agvaniya",
@@ -4646,7 +4646,7 @@ window.HH73_DATA = {
 "en": "tomato",
 "es": "tomate",
 "g": "",
-"clip": ""
+"clip": "agvaniya.mp3"
 },
 {
 "lat": "agvaniyot",
@@ -4654,7 +4654,7 @@ window.HH73_DATA = {
 "en": "tomatoes",
 "es": "tomates",
 "g": "",
-"clip": ""
+"clip": "agvaniyot.mp3"
 },
 {
 "lat": "zol",
@@ -4662,7 +4662,7 @@ window.HH73_DATA = {
 "en": "cheap (he-word)",
 "es": "barato",
 "g": "m",
-"clip": ""
+"clip": "zol.mp3"
 },
 {
 "lat": "zola",
@@ -4670,7 +4670,7 @@ window.HH73_DATA = {
 "en": "cheap (she-word)",
 "es": "barata",
 "g": "f",
-"clip": ""
+"clip": "zola.mp3"
 },
 {
 "lat": "yakar",
@@ -4678,7 +4678,7 @@ window.HH73_DATA = {
 "en": "expensive (he-word)",
 "es": "caro",
 "g": "m",
-"clip": ""
+"clip": "yakar.mp3"
 },
 {
 "lat": "yekara",
@@ -4686,7 +4686,7 @@ window.HH73_DATA = {
 "en": "expensive (she-word)",
 "es": "cara",
 "g": "f",
-"clip": ""
+"clip": "yekara.mp3"
 },
 {
 "lat": "zolim",
@@ -4694,7 +4694,7 @@ window.HH73_DATA = {
 "en": "cheap (plural: he-words)",
 "es": "baratos",
 "g": "m",
-"clip": ""
+"clip": "zolim.mp3"
 },
 {
 "lat": "zolot",
@@ -4702,7 +4702,7 @@ window.HH73_DATA = {
 "en": "cheap (she-words)",
 "es": "baratas",
 "g": "f",
-"clip": ""
+"clip": "zolot.mp3"
 },
 {
 "lat": "kilo",
@@ -4710,7 +4710,7 @@ window.HH73_DATA = {
 "en": "a kilo",
 "es": "un kilo",
 "g": "",
-"clip": ""
+"clip": "kilo.mp3"
 },
 {
 "lat": "shney kilo",
@@ -4718,7 +4718,7 @@ window.HH73_DATA = {
 "en": "two kilos",
 "es": "dos kilos",
 "g": "",
-"clip": ""
+"clip": "shney-kilo.mp3"
 },
 {
 "lat": "Kama ole kilo agvaniyot?",
@@ -4726,7 +4726,7 @@ window.HH73_DATA = {
 "en": "How much is a kilo of tomatoes?",
 "es": "¿Cuánto cuesta un kilo de tomates?",
 "g": "",
-"clip": ""
+"clip": "kama-ole-kilo-agvaniyot_q.mp3"
 },
 {
 "lat": "Ha-tapuzim zolim!",
@@ -4734,7 +4734,7 @@ window.HH73_DATA = {
 "en": "The oranges are cheap!",
 "es": "¡Las naranjas están baratas!",
 "g": "pl",
-"clip": ""
+"clip": "ha-tapuzim-zolim.mp3"
 },
 {
 "lat": "Ha-agvaniyot yekarot!",
@@ -4742,7 +4742,7 @@ window.HH73_DATA = {
 "en": "The tomatoes are expensive!",
 "es": "¡Los tomates están caros!",
 "g": "pl",
-"clip": ""
+"clip": "ha-agvaniyot-yekarot.mp3"
 },
 {
 "lat": "Shney kilo tapuzim, bevakasha.",
@@ -4750,7 +4750,7 @@ window.HH73_DATA = {
 "en": "Two kilos of oranges, please.",
 "es": "Dos kilos de naranjas, por favor.",
 "g": "",
-"clip": ""
+"clip": "shney-kilo-tapuzim-bevakasha.mp3"
 }
 ]
 },
@@ -4765,7 +4765,7 @@ window.HH73_DATA = {
 "en": "Hello? (on the phone)",
 "es": "¿Bueno? (al teléfono)",
 "g": "",
-"clip": ""
+"clip": "halo_q.mp3"
 },
 {
 "lat": "Mi ze?",
@@ -4773,7 +4773,7 @@ window.HH73_DATA = {
 "en": "Who is this?",
 "es": "¿Quién habla?",
 "g": "",
-"clip": ""
+"clip": "mi-ze_q.mp3"
 },
 {
 "lat": "Ze ani.",
@@ -4781,7 +4781,7 @@ window.HH73_DATA = {
 "en": "It's me.",
 "es": "Soy yo.",
 "g": "",
-"clip": ""
+"clip": "ze-ani.mp3"
 },
 {
 "lat": "ata panuy?",
@@ -4789,7 +4789,7 @@ window.HH73_DATA = {
 "en": "are you available? (to a man)",
 "es": "¿estás libre? (a un hombre)",
 "g": "m",
-"clip": ""
+"clip": "ata-panuy_q.mp3"
 },
 {
 "lat": "at pnuya?",
@@ -4797,7 +4797,7 @@ window.HH73_DATA = {
 "en": "are you available? (to a woman)",
 "es": "¿estás libre? (a una mujer)",
 "g": "f",
-"clip": ""
+"clip": "at-pnuya_q.mp3"
 },
 {
 "lat": "bo nipagesh",
@@ -4805,7 +4805,7 @@ window.HH73_DATA = {
 "en": "let's meet (to a man)",
 "es": "veámonos (a un hombre)",
 "g": "m",
-"clip": ""
+"clip": "bo-nipagesh.mp3"
 },
 {
 "lat": "boi nipagesh",
@@ -4813,7 +4813,7 @@ window.HH73_DATA = {
 "en": "let's meet (to a woman)",
 "es": "veámonos (a una mujer)",
 "g": "f",
-"clip": ""
+"clip": "boi-nipagesh.mp3"
 },
 {
 "lat": "Eifo nipagesh?",
@@ -4821,7 +4821,7 @@ window.HH73_DATA = {
 "en": "Where shall we meet?",
 "es": "¿Dónde nos vemos?",
 "g": "",
-"clip": ""
+"clip": "eifo-nipagesh_q.mp3"
 },
 {
 "lat": "Be-eizo sha'a?",
@@ -4829,7 +4829,7 @@ window.HH73_DATA = {
 "en": "At what time?",
 "es": "¿A qué hora?",
 "g": "",
-"clip": ""
+"clip": "be-eizo-shaa_q.mp3"
 },
 {
 "lat": "Ani ba-derekh.",
@@ -4837,7 +4837,7 @@ window.HH73_DATA = {
 "en": "I'm on my way.",
 "es": "Voy en camino.",
 "g": "u",
-"clip": ""
+"clip": "ani-ba-derekh.mp3"
 },
 {
 "lat": "ani me'akher",
@@ -4845,7 +4845,7 @@ window.HH73_DATA = {
 "en": "I'm running late (a man)",
 "es": "llego tarde (hombre)",
 "g": "m",
-"clip": ""
+"clip": "ani-meakher.mp3"
 },
 {
 "lat": "ani me'akheret",
@@ -4853,7 +4853,7 @@ window.HH73_DATA = {
 "en": "I'm running late (a woman)",
 "es": "llego tarde (mujer)",
 "g": "f",
-"clip": ""
+"clip": "ani-meakheret.mp3"
 },
 {
 "lat": "Nidaber!",
@@ -4861,7 +4861,7 @@ window.HH73_DATA = {
 "en": "Talk later!",
 "es": "¡Hablamos!",
 "g": "",
-"clip": ""
+"clip": "nidaber.mp3"
 },
 {
 "lat": "makhar",
@@ -4869,7 +4869,7 @@ window.HH73_DATA = {
 "en": "tomorrow",
 "es": "mañana",
 "g": "",
-"clip": ""
+"clip": "makhar.mp3"
 },
 {
 "lat": "shlakh li hoda'a",
@@ -4877,7 +4877,7 @@ window.HH73_DATA = {
 "en": "send me a message (to a man)",
 "es": "mándame un mensaje (a un hombre)",
 "g": "m",
-"clip": ""
+"clip": "shlakh-li-hodaa.mp3"
 },
 {
 "lat": "shilkhi li hoda'a",
@@ -4885,7 +4885,7 @@ window.HH73_DATA = {
 "en": "send me a message (to a woman)",
 "es": "mándame un mensaje (a una mujer)",
 "g": "f",
-"clip": ""
+"clip": "shilkhi-li-hodaa.mp3"
 },
 {
 "lat": "At pnuya hayom?",
@@ -5149,7 +5149,7 @@ window.HH73_DATA = {
 "en": "shirt",
 "es": "camisa",
 "g": "f",
-"clip": ""
+"clip": "khultsa.mp3"
 },
 {
 "lat": "simla",
@@ -5157,7 +5157,7 @@ window.HH73_DATA = {
 "en": "dress",
 "es": "vestido",
 "g": "f",
-"clip": ""
+"clip": "simla.mp3"
 },
 {
 "lat": "kova",
@@ -5165,7 +5165,7 @@ window.HH73_DATA = {
 "en": "hat",
 "es": "sombrero, gorra",
 "g": "m",
-"clip": ""
+"clip": "kova.mp3"
 },
 {
 "lat": "mikhnasayim",
@@ -5173,7 +5173,7 @@ window.HH73_DATA = {
 "en": "pants",
 "es": "pantalones",
 "g": "pl",
-"clip": ""
+"clip": "mikhnasayim.mp3"
 },
 {
 "lat": "na'alayim",
@@ -5181,7 +5181,7 @@ window.HH73_DATA = {
 "en": "shoes",
 "es": "zapatos",
 "g": "pl",
-"clip": ""
+"clip": "naalayim.mp3"
 },
 {
 "lat": "mida",
@@ -5189,7 +5189,7 @@ window.HH73_DATA = {
 "en": "size",
 "es": "talla",
 "g": "f",
-"clip": ""
+"clip": "mida.mp3"
 },
 {
 "lat": "Efshar limdod?",
@@ -5197,7 +5197,7 @@ window.HH73_DATA = {
 "en": "Can I try it on?",
 "es": "¿Me lo puedo probar?",
 "g": "",
-"clip": ""
+"clip": "efshar-limdod_q.mp3"
 },
 {
 "lat": "ze katan alay",
@@ -5205,7 +5205,7 @@ window.HH73_DATA = {
 "en": "it's small on me (he-word)",
 "es": "me queda pequeño",
 "g": "m",
-"clip": ""
+"clip": "ze-katan-alay.mp3"
 },
 {
 "lat": "zot ktana alay",
@@ -5213,7 +5213,7 @@ window.HH73_DATA = {
 "en": "it's small on me (she-word)",
 "es": "me queda pequeña",
 "g": "f",
-"clip": ""
+"clip": "zot-ktana-alay.mp3"
 },
 {
 "lat": "ze gadol alay",
@@ -5221,7 +5221,7 @@ window.HH73_DATA = {
 "en": "it's big on me (he-word)",
 "es": "me queda grande (masculino)",
 "g": "m",
-"clip": ""
+"clip": "ze-gadol-alay.mp3"
 },
 {
 "lat": "zot gdola alay",
@@ -5229,7 +5229,7 @@ window.HH73_DATA = {
 "en": "it's big on me (she-word)",
 "es": "me queda grande (femenino)",
 "g": "f",
-"clip": ""
+"clip": "zot-gdola-alay.mp3"
 },
 {
 "lat": "Yesh mida yoter ktana?",
@@ -5237,7 +5237,7 @@ window.HH73_DATA = {
 "en": "Is there a smaller size?",
 "es": "¿Hay una talla más pequeña?",
 "g": "",
-"clip": ""
+"clip": "yesh-mida-yoter-ktana_q.mp3"
 },
 {
 "lat": "ze yafe alekha",
@@ -5245,7 +5245,7 @@ window.HH73_DATA = {
 "en": "it looks nice on you (to a man)",
 "es": "te queda bien (a un hombre)",
 "g": "m",
-"clip": ""
+"clip": "ze-yafe-alekha.mp3"
 },
 {
 "lat": "ze yafe alayikh",
@@ -5253,7 +5253,7 @@ window.HH73_DATA = {
 "en": "it looks nice on you (to a woman)",
 "es": "te queda bien (a una mujer)",
 "g": "f",
-"clip": ""
+"clip": "ze-yafe-alayikh.mp3"
 },
 {
 "lat": "ani lokeakh",
@@ -5261,7 +5261,7 @@ window.HH73_DATA = {
 "en": "I'll take it (a man)",
 "es": "me lo llevo (hombre)",
 "g": "m",
-"clip": ""
+"clip": "ani-lokeakh.mp3"
 },
 {
 "lat": "ani lokakhat",
@@ -5269,7 +5269,7 @@ window.HH73_DATA = {
 "en": "I'll take it (a woman)",
 "es": "me lo llevo (mujer)",
 "g": "f",
-"clip": ""
+"clip": "ani-lokakhat.mp3"
 },
 {
 "lat": "Ha-simla ktana alay.",
@@ -5300,7 +5300,7 @@ window.HH73_DATA = {
 "en": "A table for two, please.",
 "es": "Una mesa para dos, por favor.",
 "g": "",
-"clip": ""
+"clip": "shulkhan-le-shnayim-bevakasha.mp3"
 },
 {
 "lat": "tafrit",
@@ -5308,7 +5308,7 @@ window.HH73_DATA = {
 "en": "menu",
 "es": "menú",
 "g": "m",
-"clip": ""
+"clip": "tafrit.mp3"
 },
 {
 "lat": "meltsar",
@@ -5316,7 +5316,7 @@ window.HH73_DATA = {
 "en": "waiter",
 "es": "mesero",
 "g": "m",
-"clip": ""
+"clip": "meltsar.mp3"
 },
 {
 "lat": "meltsarit",
@@ -5324,7 +5324,7 @@ window.HH73_DATA = {
 "en": "waitress",
 "es": "mesera",
 "g": "f",
-"clip": ""
+"clip": "meltsarit.mp3"
 },
 {
 "lat": "ma ata mamlits?",
@@ -5332,7 +5332,7 @@ window.HH73_DATA = {
 "en": "what do you recommend? (to a man)",
 "es": "¿qué me recomiendas? (a un hombre)",
 "g": "m",
-"clip": ""
+"clip": "ma-ata-mamlits_q.mp3"
 },
 {
 "lat": "ma at mamlitsa?",
@@ -5340,7 +5340,7 @@ window.HH73_DATA = {
 "en": "what do you recommend? (to a woman)",
 "es": "¿qué me recomiendas? (a una mujer)",
 "g": "f",
-"clip": ""
+"clip": "ma-at-mamlitsa_q.mp3"
 },
 {
 "lat": "ani mazmin",
@@ -5348,7 +5348,7 @@ window.HH73_DATA = {
 "en": "I'll have, I'm ordering (a man)",
 "es": "quiero, voy a pedir (hombre)",
 "g": "m",
-"clip": ""
+"clip": "ani-mazmin.mp3"
 },
 {
 "lat": "ani mazmina",
@@ -5356,7 +5356,7 @@ window.HH73_DATA = {
 "en": "I'll have, I'm ordering (a woman)",
 "es": "quiero, voy a pedir (mujer)",
 "g": "f",
-"clip": ""
+"clip": "ani-mazmina.mp3"
 },
 {
 "lat": "ani tsimkhoni",
@@ -5364,7 +5364,7 @@ window.HH73_DATA = {
 "en": "I'm vegetarian (a man)",
 "es": "soy vegetariano",
 "g": "m",
-"clip": ""
+"clip": "ani-tsimkhoni.mp3"
 },
 {
 "lat": "ani tsimkhonit",
@@ -5372,7 +5372,7 @@ window.HH73_DATA = {
 "en": "I'm vegetarian (a woman)",
 "es": "soy vegetariana",
 "g": "f",
-"clip": ""
+"clip": "ani-tsimkhonit.mp3"
 },
 {
 "lat": "bli",
@@ -5388,7 +5388,7 @@ window.HH73_DATA = {
 "en": "salad",
 "es": "ensalada",
 "g": "m",
-"clip": ""
+"clip": "salat.mp3"
 },
 {
 "lat": "of",
@@ -5396,7 +5396,7 @@ window.HH73_DATA = {
 "en": "chicken",
 "es": "pollo",
 "g": "m",
-"clip": ""
+"clip": "of.mp3"
 },
 {
 "lat": "od",
@@ -5404,7 +5404,7 @@ window.HH73_DATA = {
 "en": "more, another",
 "es": "más, otro",
 "g": "",
-"clip": ""
+"clip": "od.mp3"
 },
 {
 "lat": "ta'im!",
@@ -5412,7 +5412,7 @@ window.HH73_DATA = {
 "en": "tasty!",
 "es": "¡rico!",
 "g": "",
-"clip": ""
+"clip": "taim.mp3"
 },
 {
 "lat": "be-te'avon!",
@@ -5420,7 +5420,7 @@ window.HH73_DATA = {
 "en": "enjoy your meal!",
 "es": "¡buen provecho!",
 "g": "",
-"clip": ""
+"clip": "be-teavon.mp3"
 },
 {
 "lat": "Efshar tafrit?",
@@ -5566,7 +5566,7 @@ window.HH73_DATA = {
 "en": "How do you get to the beach?",
 "es": "¿Cómo se llega a la playa?",
 "g": "",
-"clip": ""
+"clip": "eikh-magiim-la-yam_q.mp3"
 },
 {
 "lat": "yamina",
@@ -5574,7 +5574,7 @@ window.HH73_DATA = {
 "en": "to the right",
 "es": "a la derecha",
 "g": "",
-"clip": ""
+"clip": "yamina.mp3"
 },
 {
 "lat": "smola",
@@ -5582,7 +5582,7 @@ window.HH73_DATA = {
 "en": "to the left",
 "es": "a la izquierda",
 "g": "",
-"clip": ""
+"clip": "smola.mp3"
 },
 {
 "lat": "yashar",
@@ -5590,7 +5590,7 @@ window.HH73_DATA = {
 "en": "straight on",
 "es": "todo recto",
 "g": "",
-"clip": ""
+"clip": "yashar.mp3"
 },
 {
 "lat": "karov",
@@ -5598,7 +5598,7 @@ window.HH73_DATA = {
 "en": "close",
 "es": "cerca",
 "g": "",
-"clip": ""
+"clip": "karov.mp3"
 },
 {
 "lat": "rakhok",
@@ -5606,7 +5606,7 @@ window.HH73_DATA = {
 "en": "far",
 "es": "lejos",
 "g": "",
-"clip": ""
+"clip": "rakhok.mp3"
 },
 {
 "lat": "tipne",
@@ -5614,7 +5614,7 @@ window.HH73_DATA = {
 "en": "turn (to a man)",
 "es": "gira (a un hombre)",
 "g": "m",
-"clip": ""
+"clip": "tipne.mp3"
 },
 {
 "lat": "tifni",
@@ -5622,7 +5622,7 @@ window.HH73_DATA = {
 "en": "turn (to a woman)",
 "es": "gira (a una mujer)",
 "g": "f",
-"clip": ""
+"clip": "tifni.mp3"
 },
 {
 "lat": "ha-yam",
@@ -5630,7 +5630,7 @@ window.HH73_DATA = {
 "en": "the sea, the beach",
 "es": "el mar, la playa",
 "g": "",
-"clip": ""
+"clip": "ha-yam.mp3"
 },
 {
 "lat": "ve-az",
@@ -5638,7 +5638,7 @@ window.HH73_DATA = {
 "en": "and then",
 "es": "y luego",
 "g": "",
-"clip": ""
+"clip": "ve-az.mp3"
 },
 {
 "lat": "Tipne smola.",
@@ -5646,7 +5646,7 @@ window.HH73_DATA = {
 "en": "Turn left. (to a man)",
 "es": "Gira a la izquierda. (a un hombre)",
 "g": "m",
-"clip": ""
+"clip": "tipne-smola.mp3"
 },
 {
 "lat": "Lo, ze karov!",
@@ -5706,7 +5706,7 @@ window.HH73_DATA = {
 "en": "bus",
 "es": "autobús",
 "g": "m",
-"clip": ""
+"clip": "otobus.mp3"
 },
 {
 "lat": "rakevet",
@@ -5714,7 +5714,7 @@ window.HH73_DATA = {
 "en": "train",
 "es": "tren",
 "g": "f",
-"clip": ""
+"clip": "rakevet.mp3"
 },
 {
 "lat": "monit",
@@ -5722,7 +5722,7 @@ window.HH73_DATA = {
 "en": "taxi",
 "es": "taxi",
 "g": "f",
-"clip": ""
+"clip": "monit.mp3"
 },
 {
 "lat": "kartis",
@@ -5730,7 +5730,7 @@ window.HH73_DATA = {
 "en": "ticket",
 "es": "boleto",
 "g": "m",
-"clip": ""
+"clip": "kartis.mp3"
 },
 {
 "lat": "akhat-esre",
@@ -5738,7 +5738,7 @@ window.HH73_DATA = {
 "en": "eleven (11)",
 "es": "once (11)",
 "g": "",
-"clip": ""
+"clip": "akhat-esre.mp3"
 },
 {
 "lat": "khamesh-esre",
@@ -5746,7 +5746,7 @@ window.HH73_DATA = {
 "en": "fifteen (15)",
 "es": "quince (15)",
 "g": "",
-"clip": ""
+"clip": "khamesh-esre.mp3"
 },
 {
 "lat": "esrim",
@@ -5754,7 +5754,7 @@ window.HH73_DATA = {
 "en": "twenty (20)",
 "es": "veinte (20)",
 "g": "",
-"clip": ""
+"clip": "esrim.mp3"
 },
 {
 "lat": "daka",
@@ -5762,7 +5762,7 @@ window.HH73_DATA = {
 "en": "a minute",
 "es": "un minuto",
 "g": "",
-"clip": ""
+"clip": "daka.mp3"
 },
 {
 "lat": "dakot",
@@ -5770,7 +5770,7 @@ window.HH73_DATA = {
 "en": "minutes",
 "es": "minutos",
 "g": "",
-"clip": ""
+"clip": "dakot.mp3"
 },
 {
 "lat": "Kama zman ze lokeakh?",
@@ -5778,7 +5778,7 @@ window.HH73_DATA = {
 "en": "How long does it take?",
 "es": "¿Cuánto tarda?",
 "g": "",
-"clip": ""
+"clip": "kama-zman-ze-lokeakh_q.mp3"
 },
 {
 "lat": "Efshar kartis le-Tel Aviv?",
@@ -5786,7 +5786,7 @@ window.HH73_DATA = {
 "en": "Can I have a ticket to Tel Aviv?",
 "es": "¿Me da un boleto a Tel Aviv?",
 "g": "",
-"clip": ""
+"clip": "efshar-kartis-le-tel-aviv_q.mp3"
 },
 {
 "lat": "Esrim dakot.",
@@ -5794,7 +5794,7 @@ window.HH73_DATA = {
 "en": "Twenty minutes.",
 "es": "Veinte minutos.",
 "g": "",
-"clip": ""
+"clip": "esrim-dakot.mp3"
 },
 {
 "lat": "Eser dakot.",
@@ -5802,7 +5802,7 @@ window.HH73_DATA = {
 "en": "Ten minutes.",
 "es": "Diez minutos.",
 "g": "",
-"clip": ""
+"clip": "eser-dakot.mp3"
 }
 ]
 },
@@ -5817,7 +5817,7 @@ window.HH73_DATA = {
 "en": "weekend",
 "es": "fin de semana",
 "g": "",
-"clip": ""
+"clip": "sof-shavua.mp3"
 },
 {
 "lat": "be-sof shavua",
@@ -5825,7 +5825,7 @@ window.HH73_DATA = {
 "en": "on the weekend",
 "es": "el fin de semana",
 "g": "",
-"clip": ""
+"clip": "be-sof-shavua.mp3"
 },
 {
 "lat": "holekh",
@@ -5833,7 +5833,7 @@ window.HH73_DATA = {
 "en": "going to (+ TO-word) (a man)",
 "es": "voy a (+ verbo) (hombre)",
 "g": "m",
-"clip": ""
+"clip": "holekh.mp3"
 },
 {
 "lat": "holekhet",
@@ -5841,7 +5841,7 @@ window.HH73_DATA = {
 "en": "going to (+ TO-word) (a woman)",
 "es": "voy a (+ verbo) (mujer)",
 "g": "f",
-"clip": ""
+"clip": "holekhet.mp3"
 },
 {
 "lat": "linsoa",
@@ -5849,7 +5849,7 @@ window.HH73_DATA = {
 "en": "to travel, to drive",
 "es": "viajar, ir en auto",
 "g": "",
-"clip": ""
+"clip": "linsoa.mp3"
 },
 {
 "lat": "levaker",
@@ -5857,7 +5857,7 @@ window.HH73_DATA = {
 "en": "to visit",
 "es": "visitar",
 "g": "",
-"clip": ""
+"clip": "levaker.mp3"
 },
 {
 "lat": "letayel",
@@ -5865,7 +5865,7 @@ window.HH73_DATA = {
 "en": "to hike, to tour",
 "es": "pasear, hacer senderismo",
 "g": "",
-"clip": ""
+"clip": "letayel.mp3"
 },
 {
 "lat": "le-Eilat",
@@ -5873,7 +5873,7 @@ window.HH73_DATA = {
 "en": "to Eilat",
 "es": "a Eilat",
 "g": "",
-"clip": ""
+"clip": "le-eilat.mp3"
 },
 {
 "lat": "be-Eilat",
@@ -5881,7 +5881,7 @@ window.HH73_DATA = {
 "en": "in Eilat",
 "es": "en Eilat",
 "g": "",
-"clip": ""
+"clip": "be-eilat.mp3"
 },
 {
 "lat": "az",
@@ -5889,7 +5889,7 @@ window.HH73_DATA = {
 "en": "so",
 "es": "así que",
 "g": "",
-"clip": ""
+"clip": "az.mp3"
 },
 {
 "lat": "Ani holekh letayel.",
@@ -5897,7 +5897,7 @@ window.HH73_DATA = {
 "en": "I'm going to hike. (a man)",
 "es": "Voy a hacer senderismo. (hombre)",
 "g": "m",
-"clip": ""
+"clip": "ani-holekh-letayel.mp3"
 },
 {
 "lat": "Anakhnu holkhim linsoa le-Eilat!",
@@ -5905,7 +5905,7 @@ window.HH73_DATA = {
 "en": "We're going to drive to Eilat!",
 "es": "¡Vamos a ir en auto a Eilat!",
 "g": "pl",
-"clip": ""
+"clip": "anakhnu-holkhim-linsoa-le-eilat.mp3"
 },
 {
 "lat": "Noa holekhet levaker be-Eilat.",
@@ -6034,7 +6034,7 @@ window.HH73_DATA = {
 "en": "yesterday",
 "es": "ayer",
 "g": "",
-"clip": ""
+"clip": "etmol.mp3"
 },
 {
 "lat": "hayiti",
@@ -6042,7 +6042,7 @@ window.HH73_DATA = {
 "en": "I was",
 "es": "estuve, fui",
 "g": "u",
-"clip": ""
+"clip": "hayiti.mp3"
 },
 {
 "lat": "haya",
@@ -6050,7 +6050,7 @@ window.HH73_DATA = {
 "en": "he was",
 "es": "él estuvo",
 "g": "m",
-"clip": ""
+"clip": "haya.mp3"
 },
 {
 "lat": "hayta",
@@ -6058,7 +6058,7 @@ window.HH73_DATA = {
 "en": "she was",
 "es": "ella estuvo",
 "g": "f",
-"clip": ""
+"clip": "hayta.mp3"
 },
 {
 "lat": "hayita",
@@ -6066,7 +6066,7 @@ window.HH73_DATA = {
 "en": "you were (to a man)",
 "es": "estuviste (a un hombre)",
 "g": "m",
-"clip": ""
+"clip": "hayita.mp3"
 },
 {
 "lat": "hayit",
@@ -6074,7 +6074,7 @@ window.HH73_DATA = {
 "en": "you were (to a woman)",
 "es": "estuviste (a una mujer)",
 "g": "f",
-"clip": ""
+"clip": "hayit.mp3"
 },
 {
 "lat": "akhalti",
@@ -6082,7 +6082,7 @@ window.HH73_DATA = {
 "en": "I ate",
 "es": "comí",
 "g": "u",
-"clip": ""
+"clip": "akhalti.mp3"
 },
 {
 "lat": "shatiti",
@@ -6090,7 +6090,7 @@ window.HH73_DATA = {
 "en": "I drank",
 "es": "tomé, bebí",
 "g": "u",
-"clip": ""
+"clip": "shatiti.mp3"
 },
 {
 "lat": "halakhti",
@@ -6098,7 +6098,7 @@ window.HH73_DATA = {
 "en": "I went",
 "es": "fui",
 "g": "u",
-"clip": ""
+"clip": "halakhti.mp3"
 },
 {
 "lat": "kanta",
@@ -6106,7 +6106,7 @@ window.HH73_DATA = {
 "en": "she bought",
 "es": "ella compró",
 "g": "f",
-"clip": ""
+"clip": "kanta.mp3"
 },
 {
 "lat": "ra'ita?",
@@ -6114,7 +6114,7 @@ window.HH73_DATA = {
 "en": "did you see? (to a man)",
 "es": "¿viste? (a un hombre)",
 "g": "m",
-"clip": ""
+"clip": "raita_q.mp3"
 },
 {
 "lat": "ra'it?",
@@ -6122,7 +6122,7 @@ window.HH73_DATA = {
 "en": "did you see? (to a woman)",
 "es": "¿viste? (a una mujer)",
 "g": "f",
-"clip": ""
+"clip": "rait_q.mp3"
 },
 {
 "lat": "Haya kef!",
@@ -6130,7 +6130,7 @@ window.HH73_DATA = {
 "en": "It was fun!",
 "es": "¡Fue divertido!",
 "g": "",
-"clip": ""
+"clip": "haya-kef.mp3"
 },
 {
 "lat": "Hayiti ba-bayit.",
@@ -6138,7 +6138,7 @@ window.HH73_DATA = {
 "en": "I was at home.",
 "es": "Estuve en casa.",
 "g": "",
-"clip": ""
+"clip": "hayiti-ba-bayit.mp3"
 },
 {
 "lat": "Akhalti pitsa.",
@@ -6146,7 +6146,7 @@ window.HH73_DATA = {
 "en": "I ate pizza.",
 "es": "Comí pizza.",
 "g": "",
-"clip": ""
+"clip": "akhalti-pitsa.mp3"
 },
 {
 "lat": "Noa kanta khultsa.",
@@ -6287,7 +6287,7 @@ window.HH73_DATA = {
 "en": "How was it?",
 "es": "¿Cómo te fue?",
 "g": "",
-"clip": ""
+"clip": "eikh-haya_q.mp3"
 },
 {
 "lat": "Haya kef!",
@@ -6295,7 +6295,7 @@ window.HH73_DATA = {
 "en": "It was fun!",
 "es": "¡Fue divertido!",
 "g": "",
-"clip": ""
+"clip": "haya-kef.mp3"
 },
 {
 "lat": "Hayiti be-Eilat.",
@@ -6303,7 +6303,7 @@ window.HH73_DATA = {
 "en": "I was in Eilat.",
 "es": "Estuve en Eilat.",
 "g": "",
-"clip": ""
+"clip": "hayiti-be-eilat.mp3"
 },
 {
 "lat": "Halakhti la-yam.",
@@ -6311,7 +6311,7 @@ window.HH73_DATA = {
 "en": "I went to the beach.",
 "es": "Fui a la playa.",
 "g": "",
-"clip": ""
+"clip": "halakhti-la-yam.mp3"
 },
 {
 "lat": "Nasati ba-rakevet.",
@@ -6319,7 +6319,7 @@ window.HH73_DATA = {
 "en": "I went by train.",
 "es": "Fui en tren.",
 "g": "",
-"clip": ""
+"clip": "nasati-ba-rakevet.mp3"
 },
 {
 "lat": "bo nipagesh",
@@ -6327,7 +6327,7 @@ window.HH73_DATA = {
 "en": "let's meet (to a man)",
 "es": "veámonos (a un hombre)",
 "g": "m",
-"clip": ""
+"clip": "bo-nipagesh.mp3"
 },
 {
 "lat": "boi nipagesh",
@@ -6335,7 +6335,7 @@ window.HH73_DATA = {
 "en": "let's meet (to a woman)",
 "es": "veámonos (a una mujer)",
 "g": "f",
-"clip": ""
+"clip": "boi-nipagesh.mp3"
 },
 {
 "lat": "Be-eizo sha'a?",
@@ -6343,7 +6343,7 @@ window.HH73_DATA = {
 "en": "At what time?",
 "es": "¿A qué hora?",
 "g": "",
-"clip": ""
+"clip": "be-eizo-shaa_q.mp3"
 },
 {
 "lat": "iti",
@@ -6351,7 +6351,7 @@ window.HH73_DATA = {
 "en": "with me",
 "es": "conmigo",
 "g": "u",
-"clip": ""
+"clip": "iti.mp3"
 },
 {
 "lat": "itkha",
@@ -6359,7 +6359,7 @@ window.HH73_DATA = {
 "en": "with you (to a man)",
 "es": "contigo (a un hombre)",
 "g": "m",
-"clip": ""
+"clip": "itkha.mp3"
 },
 {
 "lat": "itakh",
@@ -6367,7 +6367,7 @@ window.HH73_DATA = {
 "en": "with you (to a woman)",
 "es": "contigo (a una mujer)",
 "g": "f",
-"clip": ""
+"clip": "itakh.mp3"
 },
 {
 "lat": "Ken, ani ba itkha!",
@@ -6375,7 +6375,7 @@ window.HH73_DATA = {
 "en": "Yes, I'm coming with you! (a man, to a man)",
 "es": "¡Sí, voy contigo! (hombre, a un hombre)",
 "g": "m",
-"clip": ""
+"clip": "ken-ani-ba-itkha.mp3"
 },
 {
 "lat": "Halakhti la-yam ve-akhalti of.",
