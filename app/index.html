@@ -1574,7 +1574,7 @@ main section > .top > .back{display:none}
   <div class="hh-toggle"><span>Show English letters<small>The pronunciation in English letters under the Hebrew</small></span>
     <button class="hh-switch" id="oTr" type="button" role="switch" aria-checked="true" aria-label="Show English letters"></button></div>
   <div class="push"><button class="btn" id="oGo" type="button" disabled>Start learning</button></div>
-  <p class="hh-ver" id="oVer">Version hh-v71</p>
+  <p class="hh-ver" id="oVer">Version hh-v77-rotse-video</p>
 </div>
 
 <!-- STEP OVERVIEW -->
@@ -2560,7 +2560,7 @@ function unlockAudio(){
 
 function show(id){
   cancelAnimationFrame(raf); clearTimeout(timer); recStop(true); streak = 0;
-  ["home","g1","g2","g3","g4","g5","g6","g7","g8","g9","g10","g11","g12","g13","g14","g15","g16","g17","g18","g19","words","setup","stage","done"].forEach(s => { if ($(s)) $(s).hidden = (s !== id); });
+  ["home","g1","g2","g3","g4","g5","g6","g7","g8","g9","g10","g11","g12","g13","g14","g15","g16","g17","g18","g19","g20","g21","g22","words","setup","stage","done"].forEach(s => { if ($(s)) $(s).hidden = (s !== id); });
   document.querySelectorAll(".card").forEach(c => c.classList.toggle("speak-track", S.track === "speak"));
 }
 function showKeep(id){ show(id); }
@@ -10730,13 +10730,18 @@ if ("serviceWorker" in navigator){
   // ready: a worker is already controlling this page. The first controllerchange on a
   // fresh visit is the initial claim — don't reload for that. Later changes are updates.
   let ready = !!navigator.serviceWorker.controller; let reloaded = false;
+  // v72: a new worker took over -> reload ONCE so nobody stays on an old version. Right away when the learner is idle
+  // (no lesson or game open, no tap in the last 2.5 s); otherwise when the tab goes to the background or the learner is back home.
+  let lastTap = 0; document.addEventListener("pointerdown", () => { lastTap = Date.now(); }, { capture:true, passive:true });
+  const idle = () => { try{ return !L && $("play").hidden && Date.now() - lastTap > 2500; }catch(e){ return false; } };
   navigator.serviceWorker.addEventListener("controllerchange", () => {
     if (!ready){ ready = true; return; }
     if (reloaded) return;
     const reload = () => { if (reloaded) return; reloaded = true; location.reload(); };
-    if (document.visibilityState === "hidden") reload();
-    else document.addEventListener("visibilitychange", function onHide(){
-      if (document.visibilityState === "hidden"){ document.removeEventListener("visibilitychange", onHide); reload(); }
+    if (document.visibilityState === "hidden" || idle()) return reload();
+    const iv = setInterval(() => { if (idle()){ clearInterval(iv); reload(); } }, 1500);
+    document.addEventListener("visibilitychange", function onHide(){
+      if (document.visibilityState === "hidden"){ document.removeEventListener("visibilitychange", onHide); clearInterval(iv); reload(); }
     });
   });
 }
@@ -11801,8 +11806,8 @@ function hh40HowPanel(p){
   if (p.g === 18) return;   // v51: PASSPORT CHECK explains itself once inside the game
   const card = $("lCard"), box = hh40El("div", "hh40-how"); box.append(hh40El("b", "", "How to play"));
   let steps = HH40_HOW[p.g];
-  if (p.g === 16 && PLAN39.games[p.game] && typeof hh41Steps === "function") steps = hh41Steps(PLAN39.games[p.game].engine).map(s => s.n + " · " + s.line);
-  else if (p.g === 17 && typeof hh41Steps === "function") steps = hh41Steps("boss").map(s => s.n + " · " + s.line);
+  if (p.g === 16 && PLAN39.games[p.game] && typeof hh41Steps === "function") steps = hh41Steps(PLAN39.games[p.game].engine).map(s => s.line);   /* v73 draft2: no "1 · " prefix, the <ol> numbers it */
+  else if (p.g === 17 && typeof hh41Steps === "function") steps = hh41Steps("boss").map(s => s.line);
   else if (p.g === 16 && PLAN39.games[p.game]){ const G = PLAN39.games[p.game];
     steps = [HH40_ENGINE_HOW[G.engine] || p.how].concat(String(G.meta.stages || "").split(/\s*·\s*/).filter(Boolean).map(s => s.replace(/^(\d)\s+/, "Stage $1: ").replace(/, with the [^,]*trap\.?$/i, "").replace(/\s*\(.*?\)\s*/g, " ").trim())); }
   if (steps && steps.length){ const ol = hh40El("ol"); steps.forEach(s => ol.append(hh40El("li", "", s))); box.append(ol); }
@@ -11925,7 +11930,7 @@ function hh41Card(engine){
   hh41Steps(engine).forEach(s => {
     const li = document.createElement("li");
     const ico = v39El("span", "hh41-ico"); ico.innerHTML = HH41_SVG[s.ico] || HH41_SVG.pick; ico.setAttribute("aria-hidden", "true");
-    const p = document.createElement("p"); p.append(v39El("b", "", s.n + " ·"), document.createTextNode(" " + s.line));
+    const p = document.createElement("p"); p.append(document.createTextNode(s.line));   /* v73 draft2: icon only, no "1 ·" */
     li.append(ico, p); ol.append(li);
   });
   box.append(ol);
@@ -14266,6 +14271,11 @@ window.PC_FILES = PC_FILES;
 <link rel="stylesheet" href="hh-v70.css">
 <link rel="stylesheet" href="hh-v71.css">
 <link rel="stylesheet" href="hh-sababa.css">
+<link rel="stylesheet" href="hh-recall.css">
+<link rel="stylesheet" href="hh-v73.css">
+<link rel="stylesheet" href="hh-push.css">
+<link rel="stylesheet" href="hh-v76-wordkeys.css">
+<link rel="stylesheet" href="hh-v77-rotse.css">
 <script src="hh-games-l123.js"></script>
 <script src="hh-v62.js"></script>
 <script src="hh-i18n.js"></script>
@@ -14274,6 +14284,16 @@ window.PC_FILES = PC_FILES;
 <script src="hh-v69.js"></script>
 <script src="hh-v70.js"></script>
 <script src="hh-sababa.js"></script>
+<script src="hh-recall-data.js"></script>
+<script src="hh-recall-es.js"></script>
+<script src="hh-recall.js"></script>
+<script src="hh-v73-data.js"></script>
+<script src="hh-v73.js"></script>
+<script src="hh-es-dict.js"></script>
+<script src="hh-push.js"></script>
+<script src="hh-es-dyn.js"></script>   <!-- v73 draft2: ES for dynamic UI / instruction text -->
 
+<script src="hh-v76-wordkeys.js"></script>
+<script src="hh-v77-rotse.js"></script>
 </body>
 </html>
