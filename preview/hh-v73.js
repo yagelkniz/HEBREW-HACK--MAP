@@ -74,6 +74,74 @@
 
   /* ---------- clips ---------- */
   function play(f, btn){ if (!f) return; try{ if (window.HH_SBD && HH_SBD.playFiles) HH_SBD.playFiles([f], btn); else if (typeof hh40Play === "function") hh40Play(f, btn); }catch(e){} }
+  /* audio-after-answer (Eli): SWITCH IT / WHO'S DOING IT? (flip), TRUE OR TRAP (trap) and MEMORY CHAIN play the correct
+     sentence only AFTER the learner answers, when the feedback is revealed. Never before. Missing clip = silence. */
+  var FILE_OK = {};
+  function slug(lat){ return String(lat || "").toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9?]+/g, "-").replace(/\?/g, "_q").replace(/^-+|-+$/g, ""); }
+  function fileClip(lat){
+    var base = slug(lat); if (!base) return "";
+    var names = [base + ".mp3", base.replace(/_q$/, "") + ".mp3", "kw-" + base + ".mp3"];
+    var known = (typeof HH_AUDIO_FILES !== "undefined" && HH_AUDIO_FILES && HH_AUDIO_FILES.length > 50) ? HH_AUDIO_FILES : null;
+    for (var i = 0; i < names.length; i++){
+      var f = names[i];
+      if (known){ if (known.indexOf(f) >= 0) return f; continue; }   /* the audio list is the truth: no probing, so no 404s */
+      if (FILE_OK[f] === undefined){
+        FILE_OK[f] = false;
+        (function(f){ try{ fetch("audio/" + f, { method:"HEAD" }).then(function(r){ FILE_OK[f] = !!(r && r.ok); }).catch(function(){}); }catch(e){} })(f);
+      }
+      if (FILE_OK[f]) return f;
+    }
+    return "";
+  }
+  /* trap cards have no clip field. A TRUE card plays its own sentence. A TRAP whose Hebrew is wrong plays the corrected
+     form (the clip that exists for it); a TRAP whose Hebrew is right but whose translation is wrong plays its own sentence. */
+  var TRAP_FIX = {
+    "zot ha-kafe sheli": "ze ha-kafe sheli",          /* l1_9 */
+    "ze ha-glida shelakh": "zot ha-glida shelakh?",
+    "ze ha-kafe shelkha": "ze ha-kafe shelakh?",
+    "zot ha-pitsa shelakh": "zot ha-pitsa shelkha?",
+    "ze kafe": "ze ha-kafe",
+    "ani holekh ba-bayit": "ani holekh habayta",      /* l2_4 */
+    "eifo at holekhet": "le-an at holekhet?",
+    "hi holekh habayta": "hi holekhet habayta",
+    "ani holekhet habayta": "ani holekh habayta",
+    "ata pnuya": "ata panuy?",                        /* l3_7 */
+    "bo nipagesh": "boi nipagesh",
+    "shlakh li hodaa": "shilkhi li hodaa",
+    "noa holekh levaker be-eilat": "noa holekhet levaker be-eilat",   /* l3_8 */
+    "hem holkhot linsoa": "hem holkhim linsoa"
+  };
+  function trapClip(card){
+    try{
+      if (card.clip) return card.clip;
+      var fix = !card.ok && TRAP_FIX[nk(card.lat)];
+      return clipFor(fix || card.lat);
+    }catch(e){ return ""; }
+  }
+  function preloadClips(G){
+    try{ var xs = [];
+      (G.trap || []).forEach(function(c){ xs.push(c.lat); var f = TRAP_FIX[nk(c.lat)]; if (f) xs.push(f); });
+      ((G.flip && G.flip.rounds) || []).forEach(function(r){ xs.push(r.ans); });
+      (G.chain || []).forEach(function(c){ xs.push(c.lat); });
+      xs.forEach(function(x){ if (!clipFor(x)) fileClip(x); });
+    }catch(e){}
+  }
+  function clipFor(lat, own){
+    if (own) return own;
+    try{ var k = nk(lat); if (!k) return "";
+      var pools = [(S.G && S.G.cards) || []];
+      try{ for (var g in D.games) if (D.games[g] !== S.G && D.games[g].cards) pools.push(D.games[g].cards); }catch(e){}
+      try{ for (var w in D.wk) if (D.wk[w] && D.wk[w].length) pools.push(D.wk[w]); }catch(e){}
+      for (var j = 0; j < pools.length; j++) for (var i = 0; i < pools[j].length; i++) if (pools[j][i].clip && nk(pools[j][i].lat) === k) return pools[j][i].clip;
+      /* not in the data: look the clip up by its file name (e.g. be-Eilat -> be-eilat.mp3); a missing file stays silent */
+      var byName = fileClip(lat); if (byName) return byName;
+    }catch(e){}
+    return "";
+  }
+  function playAfter(list){
+    try{ list = (list || []).filter(Boolean); if (!list.length) return;
+      if (window.HH64 && HH64.playSeq) HH64.playSeq(list); else play(list[0]); }catch(e){}
+  }
   function stopAudio(){ try{ if (window.HH_SBD) HH_SBD.stopAudio(); }catch(e){} try{ hh40Stop(); }catch(e){} }
 
   /* ================= 1) Word key ================= */
@@ -188,7 +256,7 @@
     mount(); stopAudio(); clearT();
     try{ if (window.HH62){ HH62.g = null; HH62.reset(); } }catch(e){}
     var G = D.games[lid]; if (!G) return;
-    S.sprintOn = false; S.lid = lid; S.G = G; S.mech = G.mech; S.i = 0; S.lives = 3; S.ok = 0; S.miss = []; S.lock = false; S.streak = 0;
+    S.sprintOn = false; S.lid = lid; S.G = G; S.mech = G.mech; S.i = 0; S.lives = 3; S.ok = 0; S.miss = []; S.lock = false; S.streak = 0; preloadClips(G);
     S.rounds = build(G); S.total = S.rounds.length;
     show("g22"); byId("g22").hidden = false; var pb = byId("gPron"); if (pb) pb.hidden = true;
     var M = MECH[G.mech], es = lang() === "es";
@@ -269,6 +337,13 @@
       if (a._c === b._c){ a.disabled = b.disabled = true; a.classList.add("ok"); b.classList.add("ok"); done++; S.ok++; snd("good"); if (a._c.clip) play(a._c.clip);
         if (done >= wave.length){ clearT(); S.lock = true; note(box, true, T("right")); afterAnswer(true, true); } }
       else { a.classList.add("bad"); b.classList.add("bad"); snd("soft"); addTime(-3000); setTimeout(function(){ a.classList.remove("bad"); b.classList.remove("bad"); }, 450);
+        /* feedback-fix: say which meaning goes with the Hebrew tile that was tapped */
+        (function(){ var L0 = a._side === "l" ? a : b, R0 = a._side === "r" ? a : b, c0 = L0._c, es = lang() === "es";
+          var mate = [].slice.call(grid.querySelectorAll(".hg-tile.r")).filter(function(t){ return t._c === c0; })[0];
+          if (mate){ mate.classList.remove("hhfb-ok"); void mate.offsetWidth; mate.classList.add("hhfb-ok"); setTimeout(function(){ mate.classList.remove("hhfb-ok"); }, 2600); }
+          var old = box.querySelector(".hhfb-pair"); if (old) old.remove();
+          var nt = el("div", "hg-fb bad hhfb-pair", (es ? "Casi. " : "Not quite. ") + c0.lat + " = " + mean(c0) + (R0._c && R0._c !== c0 ? (es ? " (no " : " (not ") + mean(R0._c) + ")" : ""));
+          nt.setAttribute("aria-live", "polite"); box.append(nt); setTimeout(function(){ if (nt.parentNode) nt.remove(); }, 3200); })();
         if (S.miss.indexOf(a._c) < 0) S.miss.push(a._side === "l" ? a._c : b._c); }
     }
     timer(secs, function(){ S.lock = true; [].forEach.call(grid.querySelectorAll(".hg-tile.l:not(:disabled)"), function(t){ if (S.miss.indexOf(t._c) < 0) S.miss.push(t._c); });
@@ -291,7 +366,7 @@
     var bt = byId("g22true"), bp = byId("g22trap"); bt.disabled = bp.disabled = true; (card.ok ? bt : bp).classList.add("ok"); if (said !== null && !ok) (said ? bt : bp).classList.add("bad");
     result(ok, card.ok ? { lat:card.lat, en:card.en, es:card.es } : { lat:card.lat, en:"Trap: " + card.en + " · " + card.why, es:"Trampa: " + card.es + " · " + card.whyEs });
     var msg = (said === null ? T("time_up") + ". " : ok ? T("right") + " " : T("wrong") + " ") + (card.ok ? T("is_true") : T("is_trap") + " " + (es ? card.whyEs : card.why));
-    note(TR.box, ok, msg); afterAnswer(ok, card.ok && ok);
+    note(TR.box, ok, msg); playAfter([trapClip(card)]); afterAnswer(ok, card.ok && ok);
     if (!byId("g22next").hidden) byId("g22tf").hidden = true;
   }
 
@@ -327,6 +402,7 @@
       if (S.lock) return; S.lock = true; markOpts(w, b);
       result(ok, { lat:r.ans, en:(es ? cue.es : cue.en), es:cue.es });
       note(box, ok, (late ? T("time_up") + ". " : ok ? T("right") + " " : T("wrong") + " ") + r.ans + " " + T("say_it"));
+      playAfter([clipFor(r.ans, r.clip)]);
       afterAnswer(ok, false);
     }
   }
@@ -345,10 +421,10 @@
       shuffle(seq.concat(extra)).forEach(function(c){ var b = el("button", "hg-opt hg-chip", c.lat); b.type = "button";
         b.addEventListener("click", function(){ if (S.lock || b.disabled) return;
           if (c === seq[got]){ b.disabled = true; b.classList.add("ok"); slots.append(el("span", "hg-slot ok", c.lat)); got++; snd("tap");
-            if (got >= seq.length){ S.lock = true; result(true); note(box, true, T("right")); afterAnswer(true, true); } }
+            if (got >= seq.length){ S.lock = true; result(true); note(box, true, T("right")); playAfter(seq.map(function(x){ return clipFor(x.lat, x.clip); })); afterAnswer(true, true); } }
           else { S.lock = true; b.classList.add("bad"); seq.forEach(function(x){ S.miss.indexOf(x) < 0 && S.miss.push(x); }); result(false);
             row.classList.remove("hid"); seq.forEach(function(x, k){ row.children[k].textContent = (k + 1) + ". " + (es ? x.es : x.en) + " = " + x.lat; });
-            note(box, false, T("wrong") + " " + seq.map(function(x){ return x.lat; }).join(" → ")); afterAnswer(false, false); } });
+            note(box, false, T("wrong") + " " + seq.map(function(x){ return x.lat; }).join(" → ")); playAfter(seq.map(function(x){ return clipFor(x.lat, x.clip); })); afterAnswer(false, false); } });
         bank.append(b); });
     }, (reduced() ? 600 : 0) + per * seq.length + 700);
   }

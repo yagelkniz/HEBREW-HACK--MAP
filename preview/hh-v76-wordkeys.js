@@ -321,18 +321,20 @@
     });
   }
 
-  var busy = false;
+  var busy = false, MO = null;
   function run(){
     if (busy) return; busy = true;
     try{ decoTable(); }catch(e){ console.warn("hh76 table", e); }
     try{ decoPages(); }catch(e){ console.warn("hh76 pages", e); }
     busy = false;
+    /* v80: drop the records this pass wrote itself, so it does not trigger itself again (it re-ran every 30 ms and starved the other observers) */
+    try{ if (MO) MO.takeRecords(); }catch(e){}
   }
   var q = 0;
   function later(){ clearTimeout(q); q = setTimeout(run, 30); }
   function start(){
     run();
-    new MutationObserver(later).observe(document.body, { childList: true, subtree: true });
+    MO = new MutationObserver(later); MO.observe(document.body, { childList: true, subtree: true });
     try{ if (window.HH_I18N && HH_I18N.on) HH_I18N.on(function(){ setTimeout(run, 60); }); }catch(e){}
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();

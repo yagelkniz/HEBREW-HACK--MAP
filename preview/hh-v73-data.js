@@ -91,7 +91,7 @@ window.HH73_DATA = {
 "en": "to sleep",
 "es": "dormir",
 "g": "",
-"clip": ""
+"clip": "kw-lishon.mp3"
 },
 {
 "lat": "le'ekhol",
@@ -99,7 +99,7 @@ window.HH73_DATA = {
 "en": "to eat",
 "es": "comer",
 "g": "",
-"clip": ""
+"clip": "kw-leekhol.mp3"
 },
 {
 "lat": "lishtot",
@@ -107,7 +107,7 @@ window.HH73_DATA = {
 "en": "to drink",
 "es": "beber, tomar",
 "g": "",
-"clip": ""
+"clip": "kw-lishtot.mp3"
 },
 {
 "lat": "ledaber",
@@ -115,7 +115,7 @@ window.HH73_DATA = {
 "en": "to speak, to talk",
 "es": "hablar",
 "g": "",
-"clip": ""
+"clip": "kw-ledaber.mp3"
 },
 {
 "lat": "lalekhet",
@@ -179,7 +179,7 @@ window.HH73_DATA = {
 "en": "to pay",
 "es": "pagar",
 "g": "",
-"clip": ""
+"clip": "kw-leshalem.mp3"
 },
 {
 "lat": "lehazmin",
@@ -187,7 +187,7 @@ window.HH73_DATA = {
 "en": "to order",
 "es": "pedir",
 "g": "",
-"clip": ""
+"clip": "kw-lehazmin.mp3"
 }
 ],
 "l1_7": [
@@ -385,7 +385,7 @@ window.HH73_DATA = {
 "en": "this (he-word)",
 "es": "este, esto (palabra masculina)",
 "g": "m",
-"clip": ""
+"clip": "kw-ze.mp3"
 },
 {
 "lat": "zot",
@@ -393,7 +393,7 @@ window.HH73_DATA = {
 "en": "this (she-word)",
 "es": "esta (palabra femenina)",
 "g": "f",
-"clip": ""
+"clip": "kw-zot.mp3"
 },
 {
 "lat": "ha-",
@@ -401,7 +401,7 @@ window.HH73_DATA = {
 "en": "the",
 "es": "el, la",
 "g": "",
-"clip": ""
+"clip": "kw-ha.mp3"
 },
 {
 "lat": "sheli",
@@ -409,7 +409,7 @@ window.HH73_DATA = {
 "en": "my, mine",
 "es": "mi, mío",
 "g": "u",
-"clip": ""
+"clip": "kw-sheli.mp3"
 },
 {
 "lat": "shelkha",
@@ -417,7 +417,7 @@ window.HH73_DATA = {
 "en": "your, yours (to a man)",
 "es": "tu, tuyo (a un hombre)",
 "g": "m",
-"clip": ""
+"clip": "kw-shelkha.mp3"
 },
 {
 "lat": "shelakh",
@@ -425,7 +425,7 @@ window.HH73_DATA = {
 "en": "your, yours (to a woman)",
 "es": "tu, tuyo (a una mujer)",
 "g": "f",
-"clip": ""
+"clip": "kw-shelakh.mp3"
 },
 {
 "lat": "Ze ha-kafe sheli!",
@@ -441,7 +441,7 @@ window.HH73_DATA = {
 "en": "Is this your coffee? (to a man)",
 "es": "¿Este café es tuyo? (a un hombre)",
 "g": "m",
-"clip": ""
+"clip": "kw-ze-ha-kafe-shelkha.mp3"
 },
 {
 "lat": "Zot ha-glida shelakh?",
@@ -457,7 +457,7 @@ window.HH73_DATA = {
 "en": "Is this your pizza? (to a woman)",
 "es": "¿Esta pizza es tuya? (a una mujer)",
 "g": "f",
-"clip": ""
+"clip": "kw-zot-ha-pitsa-shelakh.mp3"
 },
 {
 "lat": "Hine kafe.",
@@ -475,7 +475,7 @@ window.HH73_DATA = {
 "en": "can I have…, please?",
 "es": "¿me da…, por favor?",
 "g": "",
-"clip": ""
+"clip": "kw-efshar-bevakasha.mp3"
 },
 {
 "lat": "kheshbon",
@@ -483,7 +483,7 @@ window.HH73_DATA = {
 "en": "the bill",
 "es": "la cuenta",
 "g": "m",
-"clip": ""
+"clip": "kw-kheshbon.mp3"
 },
 {
 "lat": "Efshar kheshbon, bevakasha?",
@@ -515,7 +515,7 @@ window.HH73_DATA = {
 "en": "a small cake",
 "es": "un pastel pequeño",
 "g": "f",
-"clip": ""
+"clip": "kw-uga-ktana.mp3"
 },
 {
 "lat": "Ha-kafe tov!",
@@ -1071,7 +1071,7 @@ window.HH73_DATA = {
 "en": "to speak",
 "es": "hablar",
 "g": "",
-"clip": ""
+"clip": "kw-ledaber.mp3"
 },
 {
 "lat": "levashel",
@@ -1087,7 +1087,7 @@ window.HH73_DATA = {
 "en": "to pay",
 "es": "pagar",
 "g": "",
-"clip": ""
+"clip": "kw-leshalem.mp3"
 },
 {
 "lat": "kaduregel",
@@ -2590,7 +2590,7 @@ window.HH73_DATA = {
 "en": "this (he-word)",
 "es": "este, esto (palabra masculina)",
 "g": "m",
-"clip": ""
+"clip": "kw-ze.mp3"
 },
 {
 "lat": "zot",
@@ -2598,7 +2598,7 @@ window.HH73_DATA = {
 "en": "this (she-word)",
 "es": "esta (palabra femenina)",
 "g": "f",
-"clip": ""
+"clip": "kw-zot.mp3"
 },
 {
 "lat": "sheli",
@@ -2606,7 +2606,7 @@ window.HH73_DATA = {
 "en": "my, mine",
 "es": "mi, mío",
 "g": "u",
-"clip": ""
+"clip": "kw-sheli.mp3"
 },
 {
 "lat": "shelkha",
@@ -2614,7 +2614,7 @@ window.HH73_DATA = {
 "en": "your, yours (to a man)",
 "es": "tu, tuyo (a un hombre)",
 "g": "m",
-"clip": ""
+"clip": "kw-shelkha.mp3"
 },
 {
 "lat": "shelakh",
@@ -2622,7 +2622,7 @@ window.HH73_DATA = {
 "en": "your, yours (to a woman)",
 "es": "tu, tuyo (a una mujer)",
 "g": "f",
-"clip": ""
+"clip": "kw-shelakh.mp3"
 },
 {
 "lat": "Ze ha-kafe sheli!",
@@ -2638,7 +2638,7 @@ window.HH73_DATA = {
 "en": "Is this your coffee? (to a man)",
 "es": "¿Este café es tuyo? (a un hombre)",
 "g": "m",
-"clip": ""
+"clip": "kw-ze-ha-kafe-shelkha.mp3"
 },
 {
 "lat": "Zot ha-glida shelakh?",
@@ -2654,7 +2654,7 @@ window.HH73_DATA = {
 "en": "Is this your pizza? (to a woman)",
 "es": "¿Esta pizza es tuya? (a una mujer)",
 "g": "f",
-"clip": ""
+"clip": "kw-zot-ha-pitsa-shelakh.mp3"
 },
 {
 "lat": "Hine kafe.",
@@ -2670,7 +2670,7 @@ window.HH73_DATA = {
 "en": "No, this is my coffee!",
 "es": "¡No, este es mi café!",
 "g": "",
-"clip": ""
+"clip": "lo-ze-ha-kafe-sheli.mp3"
 },
 {
 "lat": "Ken, zot ha-glida sheli. Toda!",
@@ -2678,7 +2678,7 @@ window.HH73_DATA = {
 "en": "Yes, this is my ice cream. Thanks!",
 "es": "Sí, este es mi helado. ¡Gracias!",
 "g": "",
-"clip": ""
+"clip": "ken-zot-ha-glida-sheli-toda.mp3"
 }
 ],
 "trap": [
@@ -2903,7 +2903,7 @@ window.HH73_DATA = {
 "en": "Three shekels.",
 "es": "Tres shékels.",
 "g": "",
-"clip": ""
+"clip": "shalosh-shekel.mp3"
 },
 {
 "lat": "Sheva shekel.",
@@ -2911,7 +2911,7 @@ window.HH73_DATA = {
 "en": "Seven shekels.",
 "es": "Siete shékels.",
 "g": "",
-"clip": ""
+"clip": "sheva-shekel.mp3"
 },
 {
 "lat": "Ze ole eser shekel.",
@@ -2919,7 +2919,7 @@ window.HH73_DATA = {
 "en": "It costs ten shekels.",
 "es": "Cuesta diez shékels.",
 "g": "",
-"clip": ""
+"clip": "ze-ole-eser-shekel.mp3"
 },
 {
 "lat": "Shney kafe, bevakasha.",
@@ -2927,7 +2927,7 @@ window.HH73_DATA = {
 "en": "Two coffees, please.",
 "es": "Dos cafés, por favor.",
 "g": "",
-"clip": ""
+"clip": "shney-kafe-bevakasha.mp3"
 },
 {
 "lat": "Ze ole shmone shekel.",
@@ -2935,7 +2935,7 @@ window.HH73_DATA = {
 "en": "It costs eight shekels.",
 "es": "Cuesta ocho shékels.",
 "g": "",
-"clip": ""
+"clip": "ze-ole-shmone-shekel.mp3"
 },
 {
 "lat": "Akhat, shtayim, shalosh, arba, khamesh",
@@ -2943,7 +2943,7 @@ window.HH73_DATA = {
 "en": "1, 2, 3, 4, 5",
 "es": "1, 2, 3, 4, 5",
 "g": "",
-"clip": ""
+"clip": "akhat-shtayim-shalosh-arba-khamesh.mp3"
 },
 {
 "lat": "Shesh, sheva, shmone, tesha, eser",
@@ -2951,7 +2951,7 @@ window.HH73_DATA = {
 "en": "6, 7, 8, 9, 10",
 "es": "6, 7, 8, 9, 10",
 "g": "",
-"clip": ""
+"clip": "shesh-sheva-shmone-tesha-eser.mp3"
 }
 ]
 },
@@ -3062,7 +3062,7 @@ window.HH73_DATA = {
 "en": "She works.",
 "es": "Ella trabaja.",
 "g": "",
-"clip": ""
+"clip": "hi-ovedet.mp3"
 },
 {
 "lat": "Hu lomed ba-universita.",
@@ -3070,7 +3070,7 @@ window.HH73_DATA = {
 "en": "He studies at the university.",
 "es": "Él estudia en la universidad.",
 "g": "",
-"clip": ""
+"clip": "hu-lomed-ba-universita.mp3"
 },
 {
 "lat": "Hi gara be-Eilat.",
@@ -3078,7 +3078,7 @@ window.HH73_DATA = {
 "en": "She lives in Eilat.",
 "es": "Ella vive en Eilat.",
 "g": "",
-"clip": ""
+"clip": "hi-gara-be-eilat.mp3"
 },
 {
 "lat": "Ani oved ba-bayit.",
@@ -3086,7 +3086,7 @@ window.HH73_DATA = {
 "en": "I work at home.",
 "es": "Trabajo en casa.",
 "g": "",
-"clip": ""
+"clip": "ani-oved-ba-bayit.mp3"
 },
 {
 "lat": "Ani lomed ivrit!",
@@ -3094,7 +3094,7 @@ window.HH73_DATA = {
 "en": "I'm studying Hebrew!",
 "es": "¡Estoy estudiando hebreo!",
 "g": "",
-"clip": ""
+"clip": "ani-lomed-ivrit.mp3"
 }
 ],
 "chain": [
@@ -3241,7 +3241,7 @@ window.HH73_DATA = {
 "en": "Sometimes I want tea.",
 "es": "A veces quiero té.",
 "g": "",
-"clip": ""
+"clip": "lifamim-ani-rotse-te.mp3"
 },
 {
 "lat": "Yonatan af pa'am lo rotse te.",
@@ -3249,7 +3249,7 @@ window.HH73_DATA = {
 "en": "Yonatan never wants tea.",
 "es": "Yonatan nunca quiere té.",
 "g": "",
-"clip": ""
+"clip": "yonatan-af-paam-lo-rotse-te.mp3"
 },
 {
 "lat": "Ha-sha'a eser va-khetsi.",
@@ -3257,7 +3257,7 @@ window.HH73_DATA = {
 "en": "It's half past ten.",
 "es": "Son las diez y media.",
 "g": "",
-"clip": ""
+"clip": "ha-shaa-eser-va-khetsi.mp3"
 }
 ]
 },
@@ -3376,7 +3376,7 @@ window.HH73_DATA = {
 "en": "Yes, I'm coming!",
 "es": "¡Sí, ya voy!",
 "g": "",
-"clip": ""
+"clip": "ken-ani-ba.mp3"
 },
 {
 "lat": "Kodem kafe!",
@@ -3384,7 +3384,7 @@ window.HH73_DATA = {
 "en": "Coffee first!",
 "es": "¡Primero el café!",
 "g": "",
-"clip": ""
+"clip": "kodem-kafe.mp3"
 },
 {
 "lat": "Anakhnu holkhim habayta.",
@@ -3392,7 +3392,7 @@ window.HH73_DATA = {
 "en": "We're going home.",
 "es": "Nos vamos a casa.",
 "g": "",
-"clip": ""
+"clip": "anakhnu-holkhim-habayta.mp3"
 },
 {
 "lat": "Ani ba be-sheva.",
@@ -3400,7 +3400,7 @@ window.HH73_DATA = {
 "en": "I'm coming at seven.",
 "es": "Llego a las siete.",
 "g": "",
-"clip": ""
+"clip": "ani-ba-be-sheva.mp3"
 }
 ],
 "trap": [
@@ -3585,7 +3585,7 @@ window.HH73_DATA = {
 "en": "I want to sleep, but I need to study.",
 "es": "Quiero dormir, pero necesito estudiar.",
 "g": "",
-"clip": ""
+"clip": "ani-rotse-lishon-aval-ani-tsarikh-lilmod.mp3"
 },
 {
 "lat": "Ani lo ba, ki ani oved.",
@@ -3593,7 +3593,7 @@ window.HH73_DATA = {
 "en": "I'm not coming, because I'm working.",
 "es": "No voy, porque estoy trabajando.",
 "g": "",
-"clip": ""
+"clip": "ani-lo-ba-ki-ani-oved.mp3"
 },
 {
 "lat": "Im Noa ba'a, gam ani ba.",
@@ -3601,7 +3601,7 @@ window.HH73_DATA = {
 "en": "If Noa comes, I'm coming too.",
 "es": "Si Noa va, yo también voy.",
 "g": "",
-"clip": ""
+"clip": "im-noa-baa-gam-ani-ba.mp3"
 },
 {
 "lat": "Kshe ani ba habayta, ani lomed ivrit.",
@@ -3609,7 +3609,7 @@ window.HH73_DATA = {
 "en": "When I get home, I study Hebrew.",
 "es": "Cuando llego a casa, estudio hebreo.",
 "g": "",
-"clip": ""
+"clip": "kshe-ani-ba-habayta-ani-lomed-ivrit.mp3"
 }
 ]
 },
@@ -3720,7 +3720,7 @@ window.HH73_DATA = {
 "en": "to speak",
 "es": "hablar",
 "g": "",
-"clip": ""
+"clip": "kw-ledaber.mp3"
 },
 {
 "lat": "levashel",
@@ -3736,7 +3736,7 @@ window.HH73_DATA = {
 "en": "to pay",
 "es": "pagar",
 "g": "",
-"clip": ""
+"clip": "kw-leshalem.mp3"
 },
 {
 "lat": "kaduregel",
@@ -3760,7 +3760,7 @@ window.HH73_DATA = {
 "en": "Yonatan is cooking.",
 "es": "Yonatan está cocinando.",
 "g": "",
-"clip": ""
+"clip": "yonatan-mevashel.mp3"
 },
 {
 "lat": "Ani rotse ledaber ivrit.",
@@ -3768,7 +3768,7 @@ window.HH73_DATA = {
 "en": "I want to speak Hebrew.",
 "es": "Quiero hablar hebreo.",
 "g": "",
-"clip": ""
+"clip": "ani-rotse-ledaber-ivrit.mp3"
 },
 {
 "lat": "Hi meshalemet.",
@@ -3776,7 +3776,7 @@ window.HH73_DATA = {
 "en": "She's paying.",
 "es": "Ella paga.",
 "g": "",
-"clip": ""
+"clip": "hi-meshalemet.mp3"
 },
 {
 "lat": "Hem mesakhakim kaduregel.",
@@ -3784,7 +3784,7 @@ window.HH73_DATA = {
 "en": "They're playing soccer.",
 "es": "Ellos juegan fútbol.",
 "g": "",
-"clip": ""
+"clip": "hem-mesakhakim-kaduregel.mp3"
 },
 {
 "lat": "Ani menase levashel pasta.",
@@ -3792,7 +3792,7 @@ window.HH73_DATA = {
 "en": "I'm trying to cook pasta.",
 "es": "Intento cocinar pasta.",
 "g": "",
-"clip": ""
+"clip": "ani-menase-levashel-pasta.mp3"
 },
 {
 "lat": "Ledaber, levashel, leshalem",
@@ -3800,7 +3800,7 @@ window.HH73_DATA = {
 "en": "to speak, to cook, to pay",
 "es": "hablar, cocinar, pagar",
 "g": "",
-"clip": ""
+"clip": "ledaber-levashel-leshalem.mp3"
 }
 ],
 "flip": {
@@ -4007,7 +4007,7 @@ window.HH73_DATA = {
 "en": "No, I don't have a brother. I have a sister.",
 "es": "No, no tengo hermano. Tengo una hermana.",
 "g": "",
-"clip": ""
+"clip": "lo-ein-li-akh-yesh-li-akhot.mp3"
 },
 {
 "lat": "Ima sheli gara be-Eilat.",
@@ -4015,7 +4015,7 @@ window.HH73_DATA = {
 "en": "My mom lives in Eilat.",
 "es": "Mi mamá vive en Eilat.",
 "g": "",
-"clip": ""
+"clip": "ima-sheli-gara-be-eilat.mp3"
 }
 ]
 },
@@ -4198,7 +4198,7 @@ window.HH73_DATA = {
 "en": "I'm tired.",
 "es": "Estoy cansado.",
 "g": "",
-"clip": ""
+"clip": "ani-ayef.mp3"
 },
 {
 "lat": "Ani raev ve-tsame.",
@@ -4206,7 +4206,7 @@ window.HH73_DATA = {
 "en": "I'm hungry and thirsty.",
 "es": "Tengo hambre y sed.",
 "g": "",
-"clip": ""
+"clip": "ani-raev-ve-tsame.mp3"
 },
 {
 "lat": "Ken, kar li!",
@@ -4214,7 +4214,7 @@ window.HH73_DATA = {
 "en": "Yes, I'm cold!",
 "es": "¡Sí, tengo frío!",
 "g": "",
-"clip": ""
+"clip": "ken-kar-li.mp3"
 }
 ]
 },
@@ -4325,7 +4325,7 @@ window.HH73_DATA = {
 "en": "No! Noa loves to dance.",
 "es": "¡No! A Noa le encanta bailar.",
 "g": "",
-"clip": ""
+"clip": "lo-noa-ohevet-lirkod.mp3"
 },
 {
 "lat": "Yonatan ohev liskhot.",
@@ -4333,7 +4333,7 @@ window.HH73_DATA = {
 "en": "Yonatan loves to swim.",
 "es": "A Yonatan le encanta nadar.",
 "g": "",
-"clip": ""
+"clip": "yonatan-ohev-liskhot.mp3"
 }
 ],
 "chain": [
@@ -4497,7 +4497,7 @@ window.HH73_DATA = {
 "en": "This is her bag.",
 "es": "Esta es su bolsa (de ella).",
 "g": "",
-"clip": ""
+"clip": "ze-ha-tik-shela.mp3"
 },
 {
 "lat": "Boi iti!",
@@ -4505,7 +4505,7 @@ window.HH73_DATA = {
 "en": "Come with me!",
 "es": "¡Ven conmigo!",
 "g": "",
-"clip": ""
+"clip": "boi-iti.mp3"
 },
 {
 "lat": "Ken, ani ba ito.",
@@ -4513,7 +4513,7 @@ window.HH73_DATA = {
 "en": "Yes, I'm coming with him.",
 "es": "Sí, voy con él.",
 "g": "",
-"clip": ""
+"clip": "ken-ani-ba-ito.mp3"
 },
 {
 "lat": "Noa ve-Yonatan ba'im itanu.",
@@ -4521,7 +4521,7 @@ window.HH73_DATA = {
 "en": "Noa and Yonatan are coming with us.",
 "es": "Noa y Yonatan vienen con nosotros.",
 "g": "",
-"clip": ""
+"clip": "noa-ve-yonatan-baim-itanu.mp3"
 }
 ],
 "flip": {
@@ -4893,7 +4893,7 @@ window.HH73_DATA = {
 "en": "Are you available today?",
 "es": "¿Estás libre hoy?",
 "g": "",
-"clip": ""
+"clip": "at-pnuya-hayom.mp3"
 },
 {
 "lat": "Ba-shuk, be-sheva.",
@@ -4901,7 +4901,7 @@ window.HH73_DATA = {
 "en": "At the market, at seven.",
 "es": "En el mercado, a las siete.",
 "g": "",
-"clip": ""
+"clip": "ba-shuk-be-sheva.mp3"
 },
 {
 "lat": "Slikha, ani me'akher! Ani ba-derekh.",
@@ -4909,7 +4909,7 @@ window.HH73_DATA = {
 "en": "Sorry, I'm running late! I'm on my way.",
 "es": "¡Perdón, llego tarde! Voy en camino.",
 "g": "",
-"clip": ""
+"clip": "slikha-ani-meakher-ani-ba-derekh.mp3"
 }
 ],
 "trap": [
@@ -5110,7 +5110,7 @@ window.HH73_DATA = {
 "en": "At half past eight, because I'm working.",
 "es": "A las ocho y media, porque trabajo.",
 "g": "",
-"clip": ""
+"clip": "be-shmone-va-khetsi-ki-ani-oved.mp3"
 },
 {
 "lat": "Ani rotse lirot seret.",
@@ -5118,7 +5118,7 @@ window.HH73_DATA = {
 "en": "I want to watch a movie.",
 "es": "Quiero ver una película.",
 "g": "",
-"clip": ""
+"clip": "ani-rotse-lirot-seret.mp3"
 },
 {
 "lat": "Ba-bayit sheli, be-sheva.",
@@ -5126,7 +5126,7 @@ window.HH73_DATA = {
 "en": "At my place, at seven.",
 "es": "En mi casa, a las siete.",
 "g": "",
-"clip": ""
+"clip": "ba-bayit-sheli-be-sheva.mp3"
 },
 {
 "lat": "Sababa, lehitraot makhar!",
@@ -5134,7 +5134,7 @@ window.HH73_DATA = {
 "en": "Great, see you tomorrow!",
 "es": "¡Genial, nos vemos mañana!",
 "g": "",
-"clip": ""
+"clip": "sababa-lehitraot-makhar.mp3"
 }
 ]
 },
@@ -5277,7 +5277,7 @@ window.HH73_DATA = {
 "en": "The dress is small on me.",
 "es": "El vestido me queda pequeño.",
 "g": "",
-"clip": ""
+"clip": "ha-simla-ktana-alay.mp3"
 },
 {
 "lat": "Ha-mikhnasayim gdolim alay.",
@@ -5285,7 +5285,7 @@ window.HH73_DATA = {
 "en": "The pants are big on me.",
 "es": "Los pantalones me quedan grandes.",
 "g": "",
-"clip": ""
+"clip": "ha-mikhnasayim-gdolim-alay.mp3"
 }
 ]
 },
@@ -5428,7 +5428,7 @@ window.HH73_DATA = {
 "en": "Can I have the menu?",
 "es": "¿Me trae el menú?",
 "g": "",
-"clip": ""
+"clip": "efshar-tafrit.mp3"
 },
 {
 "lat": "Ani tsimkhoni. Salat, bevakasha.",
@@ -5436,7 +5436,7 @@ window.HH73_DATA = {
 "en": "I'm vegetarian. A salad, please.",
 "es": "Soy vegetariano. Una ensalada, por favor.",
 "g": "",
-"clip": ""
+"clip": "ani-tsimkhoni-salat-bevakasha.mp3"
 },
 {
 "lat": "Ani mazmin of ve-salat.",
@@ -5444,7 +5444,7 @@ window.HH73_DATA = {
 "en": "I'll have chicken and a salad.",
 "es": "Quiero pollo y una ensalada.",
 "g": "",
-"clip": ""
+"clip": "ani-mazmin-of-ve-salat.mp3"
 },
 {
 "lat": "Toda! Ze ta'im!",
@@ -5452,7 +5452,7 @@ window.HH73_DATA = {
 "en": "Thanks! It's tasty!",
 "es": "¡Gracias! ¡Está rico!",
 "g": "",
-"clip": ""
+"clip": "toda-ze-taim.mp3"
 },
 {
 "lat": "Shulkhan le-shnayim",
@@ -5460,7 +5460,7 @@ window.HH73_DATA = {
 "en": "a table for two",
 "es": "una mesa para dos",
 "g": "",
-"clip": ""
+"clip": "shulkhan-le-shnayim.mp3"
 }
 ],
 "flip": {
@@ -5654,7 +5654,7 @@ window.HH73_DATA = {
 "en": "No, it's close!",
 "es": "¡No, está cerca!",
 "g": "",
-"clip": ""
+"clip": "lo-ze-karov.mp3"
 }
 ],
 "chain": [
@@ -5913,7 +5913,7 @@ window.HH73_DATA = {
 "en": "Noa is going to visit Eilat.",
 "es": "Noa va a visitar Eilat.",
 "g": "",
-"clip": ""
+"clip": "noa-holekhet-levaker-be-eilat.mp3"
 },
 {
 "lat": "Be-sof shavua ani lo oved, az ani holekh letayel.",
@@ -5921,7 +5921,7 @@ window.HH73_DATA = {
 "en": "On the weekend I don't work, so I'm going hiking.",
 "es": "El fin de semana no trabajo, así que voy de senderismo.",
 "g": "",
-"clip": ""
+"clip": "be-sof-shavua-ani-lo-oved-az-ani-holekh-letayel.mp3"
 }
 ],
 "trap": [
@@ -6154,7 +6154,7 @@ window.HH73_DATA = {
 "en": "Noa bought a shirt.",
 "es": "Noa compró una camisa.",
 "g": "",
-"clip": ""
+"clip": "noa-kanta-khultsa.mp3"
 },
 {
 "lat": "Ra'ita seret?",
@@ -6162,7 +6162,7 @@ window.HH73_DATA = {
 "en": "Did you see a movie?",
 "es": "¿Viste una película?",
 "g": "",
-"clip": ""
+"clip": "raita-seret.mp3"
 },
 {
 "lat": "Haya kef! Halakhti la-yam.",
@@ -6170,7 +6170,7 @@ window.HH73_DATA = {
 "en": "It was fun! I went to the beach.",
 "es": "¡Fue divertido! Fui a la playa.",
 "g": "",
-"clip": ""
+"clip": "haya-kef-halakhti-la-yam.mp3"
 },
 {
 "lat": "Akhalti salat ve-shatiti kafe.",
@@ -6178,7 +6178,7 @@ window.HH73_DATA = {
 "en": "I ate a salad and drank coffee.",
 "es": "Comí una ensalada y tomé café.",
 "g": "",
-"clip": ""
+"clip": "akhalti-salat-ve-shatiti-kafe.mp3"
 }
 ],
 "flip": {
@@ -6383,7 +6383,7 @@ window.HH73_DATA = {
 "en": "I went to the beach and ate chicken.",
 "es": "Fui a la playa y comí pollo.",
 "g": "",
-"clip": ""
+"clip": "halakhti-la-yam-ve-akhalti-of.mp3"
 },
 {
 "lat": "Ken! Be-eizo sha'a?",
@@ -6391,7 +6391,7 @@ window.HH73_DATA = {
 "en": "Yes! At what time?",
 "es": "¡Sí! ¿A qué hora?",
 "g": "",
-"clip": ""
+"clip": "ken-be-eizo-shaa.mp3"
 }
 ]
 }

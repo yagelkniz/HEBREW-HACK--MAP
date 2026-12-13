@@ -1,0 +1,31 @@
+/* feedback-fix: one wrong-answer pattern (SNAP, PASSPORT CHECK, pairs) + addressee chip on build / reply screens */
+button.v64-pic.hhfb-bad, button.v64-pic.hhfb-bad:disabled{ border-color:#B23A3A !important; box-shadow:0 0 0 4px rgba(178,58,58,.28) !important; background:#F6E3DE !important; }
+button.v64-pic.hhfb-ok{ border-color:#1E7A4E !important; box-shadow:0 0 0 4px rgba(30,122,78,.32) !important; background:#E3F1E6 !important; }
+button.v64-pic.hhfb-dim{ opacity:.45; }
+button.v64-pic.hhfb-shake{ animation:v64shake .4s; }
+.hg-tile.hhfb-ok{ outline:3px solid #1E7A4E !important; outline-offset:1px; }
+.hhfb{ margin-top:4px; padding:12px 14px 12px; border-radius:18px; background:#FBEDEA; border:2px solid #B23A3A; color:#3A1A17; text-align:center; display:flex; flex-direction:column; gap:10px; align-items:stretch; }
+.hhfb-txt{ font-size:17px; font-weight:800; line-height:1.35; }
+.hhfb-txt::before{ content:"✗ "; color:#B23A3A; font-weight:900; }
+button.hhfb-got{ min-height:50px; border-radius:16px; border:0; background:#FAACCC; color:#24121A; font:inherit; font-weight:800; font-size:18px; cursor:pointer; }
+.hhfb-again{ align-self:center; font-size:13px; font-weight:800; color:#7A3B2E; background:#F6E3DE; border-radius:999px; padding:3px 10px; }
+.hhfb-pair{ margin-top:8px; }
+
+/* addressee chip */
+.hhfb-to{ display:flex; justify-content:center; margin:10px 0 2px; }
+.hhfb-tochip{ display:inline-flex; align-items:center; gap:8px; padding:4px 14px 4px 5px; border-radius:999px; border:2px solid #1E4A3A; color:#1E4A3A; font-weight:800; font-size:16px; line-height:1.15; }
+.hhfb-tochip.f{ background:#FFA8D2; }
+.hhfb-tochip.m{ background:#9CC9F5; }
+.hhfb-tochip.g{ background:#E4E2DC; }
+.hhfb-tochip .av{ display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; border-radius:50%; background:#F4F1E8; font-size:20px; }
+.hhfb-tochip small{ font-weight:800; font-size:12px; letter-spacing:.05em; text-transform:uppercase; padding:2px 8px; border-radius:999px; background:#F4F1E8; }
+
+/* GIFT DROP / INTERROGATION / PICTURE TRUTH: same wrong-answer look as SNAP (selectors beat the theme-invert .bad rules) */
+html .hh-cb-chip.hhfb-bad, html.theme-invert .hh-cb-chip.bad.hhfb-bad{ background:#F6E3DE !important; border-color:#B23A3A !important; color:#3A1A17 !important; box-shadow:0 0 0 3px rgba(178,58,58,.28); }
+html .hh-cb-chip.hhfb-ok, html.theme-invert .hh-cb-chip.hhfb-ok{ background:#E3F1E6 !important; border-color:#1E7A4E !important; color:#14402A !important; box-shadow:0 0 0 3px rgba(30,122,78,.35); }
+.hh-cb-chip.hhfb-shake{ animation:v64shake .4s; }
+html .msg.hh-sn-msg.hhfb-msg, html.theme-invert .msg.hh-sn-msg.bad.hhfb-msg, html.theme-invert .v39-arena .msg.hh-sn-msg.hhfb-msg{ background:#FBEDEA !important; border:2px solid #B23A3A !important; color:#3A1A17 !important; display:block; text-align:center; }
+html .msg.hh-sn-msg.hhfb-msg::before{ content:"✗ "; color:#B23A3A; font-weight:900; }
+.msg.hh-sn-msg.hhfb-msg .hhfb-got{ display:block; width:100%; min-height:46px; margin-top:10px; }
+html .hh-cb-mopt.hhfb-bad, html.theme-invert .hh-cb-mopt.bad.hhfb-bad{ background:#F6E3DE !important; border-color:#B23A3A !important; color:#3A1A17 !important; outline:0 !important; box-shadow:0 0 0 3px rgba(178,58,58,.28); }
+html .hh-cb-mopt.hhfb-ok, html.theme-invert .hh-cb-mopt.ok.hhfb-ok{ background:#E3F1E6 !important; border-color:#1E7A4E !important; color:#14402A !important; outline:0 !important; box-shadow:0 0 0 3px rgba(30,122,78,.35); }
