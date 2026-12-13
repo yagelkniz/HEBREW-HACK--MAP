@@ -11876,8 +11876,8 @@ async function r40Start(onDone){
 function hh40Reply(body, p){
   const set = HH40_REPLY[p.set], g = A.gender === "f" ? 1 : 0, who = set.who, face = HH40_SPK[who].face;
   let i = 0;
-  const note = hh40El("p", "hh40-soonnote", "Some voice clips for this dialogue are still being recorded. Lines without a clip show the text only.");
-  const stage = hh40El("div", "hh40-box"); body.append(stage, note);
+  /* v84: the "still being recorded" note is gone: every Reply line in Level 1 has its clip (v83b audit). */
+  const stage = hh40El("div", "hh40-box"); body.append(stage);
   const draw = () => {
     hh40Stop(); stage.innerHTML = "";
     const it = set.items[i], st = { phase:"ask" };
@@ -14406,6 +14406,7 @@ window.PC_FILES = PC_FILES;
 <link rel="stylesheet" href="hh-cream.css">
 <link rel="stylesheet" href="hh-boss1-v82.css">
 <link rel="stylesheet" href="hh-l2g-v83.css">
+<link rel="stylesheet" href="hh-v84.css">
 <script src="hh-games-l123.js"></script>
 <script src="hh-v62.js"></script>
 <script src="hh-i18n.js"></script>
@@ -14430,5 +14431,6 @@ window.PC_FILES = PC_FILES;
 <script src="hh-boss1-v82.js"></script>
 <script src="hh-l2g-v83.js"></script>
 <script src="hh-l2g-l21.js"></script>
+<script src="hh-v84.js"></script>
 </body>
 </html>

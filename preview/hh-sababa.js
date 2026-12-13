@@ -166,8 +166,12 @@
   }
 
   /* ---------- section ---------- */
-  var S = { st:null, rounds:[], timer:null, tick:0, tleft:0 };
+  /* v84 (Eli, Level 1 close-out): SABABA DAY no longer repeats QUICK REPLY. S.mode "say" (default) = hear the line, SAY your reply
+     out loud (no options), then hear the model. "pick" keeps the old pick-then-say flow (not reachable from the lesson). */
+  var S = { st:null, rounds:[], timer:null, tick:0, tleft:0, mode:"say" };
   var TIMER_SEC = 9;
+  function tsec(){ return S.mode === "say" ? 12 : TIMER_SEC; }
+  function TS(k, vars){ if (S.mode === "say"){ var k2 = "sbd2_" + String(k).replace(/^sbd_/, ""), v = T(k2, vars); if (v && v !== k2) return v; } return T(k, vars); }
   function mount(){
     if (byId("g19")) return;
     var sec = el("section"); sec.id = "g19"; sec.hidden = true; sec.className = "sbd-sec";
@@ -231,6 +235,7 @@
   function start(){
     mount(); loadKnown();
     S.rounds = build();
+    if (S.mode === "say") S.rounds.forEach(function(r){ r.say = false; if (!speech.ok) r.timed = false; });   /* no pick step: the say step is the round; no clock without speech check */
     S.st = { i:0, first:0, said:0, streak:0, best:0, fast:0, phase:"intro", stage:0, sayDone:false };
     show("g19");
     byId("g19").hidden = false;
@@ -240,9 +245,9 @@
     byId("g19bar").style.width = "0%"; byId("g19count").textContent = "";
     byId("g19start").textContent = T("sbd_start");
     var box = byId("g19intro"); box.hidden = false; box.innerHTML = "";
-    box.append(el("div", "sbd-gicon", "🗣️"), el("h2", "sbd-gname", T("sbd_name")), el("p", "sbd-theme", T("sbd_theme")), el("p", "hint sbd-skill", "🎯 " + T("sbd_skill")));
+    box.append(el("div", "sbd-gicon", "🗣️"), el("h2", "sbd-gname", T("sbd_name")), el("p", "sbd-theme", TS("sbd_theme")), el("p", "hint sbd-skill", "🎯 " + TS("sbd_skill")));
     var ol = el("ol", "sbd-cards");
-    ["sbd_c1","sbd_c2","sbd_c3"].forEach(function(k, i){ var li = el("li", "", T(k)); li.dataset.n = i + 1; ol.append(li); });
+    ["sbd_c1","sbd_c2","sbd_c3"].forEach(function(k, i){ var li = el("li", "", TS(k)); li.dataset.n = i + 1; ol.append(li); });
     box.append(ol);
     var ul = el("ol", "sbd-stages"); [1,2,3,4].forEach(function(n){ var li = el("li", "", T("sbd_s" + n)); li.dataset.n = n; ul.append(li); });
     box.append(ul, el("p", "hint", T("sbd_meta")));
@@ -257,7 +262,7 @@
       s.stage = r.stage; s.phase = "banner";
       byId("g19round").hidden = true;
       var b = byId("g19banner"); b.innerHTML = "";
-      b.append(el("div", "sbd-bicon", STAGE_ICON[r.stage]), el("h3", "", T("sbd_s" + r.stage)), el("p", "", T("sbd_i" + r.stage)));
+      b.append(el("div", "sbd-bicon", STAGE_ICON[r.stage]), el("h3", "", T("sbd_s" + r.stage)), el("p", "", TS("sbd_i" + r.stage)));
       b.hidden = false; byId("g19goRow").hidden = false; byId("g19go").textContent = T("sbd_go");
       byId("g19stage").textContent = T("sbd_s" + r.stage);
       try{ sfx("win"); }catch(e){}
@@ -292,10 +297,11 @@
     sc.hidden = hear;
     if (!hear){ byId("g19sic").textContent = r.icon; byId("g19sx").textContent = T(r.cap, { who:who.name }); }
     byId("g19show").hidden = !hear; byId("g19show").textContent = T("sbd_show");
-    byId("g19q").textContent = r.voiceRound ? T("sbd_q_voice") : hear ? T("sbd_q_hear") : T("sbd_q_scene");
+    byId("g19q").textContent = r.voiceRound ? TS("sbd_q_voice") : hear ? TS("sbd_q_hear") : TS("sbd_q_scene");
+    var an = byId("g19ans"); if (an) an.hidden = true;
     /* options */
-    var ob = byId("g19opts"); ob.innerHTML = "";
-    shuffle([r.answer].concat(r.wrong)).forEach(function(k){
+    var ob = byId("g19opts"); ob.innerHTML = ""; ob.hidden = S.mode === "say";
+    if (S.mode !== "say") shuffle([r.answer].concat(r.wrong)).forEach(function(k){
       var b = el("button", "sbd-opt", R[k].lat); b.type = "button"; b.dataset.k = k;
       b.addEventListener("click", function(){ choose(k, b); });
       ob.append(b);
@@ -308,6 +314,7 @@
       else { playFiles([file], byId("g19play")); }
       if (r.timed) setTimeout(function(){ if (cur && cur.r === r && !cur.answered) startTimer(); }, 1800);
     } else if (r.timed) startTimer();
+    if (S.mode === "say") sayFirstOpen();
   }
   function replay(){ if (cur && cur.file) playFiles([cur.file], byId("g19play")); }
   function renderBubble(){
@@ -328,10 +335,10 @@
   function startTimer(){
     stopTimer();
     var r = cur.r, tm = byId("g19timer"); if (!r.timed) return;
-    cur.tstart = Date.now(); S.tleft = TIMER_SEC;
+    cur.tstart = Date.now(); S.tleft = tsec();
     S.timer = setInterval(function(){
       if (!cur || cur.answered){ stopTimer(); return; }
-      var left = TIMER_SEC - (Date.now() - cur.tstart) / 1000, f = Math.max(0, left / TIMER_SEC);
+      var left = tsec() - (Date.now() - cur.tstart) / 1000, f = Math.max(0, left / tsec());
       tm.firstChild.style.width = (f * 100) + "%"; tm.classList.toggle("late", f < 0.34);
       if (left <= 0){ stopTimer(); timeUp(); }
     }, 100);
@@ -340,6 +347,7 @@
   function timeUp(){
     if (!cur || cur.answered) return;
     cur.timedOut = true; cur.misses++;
+    if (S.mode === "say"){ stopListen(); try{ v39MicRelease(); }catch(e){} byId("g19say").hidden = true; sayFirstAnswer(true); }
     lockOptions(); markRight();
     showHint(T(cur.r.hint, { who:CAST[cur.r.who].name }) , "bad", T("sbd_late"));
     finishRound(false, true);
@@ -367,10 +375,10 @@
     }
     stopTimer(); cur.answered = true; btn.classList.add("ok"); lockOptions();
     var first = cur.misses === 0 && !cur.helped;
-    var fastEnough = r.timed && cur.tstart && (Date.now() - cur.tstart) < TIMER_SEC * 600;
+    var fastEnough = r.timed && cur.tstart && (Date.now() - cur.tstart) < tsec() * 600;
     if (first && fastEnough) S.st.fast++;
     try{ sfx("good"); }catch(e){}
-    showHint(T(r.mean), "good", (first ? T("sbd_ok1") : T("sbd_ok2")) + " ·");
+    showHint(T(r.mean), "good", (first ? TS("sbd_ok1") : TS("sbd_ok2")) + " ·");
     finishRound(first, false);
   }
   function finishRound(first, timedOut){
@@ -407,7 +415,7 @@
     isaid.onclick = function(){ countSaid(); isaid.disabled = true; isaid.textContent = T("sbd_counted"); try{ sfx("pop"); }catch(e){} };
     if (cur.mode === "speech") playFiles(spec.model, model);   /* hear the model once, then you say it */
   }
-  function countSaid(){ if (!cur.said){ cur.said = true; S.st.said++; } }
+  function countSaid(){ if (!cur.said){ cur.said = true; S.st.said++; if (S.mode === "say" && !cur.answered) sayFirstDone(); } }
   function setMode(spec){
     var rec = byId("g19rec"), mine = byId("g19mine"), close = byId("g19close"), note = byId("g19saynote");
     mine.hidden = true; close.hidden = true;
@@ -421,7 +429,7 @@
           if (res.err){ cur.mode = "record"; setMode(spec); note.className = "hint sbd-say-note"; note.textContent = res.err === "blocked" ? T("sbd_blocked") : T("sbd_self_first"); return; }
           cur.tries++;
           if (res.ok){ countSaid(); rec.textContent = "🎙 " + T("sbd_again"); note.className = "hint sbd-say-note good"; note.textContent = T("sbd_heard"); byId("g19isaid").hidden = true; try{ sfx("good"); }catch(e){} }
-          else { rec.textContent = "🎙 " + T("sbd_again"); note.className = "hint sbd-say-note bad"; note.textContent = T("sbd_miss"); }
+          else { rec.textContent = "🎙 " + T("sbd_again"); note.className = "hint sbd-say-note bad"; note.textContent = TS("sbd_miss"); if (S.mode === "say") sayFirstMiss(); }
         });
       };
     } else {
@@ -434,12 +442,59 @@
           mine.onclick = function(){ if (!v39Mic.url) return; try{ player.onended = null; player.src = v39Mic.url; var p = player.play(); if (p && p.catch) p.catch(function(){}); }catch(e){} };
           close.onclick = function(){ countSaid(); close.disabled = true; byId("g19isaid").hidden = true; note.className = "hint sbd-say-note good"; note.textContent = T("sbd_heard"); try{ sfx("good"); }catch(e){} };
           close.disabled = false;
-          note.className = "hint sbd-say-note"; note.textContent = T("sbd_self");
+          note.className = "hint sbd-say-note"; note.textContent = TS("sbd_self"); if (S.mode === "say") sayFirstAnswer(false);
         }, function(why){
           rec.hidden = true; note.textContent = why === "blocked" ? T("sbd_blocked") : T("sbd_nomic");
         });
       };
     }
+  }
+  /* ---------- v84: say-first round (no options): hear it, say your reply, then see and hear the model ---------- */
+  function sayFirstOpen(){
+    var r = cur.r, spec = R[r.answer], box = byId("g19say");
+    cur.spec = spec; cur.sayCount = 0; cur.mode = speech.ok ? "speech" : "record";
+    box.hidden = false;
+    byId("g19saytag").textContent = T("sbd_say");
+    byId("g19saylat").textContent = ""; byId("g19sayen").textContent = "";
+    byId("g19model").hidden = true;
+    var rec = byId("g19rec"), mine = byId("g19mine"), close = byId("g19close"), isaid = byId("g19isaid"), note = byId("g19saynote");
+    rec.className = "hh-recbtn"; rec.disabled = false; rec.hidden = false; mine.hidden = true; close.hidden = true;
+    isaid.onclick = function(){ countSaid(); isaid.disabled = true; isaid.textContent = T("sbd_counted"); try{ sfx("pop"); }catch(e){} };
+    isaid.textContent = T("sbd_isaid"); isaid.disabled = false; isaid.hidden = cur.mode === "speech";   /* speech check: "I said it" only after a miss */
+    note.textContent = ""; note.className = "hint sbd-say-note";
+    var row = box.querySelector(".sbd-say-btns2"), hb = byId("g19hintbtn"), sb = byId("g19revealbtn");
+    if (!hb){ hb = el("button", "pill", ""); hb.id = "g19hintbtn"; hb.type = "button"; row.append(hb);
+      hb.addEventListener("click", function(){ if (!cur || cur.answered) return; cur.helped = true; hb.disabled = true;
+        showHint(T(cur.r.hint, { who:CAST[cur.r.who].name }), "", ""); try{ sfx("tap"); }catch(e){} }); }
+    if (!sb){ sb = el("button", "pill", ""); sb.id = "g19revealbtn"; sb.type = "button"; sb.hidden = true; row.append(sb);
+      sb.addEventListener("click", function(){ if (!cur || cur.answered) return; cur.helped = true; cur.misses++; stopTimer(); stopListen(); try{ v39MicRelease(); }catch(e){}
+        byId("g19say").hidden = true; sayFirstAnswer(true); try{ sfx("soft"); }catch(e){}
+        showHint(T(cur.r.mean), "bad", ""); finishRound(false, false); }); }
+    hb.textContent = "💡 " + TS("sbd_hint"); hb.disabled = false; hb.hidden = false; sb.textContent = TS("sbd_reveal"); sb.hidden = true;
+    setMode(spec);
+    if (cur.mode === "record") sb.hidden = false;
+  }
+  function sayFirstMiss(){ if (!cur) return; byId("g19isaid").hidden = false; if (cur.tries >= 2) byId("g19revealbtn").hidden = false; }
+  /* the answer line (Latin + meaning + model button) under the scene; play = also play the model */
+  function sayFirstAnswer(play){
+    var r = cur.r, spec = R[r.answer], a = byId("g19ans");
+    if (!a){ a = el("div", "sbd-ans"); a.id = "g19ans"; byId("g19stagebox").append(a); }
+    a.innerHTML = ""; a.hidden = false;
+    var b = el("button", "pill sbd-model", "🔊 " + TS("sbd_model_is")); b.type = "button";
+    b.addEventListener("click", function(){ playFiles(spec.model, b); });
+    a.append(el("b", "sbd-ans-lat", spec.lat), el("span", "sbd-ans-en", T(r.mean)), b);
+    if (play) setTimeout(function(){ if (cur && cur.r === r) playFiles(spec.model, b); }, 250);
+  }
+  function sayFirstDone(){
+    var r = cur.r, first = !cur.helped && cur.tries <= 1 && cur.misses === 0;
+    stopTimer(); stopListen(); try{ v39MicRelease(); }catch(e){}
+    byId("g19say").hidden = true;
+    var fastEnough = r.timed && cur.tstart && (Date.now() - cur.tstart) < tsec() * 600;
+    if (first && fastEnough) S.st.fast++;
+    try{ sfx("good"); }catch(e){}
+    sayFirstAnswer(true);
+    showHint(T(r.mean), "good", (first ? TS("sbd_ok1") : TS("sbd_ok2")) + " ·");
+    finishRound(first, false);
   }
   function leaveRound(){ stopTimer(); stopListen(); try{ v39MicRelease(); }catch(e){} stopAudio(); }
 
@@ -449,7 +504,7 @@
     byId("g19round").hidden = true; byId("g19banner").hidden = true; byId("g19nextRow").hidden = true; byId("g19goRow").hidden = true;
     byId("g19bar").style.width = "100%"; byId("g19count").textContent = ""; byId("g19stage").textContent = "🏁 " + T("sbd_name");
     var f = s.first / S.rounds.length;
-    hhEndCard(byId("g19end"), { n:s.first, total:S.rounds.length, what:T("sbd_what"), best:s.best, fast:s.fast, said:s.said,
+    hhEndCard(byId("g19end"), { n:s.first, total:S.rounds.length, what:TS("sbd_what"), best:s.best, fast:s.fast, said:s.said,
       rank: f >= 0.9 ? T("sbd_rank1") : f >= 0.65 ? T("sbd_rank2") : T("sbd_rank3") });
     byId("g19doneRow").hidden = false; byId("g19done").textContent = T("sbd_cont");
     try{ sfx("win"); }catch(e){}
