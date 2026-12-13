@@ -29,3 +29,13 @@ html .msg.hh-sn-msg.hhfb-msg::before{ content:"✗ "; color:#B23A3A; font-weight
 .msg.hh-sn-msg.hhfb-msg .hhfb-got{ display:block; width:100%; min-height:46px; margin-top:10px; }
 html .hh-cb-mopt.hhfb-bad, html.theme-invert .hh-cb-mopt.bad.hhfb-bad{ background:#F6E3DE !important; border-color:#B23A3A !important; color:#3A1A17 !important; outline:0 !important; box-shadow:0 0 0 3px rgba(178,58,58,.28); }
 html .hh-cb-mopt.hhfb-ok, html.theme-invert .hh-cb-mopt.ok.hhfb-ok{ background:#E3F1E6 !important; border-color:#1E7A4E !important; color:#14402A !important; outline:0 !important; box-shadow:0 0 0 3px rgba(30,122,78,.35); }
+/* v81 layout stability: the game card keeps one width and the game head one height (no sideways or vertical jumps) */
+section > .card{width:100%;box-sizing:border-box}
+.hh-sn-head{min-height:36px}
+#g8 .tag, #g8 .msg, #g8 .hint{width:100%;box-sizing:border-box}
+/* v81 mobile fit: every tap target at least 44px (Apple HIG); safe-area for the bottom dock */
+html .hh-lang button{min-height:44px;min-width:44px}
+html .hh40-play, html .hh76-play{min-height:44px;min-width:44px}
+html .hh40-hebtn, html #hh40HeTab, html .hh-trbtn, html #hSet{min-height:44px}
+html .v39-audio.has{min-height:44px}
+html #hNote{min-height:44px}

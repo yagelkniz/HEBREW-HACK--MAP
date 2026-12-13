@@ -12,7 +12,7 @@
   function index(obj){ var ex = {}, n = {}; for (var k in obj){ ex[norm(k)] = obj[k]; var q = nk(k); if (!(q in n)) n[q] = obj[k]; } return { ex:ex, n:n }; }
   var UI = index(Object.assign({}, D.UI, D.EXTRA));
   var MEAN = index(Object.assign({}, D.MEAN, D.EXTRA));
-  function look(ix, s){ var e = norm(s); if (e in ix.ex) return ix.ex[e]; var q = nk(s); if (q && q in ix.n) return ix.n[q]; return null; }
+  function look(ix, s){ var e = norm(s); if (e === "i") return null;   /* v81: the info button "i" is not the word I */ if (e in ix.ex) return ix.ex[e]; var q = nk(s); if (q && q in ix.n) return ix.n[q]; return null; }
 
   function lang(){ try{ return (window.HH_I18N && HH_I18N.lang && HH_I18N.lang()) || "en"; }catch(e){ return "en"; } }
 

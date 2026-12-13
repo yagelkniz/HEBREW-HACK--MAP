@@ -64,7 +64,7 @@
           if (x.en){ var s = document.createElement("span"); s.textContent = x.en; li.append(s); } ul.append(li); });
         box.append(ul);
         if (list.length > H.MAXLIST){ var m = document.createElement("div"); m.className = "hh62-more"; m.textContent = "+ " + (list.length - H.MAXLIST) + " more"; box.append(m); }
-      } else { var n = document.createElement("div"); n.className = "hh62-allgood"; n.textContent = o.nothing || "Nothing missed. Well done!"; box.append(n); }
+      } else { var n = document.createElement("div"); n.className = "hh62-allgood"; n.textContent = o.nothing || ((window.HH_I18N && HH_I18N.lang && HH_I18N.lang() === "es") ? "Nada fallado. ¡Muy bien!" : "Nothing missed. Well done!"); box.append(n); }
     }
     var again = document.createElement("button"); again.type = "button"; again.className = "hh62-again"; again.textContent = "Play again";
     again.addEventListener("click", function(){ H.playAgain(); });
@@ -86,10 +86,14 @@
   finish = function(title, big, sub, extra){
     var inLesson = typeof L !== "undefined" && L;
     if (!inLesson || H.ended || H.g == null){ H.ended = false; return _finish(title, big, sub, extra); }
-    var o = { tag:"RESULTS", big:String(big), what:String(sub || "").replace(/\.$/, ""), rank:String(title || "").replace(/!$/, "") };
+    var es81 = !!(window.HH_I18N && HH_I18N.lang && HH_I18N.lang() === "es");
+    var ES81 = { "Well said":"Bien dicho", "sentences said out loud":"frases dichas en voz alta", "Hebrew sentences said out loud, from memory":"frases en hebreo dichas en voz alta, de memoria",
+      "Hebrew sentences said out loud in this lesson":"frases en hebreo dichas en voz alta en esta lección", "Lesson done":"Lección terminada" };
+    var tr81 = function(t){ t = String(t || ""); return es81 ? (ES81[t] || t) : t; };
+    var o = { tag:es81 ? "RESULTADOS" : "RESULTS", big:String(big), what:tr81(String(sub || "").replace(/\.$/, "")), rank:tr81(String(title || "").replace(/!$/, "")) };
     if (H.g === 12){
       try{ o.missed = s12.set.filter(function(x){ return !H.said.has(x.tr); }).map(function(x){ return { lat:x.tr, en:x.en }; });
-           o.missedTitle = "Not said out loud yet"; o.nothing = "You said every sentence out loud."; }catch(e){}
+           o.missedTitle = es81 ? "Aún sin decir en voz alta" : "Not said out loud yet"; o.nothing = es81 ? "Dijiste cada frase en voz alta." : "You said every sentence out loud."; }catch(e){}
     }
     if (extra && typeof extra === "string") o.extra = [extra];
     hhEndOverlay(o, function(){ H.ended = true; _finish(title, big, sub, extra); });

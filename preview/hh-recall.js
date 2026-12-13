@@ -28,7 +28,7 @@
       c1:"See the English.", c2:"Say it in Hebrew before the ring closes.", c3:"Hear the model. Rate yourself: Got it, Almost or Missed.",
       from:"From: {list}", lines:"{n} lines · about {m} min",
       q:"How do you say:", ring:"Say it before the ring closes", ring_rec:"Tap the mic, say it, tap again",
-      mic:"Tap and say it", listening:"Listening…", recording:"Recording… tap to stop", mic_off:"No microphone here. Say it out loud anyway.",
+      mic:"Tap and say it", mic_line:"Record yourself, then compare with Eilai", mic_denied:"The microphone is off for this site. Say it out loud, then check yourself.", can_three:"3 sentences from this lesson", listening:"Listening…", recording:"Recording… tap to stop", mic_off:"No microphone here. Say it out loud anyway.",
       heard:"Heard it.", not_quite:"Not quite. Listen to the model.", time_up:"Time's up. Here it is:", compare:"Play your voice, then the model.",
       self:"Say it out loud, then check yourself.", no_clip:"Teacher Eilai's recording is on the way. Read it out loud.",
       hear:"Hear it again", mine:"My voice", rate:"How did it go?", got:"Got it", almost:"Almost", missed:"Missed",
@@ -48,7 +48,7 @@
       c1:"Ves la frase en español.", c2:"Dila en hebreo antes de que se cierre el círculo.", c3:"Escucha el modelo. Califícate: Lo dije, Casi o No me salió.",
       from:"De: {list}", lines:"{n} frases · unos {m} min",
       q:"¿Cómo se dice:", ring:"Dilo antes de que se cierre el círculo", ring_rec:"Toca el micrófono, dilo y toca otra vez",
-      mic:"Toca y dilo", listening:"Escuchando…", recording:"Grabando… toca para parar", mic_off:"No hay micrófono. Dilo en voz alta de todos modos.",
+      mic:"Toca y dilo", mic_line:"Grábate y luego compara con Eilai", mic_denied:"El micrófono está desactivado en este sitio. Dilo en voz alta y compruébalo tú.", can_three:"3 frases de esta lección", listening:"Escuchando…", recording:"Grabando… toca para parar", mic_off:"No hay micrófono. Dilo en voz alta de todos modos.",
       heard:"Te oí.", not_quite:"Casi. Escucha el modelo.", time_up:"Se acabó el tiempo. Así se dice:", compare:"Escucha tu voz y luego el modelo.",
       self:"Dilo en voz alta y compruébalo tú.", no_clip:"La grabación del profe Eilai llega pronto. Léelo en voz alta.",
       hear:"Escúchalo otra vez", mine:"Mi voz", rate:"¿Cómo te fue?", got:"Lo dije", almost:"Casi", missed:"No me salió",
@@ -280,9 +280,13 @@
     byId("g20q").textContent = q; byId("g20en").textContent = String(p).replace(/^[¡¿]/, "").replace(/[.?!]+$/, "") + "?";
     byId("g20ans").hidden = true; byId("g20ans").classList.remove("rc-wipe", "rc-pulse");
     byId("g20aux").hidden = true; byId("g20mine").hidden = true; byId("g20note").textContent = ""; byId("g20note").className = "rc-note";
-    var canSR = !!(window.HH_SBD && HH_SBD.speechOk() && it.he);
+    var isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+    var canRec = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+    var canSR = !!(window.HH_SBD && HH_SBD.speechOk() && it.he) && !(isIOS && canRec);   /* v81: iPhone records (My voice + the model) */
     S.useSR = canSR;
     byId("g20ringhint").hidden = false; byId("g20ringhint").textContent = canSR ? T("ring") : T("ring_rec");
+    { var ml = byId("g20micline"); if (!ml){ ml = el("div", "rc-micline"); ml.id = "g20micline"; var mb = byId("g20mic"); mb.parentNode.insertBefore(ml, mb.nextSibling); }
+      ml.textContent = T("mic_line"); ml.hidden = false; }
     var mic = byId("g20mic"); mic.classList.remove("on", "busy"); mic.disabled = false; micTx(T("mic"));
     setDock("mic"); focus(true);
     /* the ring: 4 seconds, shrinking */
@@ -298,6 +302,7 @@
     if (S.phase !== "think") return;
     byId("g20ringwrap").classList.add("done"); byId("g20num").textContent = "";
     if (!S.pressed) reveal({ time:true });
+    else if (S.rec && typeof v39Mic !== "undefined" && v39Mic.rec && v39Mic.rec.state === "recording"){ try{ v39Record(byId("g20mic"), function(){}, function(){}); }catch(e){} }   /* v81: the ring ends the recording */
     /* pressed: wait for the recognizer / the recording to finish (they stop on their own) */
   }
   function micPress(){
@@ -309,8 +314,10 @@
       if (S.pressed) return;
       S.pressed = true; micTx(T("listening"));
       var spec = { he:[HH_SBD.norm(it.he)] };
+      var answered = false;
+      setTimeout(function(){ if (answered || S.phase !== "think" || S.items[S.i] !== it) return; try{ HH_SBD.stopListen(); }catch(e){} reveal({ time:true }); }, 7000);
       setTimeout(function(){
-        HH_SBD.listen(spec, function(res){
+        HH_SBD.listen(spec, function(res){ answered = true;
           if (S.phase !== "think" || S.items[S.i] !== it) return;
           mic.classList.remove("on");
           if (res.err){ S.useSR = false; S.pressed = false; micTx(T("mic")); byId("g20ringhint").textContent = T("ring_rec"); return micRecordStart(); }
@@ -331,7 +338,10 @@
       S.recUrl = url; S.said++; setTimeout(function(){ micTx(T("mic")); }, 0); reveal({ rec:true });
     }, function(why){
       S.rec = false; if (S.phase !== "think") return;
-      byId("g20note").textContent = T("mic_off"); S.pressed = false; mic.classList.remove("on"); mic.disabled = true;
+      mic.classList.remove("on"); mic.disabled = true; micTx(T("mic"));
+      var msg = why === "blocked" ? T("mic_denied") : why === "empty" ? (lang() === "es" ? "No se grabó nada. Dilo en voz alta y compruébalo tú." : "Nothing was recorded. Say it out loud, then check yourself.") : T("mic_off");
+      if (why === "empty"){ try{ v39Mic.failed = false; }catch(e){} mic.disabled = false; }
+      reveal({ self:true }); var nt = byId("g20note"); nt.textContent = msg; nt.className = "rc-note bad";   /* v81: fall back to the self-check */
     });
     /* v39Record writes its own labels into the button; keep ours */
     setTimeout(function(){ if (S.rec && S.items[S.i] === it) micTx(T("recording")); }, 30);
@@ -341,6 +351,7 @@
     S.phase = "rate"; S.res = r;
     clearTimeout(S.ringT); clearInterval(S.tickT); focus(false);
     byId("g20ringwrap").classList.add("done"); byId("g20num").textContent = ""; byId("g20ringhint").hidden = true;
+    { var ml = byId("g20micline"); if (ml) ml.hidden = true; }
     try{ HH_SBD.stopListen(); }catch(e){} try{ v39MicRelease(); }catch(e){}
     var it = S.items[S.i], ans = byId("g20ans");
     byId("g20lat").textContent = it.lat; byId("g20he").textContent = it.he || ""; byId("g20he").hidden = !it.he;
@@ -410,7 +421,13 @@
     var c = D.can[lid] || null, it = null;
     if (c && c.model) it = findItem(lid, c.model);
     if (!it){ var al = allItems(lid).filter(function(x){ return x.clip; }); it = al[0] || allItems(lid)[0] || null; }
-    return { en:c ? c.en : "", es:c ? c.es : "", item:it };
+    /* v81: three real sentences from the lesson that have a clip (the model line first) */
+    var three = [], seen = {};
+    var isSent = function(x){ return x && x.clip && /\s/.test(String(x.lat).trim()) && !/\//.test(x.lat); };
+    if (isSent(it)){ three.push(it); seen[it.lat] = 1; }
+    allItems(lid).forEach(function(x){ if (three.length < 3 && isSent(x) && !seen[x.lat] && x.lid !== "mix"){ seen[x.lat] = 1; three.push(x); } });
+    if (three.length < 3) allItems(lid).forEach(function(x){ if (three.length < 3 && x && x.clip && !seen[x.lat]){ seen[x.lat] = 1; three.push(x); } });
+    return { en:c ? c.en : "", es:c ? c.es : "", item:three[0] || it, three:three };
   }
   function mountCan(){
     if (byId("g21")) return;
@@ -450,7 +467,22 @@
     CAN.text = line || "";
     var it = c.item, box = byId("g21model");
     box.hidden = !it; byId("g21note").textContent = "";
-    if (it){
+    if (c.three && c.three.length){
+      box.hidden = false; byId("g21mh").textContent = T("can_three");
+      var row0 = box.querySelector(".rc-modelrow"); if (row0) row0.hidden = true;
+      var list = byId("g21list"); if (!list){ list = el("div", "rc-canlist"); list.id = "g21list"; box.append(list); } list.innerHTML = "";
+      c.three.forEach(function(x){
+        var row = el("div", "rc-modelrow rc-canrow"), b = el("button", "rc-play", "▶"); b.type = "button"; b.setAttribute("aria-label", "Play");
+        b.addEventListener("click", function(){ play([x.clip], b); });
+        var tx = el("div", "rc-modeltx"); tx.append(el("div", "rc-lat", x.lat));
+        if (x.he){ var h = el("div", "rc-he", x.he); h.setAttribute("lang", "he"); h.setAttribute("dir", "rtl"); tx.append(h); }
+        tx.append(el("div", "rc-modelen", prompt(x)));
+        row.append(b, tx); list.append(row);
+      });
+      CAN.item = c.three[0];
+      setTimeout(function(){ if (!byId("g21").hidden) play([c.three[0].clip], list.querySelector(".rc-play")); }, 450);
+    } else if (it){
+      { var l0 = byId("g21list"); if (l0) l0.innerHTML = ""; var r0 = box.querySelector(".rc-modelrow"); if (r0) r0.hidden = false; }
       byId("g21mh").textContent = T("can_line");
       byId("g21lat").textContent = it.lat; byId("g21he").textContent = it.he || ""; byId("g21he").hidden = !it.he; byId("g21en").textContent = prompt(it);
       byId("g21play").hidden = !it.clip;
