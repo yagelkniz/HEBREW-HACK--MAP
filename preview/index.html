@@ -63,7 +63,8 @@
   .mic button[aria-pressed="true"]{background:var(--coral);border-color:var(--coral);color:var(--green-deep)}
 
   /* shared play */
-  .top{display:flex;align-items:center;gap:10px}
+  .top{display:flex;align-items:center;gap:10px;min-height:20px}
+  .top .count{min-height:18px;line-height:18px}   /* v81: an empty counter no longer collapses the top row */
   .back{min-width:44px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--cream);font-size:18px}
   .bar{flex:1;height:8px;border-radius:99px;background:var(--green-deep);overflow:hidden}
   .bar i{display:block;height:100%;width:0;background:var(--lime);border-radius:99px;transition:width .35s}
@@ -1185,6 +1186,8 @@ main section > .top > .back{display:none}
 .v39-who{display:block;font-size:11px;font-weight:900;letter-spacing:.06em;color:var(--green);opacity:.75;margin-bottom:1px}
 .v39-line{font-size:18px;font-weight:800}
 .v39-msg.is-listen .v39-bub{border:2px dashed #2d7a5a}
+.v39-line.v81-hidden{letter-spacing:.2em;opacity:.7}
+.v81-listen .v39-audio{font:inherit;font-weight:800;border:0;border-radius:999px;background:#FAACCC;color:#1E4A3A;padding:8px 14px;margin-top:6px;cursor:pointer}
 .v39-audio{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:99px;font-size:11.5px;font-weight:800;background:var(--green-deep);color:var(--cream)}
 .v39-audio.has{background:var(--green);cursor:pointer}
 .v39-ctx{text-align:center}
@@ -1194,8 +1197,8 @@ main section > .top > .back{display:none}
 .v39-ctx.is-main .v39-txt{font-size:17px;color:var(--cream)}
 .v39-note{align-self:center;text-align:center;padding:2px 10px}
 .v39-note .v39-big{font-size:34px}
-.v39-thread{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow-y:auto;padding:2px 2px 4px}
-.v39-scene.is-done .v39-thread{max-height:200px}
+.v39-thread{display:flex;flex-direction:column;gap:8px;height:210px;max-height:210px;overflow-y:auto;padding:2px 2px 4px}
+.v39-scene.is-done .v39-thread{max-height:210px}
 .v39-ask{margin:14px 0 8px;font-size:13px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--cream-dim)}
 .v39-frame{padding:12px 14px;border-radius:14px;background:var(--green-deep);font-size:20px;font-weight:800;line-height:1.5;text-align:center;margin-bottom:10px}
 .v39-gap{display:inline-block;min-width:64px;padding:0 6px;border-bottom:3px solid var(--coral);color:var(--coral)}
@@ -1216,7 +1219,7 @@ main section > .top > .back{display:none}
 .v39-slot{min-width:58px;min-height:42px;padding:6px 10px;border-radius:12px;border:2px dashed var(--divider);background:transparent;color:var(--cream);font:inherit;font-size:17px;font-weight:800}
 .v39-slot.full{border-style:solid;border-color:var(--cream-dim);background:var(--green-soft)}
 .v39-slots.ok .v39-slot{border-color:#7fe0a6;color: var(--cream-dim)}
-.v39-hint{text-align:center;line-height:1.4}
+.v39-hint{text-align:center;line-height:1.4;min-height:2.8em}   /* v81: the feedback line has its space reserved (no jump) */
 .v39-hint.bad{color:#ffd27a} .v39-hint.good{color: var(--cream-dim)}
 .v39-checkrow{margin-top:6px}
 .v39-say{margin-top:12px;padding:14px;border-radius:16px;background:var(--green-deep);text-align:center;border:1.5px solid var(--coral)}
@@ -1898,14 +1901,14 @@ main section > .top > .back{display:none}
     <button class="bigplay" id="g8play" type="button" aria-label="Play the order again">🔊</button>
     <button class="pill" id="g8slow" type="button">🐢 Slower</button>
     <div class="hint" id="g8note" hidden></div>
+    <div class="hint" id="g8how" style="margin-top:10px">Listen, then tap the sentence you heard. One tap is your answer.</div>
+    <div class="opts" id="g8opts" style="margin-top:10px"></div>
+    <div class="msg" id="g8msg" aria-live="polite"></div>
     <div id="g8sent" hidden style="margin-top:8px">
       <div class="he" id="g8he" lang="he" dir="rtl"></div>
       <div class="tr" id="g8tr"></div>
       <div class="hint" id="g8en"></div>
     </div>
-    <div class="hint" id="g8how" style="margin-top:10px">Listen, then tap the sentence you heard. One tap is your answer.</div>
-    <div class="opts" id="g8opts" style="margin-top:10px"></div>
-    <div class="msg" id="g8msg" aria-live="polite"></div>
     <div class="hh-rep" id="g8rep" hidden><button class="hh-recbtn" id="g8rec" type="button">🎙 Record yourself</button><div class="hh-reprow" id="g8cmp" hidden><button class="pill" id="g8mine" type="button">▶ My voice</button><button class="pill" id="g8orig" type="button" aria-label="Play Teacher Eilai saying it">▶ Teacher Eilai</button><button class="pill" id="g8again" type="button">↻ Try again</button><button class="pill" id="g8said" type="button" hidden>I said it</button></div><div class="hint" id="g8recnote" aria-live="polite"></div></div>
   </div>
   <div class="row" id="g8nextRow" hidden><button class="btn" id="g8next" type="button">Next</button></div>
@@ -3441,8 +3444,8 @@ function nextEar(){
     b.append(ic, t); b.addEventListener("click", () => checkEar(c, b)); box.append(b);
   });
   $("g8tag").textContent = "Listen. What did you hear?";
-  $("g8how").hidden = HH_CH(8);
-  $("g8msg").textContent = ""; $("g8sent").hidden = true; $("g8nextRow").hidden = true; earRepReset(); $("g8play").hidden = false; $("g8slow").hidden = false;
+  $("g8how").hidden = false; $("g8how").style.visibility = HH_CH(8) ? "hidden" : "";
+  $("g8msg").textContent = ""; $("g8sent").hidden = true; $("g8nextRow").hidden = true; earRepReset(); $("g8play").hidden = false; $("g8slow").hidden = false; $("g8play").style.visibility = ""; $("g8slow").style.visibility = "";
   $("g8bar").style.width = (e8.i / EAR_N() * 100) + "%";
   $("g8count").textContent = (e8.i + 1) + " / " + EAR_N();
   const audio = hasAudio(o.ids, o.q);
@@ -3464,10 +3467,10 @@ function checkEar(c, btn){
     if (b.dataset.k === e8.cur.k) b.classList.add("right"); else if (b === btn) b.classList.add("wrong"); else { b.classList.add("dim"); b.hidden = true; }
   });
   $("g8tag").textContent = ok ? "Now say it yourself" : "Not this time. This is what you heard. Say it yourself";
-  $("g8how").hidden = true; $("g8msg").textContent = "";
+  $("g8how").style.visibility = "hidden"; $("g8msg").textContent = "";
   showSent8(); $("g8nextRow").hidden = false; $("g8rep").hidden = false;
   if (e8.noMic) earNoMic();
-  $("g8play").hidden = true; $("g8slow").hidden = true;   // replay is now the "Teacher Eilai" button next to "My voice"
+  $("g8play").style.visibility = "hidden"; $("g8slow").style.visibility = "hidden";   /* v81: keep their space (no jump) */ // replay is now the "Teacher Eilai" button next to "My voice"
   sfx(ok ? "good" : "soft"); speak(e8.cur.ids, false, e8.cur.q);   // the same recording, matching the text shown
 }
 
@@ -3624,10 +3627,16 @@ const HH_RANKS = {
   8:["Sharp ear","Good ear","Keep listening"], 7:["Star barista","Good barista","Keep serving"], 5:["Café regular","Café regular","Café regular"],
   13:["Gift master","Great delivery","Keep delivering"], 14:["Chief detective","Sharp detective","Rookie detective"], 15:["Picture perfect","Sharp eye","Keep looking"]
 };
-function hhRank(g, n, total){ const r = HH_RANKS[g] || ["Great","Good","Keep going"], f = total ? n / total : 0; return f >= 0.9 ? r[0] : f >= 0.65 ? r[1] : r[2]; }
+const HH_ES = () => !!(window.HH_I18N && HH_I18N.lang && HH_I18N.lang() === "es");
+/* v81: the end card speaks the learner's language (it mixed English into ES before) */
+const HH_RANKS_ES = { "Pro photographer":"Fotógrafo pro","Good eye":"Buen ojo","Keep snapping":"Sigue sacando fotos","Party star":"Estrella de la fiesta","Good host":"Buen anfitrión","Keep partying":"Sigue de fiesta",
+  "Passport pro":"Pro del pasaporte","Keep exploring":"Sigue explorando","Chat champ":"Campeón del chat","Good friend":"Buen amigo","Keep chatting":"Sigue charlando","Sharp ear":"Oído fino","Good ear":"Buen oído","Keep listening":"Sigue escuchando",
+  "Star barista":"Barista estrella","Good barista":"Buen barista","Keep serving":"Sigue sirviendo","Café regular":"Cliente fijo","Gift master":"Maestro de regalos","Great delivery":"Gran entrega","Keep delivering":"Sigue entregando",
+  "Chief detective":"Detective jefe","Sharp detective":"Detective fino","Rookie detective":"Detective novato","Picture perfect":"Foto perfecta","Sharp eye":"Ojo fino","Keep looking":"Sigue mirando","Great":"Excelente","Good":"Bien","Keep going":"Sigue así" };
+function hhRank(g, n, total){ const r = HH_RANKS[g] || ["Great","Good","Keep going"], f = total ? n / total : 0; const t = f >= 0.9 ? r[0] : f >= 0.65 ? r[1] : r[2]; return HH_ES() ? (HH_RANKS_ES[t] || t) : t; }
 function hhStreak(st, first, chipId){
   st.streak = first ? (st.streak || 0) + 1 : 0; st.best = Math.max(st.best || 0, st.streak);
-  const c = chipId && $(chipId); if (c){ c.hidden = st.streak < 2; c.textContent = "🔥 " + st.streak + " in a row"; }
+  const c = chipId && $(chipId); if (c){ c.hidden = st.streak < 2; c.textContent = "🔥 " + st.streak + (HH_ES() ? " seguidas" : " in a row"); }
 }
 /* o = { n, total, what, best, fast, said, saidNone, extra:[...], rank } -> the end card lines, the same in every game */
 function hhEndCard(el, o){
@@ -3635,11 +3644,12 @@ function hhEndCard(el, o){
   const line = (cls, t) => { const d = document.createElement("div"); d.className = cls; d.textContent = t; el.append(d); return d; };
   line("hh-sn-big", o.big || (o.n + " / " + o.total));
   line("hint", o.what);
-  if (o.best !== undefined) line("hint", "Best streak: " + o.best + " in a row");
-  if (o.fast) line("hh-sn-said", "⚡ " + o.fast + " fast answer" + (o.fast === 1 ? "" : "s"));
-  if (o.said !== undefined) line("hh-sn-said", o.said ? o.said + " said out loud" : "Next time, say each one out loud too.");
+  const es = HH_ES();
+  if (o.best !== undefined) line("hint", es ? "Mejor racha: " + o.best + " seguidas" : "Best streak: " + o.best + " in a row");
+  if (o.fast) line("hh-sn-said", es ? "⚡ " + o.fast + (o.fast === 1 ? " respuesta rápida" : " respuestas rápidas") : "⚡ " + o.fast + " fast answer" + (o.fast === 1 ? "" : "s"));
+  if (o.said !== undefined) line("hh-sn-said", o.said ? o.said + (es ? " dichas en voz alta" : " said out loud") : (es ? "La próxima vez, di cada una en voz alta." : "Next time, say each one out loud too."));
   (o.extra || []).forEach(t => line("hh-sn-said", t));
-  if (o.rank) line("hh-end-rank", "🏅 " + o.rank);
+  if (o.rank) line("hh-end-rank", "🏅 " + (es ? (HH_RANKS_ES[o.rank] || o.rank) : o.rank));
 }
 /* STEP 4 games end inside the game script's own flow: a full-screen end card over the game, then Continue */
 function hhEndOverlay(o, onGo){
@@ -3650,7 +3660,7 @@ function hhEndOverlay(o, onGo){
     $("play").append(ov);
     $("hhEndGo").addEventListener("click", () => { const f = ov.__go; ov.hidden = true; ov.__go = null; if (f) f(); });
   }
-  $("hhEndTag").textContent = o.tag || "Your result"; hhEndCard($("hhEndBody"), o);
+  $("hhEndTag").textContent = o.tag || (HH_ES() ? "Tu resultado" : "Your result"); hhEndCard($("hhEndBody"), o);
   ov.__go = onGo; ov.hidden = false; sfx("win"); window.scrollTo(0, 0);
 }
 function hhEndHide(){ const ov = $("hhEnd"); if (ov){ ov.hidden = true; ov.__go = null; } }
@@ -6591,6 +6601,7 @@ finish = function(title, big, sub, extra){
   const said = g === 6 ? len6 : g === 4 ? cards4.length : g === 5 ? o5.said.length : g === 8 ? (e8.said || 0) : g === 7 ? (r7.served || 0) : g === 9 ? ((s9 && s9.said) || 0) : g === 10 ? ((r10 && r10.said) || 0) : g === 12 ? ((s12 && s12.said) || 0) : (g >= 13 && g <= 15 && typeof BG !== "undefined" && BG[g]) ? ((BG[g].st && BG[g].st.said) || 0) : (g === 16 || g === 17) ? (window.v39Said || 0) : 0;   // CHAT BACK (11): no speaking yet, so nothing counted as said
   const part = LESSON[L.pos], xp = part.xp || 10;
   L.said += said;
+  { const st0 = ST(); if (!Array.isArray(st0.done)) st0.done = []; }   /* v81: a boss state without done[] threw here */
   if (!ST().done.includes(g)) ST().done.push(g);
   const bonus = (g >= 13 && g <= 15 && window.hhBonus) || 0; window.hhBonus = 0;   // v31: +1 XP per Fast answer (max +8), paid with the first-time XP
   const first = firstTime(); if (first) earn(xp + bonus);
@@ -7143,7 +7154,7 @@ const PLAN39 = {
 "n": 1,
 "stage": 1,
 "kind": "",
-"prompt": "Noa: \"Toda!\"",
+"prompt": "🔊 Noa: \"Toda!\"",
 "answer": "Bevakasha!",
 "en": "You're welcome!",
 "wrong": [
@@ -7151,13 +7162,14 @@ const PLAN39 = {
 "slikha",
 "lehitraot"
 ],
-"hint": "💬 Reply: she thanked you → bevakasha."
+"hint": "💬 Reply: she thanked you → bevakasha.",
+"v81listen": 1
 },
 {
 "n": 2,
 "stage": 1,
 "kind": "",
-"prompt": "Yonatan: \"Boker tov!\" 🌅",
+"prompt": "🔊 Yonatan: \"Boker tov!\" 🌅",
 "answer": "Boker tov!",
 "en": "Good morning!",
 "wrong": [
@@ -7165,7 +7177,8 @@ const PLAN39 = {
 "sababa",
 "slikha"
 ],
-"hint": "🌅 Reply: a greeting comes back the same → boker tov."
+"hint": "🌅 Reply: a greeting comes back the same → boker tov.",
+"v81listen": 1
 },
 {
 "n": 3,
@@ -7240,7 +7253,7 @@ const PLAN39 = {
 "n": 1,
 "stage": 1,
 "kind": "",
-"prompt": "Yonatan: \"Eikh korim lekha / lakh?\"",
+"prompt": "🔊 Yonatan: \"Eikh korim lekha / lakh?\"",
 "answer": "Korim li {name}.",
 "en": "My name is {name}.",
 "wrong": [
@@ -7248,13 +7261,14 @@ const PLAN39 = {
 "Ani {name} mi.",
 "Eifo {name}?"
 ],
-"hint": "🙋 Who: he asks about you → korim li."
+"hint": "🙋 Who: he asks about you → korim li.",
+"v81listen": 1
 },
 {
 "n": 2,
 "stage": 1,
 "kind": "",
-"prompt": "Noa: \"Me-eifo ata / at?\" 🇺🇸",
+"prompt": "🔊 Noa: \"Me-eifo ata / at?\" 🇺🇸",
 "answer": "Ani me-Amerika.",
 "en": "I'm from America.",
 "wrong": [
@@ -7262,7 +7276,8 @@ const PLAN39 = {
 "Korim li Amerika.",
 "Eifo Amerika?"
 ],
-"hint": "📍 Question: me-eifo = from where → ani mi-… (me- before a: me-Amerika)."
+"hint": "📍 Question: me-eifo = from where → ani mi-… (me- before a: me-Amerika).",
+"v81listen": 1
 },
 {
 "n": 3,
@@ -7326,7 +7341,8 @@ const PLAN39 = {
 "answer": "Ze ha-kafe sheli!",
 "en": "This is my coffee!",
 "wrong": [
-"zot"
+"zot",
+"shelkha"
 ],
 "hint": "☕ Form: kafe is a he-word → ze."
 },
@@ -7338,7 +7354,8 @@ const PLAN39 = {
 "answer": "Zot ha-glida shelakh?",
 "en": "Is this your ice cream?",
 "wrong": [
-"ze"
+"ze",
+"shelkha"
 ],
 "hint": "🍦 Form: glida is a she-word → zot."
 },
@@ -7389,7 +7406,7 @@ const PLAN39 = {
 "n": 6,
 "stage": 3,
 "kind": "",
-"prompt": "Noa holds your ice cream: \"Zot ha-glida shelkha / shelakh?\"",
+"prompt": "🔊 Noa holds your ice cream: \"Zot ha-glida shelkha / shelakh?\"",
 "answer": "Ken, zot ha-glida sheli. Toda!",
 "en": "Yes, this is my ice cream. Thanks!",
 "wrong": [
@@ -7397,7 +7414,8 @@ const PLAN39 = {
 "shelakh",
 "lo"
 ],
-"hint": "🍦 Form: the word follows glida, not you → zot."
+"hint": "🍦 Form: the word follows glida, not you → zot.",
+"v81listen": 1
 }
 ]
 },
@@ -7415,7 +7433,7 @@ const PLAN39 = {
 "n": 1,
 "stage": 1,
 "kind": "",
-"prompt": "Yonatan: \"Ma ata rotze / at rotza?\" ☕",
+"prompt": "🔊 Yonatan: \"Ma ata rotze / at rotza?\" ☕",
 "answer": "Efshar kafe, bevakasha.",
 "en": "Can I have a coffee, please?",
 "wrong": [
@@ -7423,7 +7441,8 @@ const PLAN39 = {
 "Ani efshar kafe.",
 "Slikha kafe."
 ],
-"hint": "☕ Order: start with efshar → efshar + kafe + bevakasha."
+"hint": "☕ Order: start with efshar → efshar + kafe + bevakasha.",
+"v81listen": 1
 },
 {
 "n": 2,
@@ -7520,7 +7539,8 @@ const PLAN39 = {
 "shmone",
 "sheva"
 ],
-"hint": "🔢 Number: 3 → shalosh (6 is shesh)."
+"hint": "🔢 Number: 3 → shalosh (6 is shesh).",
+"listen": "answer"
 },
 {
 "n": 2,
@@ -7708,7 +7728,8 @@ const PLAN39 = {
 "shesh",
 "shmone"
 ],
-"hint": "🕒 Number: 3 → shalosh."
+"hint": "🕒 Number: 3 → shalosh.",
+"listen": "answer"
 },
 {
 "n": 2,
@@ -7721,7 +7742,8 @@ const PLAN39 = {
 "sheva va-khetzi",
 "khetzi shmone"
 ],
-"hint": "🕣 Order: the number first, then va-khetzi."
+"hint": "🕣 Order: the number first, then va-khetzi.",
+"listen": "answer"
 },
 {
 "n": 3,
@@ -7939,7 +7961,7 @@ const PLAN39 = {
 "n": 5,
 "stage": 3,
 "kind": "",
-"prompt": "Maybe Noa comes 🤔",
+"prompt": "Maybe Noa comes 🤔 · 1️⃣ just this once",
 "answer": "Im Noa ba'a, gam ani ba / ba'a.",
 "en": "If Noa comes, I'm coming too.",
 "wrong": [
@@ -7953,7 +7975,7 @@ const PLAN39 = {
 "n": 6,
 "stage": 3,
 "kind": "",
-"prompt": "Every evening: 🏠 then 📚",
+"prompt": "Every evening: 🏠 then 📚 · 🔁 every time",
 "answer": "Kshe ani ba / ba'a habayta, ani lomed / lomedet ivrit.",
 "en": "When I get home, I study Hebrew.",
 "wrong": [
@@ -8079,7 +8101,8 @@ const PLAN39 = {
 "savta",
 "akhot"
 ],
-"hint": "👩 Family: mom → ima."
+"hint": "👩 Family: mom → ima.",
+"listen": "answer"
 },
 {
 "n": 2,
@@ -8093,7 +8116,8 @@ const PLAN39 = {
 "savta",
 "akh"
 ],
-"hint": "👴 Family: grandpa → saba (savta = grandma)."
+"hint": "👴 Family: grandpa → saba (savta = grandma).",
+"listen": "answer"
 },
 {
 "n": 3,
@@ -8267,7 +8291,8 @@ const PLAN39 = {
 "liskhot",
 "likro"
 ],
-"hint": "💃 Action: dance → lirkod."
+"hint": "💃 Action: dance → lirkod.",
+"listen": "answer"
 },
 {
 "n": 2,
@@ -8352,14 +8377,15 @@ const PLAN39 = {
 "n": 1,
 "stage": 1,
 "kind": "",
-"prompt": "Yonatan: \"Ata yakhol / at yekhola hayom?\" 💼",
+"prompt": "🔊 Yonatan: \"Ata yakhol / at yekhola hayom?\" 💼",
 "answer": "Lo, ani oved / ovedet hayom.",
 "en": "No, I'm working today.",
 "wrong": [
 "Ken, ani oved.",
 "Lo, ani gar hayom."
 ],
-"hint": "💼 Answer: you're working → lo, ani oved hayom."
+"hint": "💼 Answer: you're working → lo, ani oved hayom.",
+"v81listen": 1
 },
 {
 "n": 2,
@@ -8391,20 +8417,21 @@ const PLAN39 = {
 "n": 4,
 "stage": 2,
 "kind": "",
-"prompt": "Yonatan: \"Ma ata rotze / at rotza la'asot?\" 🎬",
+"prompt": "🔊 Yonatan: \"Ma ata rotze / at rotza la'asot?\" 🎬",
 "answer": "Ani rotze / rotza lirot seret.",
 "en": "I want to watch a movie.",
 "wrong": [
 "lirkod",
 "ohev"
 ],
-"hint": "🎬 Action: 🎬 = watch a movie → lirot seret."
+"hint": "🎬 Action: 🎬 = watch a movie → lirot seret.",
+"v81listen": 1
 },
 {
 "n": 5,
 "stage": 3,
 "kind": "",
-"prompt": "Noa: \"Eifo?\" 🏠 your place",
+"prompt": "🔊 Noa: \"Eifo?\" 🏠 your place",
 "answer": "Ba-bayit sheli, be-sheva.",
 "en": "At my place, at seven.",
 "wrong": [
@@ -8412,7 +8439,8 @@ const PLAN39 = {
 "shelkha",
 "ba-sheva"
 ],
-"hint": "🏠 Place: where you meet, not where you go → ba-bayit sheli."
+"hint": "🏠 Place: where you meet, not where you go → ba-bayit sheli.",
+"v81listen": 1
 },
 {
 "n": 6,
@@ -8422,8 +8450,8 @@ const PLAN39 = {
 "answer": "Sababa, lehitraot makhar!",
 "en": "Great, see you tomorrow!",
 "wrong": [
-"hayom",
-"toda"
+"Lehitraot hayom!",
+"Sababa, toda!"
 ],
 "hint": "📅 Time: you meet tomorrow → lehitraot makhar."
 }
@@ -8450,7 +8478,8 @@ const PLAN39 = {
 "agvaniyim",
 "agvaniya"
 ],
-"hint": "🍅 Plural: agvaniya is a she-word → -ot: agvaniyot."
+"hint": "🍅 Plural: agvaniya is a she-word → -ot: agvaniyot.",
+"listen": "answer"
 },
 {
 "n": 2,
@@ -8463,7 +8492,8 @@ const PLAN39 = {
 "tapuzot",
 "tapuz"
 ],
-"hint": "🍊 Plural: tapuz is a he-word → -im: tapuzim."
+"hint": "🍊 Plural: tapuz is a he-word → -im: tapuzim.",
+"listen": "answer"
 },
 {
 "n": 3,
@@ -8568,7 +8598,8 @@ const PLAN39 = {
 "lishtot",
 "kama"
 ],
-"hint": "🪞 Question: trying it on → efshar limdod."
+"hint": "🪞 Question: trying it on → efshar limdod.",
+"listen": "answer"
 },
 {
 "n": 4,
@@ -8828,7 +8859,9 @@ const PLAN39 = {
 "en": "Fifteen.",
 "wrong": [
 "khamesh",
-"shesh-esre"
+"shesh-esre",
+"shva-esre",
+"shmone-esre"
 ],
 "hint": "🔢 Number: 15 → khamesh-esre (5 = khamesh)."
 },
@@ -8955,14 +8988,15 @@ const PLAN39 = {
 "n": 5,
 "stage": 3,
 "kind": "",
-"prompt": "Noa: \"Ata ba / at ba'a im Yonatan?\"",
+"prompt": "🔊 Noa: \"Ata ba / at ba'a im Yonatan?\"",
 "answer": "Ken, ani ba / ba'a ito.",
 "en": "Yes, I'm coming with him.",
 "wrong": [
 "ita",
 "iti"
 ],
-"hint": "👦 Who: with Yonatan, a man → ito."
+"hint": "👦 Who: with Yonatan, a man → ito.",
+"v81listen": 1
 },
 {
 "n": 6,
@@ -9001,20 +9035,22 @@ const PLAN39 = {
 "lehitraot",
 "nidaber"
 ],
-"hint": "📞 Phone: answering a call → halo."
+"hint": "📞 Phone: answering a call → halo.",
+"listen": "answer"
 },
 {
 "n": 2,
 "stage": 1,
 "kind": "",
-"prompt": "A voice: \"Halo, ze ani!\"",
+"prompt": "🔊 A voice: \"Halo, ze ani!\"",
 "answer": "Mi ze?",
 "en": "Who is this?",
 "wrong": [
 "ma ze",
 "eifo ze"
 ],
-"hint": "❓ Question: who's calling → mi ze."
+"hint": "❓ Question: who's calling → mi ze.",
+"v81listen": 1
 },
 {
 "n": 3,
@@ -9047,14 +9083,15 @@ const PLAN39 = {
 "n": 5,
 "stage": 3,
 "kind": "",
-"prompt": "Noa: \"Eifo nipagesh? Be-eizo sha'a?\" 🧺 🕖",
+"prompt": "🔊 Noa: \"Eifo nipagesh? Be-eizo sha'a?\" 🧺 🕖",
 "answer": "Ba-shuk, be-sheva.",
 "en": "At the market, at seven.",
 "wrong": [
 "be-shuk",
 "ba-sheva"
 ],
-"hint": "🧺 Place: THE market you both know → ba-shuk."
+"hint": "🧺 Place: THE market you both know → ba-shuk.",
+"v81listen": 1
 },
 {
 "n": 6,
@@ -9268,27 +9305,29 @@ const PLAN39 = {
 "n": 1,
 "stage": 1,
 "kind": "",
-"prompt": "Yonatan: \"Ma nishma? Eikh haya sof ha-shavua?\" 🎉",
+"prompt": "🔊 Yonatan: \"Ma nishma? Eikh haya sof ha-shavua?\" 🎉",
 "answer": "Haya kef!",
 "en": "It was fun!",
 "wrong": [
 "Hayta kef!",
 "Yesh kef!"
 ],
-"hint": "🎉 Chunk: haya kef never changes → haya kef."
+"hint": "🎉 Chunk: haya kef never changes → haya kef.",
+"v81listen": 1
 },
 {
 "n": 2,
 "stage": 1,
 "kind": "",
-"prompt": "Noa: \"Eifo hayita / hayit?\" 🏙️ Eilat",
+"prompt": "🔊 Noa: \"Eifo hayita / hayit?\" 🏙️ Eilat",
 "answer": "Hayiti be-Eilat.",
 "en": "I was in Eilat.",
 "wrong": [
 "Haya be-Eilat.",
 "Hayiti ba-Eilat."
 ],
-"hint": "🙋 Form: you were → hayiti; a city → be-Eilat."
+"hint": "🙋 Form: you were → hayiti; a city → be-Eilat.",
+"v81listen": 1
 },
 {
 "n": 3,
@@ -9307,14 +9346,15 @@ const PLAN39 = {
 "n": 4,
 "stage": 2,
 "kind": "",
-"prompt": "Yonatan: \"Eikh nasata / nasat?\" 🚆",
+"prompt": "🔊 Yonatan: \"Eikh nasata / nasat?\" 🚆",
 "answer": "Nasati ba-rakevet.",
 "en": "I went by train.",
 "wrong": [
 "nasata",
 "ba-otobus"
 ],
-"hint": "🚆 Thing: 🚆 = rakevet."
+"hint": "🚆 Thing: 🚆 = rakevet.",
+"v81listen": 1
 },
 {
 "n": 5,
@@ -9974,7 +10014,7 @@ const V39 = (() => {
     // the line said out loud at the end of the round
     let say = ans, sayEn = en;
     if (noLatin || (paren && !/\{name\}/.test(r.answer))) say = sc.line && hasLatin(sc.line) ? sc.line : (paren ? cap(paren[1]) + "." : ans);
-    const o = { n:r.n, stage:r.stage, kind:r.kind || "", answer:ans, en, scene:sc, hint:nm(r.hint), hints:hintParts(nm(r.hint)), say, sayEn, listen:sc.listen,
+    const o = { n:r.n, stage:r.stage, kind:r.kind || "", answer:ans, en, scene:sc, hint:nm(r.hint), hints:hintParts(nm(r.hint)), say, sayEn, listen:sc.listen || r.listen === "answer", listenAns:r.listen === "answer", v81:!!r.v81listen,
       needsAudio:true, timed:false };
     if (otherForm){ const alt = toks(fill(r.answer, { g:other(g), name:ctx.name })); alt.forEach(t => { if (!A.includes(t)) wrong.push(t); }); }
     const single = A.length <= 1 || noLatin || !!paren;
@@ -10100,11 +10140,17 @@ async function v39Record(btn, onDone, onFail){
       M.asking = false; btn.disabled = false; }
   }catch(e){ M.asking = false; M.failed = true; btn.disabled = false; return onFail(e && (e.name === "NotAllowedError" || e.name === "SecurityError") ? "blocked" : "missing"); }
   try{ player.pause(); }catch(e){}
-  M.chunks = []; const r = M.rec = new MediaRecorder(M.stream);
+  M.chunks = [];
+  /* v81: iOS Safari has no audio/webm; it records audio/mp4. Pick a type the browser says it supports. */
+  let mt = "";
+  try{ const ok = t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t); mt = ok("audio/webm;codecs=opus") ? "audio/webm;codecs=opus" : ok("audio/webm") ? "audio/webm" : ok("audio/mp4") ? "audio/mp4" : ok("audio/aac") ? "audio/aac" : ""; }catch(e){}
+  let r;
+  try{ r = M.rec = mt ? new MediaRecorder(M.stream, { mimeType:mt }) : new MediaRecorder(M.stream); }catch(e){ try{ r = M.rec = new MediaRecorder(M.stream); }catch(x){ M.failed = true; return onFail("missing"); } }
   r.ondataavailable = e => { if (e.data && e.data.size) M.chunks.push(e.data); };
-  r.onstop = () => { btn.classList.remove("on"); btn.textContent = "🎙 Record again"; if (r.__drop || !M.chunks.length) return;
-    if (M.url) URL.revokeObjectURL(M.url); M.url = URL.createObjectURL(new Blob(M.chunks, { type:r.mimeType || "audio/webm" })); onDone(M.url); };
-  r.start(); btn.classList.add("on"); btn.textContent = "■ Stop"; sfx("tap");
+  r.onstop = () => { btn.classList.remove("on"); btn.textContent = "🎙 Record again"; if (r.__drop) return;
+    if (!M.chunks.length){ return onFail("empty"); }   /* v81: nothing recorded (e.g. stopped at once): never leave the step hanging */
+    if (M.url) URL.revokeObjectURL(M.url); M.url = URL.createObjectURL(new Blob(M.chunks, { type:r.mimeType || mt || "audio/mp4" })); onDone(M.url); };
+  r.start(250); btn.classList.add("on"); btn.textContent = "■ Stop"; sfx("tap");
   M.t = setTimeout(() => { try{ if (r.state === "recording") r.stop(); }catch(e){} }, 7000);
 }
 /* ---------- the round player ---------- */
@@ -10141,15 +10187,39 @@ function v39Player(host, opts){
   };
   P.paintScene = () => {
     const o = P.r, sc = o.scene, box = q(".v39-scene"); box.innerHTML = "";
-    const clip = sc.line ? V39.clipFor(sc.line, V39_AUDIO) : "";
+    const V81_LINE = { "Toda!|Noa":"toda-dana.mp3", "Me-eifo at?|Noa":"me-eifo-at_q-dana.mp3" };
+    const clip = sc.line ? (V81_LINE[sc.line + "|" + String(sc.who).replace(/^🔊\s*/, "").trim()] || V39.clipFor(sc.line, V39_AUDIO)) : "";
+    if (o.v81 && sc.listen && !clip){ sc.listen = false; o.listen = false; }   /* v81: no clip for this speaker/gender = the round stays as it was */
+    /* v81 listen rounds: the prompt is heard, not read. The text shows after the answer (or after 2 misses). No clip = the round stays as it was. */
+    const es81 = (window.HH_I18N && HH_I18N.lang && HH_I18N.lang() === "es");
+    P._reveal = null;
+    if (o.listenAns){
+      const ac = V39.clipFor(o.say, V39_AUDIO);
+      if (!ac){ o.listen = false; }
+      else {
+        const wrap = v39El("div", "v39-msg is-listen v81-listen"); const face = v39El("span", "v39-face", "🔊"); face.setAttribute("aria-hidden", "true");
+        const bub = v39El("div", "v39-bub"); bub.append(v39El("small", "v39-who", es81 ? "Escucha" : "Listen"));
+        const badge = v39El("button", "v39-audio has", es81 ? "🔊 Escuchar otra vez" : "🔊 Play again"); badge.type = "button";
+        badge.addEventListener("click", () => bgPlay([ac])); setTimeout(() => bgPlay([ac]), 250);
+        bub.append(badge); wrap.append(face, bub);
+        const ctx = v39El("div", "v39-ctx is-main"); v39Big(ctx, sc.text); ctx.hidden = true;
+        if (P.cfg.engine === "chatback" && P.cfg.thread){ P.cfg.thread.append(wrap); P.cfg.thread.scrollTop = 1e6; } else box.append(wrap);
+        box.append(ctx);
+        P._reveal = () => { ctx.hidden = false; };
+        { const who = hhWhoFor(o, null); if (who.length){ const row = v39El("div", "hh62-whorow"); who.forEach(w => row.append(hhWhoBadge(w))); box.prepend(row); } }
+        return;
+      }
+    }
+    const hideLine = sc.listen && !!clip && o.scene.v81 !== false;
     { const who = hhWhoFor(o, null); if (who.length){ const row = v39El("div", "hh62-whorow"); who.forEach(w => row.append(hhWhoBadge(w))); box.append(row); } }
     if (P.cfg.engine === "chatback" && P.cfg.thread) box.append(P.cfg.thread);
     if (sc.line){
       const wrap = v39El("div", "v39-msg" + (sc.listen ? " is-listen" : ""));
       const face = v39El("span", "v39-face", V39_FACE[sc.sp] || "📞"); face.setAttribute("aria-hidden", "true");
       const bub = v39El("div", "v39-bub"); const who = v39El("small", "v39-who", sc.who.replace(/^🔊\s*/, ""));
-      const line = v39El("div", "v39-line", sc.line); bub.append(who, line);
-      if (sc.listen){ const badge = v39El("span", "v39-audio " + (clip ? "has" : "soon"), clip ? "🔊 Play" : "🔈 Audio coming soon · read the bubble");
+      const line = v39El("div", "v39-line", hideLine ? "🔊 · · ·" : sc.line); bub.append(who, line);
+      if (hideLine){ line.classList.add("v81-hidden"); P._reveal = () => { line.textContent = sc.line; line.classList.remove("v81-hidden"); }; }
+      if (sc.listen){ const badge = v39El("span", "v39-audio " + (clip ? "has" : "soon"), clip ? (es81 ? "🔊 Escuchar" : "🔊 Play") : (es81 ? "🔈 Audio pronto · lee la burbuja" : "🔈 Audio coming soon · read the bubble"));
         if (clip){ badge.setAttribute("role", "button"); badge.tabIndex = 0; badge.addEventListener("click", () => bgPlay([clip])); setTimeout(() => bgPlay([clip]), 250); }
         bub.append(badge); }
       wrap.append(face, bub);
@@ -10166,7 +10236,7 @@ function v39Player(host, opts){
     fr.hidden = true; sl.hidden = true; cr.hidden = true; op.innerHTML = ""; op.className = "v39-opts";
     const reply = P.cfg.engine === "chatback" || !!o.scene.sp;
     if (o.mode === "pick"){
-      ask.textContent = o.listen ? "👂 Listen, then pick your answer" : reply ? "Pick your reply" : "Pick the answer";
+      ask.textContent = o.listen ? ((window.HH_I18N && HH_I18N.lang && HH_I18N.lang() === "es") ? "👂 Escucha y elige tu respuesta" : "👂 Listen, then pick your answer") : reply ? "Pick your reply" : "Pick the answer";
       const longOpts = o.options.some(x => x.split(" ").length > 1);
       op.classList.add(longOpts ? "is-list" : "is-grid");
       o.options.forEach(t => { const b = v39El("button", "v39-opt", t); b.type = "button"; b.dataset.w = t; b.addEventListener("click", () => P.choose(t, b)); op.append(b); });
@@ -10217,7 +10287,7 @@ function v39Player(host, opts){
     P.misses++; sfx("bad");
     const h = q(".v39-hint"); h.className = "msg v39-hint bad"; h.textContent = V39.pickHint(P.r.hints, focus);
     if (b){ b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake"); }
-    if (P.misses >= 2) P.glow(slot);
+    if (P.misses >= 2){ P.glow(slot); if (P._reveal){ P._reveal(); P._reveal = null; } }
     if (typeof P.cfg.onMiss === "function") P.cfg.onMiss(P.misses);
   };
   P.glow = slot => {
@@ -10228,6 +10298,7 @@ function v39Player(host, opts){
   };
   P.right = b => {
     P.done = true; P.stopTimer(); sfx("good");
+    if (P._reveal){ P._reveal(); P._reveal = null; }
     host.querySelectorAll(".v39-opt, .v39-chip").forEach(x => { x.disabled = true; });
     if (b) b.classList.add("ok");
     if (P.r.mode === "frame"){ const g = q(".v39-gap"); g.textContent = P.r.correct; g.classList.add("ok"); }
@@ -14185,7 +14256,7 @@ function pcRoundDone(){
   const r = s18.cur; s18.phase = "shown";
   if (s18.ok && !r.again) s18.clean++;
   if (s18.ok){ s18.streak++; s18.best = Math.max(s18.best, s18.streak); } else s18.streak = 0;
-  const c = $("g18streak"); c.hidden = s18.streak < 2; c.textContent = "🔥 " + s18.streak + " in a row";
+  const c = $("g18streak"); c.hidden = s18.streak < 2; c.textContent = "🔥 " + s18.streak + (HH_ES() ? " seguidas" : " in a row");
   if (!s18.ok){
     if (!s18.missed.includes(r.c)) s18.missed.push(r.c);
     if (!r.again && s18.requeued < PC_MAX_REQUEUE){   // v62: a missed round comes back at most once, and at most PC_MAX_REQUEUE rounds come back in a whole run. Comes back 3 rounds later: same countries, same kind of round, new people (and a new pronoun when the wave has one)

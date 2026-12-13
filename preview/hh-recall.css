@@ -106,3 +106,11 @@ body.rc-focus-on #hhStrip,body.rc-focus-on .hh-strip,body.rc-focus-on #gPron{opa
 .rc-can .rc-modeltx{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
 .rc-can .rc-modeltx .rc-lat{line-height:1.25}
 .rc-can .rc-modeltx .rc-he{line-height:1.6}
+
+/* v81: Now you can... three sentences; Say it first mic line */
+.rc-can .rc-modelrow[hidden]{display:none}
+.rc-canlist{display:flex;flex-direction:column;gap:10px;margin-top:8px;text-align:left}
+.rc-can .rc-canrow{padding:8px 0;border-top:1px solid rgba(30,74,58,.12)}
+.rc-can .rc-canrow:first-child{border-top:0}
+.rc-micline{margin-top:8px;font-size:14px;opacity:.85;text-align:center}
+.rc-micline[hidden]{display:none}

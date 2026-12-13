@@ -1,6 +1,6 @@
 /* HEBREW HACK v70: start choice, Save your progress, 3-minute review. Reuses the v69 sheet look (.hh-cf.hh-install). */
 .hh70-sheet{z-index:93}
-.hh70-sheet .hh-cf-card{max-height:92vh;overflow-y:auto;overscroll-behavior:contain}
+.hh70-sheet .hh-cf-card{max-height:92vh;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain}
 .hh70-body{display:flex;flex-direction:column;gap:10px}
 .hh70-body .btn{width:100%;margin-top:2px}
 .hh70-body .hh-cf-no{width:100%}
