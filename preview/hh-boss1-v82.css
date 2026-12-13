@@ -178,3 +178,26 @@ html.theme-invert .hh40-dnext{ color:#24121A !important; }
   #bx82.bx-ending .bx-shutter{ max-height:min(18dvh, 120px); } #bx82.bx-ending .bx-shutter.down{ height:min(18dvh, 120px); } }
 @media (max-height:700px){ #bx82.bx-ending .bx-char{ height:min(14dvh, 92px); min-height:80px; } #bx82.bx-ending .bx-face{ font-size:min(6.5dvh, 46px); }
   #bx82.bx-ending .bx-bubble{ min-height:52px; padding-top:6px; padding-bottom:6px; } #bx82.bx-ending{ gap:6px; } #bx82.bx-devil-win{ width:52px; height:52px; } }
+
+/* v82c: map boss nodes = Eli's devil badge (all 4 bosses; cream L1 and dark-green L2+) */
+#sHome .hh-node.hh-boss .hh-devil-hide{ display:none !important; }
+#sHome .hh-node.hh-boss,
+#sHome .hh-node.hh-boss.live,
+#sHome .hh-node.hh-boss.done,
+html.theme-invert #sHome .hh-node.hh-boss,
+html.theme-invert #sHome .hh-node.hh-boss.live,
+html.theme-invert #sHome .hh-node.hh-boss.done,
+html.theme-invert.hh-cream-l1 #sHome .hh-node.hh-boss,
+html.theme-invert.hh-cream-l1 #sHome .hh-node.hh-boss.live,
+html.theme-invert.hh-cream-l1 #sHome .hh-node.hh-boss.done {
+  width:100px !important; height:100px !important; border-radius:50% !important; padding:0 !important;
+  background:transparent !important; border:0 !important; box-shadow:none !important; overflow:visible !important;
+}
+#sHome .hh-node.hh-boss .hh-devil-badge{ display:block; width:100px; height:100px; border-radius:50%; object-fit:cover;
+  filter:drop-shadow(0 5px 0 rgba(0,0,0,.28)); pointer-events:none; }
+#sHome .hh-node.hh-boss.live .hh-devil-badge{ box-shadow:0 0 0 4px rgba(255,210,122,.6); }
+#sHome .hh-node.hh-boss.done .hh-devil-badge{ box-shadow:0 0 0 4px #ffd27a; }
+#sHome .hh-node.hh-boss:not(.live):not(.done) .hh-devil-badge{ filter:grayscale(1) brightness(.92) drop-shadow(0 5px 0 rgba(0,0,0,.22)); opacity:.85; }
+#sHome .hh-node.hh-boss .hh-lock{ z-index:3; right:-4px; bottom:-2px; }
+#sHome .hh-node.hh-boss .hh-devil-star{ position:absolute; z-index:3; right:-6px; bottom:-2px; width:30px; height:30px; border-radius:50%;
+  background:#ffd27a; color:#183B2F; border:2px solid #FFFDF7; font-size:17px; line-height:26px; text-align:center; font-weight:900; box-shadow:0 2px 0 #b8954a; }
