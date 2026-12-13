@@ -560,5 +560,29 @@
   setInterval(function(){ var sec = $id("g17"); if (S && sec && sec.hidden){ stopRing(); stopAudio(); try{ v39MicRelease(); }catch(e){} S = null; leave(); } }, 600);
   window.hhBoss1v82 = { state:function(){ return S ? { pat:S.pat, phase:S.phase, i:S.i, chips:S.chips, over:S.over, lost:!!S.lost, stars:S.stars, g:S.g, fg:S.fg, playing:AU.playing, ring:RG.left } : null; },
     lose1:function(){ if (S && lose1()) loseScene(); }, start:start };
-  window.addEventListener("load", function(){ setTimeout(function(){ var v = $id("oVer"); if (v) v.textContent = "Version hh-v82b"; }, 400); });
+  window.addEventListener("load", function(){ setTimeout(function(){ var v = $id("oVer"); if (v) v.textContent = "Version hh-v82c"; }, 400); });
+
+  /* v82c: the map's boss nodes show Eli's devil badge instead of the emoji icon (all 4 bosses, both themes). */
+  function devilMap(){
+    var nodes = document.querySelectorAll("#hMap .hh-node.hh-boss");
+    for (var k = 0; k < nodes.length; k++){
+      var n = nodes[k]; if (n.querySelector(".hh-devil-badge")) continue;
+      var g = n.querySelector(".hh-glyph"); if (g) g.classList.add("hh-devil-hide");
+      var img = document.createElement("img"); img.className = "hh-devil-badge"; img.src = "icons/eli-devil-boss.webp"; img.alt = ""; img.setAttribute("aria-hidden", "true"); img.decoding = "async";
+      n.append(img);
+      if (n.classList.contains("done")){ var st = document.createElement("span"); st.className = "hh-devil-star"; st.textContent = "★"; st.setAttribute("aria-hidden", "true"); n.append(st); }
+    }
+  }
+  function hookMap(){
+    devilMap();
+    var m = document.getElementById("hMap");
+    if (m && !m.__devilObs){ m.__devilObs = true; new MutationObserver(function(){ devilMap(); }).observe(m, { childList:true }); }
+    if (typeof window.paintHome === "function" && !window.paintHome.__devil){
+      var orig = window.paintHome;
+      window.paintHome = function(){ var r = orig.apply(this, arguments); try{ devilMap(); }catch(e){} return r; };
+      window.paintHome.__devil = true;
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", hookMap); else hookMap();
+  window.addEventListener("load", function(){ setTimeout(hookMap, 300); });
 })();
