@@ -1574,7 +1574,7 @@ main section > .top > .back{display:none}
   <div class="hh-toggle"><span>Show English letters<small>The pronunciation in English letters under the Hebrew</small></span>
     <button class="hh-switch" id="oTr" type="button" role="switch" aria-checked="true" aria-label="Show English letters"></button></div>
   <div class="push"><button class="btn" id="oGo" type="button" disabled>Start learning</button></div>
-  <p class="hh-ver" id="oVer">Version hh-v77-rotse-video</p>
+  <p class="hh-ver" id="oVer">Version hh-v80-template</p>
 </div>
 
 <!-- STEP OVERVIEW -->
@@ -4438,12 +4438,12 @@ function cbMatchPick(opt, btn){
   $("g11mopts").querySelectorAll("button").forEach(b => b.disabled = true);
   if (ok){ btn.classList.add("ok"); sfx("good"); $("g11msg").className = "msg hh-sn-msg good"; $("g11msg").textContent = "Yes."; }
   else {
-    if (btn) btn.classList.add("bad");
+    if (btn) btn.classList.add("bad", "hhfb-bad");
     const right = $("g11mopts").querySelector('[data-w="' + CSS.escape(it.correct) + '"]');
-    if (right) right.classList.add("ok");
+    if (right) right.classList.add("ok", "hhfb-ok");
     sfx("soft");
     c11.matchMiss.push(it.word);
-    $("g11msg").className = "msg hh-sn-msg bad";
+    $("g11msg").className = "msg hh-sn-msg bad hhfb-msg";
     const p = it.pair;
     $("g11msg").textContent = it.word + " = " + it.emo + ". " + p + " = " + CB_MATCH_ACT[p] + ".";
   }
@@ -4522,7 +4522,7 @@ function cbDraft(){
 function cbPick(r, w){
   if (!c11 || c11.phase !== "build") return;
   c11.pick[r] = c11.pick[r] === w ? null : w;
-  document.querySelectorAll("#g11r" + r + " .hh-cb-chip").forEach(b => b.classList.remove("bad"));
+  document.querySelectorAll("#g11r" + r + " .hh-cb-chip").forEach(b => b.classList.remove("bad", "hhfb-bad", "hhfb-ok", "hhfb-shake"));
   sfx("tap"); cbDraft();
 }
 /* gentle feedback: the first chip that is off, and why */
@@ -4560,8 +4560,12 @@ function cbSend(){
   }
   c11.tries++; sfx("soft");
   const k = p.findIndex((w, j) => w !== right[j]);
-  const b = document.querySelector('#g11r' + k + ' .hh-cb-chip[data-w="' + CSS.escape(p[k]) + '"]'); if (b) b.classList.add("bad");
-  $("g11msg").className = "msg hh-sn-msg bad"; $("g11msg").textContent = cbWhy(o, P, p);
+  const b = document.querySelector('#g11r' + k + ' .hh-cb-chip[data-w="' + CSS.escape(p[k]) + '"]'); if (b) b.classList.add("bad", "hhfb-bad", "hhfb-shake");
+  { const okb = document.querySelector('#g11r' + k + ' .hh-cb-chip[data-w="' + CSS.escape(right[k]) + '"]'); if (okb) okb.classList.add("hhfb-ok"); }
+  $("g11msg").className = "msg hh-sn-msg bad hhfb-msg"; $("g11msg").textContent = cbWhy(o, P, p);
+  { const es = (window.HH_I18N && HH_I18N.lang && HH_I18N.lang() === "es"), m = $("g11msg"), gb = document.createElement("button"); gb.type = "button"; gb.className = "hhfb-got"; gb.textContent = es ? "Entendido" : "Got it";
+    gb.addEventListener("click", () => { sfx("tap"); document.querySelectorAll("#g11build .hh-cb-chip").forEach(c => c.classList.remove("hhfb-bad", "hhfb-ok", "hhfb-shake")); gb.remove(); m.className = "msg hh-sn-msg"; m.textContent = es ? "Toca la palabra resaltada y vuelve a intentarlo." : "Tap the right word and try again."; });
+    m.append(gb); }
 }
 $("g11send").addEventListener("click", cbSend);
 function cbEnd(){
@@ -4960,15 +4964,22 @@ function bgResume(G){ if (G.fastOn && G.fastPaused){ G.fastPaused = false; G.fas
 function bgCheck(G){
   if (!G.st || G.st.phase !== "build" || !G.pick.every(Boolean)) return;
   const r = G.r, wrong = r.right.findIndex((w, k) => w !== G.pick[k]);
-  document.querySelectorAll("#" + G.id + "rows .hh-cb-chip").forEach(b => b.classList.remove("bad", "hh-glow"));
+  document.querySelectorAll("#" + G.id + "rows .hh-cb-chip").forEach(b => b.classList.remove("bad", "hh-glow", "hhfb-bad", "hhfb-ok", "hhfb-shake"));
+  { const og = bgE(G, "msg").querySelector(".hhfb-got"); if (og) og.remove(); bgE(G, "msg").classList.remove("hhfb-msg"); }
   if (wrong < 0) return bgRight(G);
   G.tries++; sfx("soft");
   const why = G.cfg.why(r, G.pick, G) || { row:wrong, text:"" }, k = why.row;
-  const b = bgChip(G, k, G.pick[k]); if (b) b.classList.add("bad");
+  const b = bgChip(G, k, G.pick[k]); if (b) b.classList.add("bad", "hhfb-bad", "hhfb-shake");
   const second = G.missRow === k || G.tries >= 2; G.missRow = k;
   G.pick[k] = null;
+  /* feedback-fix: the one wrong-answer pattern: wrong word marked, right word highlighted, one-line why, Got it */
+  { const okb = bgChip(G, k, r.right[k]); if (okb) okb.classList.add("hhfb-ok"); }
   if (second){ const rb = bgChip(G, k, r.right[k]); if (rb) rb.classList.add("hh-glow"); }
-  const m = bgE(G, "msg"); m.className = "msg hh-sn-msg bad"; m.textContent = why.text + (second ? " Tap the glowing word." : "");
+  const es = (window.HH_I18N && HH_I18N.lang && HH_I18N.lang() === "es");
+  const m = bgE(G, "msg"); m.className = "msg hh-sn-msg bad hhfb-msg"; m.textContent = why.text;
+  { const gb = document.createElement("button"); gb.type = "button"; gb.className = "hhfb-got"; gb.id = G.id + "fbGot"; gb.textContent = es ? "Entendido" : "Got it";
+    gb.addEventListener("click", () => { sfx("tap"); document.querySelectorAll("#" + G.id + "rows .hh-cb-chip").forEach(c => c.classList.remove("hhfb-bad", "hhfb-ok", "hhfb-shake")); gb.remove(); m.classList.remove("hhfb-msg"); m.className = "msg hh-sn-msg"; m.textContent = es ? "Toca la palabra resaltada y vuelve a intentarlo." : "Tap the right word and try again."; });
+    m.append(gb); }
   if (!G.demo){ G.st.streak = 0; hhStreak(G.st, false, G.id + "streak"); }
   bgDraft(G);
   const c = bgE(G, "card"); c.classList.remove("shake"); void c.offsetWidth; c.classList.add("shake");
@@ -5312,7 +5323,8 @@ const PT2_NOUN = { bayit:["🏠","m","house"], kafe:["☕","m","coffee"], khatul
 const PT2_ADJ = { big:["gadol","gdola","🔼","BIG"], small:["katan","ktana","🔽","SMALL"], good:["tov","tova","👍","GOOD"], pretty:["yafe","yafa","✨","PRETTY"], new:["khadash","khadasha","🆕","NEW"] };
 const PT2_ORDER = ["big","small","good","pretty","new"];
 const PT2_CLIP = { "Kafe tov.":"s8_01", "Glida tova.":"s8_02", "Bayit gadol.":"s8_03", "Pitza gdola.":"s8_04", "Khatul katan.":"s8_05", "Monit ktana.":"s8_06",
-  "Yeled tov.":"s8_07", "Yalda tova.":"s8_08", "Bayit khadash.":"s8_11", "Hi rotza glida gdola.":"s8_12" };
+  "Yeled tov.":"s8_07", "Yalda tova.":"s8_08", "Bayit khadash.":"s8_11", "Hi rotza glida gdola.":"s8_12",
+  "Lekhem tov.":"lekhem-tov", "Hi ohevet kafe tov.":"hi-ohevet-kafe-tov", "Hu rotze glida gdola.":"hu-rotze-glida-gdola", "Hu ohev bayit gadol.":"hu-ohev-bayit-gadol" };  /* v80: 4 PICTURE TRUTH rounds wired to existing clips */
 const PT2_EN = { big:"big", small:"small", good:"good", pretty:"pretty", new:"new" };
 /* n = noun, a = meaning, m = the 3 meanings on the WORD row, things = THING chips (stages 2-3), who / v = stage 3 speaker + verb */
 const PT2_ROUNDS = [
@@ -5671,7 +5683,7 @@ if (OLD_NAMES[A.step4.v]){
   A.step4.pos = pos; A.step4.v = LESSON_VERSION;   // run (said / xp / time so far) and completed count are kept
   try{ localStorage.setItem(AKEY, JSON.stringify(A)); }catch(e){}
 }
-if (A.step4.v !== LESSON_VERSION){ A.step4.pos = 0; A.step4.run = null; A.step4.done = []; A.step4.v = LESSON_VERSION; try{ localStorage.setItem(AKEY, JSON.stringify(A)); }catch(e){} }
+if (A.step4.v !== LESSON_VERSION && A.step4.v !== 10){ A.step4.pos = 0; A.step4.run = null; A.step4.done = []; A.step4.v = LESSON_VERSION; try{ localStorage.setItem(AKEY, JSON.stringify(A)); }catch(e){} }
 /* STEP 3 (Pronouns), Just speak track: content from the Systeme course "HEBREW HACK without reading", page 45987478 */
 const LESSON_STEP3 = [
   { type:"video", sec:"Watch",    icon:"🎬", name:"Watch & learn", sub:"Teacher Eilai explains", url:STEP3_EMBEDS.video1, xp:5,
@@ -6109,7 +6121,7 @@ function startLesson(){
   renderCard();
 }
 /* progress marks: a part counts as done once finished, in any order */
-function partDone(i){ return ST().completed > 0 || (ST().parts || []).includes(i) || i < ST().pos; }
+function partDone(i){ return ST().completed > 0 || (ST().parts || []).includes(i) || (i < ST().pos && !(LESSON[i] && LESSON[i].opt)); }   // v80: optional extras are done only when played
 function markPart(i){ ST().parts = ST().parts || []; if (!ST().parts.includes(i)) ST().parts.push(i); }
 /* open any part directly; the lesson then carries on from there */
 function startAt(i){
@@ -6254,13 +6266,14 @@ function paintStrip(){
 }
 function advance(prev){
   markPart(L.pos);
-  L.pos++; L.prev = prev || "";
+  L.pos++; while (L.pos < LESSON.length && LESSON[L.pos].opt) L.pos++;   // v80: Continue skips the optional extras (open them from the list)
+  L.prev = prev || "";
   L.ms += Date.now() - L.t0; L.t0 = Date.now();
   ST().pos = L.pos; ST().run = { said:L.said, xp:L.xp, ms:L.ms }; saveA();
   if (L.pos >= LESSON.length){
     // the lesson counts as complete only when every part has been done (in any order)
-    if (LESSON.every((x, k) => (ST().parts || []).includes(k))) return complete();
-    ST().pos = LESSON.findIndex((x, k) => !(ST().parts || []).includes(k)); saveA();
+    if (LESSON.every((x, k) => x.opt || (ST().parts || []).includes(k))) return complete();   // v80: optional extras never block completion
+    ST().pos = LESSON.findIndex((x, k) => !x.opt && !(ST().parts || []).includes(k)); saveA();
     toast(prev ? prev.split("  ·  ").pop() : "Saved"); L = null; return openStep();
   }
   renderCard();
@@ -14276,6 +14289,7 @@ window.PC_FILES = PC_FILES;
 <link rel="stylesheet" href="hh-push.css">
 <link rel="stylesheet" href="hh-v76-wordkeys.css">
 <link rel="stylesheet" href="hh-v77-rotse.css">
+<link rel="stylesheet" href="hh-fb.css">
 <script src="hh-games-l123.js"></script>
 <script src="hh-v62.js"></script>
 <script src="hh-i18n.js"></script>
@@ -14295,5 +14309,6 @@ window.PC_FILES = PC_FILES;
 
 <script src="hh-v76-wordkeys.js"></script>
 <script src="hh-v77-rotse.js"></script>
+<script src="hh-fb.js"></script>
 </body>
 </html>

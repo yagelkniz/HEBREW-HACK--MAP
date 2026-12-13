@@ -59,6 +59,56 @@
     finish(rank + "!", n + " / " + total, what, "");
   }
 
+
+  /* feedback-fix: one wrong-answer pattern for SNAP and PASSPORT CHECK.
+     wrong tap -> marked red + shake, the right one highlighted, one line why, then "Got it" moves on.
+     A missed round comes back once, near the end. */
+  var FB_T = {
+    en:{ got:"Got it", again:"Once more: this one came back.", snap_about:"{p} = {m}: talking ABOUT {who}.", snap_to:"{p} = {m}: talking TO {who}.",
+         flag:"The flag you heard: {c} = {n}.", badge:"{p} is {m}, from {n}: {s}" },
+    es:{ got:"Entendido", again:"Otra vez: esta vuelve a salir.", snap_about:"{p} = {m}: se habla DE {who}.", snap_to:"{p} = {m}: le hablas A {who}.",
+         flag:"La bandera que escuchaste: {c} = {n}.", badge:"{p} es {m}, de {n}: {s}" }
+  };
+  var FB_WHO = {
+    en:{ hu:"one man", hi:"one woman", hem:"a group (men or mixed)", hen:"a group of women", ata:"one man", at:"one woman", atem:"a group (men or mixed)", aten:"a group of women" },
+    es:{ hu:"un hombre", hi:"una mujer", hem:"un grupo (hombres o mixto)", hen:"un grupo de mujeres", ata:"un hombre", at:"una mujer", atem:"un grupo (hombres o mixto)", aten:"un grupo de mujeres" }
+  };
+  var FB_PSUB = {
+    en:{ ani:"I", hu:"he", hi:"she", anakhnu:"we", hem:"they (men or mixed)", hen:"they (women)" },
+    es:{ ani:"yo", hu:"él", hi:"ella", anakhnu:"nosotros", hem:"ellos", hen:"ellas" }
+  };
+  function fbLang(){ try{ return (window.HH_I18N && HH_I18N.lang && HH_I18N.lang() === "es") ? "es" : "en"; }catch(e){ return "en"; } }
+  function fbT(k, vars){ var s = FB_T[fbLang()][k] || FB_T.en[k] || k; for (var v in (vars || {})) s = s.split("{" + v + "}").join(vars[v]); return s; }
+  function fbPron(p){ try{ var m = t("pro." + p); if (m && m !== "pro." + p) return m; }catch(e){} return EN[p] || p; }
+  function fbMark(scope, btn, isRight){
+    [].slice.call(document.querySelectorAll(scope + " .v64-pic")).forEach(function(b){
+      b.classList.remove("wrong");
+      if (b === btn) b.classList.add("hhfb-bad");
+      else if (isRight(b)) b.classList.add("hhfb-ok");
+      else b.classList.add("hhfb-dim");
+    });
+    void btn.offsetWidth; btn.classList.add("hhfb-shake");
+  }
+  function fbBox(board, before, text, onGot){
+    var old = board.querySelector(".hhfb"); if (old) old.remove();
+    var box = el("div", "hhfb"); box.setAttribute("role", "status"); box.setAttribute("aria-live", "polite");
+    box.append(el("div", "hhfb-txt", text));
+    var got = el("button", "hhfb-got", fbT("got")); got.type = "button"; got.id = "hhfbGot";
+    got.addEventListener("click", function(){ try{ sfx("tap"); }catch(e){} onGot(); });
+    box.append(got);
+    board.insertBefore(box, before || null);
+    try{ box.scrollIntoView({ block:"nearest", behavior:"smooth" }); }catch(e){}
+  }
+  function fbAgainTag(board, dots){
+    var tag = el("div", "hhfb-again", "↻ " + fbT("again"));
+    board.insertBefore(tag, dots ? dots.nextSibling : board.firstChild);
+  }
+  function fbRequeue(list, i, key){
+    var r = list[i]; if (r.again) return;
+    var c = {}; for (var k in r) c[k] = r[k]; c.again = true; c[key] = true;
+    list.push(c);
+  }
+
   /* ================= SNAP (minimal) ================= */
   var EN = { hu:"he", hi:"she", hem:"they (men or mixed)", hen:"they (women)", ata:"you (to a man)", at:"you (to a woman)", atem:"you (to a group, men or mixed)", aten:"you (to a group of women)" };
   var HE = { hu:"הוּא", hi:"הִיא", hem:"הֵם", hen:"הֵן", ata:"אַתָּה", at:"אַתְּ", atem:"אַתֶּם", aten:"אַתֶּן" };
@@ -112,6 +162,8 @@
       ch.append(c);
     });
     var next = el("button", "v64-next", s.i === s.r.length - 1 ? t("done") : t("next")); next.type = "button"; next.id = "v64snapNext";
+    if (r.again) fbAgainTag(b, null);
+    s.fb = null;
     next.addEventListener("click", snapNext);
     var top = el("div", "v64-top"); top.append(play, q);
     var ask = el("div", "v64-askline", t("snap.ask"));   /* v65 (T-16 #1): one prompt line above the cards */
@@ -122,8 +174,13 @@
   function snapPick(btn){
     var s = S9, r = s.r[s.i]; if (s.locked) return;
     if (btn.dataset.k !== r.p){
-      shake(btn); try{ sfx("tap"); }catch(e){}
       if (!s.missed){ s.missed = true; missNote(r.p, t("pro." + r.p)); }
+      s.locked = true; try{ sfx("soft"); }catch(e){}
+      fbMark("#v64snap", btn, function(b){ return b.dataset.k === r.p; });
+      var to = isTo(r.p), L = fbLang();
+      s.fb = { i:s.i, k:btn.dataset.k };
+      fbRequeue(s.r, s.i, "_rq");
+      snapShowFb(btn.closest(".v64-board"));
       return;
     }
     s.locked = true; if (!s.missed) s.first++;
@@ -132,12 +189,19 @@
     rev.innerHTML = '<b>' + r.p + "</b> = " + t("pro." + r.p) + (heOn() ? ' <span lang="he" dir="rtl">' + HE[r.p] + "</span>" : "");
     rev.classList.add("show"); $id("v64snapNext").classList.add("show"); goodSfx();
   }
+  function snapWhy(r){ var to = isTo(r.p); return fbT(to ? "snap_to" : "snap_about", { p:r.p, m:fbPron(r.p), who:FB_WHO[fbLang()][r.p] }); }
+  function snapShowFb(board){
+    var s = S9, r = s.r[s.i]; if (!board || !s.fb) return;
+    var pics = [].slice.call(board.querySelectorAll(".v64-pic")), bad = pics.filter(function(b){ return b.dataset.k === s.fb.k; })[0];
+    if (bad) fbMark("#v64snap", bad, function(b){ return b.dataset.k === r.p; });
+    fbBox(board, $id("v64snapNext"), snapWhy(r), function(){ s.fb = null; snapNext(); });
+  }
   function snapNext(){
     var s = S9; s.i++;
     if (s.i >= s.r.length) return endGame(9, s.first, s.r.length, t("first_try"));
     var st = s.r[s.i].stage, prev = s.r[s.i - 1].stage, box = $id("v64snap");
-    if (st !== prev && st === "to"){ S9.banner = "to"; return banner(box, t("snap.p2"), t("snap.p2s"), t("go"), function(){ S9.banner = null; snapRound(); }); }
-    if (st !== prev && st === "mix"){ S9.banner = "mix"; return banner(box, t("snap.p3"), t("snap.p3s"), t("go"), function(){ S9.banner = null; snapRound(); }); }
+    if (!s.r[s.i].again && st !== prev && st === "to"){ S9.banner = "to"; return banner(box, t("snap.p2"), t("snap.p2s"), t("go"), function(){ S9.banner = null; snapRound(); }); }
+    if (!s.r[s.i].again && st !== prev && st === "mix"){ S9.banner = "mix"; return banner(box, t("snap.p3"), t("snap.p3s"), t("go"), function(){ S9.banner = null; snapRound(); }); }
     snapRound();
   }
   starters[9] = snapStart;
@@ -203,7 +267,7 @@
   }
   function pcRound(){
     var s = S18, r = pcList()[s.i], box = $id("v64pass");
-    s.missed = false; s.locked = false; box.innerHTML = "";
+    s.missed = false; s.locked = false; s.fb = null; box.innerHTML = "";
     var dots = el("div", "v64-dots", dotsHTML(s.total, pcIndex()));
     var b = el("div", "v64-board");
     var play = el("button", "v64-play", PLAY_SVG); play.type = "button"; play.setAttribute("aria-label", t("play_again"));
@@ -244,13 +308,36 @@
     var next = el("button", "v64-next", t("next")); next.type = "button"; next.id = "v64passNext";
     next.addEventListener("click", pcNext);
     b.append(top, rev, ch, next); box.append(dots, b);
+    if (r.again) fbAgainTag(b, null);
     setTimeout(function(){ if (S18 === s && pcList()[s.i] === r) playSeq(files, play); }, 250);
+  }
+  function pcWhy(s, r, btn){
+    var L = fbLang();
+    if (s.phase === "quiz") return fbT("flag", { c:PC_C[r.c].lat, n:ctry(r.c) });
+    var ft = pcFromText(r.c), from;
+    try{ from = t("from_short", { country:ctry(r.c) }); }catch(e){ from = ""; }
+    if (!from || /^from_short/.test(from)) from = (L === "es" ? "de " : "from ") + ctry(r.c);
+    var sent = (r.p === "anakhnu" ? "Anakhnu" : r.p.charAt(0).toUpperCase() + r.p.slice(1)) + " " + ft + ".";
+    return fbT("badge", { p:r.p, m:FB_PSUB[L][r.p] || r.p, n:ctry(r.c), s:sent }) + (btn && btn.dataset.p && btn.dataset.p !== r.p ? "" : "");
+  }
+  function pcShowFb(board){
+    var s = S18, r = pcList()[s.i], f = s.fb; if (!board || !f) return;
+    var pics = [].slice.call(board.querySelectorAll(".v64-pic"));
+    var bad = pics.filter(function(b){ return b.dataset.k === f.k && (b.dataset.p || "") === f.p; })[0];
+    if (bad) fbMark("#v64pass", bad, function(b){ return b.dataset.k === r.c && (!b.dataset.p || b.dataset.p === r.p); });
+    if (s.phase === "badge"){ var st0 = $id("v65sent"), sb0 = $id("v65showtext"); if (st0) st0.hidden = false; if (sb0) sb0.hidden = true; }
+    fbBox(board, $id("v64passNext"), pcWhy(s, r), function(){ s.fb = null; pcNext(); });
   }
   function pcPick(btn){
     var s = S18, r = pcList()[s.i]; if (s.locked) return;
     if (btn.dataset.k !== r.c || (btn.dataset.p && btn.dataset.p !== r.p)){
-      shake(btn); try{ sfx("tap"); }catch(e){}
       if (!s.missed){ s.missed = true; missNote(s.phase === "quiz" ? PC_C[r.c].lat : pcFromText(r.c), ctry(r.c)); }
+      s.locked = true; try{ sfx("soft"); }catch(e){}
+      fbMark("#v64pass", btn, function(b){ return b.dataset.k === r.c && (!b.dataset.p || b.dataset.p === r.p); });
+      if (s.phase === "badge"){ var st0 = $id("v65sent"), sb0 = $id("v65showtext"); if (st0) st0.hidden = false; if (sb0) sb0.hidden = true; }
+      s.fb = { phase:s.phase, i:s.i, k:btn.dataset.k, p:btn.dataset.p || "" };
+      fbRequeue(pcList(), s.i, "_rq");
+      pcShowFb(btn.closest(".v64-board"));
       return;
     }
     s.locked = true; if (!s.missed) s.first++;
@@ -282,14 +369,16 @@
     if (S9.banner === "about") return banner(box, t("snap.p1"), t("snap.p1s"), t("start"), function(){ S9.banner = null; snapRound(); });
     if (S9.banner === "to") return banner(box, t("snap.p2"), t("snap.p2s"), t("go"), function(){ S9.banner = null; snapRound(); });
     if (S9.banner === "mix") return banner(box, t("snap.p3"), t("snap.p3s"), t("go"), function(){ S9.banner = null; snapRound(); });
-    snapRound();
+    var fb9 = S9.fb, i9 = S9.i; snapRound();
+    if (fb9 && S9.i === i9){ S9.fb = fb9; S9.locked = true; snapShowFb(box.querySelector(".v64-board")); }
   }
   function pcRedraw(){
     var box = $id("v64pass"); if (!S18 || !box || box.hidden) return;
     if (S18.phase === "key") return pcKey();
     if (S18.banner === "quiz") return banner(box, t("pass.p1"), t("pass.p1s"), t("go"), function(){ S18.banner = null; pcRound(); });
     if (S18.banner === "badge") return banner(box, t("pass.p2"), t("pass.p2s"), t("go"), function(){ S18.banner = null; pcRound(); });
-    pcRound();
+    var fb = S18.fb; pcRound();
+    if (fb && S18.phase === fb.phase && S18.i === fb.i){ S18.fb = fb; S18.locked = true; pcShowFb(box.querySelector(".v64-board")); }
   }
   function jumpTo(stage, i){
     for (var k = 0; k < S9.r.length; k++) if (S9.r[k].stage === stage){ if (i-- <= 0) return k; }

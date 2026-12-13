@@ -170,3 +170,172 @@
   };
   window.HH77 = { state: function(){ return cur ? { mode: cur.mode, why: cur.why || "", rate: cur.rate } : null; }, toHtml5: toHtml5 };
 })();
+
+
+/* ===== hh-v80-template (Eli, Dec 12): one lesson template for every level =====
+   1) Old Level 1 lessons (step3-step8) reordered into the 9-part layout of Levels 2-3:
+      Warm-up, Watch & learn, Explore, Word key, game 1, game 2, Say it first, Say them out loud, Now you can.
+      Nothing is deleted: dialogues, extra videos and the remaining Wordwalls become optional extras ("Practice", before Now you can).
+      A second video of the same lesson (step5 Rotse video, step8 part 2) stays in the Watch section.
+      step4 / step5 get the same "Say them out loud" (game 12) as every other lesson; their Reply dialogue moves to the extras.
+   2) Saved progress (localStorage hh_app) moves by part name; marker v:10 per lesson (step4's v check accepts 10).
+   3) Word key words colored by gender (CSS), (m)/(f) glosses -> "to a man" / "to a woman", Now you can = Latin only (CSS),
+      lesson-page key-word Play buttons use the same clips as the Word key part; a button is hidden only when no clip exists. */
+(function(){
+  "use strict";
+  var TPL_V = 10;
+  function pk(p){ try{ return partKey(p); }catch(e){ return p.key || p.name; } }
+  function lang(){ try{ return (window.HH_I18N && HH_I18N.lang) ? String(HH_I18N.lang()) : "en"; }catch(e){ return "en"; } }
+  var SAY_HOW = "Hear it, record yourself, then play both and compare.";
+  /* [part key, section]; "+SAY" = add a Say them out loud (game 12) part */
+  var SPEC = {
+    step3:{ core:[["Watch & learn","Watch"],["Explore on your own","Learn"],["Word key","Learn"],["SNAP!","Play"],["PASSPORT CHECK","Play"],["Say it first","Speak"],["Say them out loud","Speak"]],
+            extra:["Who is it?","Pick the right word"] },
+    step4:{ core:[["Warm-up","Warm-up"],["Sentence Builder","Watch"],["The Magic Four","Learn"],["Café word key","Learn"],["By Ear","Play"],["Practice 1","Play"],["Say it first","Speak"],["+SAY","Speak"]],
+            extra:["At the Café","Coffee chat","Food words","Practice 2","Practice 3","Reply dialogue"] },
+    step5:{ core:[["Warm-up","Warm-up"],["Rotse video","Watch"],["Watch & learn","Watch"],["Explore on your own","Learn"],["Word key","Learn"],["CHAT BACK","Play"],["The TO-Words","Play"],["Say it first","Speak"],["+SAY","Speak"]],
+            extra:["Infinitives chat","What goes with it?","Say it in Hebrew","Reply dialogue"] },
+    step6:{ core:[["Warm-up","Warm-up"],["Watch & learn","Watch"],["Explore on your own","Learn"],["Have word key","Learn"],["GIFT DROP","Play"],["Who has it?","Play"],["Say it first","Speak"],["Say them out loud","Speak"]],
+            extra:["Have / don't have dialogue"] },
+    step7:{ core:[["Warm-up","Warm-up"],["Watch & learn","Watch"],["Explore on your own","Learn"],["Question word key","Learn"],["Ask & answer","Play"],["Question words","Play"],["Say it first","Speak"],["Say them out loud","Speak"]],
+            extra:["Question words dialogue"] },
+    step8:{ core:[["Warm-up","Warm-up"],["Watch & learn","Watch"],["Watch & learn, part 2","Watch"],["Explore on your own","Learn"],["Hot, cold, big, small","Learn"],["PICTURE TRUTH","Play"],["Gender game","Play"],["Say it first","Speak"],["Say them out loud","Speak"]],
+            extra:["Gender dialogue","Matching pairs"] }
+  };
+  window.HH80_SPEC = SPEC;
+
+  function rebuild(id){
+    var LS = LESSONS[id], S = SPEC[id]; if (!LS || !LS.parts || !S) return;
+    var parts = LS.parts, oldKeys = parts.map(pk);
+    if (parts._hh80) return;
+    var byKey = {}; parts.forEach(function(p){ byKey[pk(p)] = p; });
+    var used = {}, out = [];
+    S.core.forEach(function(c){
+      var p;
+      if (c[0] === "+SAY"){ p = byKey["Say them out loud"] || SPEAK_PART(SAY_HOW); }
+      else p = byKey[c[0]];
+      if (!p) return;
+      p.sec = c[1]; delete p.opt; if (c[1] === "Play" && p.type === "embed") p.xp = 10;   /* a Wordwall in a game slot pays like a game */
+      used[pk(p)] = 1; out.push(p);
+    });
+    var can = byKey["Now you can"];
+    var extras = S.extra.map(function(k){ return byKey[k]; }).filter(Boolean);
+    parts.forEach(function(p){ var k = pk(p); if (!used[k] && k !== "Now you can" && extras.indexOf(p) < 0) extras.push(p); });   /* safety: nothing gets lost */
+    extras.forEach(function(p){ p.sec = "Practice"; p.opt = true; used[pk(p)] = 1; out.push(p); });
+    if (can){ can.sec = "Finish"; out.push(can); }
+    parts.length = 0; out.forEach(function(p){ parts.push(p); });
+    Object.defineProperty(parts, "_hh80", { value:1, enumerable:false });
+    migrate(id, oldKeys, parts);
+  }
+  function migrate(id, oldKeys, parts){
+    var st = A[id]; if (!st) return;
+    if (st.v === TPL_V) return;
+    var keys = parts.map(pk);
+    var had = (st.parts && st.parts.length) || st.pos > 0 || st.completed > 0;
+    if (had){
+      if (st.completed > 0){ st.parts = keys.map(function(k, i){ return i; }); st.pos = 0; }
+      else {
+        var done = {};
+        (st.parts || []).forEach(function(i){ done[oldKeys[i]] = 1; });
+        for (var i = 0; i < Math.min(st.pos || 0, oldKeys.length); i++) done[oldKeys[i]] = 1;   /* old rule: every part before the saved place counted as done */
+        st.parts = keys.map(function(k, i){ return done[k] ? i : -1; }).filter(function(i){ return i >= 0; });
+        /* the place = the first part of the new order that is not done yet (so nothing undone is skipped) */
+        var n = parts.findIndex(function(p, i){ return !p.opt && st.parts.indexOf(i) < 0; });
+        st.pos = n < 0 ? 0 : n;
+      }
+    }
+    st.v = TPL_V; st.mv80 = 1;
+    try{ localStorage.setItem(AKEY, JSON.stringify(A)); }catch(e){}
+  }
+  try{ Object.keys(SPEC).forEach(rebuild); }catch(e){ console.warn("hh80 rebuild", e); }
+  try{ if (CUR && SPEC[CUR]) LESSON = LESSONS[CUR].parts; }catch(e){}
+
+  /* ---------- clips for the lesson-page key words (same clips the Word key part plays) ---------- */
+  function norm(s){ return String(s || "").toLowerCase().replace(/[?!.,;:…"“”]/g, "").replace(/\s+/g, " ").replace(/-$/, "").trim(); }
+  var CL = {};
+  try{
+    var D = (window.HH73_DATA && HH73_DATA.wk) || {};
+    Object.keys(D).forEach(function(l){ D[l].forEach(function(x){ if (x.clip){ CL[l + "|" + norm(x.lat)] = x.clip; if (!CL["*|" + norm(x.lat)]) CL["*|" + norm(x.lat)] = x.clip; } }); });
+  }catch(e){}
+  function clipFor(lat){
+    var c = ""; try{ c = CL[CUR + "|" + norm(lat)]; }catch(e){}
+    if (!c) c = CL["*|" + norm(lat)];
+    if (!c){
+      /* "akhat-esre … esrim" / "daka / dakot": play each half that has a clip */
+      var P = String(lat).split(/\s*(?:\/|…)\s*/).map(norm).filter(Boolean), out = [];
+      P.forEach(function(p){ var x = (CL[(typeof CUR !== "undefined" ? CUR : "") + "|" + p] || CL["*|" + p]); if (x) out.push(x); });
+      if (out.length === P.length && out.length) return out;
+      /* "efshar kartis le-…?" -> the Word key's full sentence starting the same way */
+      var k = norm(lat).replace(/….*$/, "").trim();
+      if (k.length > 6){ var hit = Object.keys(CL).filter(function(q){ return q.indexOf((typeof CUR !== "undefined" ? CUR : "") + "|" + k) === 0; })[0]; if (hit) return [CL[hit]]; }
+      return null;
+    }
+    return [c];
+  }
+  function fixPlays(){
+    var tb = document.getElementById("cjTable"); if (!tb) return;
+    [].slice.call(tb.querySelectorAll(".v64-rowplay button")).forEach(function(b){
+      var dim = b.classList.contains("v64-noclip") || b.classList.contains("is-dim");
+      if (!dim || b._hh80) return;
+      var tr = b.closest("tr"), latEl = tr && tr.querySelector(".hh-cj-tr"); if (!latEl) return;
+      var lat = latEl.getAttribute("data-hh76-lat") || latEl.textContent;
+      var clip = clipFor(lat);
+      if (!clip){ if (!b.classList.contains("v65-slot")){ b._hh80 = 1; b.style.visibility = "hidden"; b.setAttribute("aria-hidden", "true"); b.tabIndex = -1; } return; }
+      var nb = document.createElement("button"); nb.type = "button"; nb.className = "hh40-play hh76-play hh80-play"; nb.textContent = "▶"; nb._hh80 = 1; nb._v65 = 1;
+      nb.setAttribute("aria-label", "Play: " + lat);
+      nb.addEventListener("click", function(e){ e.stopPropagation(); try{ HH64.playSeq(clip, nb); }catch(x){} });
+      b.replaceWith(nb);
+    });
+  }
+
+  /* ---------- (m)/(f) -> to a man / to a woman ---------- */
+  var MAN = { en:"(to a man)", es:"(a un hombre)" }, WOMAN = { en:"(to a woman)", es:"(a una mujer)" };
+  function relabel(el){
+    if (!el || /·/.test(el.textContent)) return;
+    var g = el.classList.contains("hh76-m") ? "m" : el.classList.contains("hh76-f") ? "f" : "";
+    if (!g) return;
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), n, l = lang() === "es" ? "es" : "en";
+    while ((n = walker.nextNode())){
+      var v = n.nodeValue, re = g === "m" ? /\((m|h)\)\s*$/ : /\(f\)\s*$/;
+      if (re.test(v)){ n.nodeValue = v.replace(re, (g === "m" ? MAN : WOMAN)[l]); }
+    }
+  }
+  /* The Magic Four chart (step4): "you (m) want" -> "you (to a man) want" */
+  function relabelConj(){
+    var tb = document.getElementById("cjTable"); if (!tb) return;
+    var l = lang() === "es" ? "es" : "en";
+    var walker = document.createTreeWalker(tb, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = walker.nextNode())){
+      var v = n.nodeValue;
+      if (/\((m|f|h)\)/.test(v)) n.nodeValue = v.replace(/\((m|h)\)/g, MAN[l]).replace(/\(f\)/g, WOMAN[l]);   /* the chart uses (m)/(f) in EN and ES */
+    }
+  }
+  function relabelAll(){
+    try{ if (typeof CUR !== "undefined" && CUR === "step4") relabelConj(); }catch(e){}
+    [].slice.call(document.querySelectorAll("#cjTable .hh-en-pill.hh76-m, #cjTable .hh-en-pill.hh76-f, .hh40-en.hh76-chip.hh76-m, .hh40-en.hh76-chip.hh76-f")).forEach(relabel);
+  }
+
+  /* ---------- "Optional" tag on the extras in the parts list ---------- */
+  function tagExtras(){
+    var list = document.querySelectorAll("#sStep .hh-part"); if (!list.length) return;
+    var P = null; try{ P = LESSONS[CUR] && LESSONS[CUR].parts; }catch(e){}
+    if (!P || !P._hh80 || list.length !== P.length) return;
+    var txt = lang() === "es" ? "Opcional" : "Optional";
+    [].slice.call(list).forEach(function(btn, i){
+      var t = btn.querySelector(".hh80-opt");
+      if (P[i] && P[i].opt){
+        btn.classList.add("hh80-extra");
+        if (!t){ t = document.createElement("span"); t.className = "hh80-opt"; var b = btn.querySelector("b"); if (b) b.insertAdjacentElement("afterend", t); else btn.appendChild(t); }
+        if (t.textContent !== txt) t.textContent = txt;
+      } else if (t){ t.remove(); btn.classList.remove("hh80-extra"); }
+    });
+  }
+
+  var q = false;
+  function run(){ q = false; try{ fixPlays(); }catch(e){} try{ relabelAll(); }catch(e){} try{ tagExtras(); }catch(e){} }
+  function sched(){ if (q) return; q = true; setTimeout(run, 60); }
+  function start(){ new MutationObserver(sched).observe(document.body, { childList:true, subtree:true }); run(); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+  window.HH80 = { run:run, clipFor:clipFor, TPL_V:TPL_V };
+})();
+

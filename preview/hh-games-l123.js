@@ -246,12 +246,21 @@
      2) audio/new-clips.json (made by tools/refresh-clips.py) lists newly added mp3s; they are pushed into HH_AUDIO_FILES
      3) the L1.2 / L1.3 reply dialogues fill missing question / model clips from that list
      4) Boss 1 phone bubbles (.b1-ph) play their clip on tap (B1_FILES name, else clipFor) */
+  var HH_CLIP_ALIAS = { "boker-tov":"kw-boker-tov.mp3", "slikha":"kw-slikha.mp3", "ze-ha-kafe-shelkha":"kw-ze-ha-kafe-shelkha.mp3", "zot-ha-pitza-shelakh":"kw-zot-ha-pitsa-shelakh.mp3",
+    "ha-shaa-shmone-va-khetzi":"ha-shaa-shmone-va-khetsi.mp3", "lifamim-ani-rotze-te":"lifamim-ani-rotse-te.mp3", "yonatan-af-paam-lo-rotze-te":"yonatan-af-paam-lo-rotse-te.mp3",
+    "ha-shaa-eser-va-khetzi":"ha-shaa-eser-va-khetsi.mp3", "ani-rotze-lishon-aval-ani-tzarikh-lilmod":"ani-rotse-lishon-aval-ani-tsarikh-lilmod.mp3",
+    "ani-rotze-ledaber-ivrit":"ani-rotse-ledaber-ivrit.mp3", "ani-raev-ve-tzame":"ani-raev-ve-tsame.mp3", "be-shmone-va-khetzi-ki-ani-oved":"be-shmone-va-khetsi-ki-ani-oved.mp3",
+    "ani-rotze-lirot-seret":"ani-rotse-lirot-seret.mp3", "khultza":"khultsa.mp3", "ma-ata-mamlitz":"ma-ata-mamlits_q.mp3", "akhalti-pitza":"akhalti-pitsa.mp3",
+    "noa-kanta-khultza":"noa-kanta-khultsa.mp3", "ma-at-rotza-lishtot":"ma-at-rotsa-lishtot_q.mp3" };
   function audioList(){ return (typeof HH_AUDIO_FILES !== "undefined") ? HH_AUDIO_FILES : []; }
   if (typeof V39 !== "undefined" && V39.clipFor && !V39.clipFor.__hhg){
     var _cf = V39.clipFor;
     V39.clipFor = function(line, files){
       var r = _cf(line, files); if (r || !files || !line) return r;
       var base = String(line).toLowerCase().replace(/[.,!?;:"“”]/g, "").replace(/'/g, "").trim().replace(/\s+/g, "-");
+      /* v80: Say-It / model lines whose clip exists under another spelling of the SAME sentence (tz / ts, rotze / rotse, kw- key-word clip) */
+      var al = HH_CLIP_ALIAS[base];
+      if (al && files.indexOf(al) >= 0) return al;
       var vs = [base.replace(/kh/g, "ch").replace(/ts/g, "tz"), base.replace(/ts/g, "tz")];
       for (var i = 0; i < vs.length; i++){ if (files.indexOf(vs[i] + ".mp3") >= 0) return vs[i] + ".mp3"; if (/\?$/.test(line) && files.indexOf(vs[i] + "_q.mp3") >= 0) return vs[i] + "_q.mp3"; }
       return "";
