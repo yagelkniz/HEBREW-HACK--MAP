@@ -17,7 +17,7 @@
   function lang(){ try{ return (window.HH_I18N && HH_I18N.lang && HH_I18N.lang()) || "en"; }catch(e){ return "en"; } }
 
   /* elements that hold Hebrew (Latin letters or Hebrew script) or answer options: never translate */
-  var SKIP = "#bx82, .hh40-lat, .hh-cj-tr, .rc-lat, .hg-lat, .hh-gl-tr, .hg-tile, .v39-opt, .hh-cb-chip, .hg-opt, .hg-flash, .sbd-opt, .v39-line, .v39-txt, .hh40-sp, .hh-bg-slot, .v39-frame, .v39-chip, .hh73-tag, .hh-mf-tag, [lang=he], script, style, textarea, input, svg";
+  var SKIP = "#bx82, #l2g, .hh40-lat, .hh-cj-tr, .rc-lat, .hg-lat, .hh-gl-tr, .hg-tile, .v39-opt, .hh-cb-chip, .hg-opt, .hg-flash, .sbd-opt, .v39-line, .v39-txt, .hh40-sp, .hh-bg-slot, .v39-frame, .v39-chip, .hh73-tag, .hh-mf-tag, [lang=he], script, style, textarea, input, svg";
   /* English meanings shown next to Hebrew */
   var MEAN_SEL = ".hh40-en, .hh-en-pill, .hg-mean, .hg-link, .hh40-gden, .rc-en, .hh-demo-lab";
 

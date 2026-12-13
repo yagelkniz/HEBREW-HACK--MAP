@@ -203,7 +203,7 @@
       sfx("pop"); ent.classList.add("bx-leave");
       setTimeout(function(){ mountStage(); nextRound(); }, 420);
     });
-    var dv = el("img", "bx-devil bx-devil-ent"); dv.src = "icons/eli-devil-boss.webp"; dv.alt = ""; dv.setAttribute("aria-hidden", "true"); dv.decoding = "async";
+    var dv = el("img", "bx-devil bx-devil-ent"); dv.src = BOSS_AV[1]; dv.alt = ""; dv.setAttribute("aria-hidden", "true"); dv.decoding = "async";
     scene.prepend(dv);
     ent.append(scene, nc, goal, go); r.append(ent);
   }
@@ -509,7 +509,7 @@
     b.querySelector("b").textContent = "Toda raba! " + line; b.querySelector(".bx-he").textContent = "תּוֹדָה רַבָּה! " + lineHe;
     play([clip("Toda raba!", "Yonatan"), clip(line, "Yonatan")]);
     var p = $id("bxPlay"); p.innerHTML = "";
-    var dv = el("img", "bx-devil bx-devil-win"); dv.src = "icons/eli-devil-boss.webp"; dv.alt = ""; dv.setAttribute("aria-hidden", "true"); dv.decoding = "async";
+    var dv = el("img", "bx-devil bx-devil-win"); dv.src = BOSS_AV[1]; dv.alt = ""; dv.setAttribute("aria-hidden", "true"); dv.decoding = "async";
     var card = el("div", "bx-end win");
     card.append(dv, el("div", "bx-end-h", t("win")));
     var st = el("div", "bx-stars"); for (var i = 0; i < 3; i++) st.append(el("span", i < stars ? "on" : "", "★")); card.append(st);
@@ -529,7 +529,7 @@
     b.querySelector("small").textContent = t("next");
     play([clip("Ha-ba ba-tor!", "Yonatan")]); sfx("bad");
     var p = $id("bxPlay"); p.innerHTML = "";
-    var dv = el("img", "bx-devil bx-devil-lose"); dv.src = "icons/eli-devil-boss.webp"; dv.alt = ""; dv.setAttribute("aria-hidden", "true"); dv.decoding = "async";
+    var dv = el("img", "bx-devil bx-devil-lose"); dv.src = BOSS_AV[1]; dv.alt = ""; dv.setAttribute("aria-hidden", "true"); dv.decoding = "async";
     var card = el("div", "bx-end lose"); card.append(dv); card.append(el("div", "bx-end-h", t("loseT")));
     card.append(btn("bx-cta bx-wide", t("retryPh"), function(){ retryPhase(); }));
     card.append(btn("bx-ghost bx-wide", t("backL"), function(){ stopAudio(); S = null; leave(); var bk = document.querySelector("#g17 .back"); if (bk) bk.click(); else { try{ if (typeof openStep === "function") openStep(); }catch(e){} } }));
@@ -560,15 +560,32 @@
   setInterval(function(){ var sec = $id("g17"); if (S && sec && sec.hidden){ stopRing(); stopAudio(); try{ v39MicRelease(); }catch(e){} S = null; leave(); } }, 600);
   window.hhBoss1v82 = { state:function(){ return S ? { pat:S.pat, phase:S.phase, i:S.i, chips:S.chips, over:S.over, lost:!!S.lost, stars:S.stars, g:S.g, fg:S.fg, playing:AU.playing, ring:RG.left } : null; },
     lose1:function(){ if (S && lose1()) loseScene(); }, start:start };
+  (function(){ var prev = bossStart; bossStart = function(n){ var r = prev.apply(this, arguments); try{ bossIntroAvatar(); }catch(e){} return r; }; bossStart.__hhg = true; })();
   window.addEventListener("load", function(){ setTimeout(function(){ var v = $id("oVer"); if (v) v.textContent = "Version hh-v82c"; }, 400); });
 
+  /* v83b: each boss has its own costume avatar of the logo character. Keyed by the boss number SHOWN on the map
+     (map order: internal boss 1 = BOSS 1, 4 = BOSS 2, 2 = BOSS 3, 3 = BOSS 4). icons/eli-devil-boss.webp stays as a fallback file. */
+  var BOSS_AV = { 1:"icons/av-boss1.webp", 2:"icons/av-boss2.webp", 3:"icons/av-boss3.webp", 4:"icons/av-boss4.webp" };
+  function bossShownOfInternal(n){ try{ if (typeof V63_BOSSNUM === "object" && V63_BOSSNUM[n]) return V63_BOSSNUM[n]; }catch(e){} return ({ 1:1, 4:2, 2:3, 3:4 })[n] || 1; }
+  function bossShown(node){ var m = String(node && node.id || "").match(/^node-boss(\d)$/); return bossShownOfInternal(m ? +m[1] : 1); }
+  /* v83b: Bosses 2-4 (old arena engine): the intro icon becomes that boss's avatar. */
+  function bossIntroAvatar(){
+    try{
+      var sec = $id("g17"); if (!sec || !sec.dataset.boss) return;
+      var shown = bossShownOfInternal(+sec.dataset.boss); if (shown === 1) return;
+      var ic = document.querySelector("#g17intro .v39-gicon"); if (!ic || ic.querySelector("img.hh-boss-av")) return;
+      ic.textContent = ""; ic.classList.add("hh-boss-av-host");
+      var img = document.createElement("img"); img.className = "hh-boss-av"; img.src = BOSS_AV[shown]; img.alt = ""; img.setAttribute("aria-hidden", "true"); img.decoding = "async";
+      ic.append(img);
+    }catch(e){}
+  }
   /* v82c: the map's boss nodes show Eli's devil badge instead of the emoji icon (all 4 bosses, both themes). */
   function devilMap(){
     var nodes = document.querySelectorAll("#hMap .hh-node.hh-boss");
     for (var k = 0; k < nodes.length; k++){
       var n = nodes[k]; if (n.querySelector(".hh-devil-badge")) continue;
       var g = n.querySelector(".hh-glyph"); if (g) g.classList.add("hh-devil-hide");
-      var img = document.createElement("img"); img.className = "hh-devil-badge"; img.src = "icons/eli-devil-boss.webp"; img.alt = ""; img.setAttribute("aria-hidden", "true"); img.decoding = "async";
+      var img = document.createElement("img"); img.className = "hh-devil-badge"; img.src = BOSS_AV[bossShown(n)] || BOSS_AV[1]; img.alt = ""; img.setAttribute("aria-hidden", "true"); img.decoding = "async";
       n.append(img);
       if (n.classList.contains("done")){ var st = document.createElement("span"); st.className = "hh-devil-star"; st.textContent = "★"; st.setAttribute("aria-hidden", "true"); n.append(st); }
     }
