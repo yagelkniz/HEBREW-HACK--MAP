@@ -201,3 +201,8 @@ html.theme-invert.hh-cream-l1 #sHome .hh-node.hh-boss.done {
 #sHome .hh-node.hh-boss .hh-lock{ z-index:3; right:-4px; bottom:-2px; }
 #sHome .hh-node.hh-boss .hh-devil-star{ position:absolute; z-index:3; right:-6px; bottom:-2px; width:30px; height:30px; border-radius:50%;
   background:#ffd27a; color:#183B2F; border:2px solid #FFFDF7; font-size:17px; line-height:26px; text-align:center; font-weight:900; box-shadow:0 2px 0 #b8954a; }
+
+/* v83b: Bosses 2-4 intro icon = that boss's costume avatar */
+#g17intro .v39-gicon.hh-boss-av-host{ line-height:0; }
+#g17intro .hh-boss-av{ display:block; width:132px; height:132px; margin:0 auto; border-radius:50%; object-fit:contain; filter:drop-shadow(0 5px 0 rgba(0,0,0,.28)); }
+@media (max-height:700px){ #g17intro .hh-boss-av{ width:104px; height:104px; } }

@@ -1529,6 +1529,10 @@ main section > .top > .back{display:none}
 .hh-ppc-he{display:block;font-size:20px;font-weight:700;color:#3B4A43;line-height:1.5;margin-top:2px;white-space:normal}
 
 </style>
+<style>/* v83b: MATCH bank chips can be tapped to hear the infinitive */
+#g11mkey span.hh83-hear{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#g11mkey span.hh83-hear:active{transform:scale(.96)}
+</style>
 </head>
 <body>
 <div id="app">
@@ -1577,7 +1581,7 @@ main section > .top > .back{display:none}
   <div class="hh-toggle"><span>Show English letters<small>The pronunciation in English letters under the Hebrew</small></span>
     <button class="hh-switch" id="oTr" type="button" role="switch" aria-checked="true" aria-label="Show English letters"></button></div>
   <div class="push"><button class="btn" id="oGo" type="button" disabled>Start learning</button></div>
-  <p class="hh-ver" id="oVer">Version hh-v82c</p>
+  <p class="hh-ver" id="oVer">Version hh-v83b</p>
 </div>
 
 <!-- STEP OVERVIEW -->
@@ -4386,6 +4390,36 @@ function cbMatchItems(){
   return we.map(w => mk(w, "we")).concat(ew.map(w => mk(w, "ew")));
 }
 function cbMatchFast(){ return !!(window.HH_TESTFAST || (c11 && c11.testFast)); }
+/* v83b (Eli): hear each infinitive in the MATCH warm-up. Clips are looked up by text (kw-<word>.mp3, Eli's voice). */
+const CB_MATCH_CLIP = {};
+const CB_MATCH_KW = ["kw-lishtot.mp3", "kw-leekhol.mp3", "kw-lishon.mp3", "kw-lilmod.mp3", "kw-ledaber.mp3", "kw-lalekhet.mp3", "kw-liknot.mp3", "kw-laazor.mp3"];
+function cbMatchClip(w){
+  if (!w) return "";
+  if (CB_MATCH_CLIP[w] !== undefined) return CB_MATCH_CLIP[w];
+  const base = String(w).toLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, "-");
+  const names = ["kw-" + base + ".mp3", base + ".mp3"];
+  let known = null; try{ if (typeof HH_AUDIO_FILES !== "undefined" && HH_AUDIO_FILES.length > 50) known = HH_AUDIO_FILES; }catch(e){}
+  /* the kw- word-key clips are not in HH_AUDIO_FILES, so the 8 MATCH verbs are listed here (all exist in audio/) */
+  const f = names.find(n => CB_MATCH_KW.indexOf(n) >= 0 || !known || known.indexOf(n) >= 0) || "";
+  return (CB_MATCH_CLIP[w] = f);
+}
+function cbMatchWordOf(opt){   // an option is a word (emoji→word rounds) or a picture emoji (word→emoji rounds)
+  if (CB_MATCH_ACT[opt]) return opt;
+  return CB_MATCH_WORDS.find(w => CB_MATCH_ACT[w] === opt) || "";
+}
+let cbMatchSeq = 0;
+function cbMatchSay(words, btn){   // plays in order through the shared player (HH64.playSeq stops whatever was playing: no overlap)
+  const files = words.map(cbMatchClip).filter(Boolean);
+  if (!files.length) return;
+  cbMatchSeq++;
+  try{ if (typeof unlockAudio === "function" && !cbMatchUnlocked){ cbMatchUnlocked = true; unlockAudio(); } }catch(e){}
+  try{
+    if (window.HH64 && HH64.playSeq) HH64.playSeq(files, btn || null);
+    else if (window.HH_SBD && HH_SBD.playFiles) HH_SBD.playFiles(files, btn || null);
+    else if (typeof bgPlay === "function") bgPlay(files);
+  }catch(e){}
+}
+let cbMatchUnlocked = false;
 function cbMatchStart(){
   if (!c11) c11 = cbState(CB_ROUNDS.map(x => Object.assign({}, x)));
   c11.phase = "match"; c11.matchI = 0; c11.matchMiss = []; c11.items = cbMatchItems();
@@ -4399,6 +4433,11 @@ function cbMatchStart(){
   CB_MATCH_WORDS.forEach(w => {
     const s = document.createElement("span");
     s.innerHTML = "<b></b><i></i>"; s.children[0].textContent = CB_MATCH_ACT[w]; s.children[1].textContent = w;
+    if (cbMatchClip(w)){   // v83b: tap a chip in the bank to hear it
+      s.classList.add("hh83-hear"); s.setAttribute("role", "button"); s.tabIndex = 0; s.setAttribute("aria-label", "Hear " + w);
+      s.addEventListener("click", e => { e.stopPropagation(); cbMatchSay([w]); });
+      s.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); cbMatchSay([w]); } });
+    }
     key.append(s);
   });
   const easy = !(typeof hhDiffOn === "function" && hhDiffOn("g11"));
@@ -4446,6 +4485,9 @@ function cbMatchPick(opt, btn){
   const it = c11.items[c11.matchI], ok = opt === it.correct;
   c11._mlock = true; cbMatchGuideOff();
   $("g11mopts").querySelectorAll("button").forEach(b => b.disabled = true);
+  // v83b: the chosen word plays; after a wrong pick the correct word then plays as the model (and is revealed).
+  const chosenW = cbMatchWordOf(opt);
+  cbMatchSay(ok ? [chosenW] : [chosenW, it.word].filter((w, i, a) => w && !(i === 0 && w === it.word)));
   if (ok){ btn.classList.add("ok"); sfx("good"); $("g11msg").className = "msg hh-sn-msg good"; $("g11msg").textContent = "Yes."; }
   else {
     if (btn) btn.classList.add("bad", "hhfb-bad");
@@ -4457,7 +4499,7 @@ function cbMatchPick(opt, btn){
     const p = it.pair;
     $("g11msg").textContent = it.word + " = " + it.emo + ". " + p + " = " + CB_MATCH_ACT[p] + ".";
   }
-  const wait = cbMatchFast() ? 60 : (ok ? 500 : 900);
+  const wait = cbMatchFast() ? 60 : (ok ? 1100 : 2600);   // v83b: leave time to hear the word(s) before the next item
   c11.t = setTimeout(() => {
     if (!c11 || c11.phase !== "match") return;
     c11._mlock = false; c11.matchI++;
@@ -14363,6 +14405,7 @@ window.PC_FILES = PC_FILES;
 <link rel="stylesheet" href="hh-fb.css">
 <link rel="stylesheet" href="hh-cream.css">
 <link rel="stylesheet" href="hh-boss1-v82.css">
+<link rel="stylesheet" href="hh-l2g-v83.css">
 <script src="hh-games-l123.js"></script>
 <script src="hh-v62.js"></script>
 <script src="hh-i18n.js"></script>
@@ -14385,5 +14428,7 @@ window.PC_FILES = PC_FILES;
 <script src="hh-fb.js"></script>
 <script src="hh-cream.js"></script>
 <script src="hh-boss1-v82.js"></script>
+<script src="hh-l2g-v83.js"></script>
+<script src="hh-l2g-l21.js"></script>
 </body>
 </html>
