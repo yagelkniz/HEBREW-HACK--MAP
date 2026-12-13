@@ -1,0 +1,13 @@
+/* HEBREW HACK v84: Say it (merged speaking card), uniform start card, SABABA DAY answer line. Colors: only the existing tokens. */
+.hhsi-chip{display:block;width:max-content;max-width:calc(100% - 16px);margin:6px auto 0;padding:5px 14px;border-radius:99px;border:1.5px solid var(--divider);
+  font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--cream-dim);text-align:center;line-height:1.3}
+.hhsi-chip[hidden]{display:none}
+body.hhsi-on #g20again{display:none!important}
+.hhs-how{margin-top:16px}
+.hhs-lvl{width:100%;max-width:360px}
+#lCard[data-hhs] .hh40-how p{max-width:none}
+#g19 .sbd-ans{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 10px;margin-top:10px;padding:10px 12px;border-radius:14px;background:#FBF7EA;border:1.5px solid var(--sbd-edge);color:var(--sbd-ink)}
+#g19 .sbd-ans[hidden]{display:none}
+#g19 .sbd-ans-lat{font-size:20px;font-weight:900}
+#g19 .sbd-ans-en{font-size:14px;color:var(--sbd-dim);flex:1 1 100%}
+#g19 .sbd-say-btns2{flex-wrap:wrap;justify-content:center}
