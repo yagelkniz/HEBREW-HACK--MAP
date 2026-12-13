@@ -1,0 +1,56 @@
+/* HEBREW HACK v69: Add to Home Screen install sheet */
+.hh-install{z-index:90}
+.hh-install .hh-cf-card{
+  align-items:stretch;
+  text-align:left;
+  gap:10px;
+  padding:10px 20px calc(18px + env(safe-area-inset-bottom,0px));
+}
+.hh-install .hh-inst-head{
+  display:flex;align-items:center;gap:12px;margin-top:2px;
+}
+.hh-inst-icon{
+  width:56px;height:56px;border-radius:14px;flex:none;
+  box-shadow:0 4px 0 rgba(0,0,0,.18);
+  background:#EFE4CC;
+}
+.hh-install h2{
+  margin:0;font-size:21px;font-weight:800;color:var(--cream);
+  text-align:left;line-height:1.2;
+}
+.hh-inst-pitch{
+  margin:0;font-size:15px;line-height:1.45;color:var(--cream-dim);font-weight:600;
+}
+.hh-inst-already{
+  margin:0;font-size:15px;line-height:1.45;color:var(--cream);font-weight:700;
+  background:var(--green-deep);border-radius:12px;padding:10px 12px;
+}
+.hh-inst-steps{list-style:none;margin:4px 0 6px;padding:0;display:flex;flex-direction:column;gap:8px}
+.hh-inst-step{
+  display:flex;align-items:flex-start;gap:12px;
+  background:var(--green-deep);border-radius:14px;padding:10px 12px;
+}
+.hh-inst-ico{
+  flex:none;width:42px;height:42px;border-radius:12px;
+  background:#EFE4CC;color:var(--green);
+  display:flex;align-items:center;justify-content:center;
+}
+.hh-inst-ico svg{width:24px;height:24px;display:block}
+.hh-inst-step b{display:block;font-size:15px;font-weight:800;color:var(--cream);line-height:1.25}
+.hh-inst-step small{display:block;font-size:13px;color:var(--cream-dim);font-weight:500;margin-top:2px;line-height:1.35}
+.hh-inst-note{
+  margin:0;font-size:15px;line-height:1.45;color:var(--cream-dim);font-weight:600;
+}
+.hh-install .btn{width:100%;margin-top:2px}
+.hh-install .hh-cf-no{width:100%}
+
+.hh-inst-set{
+  display:none;align-items:center;justify-content:space-between;gap:10px;
+  width:100%;margin-top:14px;padding:12px 14px;border-radius:14px;
+  background:var(--green-soft);border:1.5px solid var(--line);
+  color:var(--cream);font:inherit;text-align:left;cursor:pointer;
+}
+#sOnb.is-settings .hh-inst-set{display:flex}
+.hh-inst-set b{display:block;font-size:15px;font-weight:800}
+.hh-inst-set small{display:block;color:var(--cream-dim);font-weight:400;font-size:13px;margin-top:2px}
+.hh-inst-chev{flex:none;font-size:22px;font-weight:700;color:var(--coral);line-height:1}
