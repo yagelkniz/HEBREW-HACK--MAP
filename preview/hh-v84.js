@@ -119,7 +119,7 @@
     "Say it":SAY_HOW,
     "FIRST CHAT":"A rooftop party: Noa and Yonatan say hi. Pick or build your reply, then say it.",
     "QUICK REPLY":"Noa and Yonatan text you through one day. Pick or build the reply, then say it.",
-    "SABABA DAY":"Noa and Yonatan talk to you through one day. You do not pick: hear the line, say your reply out loud, then hear the model.",
+    "SABABA DAY":"Noa and Yonatan talk to you through one day. Listen, pick what you say back, then say it out loud if you like.",
     "PICTURE TRUTH":"Look at the photo and build a caption that is true: he or she, one or many, big or small. Then say it.",
     "COUNTER RUSH":"Café Sababa at rush hour: 12 rounds in 3 stages, from picks to timed replies. Every round ends with you saying it."
   };

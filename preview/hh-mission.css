@@ -1,0 +1,64 @@
+/* HEBREW HACK v85: CAFE MISSION (section #g24). Same palette as SABABA DAY: green shell + cream card, dark-green text, pink only on action buttons
+   (.btn and the mic), gender chips m #9CC9F5 / f #FFA8D2 / unisex #E4E2DC, soft orange for "try again" (never red). No lilac. */
+#g24{--msn-ink:#1E4A3A;--msn-dim:#4A5F55;--msn-cream:#F6EDD8;--msn-paper:#FBF7EA;--msn-edge:#8E7F55}
+#g24 .msn-card{align-items:stretch;justify-content:flex-start;text-align:center;gap:10px;color:var(--msn-ink)}
+#g24 .msn-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:26px}
+#g24 .msn-stage{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--msn-ink)}
+#g24 .msn-lvl{font-size:11px;letter-spacing:.2em;color:var(--msn-dim)}
+#g24 .msn-round{display:flex;flex-direction:column;gap:10px}
+#g24 .msn-who{display:flex;justify-content:center;min-height:56px}
+#g24 .msn-bubble{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 12px 8px;border-radius:18px;background:var(--msn-paper);border:1.5px solid var(--msn-edge);color:var(--msn-ink)}
+#g24 .msn-b-lat{font-size:24px;font-weight:900;line-height:1.25;overflow-wrap:anywhere}
+#g24 .msn-b-he{font-size:20px;color:var(--msn-dim)}
+#g24 .msn-b-en{font-size:14px;color:var(--msn-dim)}
+#g24 .msn-b-row .pill{margin:4px 0 0;min-height:38px;font-size:14px;padding:4px 14px}
+#g24 .msn-noclip{margin-top:4px;padding:3px 10px;border-radius:99px;background:var(--msn-cream);border:1px dashed var(--msn-edge);font-size:12px;font-weight:700;color:var(--msn-dim)}
+#g24 .msn-noclip[hidden]{display:none}
+#g24 .msn-task{font-size:16px;font-weight:800;line-height:1.35;color:var(--msn-ink);padding:2px 4px}
+#g24 .msn-task.st-B,#g24 .msn-task.st-C{font-size:17px}
+#g24 .msn-target{padding:10px 12px;border-radius:14px;background:var(--msn-cream);border:1.5px solid var(--msn-edge)}
+#g24 .msn-target[hidden]{display:none}
+#g24 .msn-t-lat{font-size:22px;font-weight:900;overflow-wrap:anywhere}
+#g24 .msn-t-he{font-size:19px;color:var(--msn-dim)}
+#g24 .msn-t-en{font-size:14px;color:var(--msn-dim)}
+#g24 .msn-hint{padding:8px 12px;border-radius:12px;background:var(--msn-paper);border-left:4px solid var(--lime);text-align:left;font-size:15px;line-height:1.4;color:var(--msn-ink)}
+#g24 .msn-hint[hidden]{display:none}
+#g24 .msn-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+#g24 .msn-btns .pill,#g24 .msn-btns .hh-recbtn{margin:0}
+#g24 .msn-btns .hh-recbtn{color:var(--msn-ink);border-color:var(--coral)}
+#g24 .msn-btns .hh-recbtn.on{color:var(--green-deep)}
+#g24 .msn-btns[hidden]{display:none}
+#g24 .msn-btns2 .pill{min-height:42px;font-size:14px}
+#g24 .msn-self{font-weight:800}
+#g24 .msn-note{min-height:20px;font-size:14px;line-height:1.35;color:var(--msn-dim)}
+#g24 .msn-note.good{color:var(--msn-ink);font-weight:800}
+#g24 .msn-note.bad{color:#8A4A00;font-weight:700}
+#g24 .msn-note.soft{color:var(--msn-ink);font-weight:700}
+#g24 .msn-reply{display:flex;flex-direction:column;gap:8px;text-align:left}
+#g24 .msn-reply[hidden]{display:none}
+#g24 .msn-recast{padding:10px 12px;border-radius:14px;background:var(--msn-cream);border:1.5px solid var(--msn-edge)}
+#g24 .msn-r-tag{font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--msn-dim)}
+#g24 .msn-r-lat{font-size:21px;font-weight:900;margin-top:2px;overflow-wrap:anywhere}
+#g24 .msn-r-en{font-size:14px;color:var(--msn-dim)}
+#g24 .msn-flag{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;font-size:14px}
+#g24 .msn-flag-tag{font-weight:900}
+#g24 .msn-chip{display:inline-block;padding:3px 12px;border-radius:99px;font-weight:900;font-size:15px;color:#10283A;background:#E4E2DC}
+#g24 .msn-chip.m{background:#9CC9F5}
+#g24 .msn-chip.f{background:#FFA8D2;color:#3A1226}
+#g24 .msn-chip.u{background:#E4E2DC}
+#g24 .msn-arrow{font-weight:900}
+#g24 .msn-flag-why{color:var(--msn-dim)}
+#g24 .msn-react{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;padding:8px 12px;border-radius:12px;background:var(--msn-paper);border:1.5px solid var(--msn-edge)}
+#g24 .msn-rx-lat{font-size:19px;font-weight:900}
+#g24 .msn-rx-en{font-size:14px;color:var(--msn-dim)}
+#g24 .msn-end{display:flex;flex-direction:column;gap:10px;align-items:stretch;text-align:left}
+#g24 .msn-end[hidden]{display:none}
+#g24 .msn-big{font-size:44px;font-weight:900;text-align:center;line-height:1.1}
+#g24 .msn-sub{text-align:center;font-size:15px;color:var(--msn-dim);margin-top:-4px}
+#g24 .msn-fb{padding:12px 14px;border-radius:16px;background:var(--msn-paper);border:1.5px solid var(--msn-edge)}
+#g24 .msn-fb.ok{border-left:6px solid var(--lime)}
+#g24 .msn-fb.fix{border-left:6px solid var(--oops)}
+#g24 .msn-fb h3{font-size:15px;font-weight:900;letter-spacing:.04em;margin-bottom:6px}
+#g24 .msn-fb ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+#g24 .msn-fb li,#g24 .msn-fb p{font-size:15px;line-height:1.4;overflow-wrap:anywhere}
+#g24 .msn-saved{margin-top:6px;font-size:13px!important;color:var(--msn-dim)}

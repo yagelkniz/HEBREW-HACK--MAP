@@ -308,6 +308,11 @@
       sbd2_miss: "Not quite caught. Try again, or tap Hint.",
       sbd2_self: "Play your voice, then the model. Sound close?",
       sbd2_model_is: "Model",
+      sbd86_now: "Now say it",   /* v86: optional say step after the choice */
+      sbd86_opt: "Optional. Say it out loud, then tap Next.",
+      sbd86_play: "Play your voice, then the model. Compare.",
+      sbd86_blocked: "The microphone is blocked here. Say it out loud, then tap Next.",
+      sbd86_nomic: "No microphone here. Say it out loud, then tap Next.",
       sc_please: "{who} is holding something you want. Ask politely.",
       sc_excuse: "You need to get past {who} in a doorway.",
       sc_bump: "You bump into {who}.",
@@ -687,6 +692,11 @@
       sbd2_miss: "No te entendí bien. Inténtalo otra vez, o toca Pista.",
       sbd2_self: "Escucha tu voz y luego el modelo. ¿Se parece?",
       sbd2_model_is: "Modelo",
+      sbd86_now: "Ahora dilo",   /* v86: paso opcional de hablar después de elegir */
+      sbd86_opt: "Opcional. Dilo en voz alta y toca Siguiente.",
+      sbd86_play: "Escucha tu voz y luego el modelo. Compara.",
+      sbd86_blocked: "El micrófono está bloqueado aquí. Dilo en voz alta y toca Siguiente.",
+      sbd86_nomic: "Aquí no hay micrófono. Dilo en voz alta y toca Siguiente.",
       sc_please: "{who} tiene algo que quieres. Pídelo con cortesía.",
       sc_excuse: "Necesitas pasar junto a {who} en una puerta.",
       sc_bump: "Chocas con {who}.",
