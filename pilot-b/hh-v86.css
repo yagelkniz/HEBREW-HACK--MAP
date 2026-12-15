@@ -1,0 +1,34 @@
+/* HEBREW HACK v86: Level 1 fixes.
+   1) Latin letters only: no Hebrew script anywhere, no script toggles ("Show in Hebrew" / "Hide Hebrew" / "Latin letters").
+   2) The Magic Four table (L1 Lesson 4 header): every pronoun and every English pill on one line at 390px and 430px.
+   3) SABABA DAY: hear and pick, then an optional "Now say it" step (record and play back only, never scored). */
+
+/* ---------- 1) Latin letters only ---------- */
+[data-trtoggle], .hh-trbtn, .hh40-hebtn, #hh40HeTab, .hh40-hetog { display: none !important; }
+html body [lang="he"], html body [lang|="he"], html body .hh-he, html body .hh-gl-he, html body .hh-ppc-he,
+html body .bx-he, html body .hh40-he, html body .he { display: none !important; }
+/* the Latin letters are never hidden, whatever an old saved setting says */
+html body.hh-notr .tr, html body.hh-notr #g8tr, html body.hh-notr .hh-cj-tr { display: revert !important; }
+html body.hh-notr .hh-pron.speak { display: revert !important; }
+
+/* ---------- 2) The Magic Four table on one line ---------- */
+#sStep .hh-hero.hh-conj #cjTable td.hh-p,
+#sStep .hh-hero.hh-conj #cjTable td.hh-p .hh-cj-tr,
+#sStep .hh-hero.hh-conj #cjTable td.hh-v .hh-cj-tr { white-space: nowrap !important; }
+#sStep .hh-hero.hh-conj #cjTable td.hh-en .hh-en-pill { white-space: nowrap !important; padding-left: 7px !important; padding-right: 7px !important; }
+#sStep .hh-hero.hh-conj #cjTable td.hh-p { padding-left: 4px !important; padding-right: 6px !important; }
+#sStep .hh-hero.hh-conj #cjTable td.hh-v { padding-left: 4px !important; padding-right: 4px !important; }
+#sStep .hh-hero.hh-conj #cjTable td.hh-en { padding-left: 4px !important; padding-right: 2px !important; }
+#sStep .hh-hero.hh-conj #cjTable td.hh-v > span[style*="flex"] { gap: 8px !important; }
+/* 390px: the card is 326px wide inside, so the Latin letters go to 17px and the pills to 10px (still one line, nothing cut) */
+@media (max-width: 400px) {
+  #sStep .hh-hero.hh-conj #cjTable td.hh-p .hh-cj-tr,
+  #sStep .hh-hero.hh-conj #cjTable td.hh-v .hh-cj-tr { font-size: 17px !important; }
+  #sStep .hh-hero.hh-conj #cjTable td.hh-en .hh-en-pill { font-size: 10px !important; padding-left: 5px !important; padding-right: 5px !important; }
+  #sStep .hh-hero.hh-conj #cjTable td.hh-v > span[style*="flex"] { gap: 6px !important; }
+}
+
+/* ---------- 3) SABABA DAY optional say step ---------- */
+#g19 .sbd-say.sbd86-opt .sbd-say-tag { text-align: center; }
+#g19 .sbd-say.sbd86-opt .sbd-opt-note { text-align: center; margin: 2px 0 4px; }
+#g19 .sbd-say.sbd86-opt .hh-recbtn { background: #FAACCC; }

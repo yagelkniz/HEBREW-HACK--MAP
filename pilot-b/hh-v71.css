@@ -1,0 +1,518 @@
+/* HEBREW HACK v71 palette.
+   Green shell (#1E4A3A and its deep/soft/line shades) stays.
+   --coral #FAACCC is for action buttons and acting links only.
+   --lime #DDFB49 is only for small status chips (XP, streak, win badges) and in-lesson progress bars.
+   Never fill word chips, answers, tiles or map rings with lime.
+   --oops #F2A65A is for wrong-answer / error feedback (never red).
+   --she is pink #FFA8D2 (grammar "she", same as v70); --he stays #9CC9F5.
+   Text on pink, lime or orange is dark green #173A2D. */
+
+html, html.theme-invert {
+  --coral: #FAACCC;
+  --lime: #DDFB49;
+  --oops: #F2A65A;
+  --oops-text: #8A4A00;
+  --she: #FFA8D2;
+  --ink-on-coral: #173A2D;
+  --coral-text: #9A4468;
+  --good: #DDFB49;
+  --good-text: #173A2D;
+  --bad: #F2A65A;
+  --bad-text: #8A4A00;
+  --pink-on-green: #FAACCC;
+}
+
+/* ---------- Wordmark and section labels: cream, not pink ---------- */
+html.theme-invert .hh-brand span,
+html.theme-invert .hh-brandtxt span,
+.hh-brand span,
+html.theme-invert .brand,
+.brand,
+html.theme-invert .hh-top .brand,
+html.theme-invert #stN,
+html.theme-invert #eSec,
+html.theme-invert #pSec,
+html.theme-invert .hh-pronico,
+html.theme-invert .hh-brand .hh-brandtxt span {
+  color: var(--cream) !important;
+}
+
+/* Step-done / win heading: lime */
+html.theme-invert #cStepDone,
+#cStepDone {
+  color: var(--lime) !important;
+}
+
+/* ---------- Primary actions: pink fill, dark green text ---------- */
+html.theme-invert .btn:not(.ghost):not(.hh-cf-no):not(:disabled),
+html.theme-invert #play .btn:not(.ghost):not(.hh-cf-no):not(:disabled),
+html.theme-invert #play > section > .row > .btn:not(.ghost):not(:disabled),
+html.theme-invert #play .card .btn:not(.ghost):not(:disabled),
+html.theme-invert .hh-lcard .btn:not(.ghost):not(:disabled),
+html.theme-invert #g9next,
+html.theme-invert #g9done,
+html.theme-invert #g9shoot,
+html.theme-invert #g9introGo,
+html.theme-invert #g9legBack,
+html.theme-invert #hhEndGo,
+html.theme-invert .v39-check:not(:disabled),
+html.theme-invert .hh40-recbtn:not(.on),
+html.theme-invert .hh-recbtn:not(.on),
+html.theme-invert .v39-rec:not(.on),
+html.theme-invert button.hh-recbtn:not(.on),
+html.theme-invert .hh-ppc-play,
+html.theme-invert .v64-hub-play,
+html.theme-invert #v64hubBtn,
+html.theme-invert button.v64-next,
+html.theme-invert .hh70-rev-go,
+.btn:not(.ghost):not(.hh-cf-no):not(:disabled) {
+  background: var(--coral) !important;
+  color: #173A2D !important;
+  border-color: var(--coral) !important;
+}
+html.theme-invert #play > section > .row > .btn:not(.ghost):not(:disabled) {
+  border: 2px solid var(--coral) !important;
+}
+html.theme-invert .hh-lcard .btn:not(.ghost):not(:disabled),
+html.theme-invert #play .card .btn:not(.ghost):not(:disabled) {
+  border: 2px solid #173A2D !important;
+}
+
+/* Acting text links stay in the pink family, but darker on cream for AA */
+html.theme-invert .hh70-linkbtn,
+.hh70-linkbtn {
+  color: var(--coral-text) !important;
+}
+html.theme-invert .hh-inst-chev,
+html.theme-invert .hh70-chev,
+.hh70-chev, .hh-inst-chev {
+  color: var(--coral) !important;
+}
+
+/* Selected / pressed action states */
+html.theme-invert .hh70-pick.is-picked,
+html.theme-invert .mic button[aria-pressed="true"],
+html.theme-invert .hh42-seg button[aria-pressed="true"],
+html.theme-invert #g17intro .hh42-diff button[aria-pressed="true"] {
+  border-color: var(--coral) !important;
+}
+html.theme-invert #g17intro .hh42-diff button[aria-pressed="true"] {
+  background: var(--coral) !important;
+  color: #173A2D !important;
+}
+
+/* Recording "on" is still an action, a slightly deeper pink, dark green text */
+html.theme-invert .hh-recbtn.on,
+html.theme-invert .v39-rec.on,
+html.theme-invert button.hh-recbtn.on,
+html.theme-invert .hh40-recbtn.on {
+  background: #E890B0 !important;
+  color: #173A2D !important;
+  border: 2px solid #173A2D !important;
+}
+
+/* ---------- In-lesson progress fill may stay lime; NEVER on the home map rings ---------- */
+html.theme-invert #play .bar i,
+html.theme-invert #hhStrip .bar i,
+html.theme-invert .hh-lbar .bar i,
+html.theme-invert .fuse i,
+.fuse i {
+  background: var(--lime) !important;
+}
+/* Home map: no lime rings, no lime glow/halo. Only the current lesson (Start bubble) is marked. */
+html.theme-invert #sHome .hh-ring .bg {
+  stroke: #C9D2CB !important;
+}
+html.theme-invert #sHome .hh-ring .fg,
+html.theme-invert #sHome .hh-map li.is-live .hh-ring .fg,
+html.theme-invert #sHome .hh-map li:has(.hh-bubble) .hh-ring .fg,
+html.theme-invert #sHome .hh-map li:has(.hh-node.done) .hh-ring .fg {
+  stroke: #F4F1E8 !important;
+  filter: none !important;
+}
+/* Current lesson only: 2px dark-green outline + existing pink Start pill. Not on every open node. */
+html.theme-invert #sHome .hh-map li:has(.hh-bubble) .hh-node,
+html.theme-invert #sHome .hh-map li:has(.hh-bubble) .hh-node.live {
+  outline: 2px solid #1E4A3A !important;
+  outline-offset: 0;
+  border: 2px solid #1E4A3A !important; /* beats invert 3px berry ring */
+  box-shadow: 0 6px 0 #C86B8C !important; /* no lime halo */
+  filter: none !important;
+}
+/* Level intro card progress: dark green, not lime (home map area) */
+html.theme-invert #sHome .hh-unit .bar i,
+html.theme-invert .hh-lvprog .bar i {
+  background: #1E4A3A !important;
+}
+
+/* ---------- XP + streak: lime, dark green text ---------- */
+html.theme-invert .hh-xp,
+.hh-xp {
+  color: var(--lime) !important;
+}
+html.theme-invert .hh-xp small,
+html.theme-invert .hh-sn-end .hh-xp small,
+html.theme-invert .hh-end .hh-xp small,
+html.theme-invert .card .hh-xp small {
+  color: var(--cream-dim, #9FB7AD) !important;
+}
+html.theme-invert #hXp,
+html.theme-invert #stXp,
+html.theme-invert .hh-chip.hh-lxp,
+html.theme-invert .hh-lxp,
+#hXp, #stXp, .hh-chip.hh-lxp {
+  background: var(--lime) !important;
+  color: #173A2D !important;
+  border-color: var(--lime) !important;
+}
+html.theme-invert #hStreak,
+#hStreak,
+html.theme-invert .hh-gd-streak,
+html.theme-invert .card .hh-gd-streak,
+.hh-gd-streak,
+.streak {
+  color: var(--lime) !important;
+}
+html.theme-invert #hStreak {
+  background: var(--lime) !important;
+  color: #173A2D !important;
+  border-color: var(--lime) !important;
+}
+
+/* ---------- Correct words / options: cream chip, 2px dark-green border. Never lime fill. ---------- */
+html.theme-invert .opt.right,
+html.theme-invert .hh-rp-opt.right,
+html.theme-invert .hh-cb-mopt.ok,
+html.theme-invert .hh-cb-chip.ok,
+html.theme-invert .hh-ppc-opts button.right,
+html.theme-invert .hh-ppc-judge button.right,
+html.theme-invert .v39-opt.ok,
+html.theme-invert .v39-chip.ok,
+html.theme-invert #g8opts .opt.right,
+html.theme-invert .who button.right,
+html.theme-invert .b1-rw.ok,
+.who button.right,
+.slots.ok,
+html.theme-invert .slots.ok,
+html.theme-invert .v39-gap.ok,
+html.theme-invert .v39-slots.ok .v39-slot,
+html.theme-invert #g17 .v39-gap.ok,
+html.theme-invert .v39-slots.ok .v39-slot.full {
+  background: #F6EDD8 !important;
+  border: 2px solid #1E4A3A !important;
+  color: #1E4A3A !important;
+  opacity: 1 !important;
+  box-shadow: none !important;
+}
+html.theme-invert .opt.right b,
+html.theme-invert .opt.right span,
+html.theme-invert .hh-ppc-opts button.right *,
+html.theme-invert .v39-slots.ok .v39-slot,
+html.theme-invert .v39-chip.ok,
+html.theme-invert .v39-opt.ok {
+  color: #1E4A3A !important;
+}
+
+/* Success banners: no lime bar. Cream, dark green type, thin lime accent. */
+html.theme-invert .msg.good,
+html.theme-invert .hh-sn-msg.good,
+html.theme-invert .msg.hh-sn-msg.good,
+html.theme-invert .v39-hint.good {
+  color: #1E4A3A !important;
+  background: #F6EDD8 !important;
+  border-radius: 10px;
+  border: 0 !important;
+  border-left: 3px solid var(--lime) !important;
+  padding: 6px 10px 6px 12px !important;
+  box-shadow: none !important;
+}
+html.theme-invert .v39-arena .v39-hint.good,
+html.theme-invert #g17card .v39-hint.good,
+html.theme-invert .v39-arena .hh-sn-msg.good,
+html.theme-invert #g17card .hh-sn-msg.good,
+html.theme-invert .v39-arena .msg.good {
+  color: #F4F1E8 !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-left: 3px solid var(--lime) !important;
+  padding: 4px 8px 4px 10px !important;
+}
+
+/* ---------- Wrong / error: soft orange, dark green text, never red ---------- */
+html.theme-invert .opt.wrong,
+html.theme-invert .opt.wrong b,
+html.theme-invert .opt.wrong span,
+html.theme-invert .hh-rp-opt.wrong,
+html.theme-invert .hh-cb-mopt.bad,
+html.theme-invert .hh-cb-chip.bad,
+html.theme-invert .hh-ppc-opts button.wrong,
+html.theme-invert .hh-ppc-opts button.wrong *,
+html.theme-invert .hh-ppc-judge button.wrong,
+html.theme-invert .v39-opt.bad,
+html.theme-invert .v39-opt.wrong,
+html.theme-invert .v39-chip.bad,
+html.theme-invert #g8opts .opt.wrong,
+html.theme-invert .hh-ppc-opts button.wrong,
+html.theme-invert .hh-ppc-rev .hh-ppc-opts button.wrong {
+  background: var(--oops) !important;
+  border-color: var(--oops) !important;
+  color: #173A2D !important;
+  opacity: 1 !important;
+}
+html.theme-invert .msg.bad,
+html.theme-invert .hh-sn-msg.bad,
+html.theme-invert .msg.hh-sn-msg.bad,
+html.theme-invert .v39-hint.bad {
+  color: #173A2D !important;
+  background: var(--oops) !important;
+  border-radius: 12px;
+  padding: 6px 10px;
+}
+html.theme-invert .v39-arena .v39-hint.bad,
+html.theme-invert #g17card .v39-hint.bad,
+html.theme-invert .v39-arena .hh-sn-msg.bad,
+html.theme-invert #g17card .hh-sn-msg.bad,
+html.theme-invert .v39-arena .msg.bad {
+  color: var(--oops) !important;
+  background: transparent !important;
+  padding: 0;
+}
+
+/* Decorative berry headings on cream → ink, not pink and not error */
+html.theme-invert .hh41-how h3,
+html.theme-invert #g17intro .hh41-how h3,
+html.theme-invert .v39-say-tag,
+html.theme-invert .hh-gd-chip,
+html.theme-invert .hh-gd-row small,
+html.theme-invert .hh-gd-lab,
+html.theme-invert .hh-cb-row small,
+html.theme-invert .hh-bg-face small,
+html.theme-invert #g17 .hhg-task-tx small,
+html.theme-invert .v64-hub-in h2,
+html.theme-invert .b1-hook b,
+.b1-hook b,
+html.theme-invert .hh-ppc-cap,
+html.theme-invert #g18cap,
+html.theme-invert .hh-ppc-stage,
+html.theme-invert #g18stage {
+  color: #1E4A3A !important;
+}
+
+/* User chat bubble is not a CTA — cream card, not pink */
+html.theme-invert .bub.me {
+  background: #EFE4CC !important;
+  color: #1E4A3A !important;
+  border: 1.5px solid #D9CBA8 !important;
+}
+
+/* Grammar "she": v70 pink #FFA8D2, not CTA pink #FAACCC */
+html.theme-invert,
+html {
+  --she: #FFA8D2;
+}
+.hhg-subj.f,
+.v39-face.hhg-f,
+.hh62-who.is-she {
+  background: #FFA8D2 !important;
+}
+.b1-key-f {
+  background: #FFA8D2 !important;
+  color: #5A1638 !important;
+}
+.hhg-subj.mf {
+  background: linear-gradient(90deg, #9CC9F5 0 50%, #FFA8D2 50% 100%) !important;
+}
+
+/* Current lesson node stays pink — it is the main action on the map */
+html.theme-invert #sHome .hh-map li:has(.hh-bubble) .hh-node.live,
+html.theme-invert .hh-node.live {
+  background: var(--coral) !important;
+  color: #173A2D !important;
+  border-color: var(--coral) !important;
+  box-shadow: 0 6px 0 #C86B8C !important;
+}
+html.theme-invert #sHome .hh-bubble {
+  background: var(--coral) !important;
+  color: #173A2D !important;
+}
+html.theme-invert #sHome .hh-bubble::after {
+  border-top-color: var(--coral) !important;
+}
+
+/* NEW tag on the map: not lime (lime is only XP/streak on home). Cream chip, dark green type. */
+html.theme-invert .hh-rtag.hh-newtag {
+  background: #EFE4CC !important;
+  color: #1E4A3A !important;
+  border: 1.5px solid #1E4A3A !important;
+}
+
+/* Level 1 intro card: cream surface, not a big pink panel. Pink stays off this card. */
+html.theme-invert .hh-unit,
+.hh-unit,
+html.theme-invert #sHome .hh-unit {
+  background: #EFE4CC !important;
+  color: #1E4A3A !important;
+  border: 1.5px solid #D9CBA8 !important;
+  box-shadow: 0 8px 20px rgba(30, 74, 58, 0.12) !important;
+}
+html.theme-invert .hh-unit small,
+html.theme-invert .hh-unit b,
+html.theme-invert .hh-unit p,
+html.theme-invert .hh-unit .hh-promise,
+html.theme-invert .hh-unit span,
+html.theme-invert #sHome .hh-unit small,
+html.theme-invert #sHome .hh-unit b,
+html.theme-invert #sHome .hh-unit p,
+html.theme-invert #sHome .hh-unit span {
+  color: #1E4A3A !important;
+}
+
+/* REVIEW / DONE and other stage labels on cream: dark green, not pink or berry */
+html.theme-invert .v39-stage,
+html.theme-invert .v39-card .v39-stage,
+html.theme-invert .card .v39-stage,
+html.theme-invert #g16stage,
+.v39-stage {
+  color: #1E4A3A !important;
+}
+html.theme-invert .v39-arena .v39-stage,
+html.theme-invert #g17card .v39-stage {
+  color: #9FB7AD !important;
+}
+
+/* Selection can stay in the action family */
+html.theme-invert ::selection {
+  background: var(--coral);
+  color: #173A2D;
+}
+
+/* Offer / sold: sold is a status, not a CTA and not an error-red */
+html.theme-invert .b1-menu li.sold .b1-sold,
+.b1-menu li.sold .b1-sold {
+  background: var(--oops) !important;
+  color: #173A2D !important;
+}
+
+/* Leftover berry typography on cream → ink, not pink and not error */
+html.theme-invert .hh40-trains,
+html.theme-invert .hh-sn-head,
+html.theme-invert .hh-ppc-mi,
+html.theme-invert .hh41-how h3,
+html.theme-invert .hh41-how li b,
+html.theme-invert #g17intro .hh41-how li b,
+html.theme-invert .hh40-how b,
+html.theme-invert .hh40-model small,
+html.theme-invert .hh-end .hh-sn-big,
+html.theme-invert .hh-sn-end .hh-sn-big,
+html.theme-invert .hh-endov .hh-sn-big,
+html.theme-invert .hhg-start,
+html.theme-invert .hhg-task-tx small,
+html.theme-invert .v64-q.to {
+  color: #1E4A3A !important;
+}
+
+/* Miss / error labels: dark orange text that passes AA on cream */
+html.theme-invert .hh62-miss-h,
+.hh62-miss-h {
+  color: var(--oops-text, #8A4A00) !important;
+}
+
+/* Demo "Next" is an action, not a success-green fill */
+html.theme-invert #hhDemoNext,
+html.theme-invert .hh40-dnext {
+  background: var(--coral) !important;
+  color: #173A2D !important;
+}
+
+/* Decorative coral leftovers on the green shell → cream, except selection */
+html.theme-invert .verb.mark,
+.verb.mark,
+html.theme-invert .scene .sign,
+.scene .sign,
+html.theme-invert .hearts,
+.hearts,
+html.theme-invert .dots,
+.dots {
+  color: var(--cream) !important;
+}
+
+/* Tags and game headings on cream boards: ink, not berry and not cream-on-cream */
+html.theme-invert .card .tag,
+html.theme-invert .hh-snap .tag,
+html.theme-invert #g9tag,
+html.theme-invert .hh-sn-tip,
+html.theme-invert .hh-sn-head,
+html.theme-invert .hh-ppc-intro .goal {
+  color: #1E4A3A !important;
+}
+
+/* Win rank pill: lime, not CTA pink */
+html.theme-invert .hh-end-rank,
+.hh-end-rank {
+  background: var(--lime) !important;
+  color: #173A2D !important;
+}
+
+/* Settings / onboarding "She" Hebrew: v70 berry on pink */
+html.theme-invert .hh-gender button[data-value="f"] .hh-he {
+  color: #B02364 !important;
+}
+
+/* ---------- v71: color key above word-key tables that use he / she / unisex gloss chips ---------- */
+html.theme-invert #sStep .hh-key-legend,
+#sStep .hh-key-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 8px;
+  padding: 0;
+}
+#sStep .hh-hero.hh-conj:has(.hh-key-legend) .hh-table {
+  margin-top: 4px;
+}
+#sStep .hh-key-legend .hh-key-leg {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #1E4A3A;
+  vertical-align: middle;
+  cursor: default;
+  white-space: nowrap;
+}
+html.theme-invert #sStep .hh-key-legend .hh-key-leg-m,
+#sStep .hh-key-legend .hh-key-leg-m {
+  background: #9CC9F5 !important;
+  border: 1.5px solid transparent !important;
+  color: #1E4A3A !important;
+}
+html.theme-invert #sStep .hh-key-legend .hh-key-leg-f,
+#sStep .hh-key-legend .hh-key-leg-f {
+  background: #FFA8D2 !important;
+  border: 1.5px solid transparent !important;
+  color: #1E4A3A !important;
+}
+html.theme-invert #sStep .hh-key-legend .hh-key-leg-all,
+#sStep .hh-key-legend .hh-key-leg-all,
+html.theme-invert #sStep .hh-table tr:not(:has(.m)):not(:has(.f)) .hh-en-pill,
+#sStep .hh-table tr:not(:has(.m)):not(:has(.f)) .hh-en-pill {
+  background: #E4E2DC !important;
+  border: 1.5px solid #E4E2DC !important;
+  color: #1E4A3A !important;
+}
+#sStep .hh-en-pill .hh-mf-tag,
+#sStep .hh-key-legend .hh-mf-tag {
+  display: inline-block;
+  margin-left: 3px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: #1E4A3A;
+  opacity: 0.75;
+  vertical-align: middle;
+}

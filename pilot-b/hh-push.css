@@ -1,0 +1,8 @@
+/* v74-push: practice reminders card on the lesson-done screen */
+.hh-pushcard{margin:18px auto 0;max-width:420px;padding:16px 18px;border-radius:18px;background:#F6EDD8;color:#1E4A3A;text-align:center;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+.hh-pushcard[hidden]{display:none}
+.hh-pushcard .hh-push-title{display:block;font-size:18px;font-weight:800;margin-bottom:4px}
+.hh-pushcard p{margin:6px 0 12px;font-size:15px;line-height:1.4}
+.hh-pushcard .hh-push-msg{font-weight:700;margin:6px 0 0}
+.hh-pushcard .btn{width:100%}
+.hh-pushcard .hh-push-no{display:block;margin:8px auto 0;background:none;border:0;font:inherit;font-weight:700;color:inherit;opacity:.75;min-height:40px;cursor:pointer}

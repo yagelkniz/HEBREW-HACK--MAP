@@ -1,0 +1,343 @@
+/* hh-cream.css — HEBREW HACK cream theme (hh-v80-cream)
+   Page background: cream #F7F3E7. Cards: warm white #FFFDF7 with soft border #E3D8BF + soft shadow.
+   Dark green #1E4A3A = text, headers, icons, outlines, progress.
+   CTA pink #FAACCC only on buttons. Gender colours unchanged: m #9CC9F5, f #FFA8D2, unisex #E4E2DC. No lilac. */
+
+html.theme-invert.hh-cream-l1 {
+  color-scheme: light;
+  --cr-page: #F7F3E7;
+  --cr-card: #FFFDF7;
+  --cr-inner: #FBF6EA;
+  --cr-line: #E3D8BF;
+  --cr-ink: #1E4A3A;
+  --cr-muted: #4A6056;
+  --cr-shadow: 0 6px 18px rgba(30, 74, 58, 0.08), 0 1px 2px rgba(30, 74, 58, 0.05);
+}
+
+/* ---------- 1. Page + headers: cream ---------- */
+html.theme-invert.hh-cream-l1,
+html.theme-invert.hh-cream-l1 body,
+html.theme-invert.hh-cream-l1 #app,
+html.theme-invert.hh-cream-l1 #play,
+html.theme-invert.hh-cream-l1 main,
+html.theme-invert.hh-cream-l1 .screen,
+html.theme-invert.hh-cream-l1 #sHome,
+html.theme-invert.hh-cream-l1 #sOnb,
+html.theme-invert.hh-cream-l1 #sStep,
+html.theme-invert.hh-cream-l1 #sPage,
+html.theme-invert.hh-cream-l1 #sEmbed,
+html.theme-invert.hh-cream-l1 #sLesson,
+html.theme-invert.hh-cream-l1 #sDone {
+  background: var(--cr-page) !important;
+  background-color: var(--cr-page) !important;
+  color: var(--cr-ink) !important;
+}
+html.theme-invert.hh-cream-l1 .hh-sticky,
+html.theme-invert.hh-cream-l1 .hh-top,
+html.theme-invert.hh-cream-l1 #hhStrip,
+html.theme-invert.hh-cream-l1 #sStep > .hh-top,
+html.theme-invert.hh-cream-l1 #sOnb > .hh-top,
+html.theme-invert.hh-cream-l1 .hh-lbar,
+html.theme-invert.hh-cream-l1 #sHome header.hh-top {
+  background: var(--cr-page) !important;
+  color: var(--cr-ink) !important;
+  border-bottom: 1px solid var(--cr-line) !important;
+  box-shadow: none !important;
+}
+html.theme-invert.hh-cream-l1 #sHome header.hh-top,
+html.theme-invert.hh-cream-l1 #sOnb .hh-top.hh-sticky,
+html.theme-invert.hh-cream-l1 #sOnb > .hh-top { border: 0 !important; border-bottom: 1px solid var(--cr-line) !important; }
+
+/* Logo: dark-green "HEBREW" wordmark for the light background */
+html.theme-invert.hh-cream-l1 #hBrand .hh-logo { content: url("icons/logo-header-cream.png"); }
+
+/* Titles / body text that sat on the green page */
+html.theme-invert.hh-cream-l1 #sHome h1,
+html.theme-invert.hh-cream-l1 #sStep h1,
+html.theme-invert.hh-cream-l1 #stTitle,
+html.theme-invert.hh-cream-l1 #sOnb h1,
+html.theme-invert.hh-cream-l1 #sDone h1,
+html.theme-invert.hh-cream-l1 #cTitle,
+html.theme-invert.hh-cream-l1 .hh40-phead h2,
+html.theme-invert.hh-cream-l1 #eName,
+html.theme-invert.hh-cream-l1 #pName,
+html.theme-invert.hh-cream-l1 .hh40-phead,
+html.theme-invert.hh-cream-l1 .count,
+html.theme-invert.hh-cream-l1 #play .count,
+html.theme-invert.hh-cream-l1 .top,
+html.theme-invert.hh-cream-l1 .hh-stats { color: var(--cr-ink) !important; }
+html.theme-invert.hh-cream-l1 #sHome .sub,
+html.theme-invert.hh-cream-l1 #sDone .sub,
+html.theme-invert.hh-cream-l1 #sOnb .sub,
+html.theme-invert.hh-cream-l1 .hh-ehow,
+html.theme-invert.hh-cream-l1 #eHow,
+html.theme-invert.hh-cream-l1 #pHow,
+html.theme-invert.hh-cream-l1 .hh40-phead p,
+html.theme-invert.hh-cream-l1 #sHome #hNote,
+html.theme-invert.hh-cream-l1 #sHome .hh-nextlv { color: var(--cr-muted) !important; }
+html.theme-invert.hh-cream-l1 #sHome #hNote, html.theme-invert.hh-cream-l1 #sHome .hh-nextlv { border-color: #B9C6BE !important; }
+
+/* Section labels on the page: deep berry (pink is for buttons only) */
+html.theme-invert.hh-cream-l1 .hh-top .brand,
+html.theme-invert.hh-cream-l1 #stN,
+html.theme-invert.hh-cream-l1 #eSec,
+html.theme-invert.hh-cream-l1 #pSec,
+html.theme-invert.hh-cream-l1 #cStepDone,
+html.theme-invert.hh-cream-l1 .brand,
+html.theme-invert.hh-cream-l1 .hh-pronico { color: #A92C61 !important; }
+
+/* ---------- 2. Top-bar buttons: white with green outline ---------- */
+html.theme-invert.hh-cream-l1 .hh-chip,
+html.theme-invert.hh-cream-l1 .hh-icon,
+html.theme-invert.hh-cream-l1 .hh-home,
+html.theme-invert.hh-cream-l1 .back,
+html.theme-invert.hh-cream-l1 .hh-back,
+html.theme-invert.hh-cream-l1 #stBack,
+html.theme-invert.hh-cream-l1 #pBack,
+html.theme-invert.hh-cream-l1 #pQuit,
+html.theme-invert.hh-cream-l1 #gQuit,
+html.theme-invert.hh-cream-l1 #oHome,
+html.theme-invert.hh-cream-l1 #hSet,
+html.theme-invert.hh-cream-l1 #hhStrip .hh-toparts,
+html.theme-invert.hh-cream-l1 #hhStrip .hh-tohome,
+html.theme-invert.hh-cream-l1 #hhStrip .hh-pronbtn,
+html.theme-invert.hh-cream-l1 #gPron,
+html.theme-invert.hh-cream-l1 .hh-lbar .back,
+html.theme-invert.hh-cream-l1 .hh-lbar .hh-home,
+html.theme-invert.hh-cream-l1 .hh-pronbtn,
+html.theme-invert.hh-cream-l1 .hh73-help,
+html.theme-invert.hh-cream-l1 #eFull.hh-fullbig,
+html.theme-invert.hh-cream-l1 .hh-fullbig {
+  background: #FFFFFF !important;
+  color: var(--cr-ink) !important;
+  border: 1.5px solid var(--cr-ink) !important;
+  box-shadow: none !important;
+}
+html.theme-invert.hh-cream-l1 .btn.ghost:not(.card .btn) { color: var(--cr-ink); }
+
+/* EN/ES toggle */
+html.theme-invert.hh-cream-l1 .hh-lang {
+  background: #FFFFFF !important;
+  border: 1.5px solid var(--cr-ink) !important;
+}
+html.theme-invert.hh-cream-l1 .hh-lang button { color: var(--cr-ink) !important; }
+html.theme-invert.hh-cream-l1 .hh-lang button[aria-pressed="true"] { background: var(--cr-ink) !important; color: #F7F3E7 !important; }
+
+/* Progress bars: green fill on a light track */
+html.theme-invert.hh-cream-l1 .bar,
+html.theme-invert.hh-cream-l1 #hhStrip .bar,
+html.theme-invert.hh-cream-l1 .hh-lbar .bar,
+html.theme-invert.hh-cream-l1 .fuse { background: rgba(30, 74, 58, 0.14) !important; }
+html.theme-invert.hh-cream-l1 .bar i,
+html.theme-invert.hh-cream-l1 #play .bar i,
+html.theme-invert.hh-cream-l1 #hhStrip .bar i,
+html.theme-invert.hh-cream-l1 .hh-lbar .bar i,
+html.theme-invert.hh-cream-l1 .fuse i { background: var(--cr-ink) !important; }
+
+/* XP / streak chips */
+html.theme-invert.hh-cream-l1 .hh-chip { background: #FFFFFF !important; }
+
+/* ---------- 3. Cards: warm white, soft border + shadow ---------- */
+html.theme-invert.hh-cream-l1 .card,
+html.theme-invert.hh-cream-l1 [id^="g"] .card,
+html.theme-invert.hh-cream-l1 #g9card,
+html.theme-invert.hh-cream-l1 #g18card,
+html.theme-invert.hh-cream-l1 .hh-snap,
+html.theme-invert.hh-cream-l1 .hh-hello,
+html.theme-invert.hh-cream-l1 .hh-unit,
+html.theme-invert.hh-cream-l1 .hh-part,
+html.theme-invert.hh-cream-l1 .hh-lcard,
+html.theme-invert.hh-cream-l1 .hh40-box,
+html.theme-invert.hh-cream-l1 .hh40-card,
+html.theme-invert.hh-cream-l1 .hh40-dlg,
+html.theme-invert.hh-cream-l1 #sStep .hh-hero,
+html.theme-invert.hh-cream-l1 #sHome #hMap,
+html.theme-invert.hh-cream-l1 #sHome .hh-map,
+html.theme-invert.hh-cream-l1 .hh-end,
+html.theme-invert.hh-cream-l1 .hh-sn-end,
+html.theme-invert.hh-cream-l1 .hh-cf-card,
+html.theme-invert.hh-cream-l1 .hh41-how,
+html.theme-invert.hh-cream-l1 .hh-frame,
+html.theme-invert.hh-cream-l1 .hh-video,
+html.theme-invert.hh-cream-l1 .game,
+html.theme-invert.hh-cream-l1 .hh-lvtab {
+  background: var(--cr-card) !important;
+  background-color: var(--cr-card) !important;
+  border: 1.5px solid var(--cr-line) !important;
+  box-shadow: var(--cr-shadow) !important;
+  color: var(--cr-ink) !important;
+}
+html.theme-invert.hh-cream-l1 #sStep .hh-hero, html.theme-invert.hh-cream-l1 #sStep .hh-hero.hh-conj { border: 1.5px solid var(--cr-line) !important; }
+html.theme-invert.hh-cream-l1 .hh-part.next { border-color: #E58FB2 !important; box-shadow: 0 6px 18px rgba(250, 172, 204, 0.35) !important; }
+html.theme-invert.hh-cream-l1 .hh-lvtab.on { border-color: var(--cr-ink) !important; box-shadow: 0 3px 0 #D9CBA8 !important; }
+
+/* Inner panels / options inside cards: very light cream with a visible line */
+html.theme-invert.hh-cream-l1 .hh-sn-lg,
+html.theme-invert.hh-cream-l1 .v39-stages li,
+html.theme-invert.hh-cream-l1 .hh-bg-build,
+html.theme-invert.hh-cream-l1 .hh40-bub,
+html.theme-invert.hh-cream-l1 .hh-pc,
+html.theme-invert.hh-cream-l1 .hh-sn-howcam,
+html.theme-invert.hh-cream-l1 .hh-tiles div,
+html.theme-invert.hh-cream-l1 .hh42-diff,
+html.theme-invert.hh-cream-l1 .hh-sn-lvl,
+html.theme-invert.hh-cream-l1 .hh40-how,
+html.theme-invert.hh-cream-l1 .v39-frame,
+html.theme-invert.hh-cream-l1 .v39-slots,
+html.theme-invert.hh-cream-l1 .v39-say,
+html.theme-invert.hh-cream-l1 .hhg-task {
+  background: var(--cr-inner) !important;
+  border-color: var(--cr-line) !important;
+}
+
+/* ---------- 4. Home map ---------- */
+html.theme-invert.hh-cream-l1 #sHome .hh-node,
+html.theme-invert.hh-cream-l1 #sHome .hh-node.live,
+html.theme-invert.hh-cream-l1 #sHome .hh-node.done,
+html.theme-invert.hh-cream-l1 #sHome .hh-map li:has(.hh-bubble) .hh-node.done {
+  /* keep dark-green nodes as green accents on the cream board */
+}
+html.theme-invert.hh-cream-l1 #sHome .hh-ring .fg,
+html.theme-invert.hh-cream-l1 #sHome .hh-map li.is-live .hh-ring .fg,
+html.theme-invert.hh-cream-l1 #sHome .hh-map li:has(.hh-node.done) .hh-ring .fg { stroke: #FFFFFF !important; }
+html.theme-invert.hh-cream-l1 #sHome .hh-map li:has(.hh-bubble) .hh-ring .fg { stroke: #24121A !important; }
+html.theme-invert.hh-cream-l1 #sHome .hh-bubble { background: #FAACCC !important; color: #173A2D !important; }
+
+/* Map level tabs / hello card already cards */
+
+/* ---------- 5. Settings / onboarding rows ---------- */
+html.theme-invert.hh-cream-l1 #hhInstSet,
+html.theme-invert.hh-cream-l1 .hh-inst-set,
+html.theme-invert.hh-cream-l1 .hh70-row,
+html.theme-invert.hh-cream-l1 #hh70RowStart,
+html.theme-invert.hh-cream-l1 #hh70RowSave {
+  background: var(--cr-card) !important;
+  color: var(--cr-ink) !important;
+  border: 1.5px solid var(--cr-line) !important;
+  box-shadow: var(--cr-shadow) !important;
+}
+html.theme-invert.hh-cream-l1 #hhInstSet small, html.theme-invert.hh-cream-l1 .hh-inst-set small,
+html.theme-invert.hh-cream-l1 .hh70-row small { color: var(--cr-muted) !important; }
+html.theme-invert.hh-cream-l1 .hh-gender button,
+html.theme-invert.hh-cream-l1 .hh-mode button,
+html.theme-invert.hh-cream-l1 .name,
+html.theme-invert.hh-cream-l1 input.name {
+  background: var(--cr-card) !important;
+  border-color: var(--cr-line) !important;
+}
+html.theme-invert.hh-cream-l1 #sOnb .lab, html.theme-invert.hh-cream-l1 #sOnb label, html.theme-invert.hh-cream-l1 #sOnb .hh-lab { color: var(--cr-muted); }
+
+/* Starting sheet options */
+html.theme-invert.hh-cream-l1 .hh70-opt {
+  background: var(--cr-ink) !important;
+  color: #F7F3E7 !important;
+}
+
+/* ---------- 6. Fixes from the screen walk ---------- */
+html.theme-invert.hh-cream-l1 .rc-sec .rc-rateq,
+html.theme-invert.hh-cream-l1 .rc-rateq { color: var(--cr-ink) !important; }
+html.theme-invert.hh-cream-l1 #sOnb .label, html.theme-invert.hh-cream-l1 #sOnb .sub, html.theme-invert.hh-cream-l1 #sOnb .hh-ver, html.theme-invert.hh-cream-l1 #oVer,
+html.theme-invert.hh-cream-l1 #sOnb small, html.theme-invert.hh-cream-l1 #sOnb .hh-toggle small, html.theme-invert.hh-cream-l1 .hh-toggle small { color: var(--cr-muted) !important; }
+html.theme-invert.hh-cream-l1 #sOnb .hh-gender small, html.theme-invert.hh-cream-l1 #sOnb .hh-mode small { color: var(--cr-muted) !important; }
+html.theme-invert.hh-cream-l1 .hh-inst-chev, html.theme-invert.hh-cream-l1 .hh70-chev { color: #A92C61 !important; }
+html.theme-invert.hh-cream-l1 .hh70-opt, html.theme-invert.hh-cream-l1 .hh70-opt * { color: #F7F3E7 !important; }
+html.theme-invert.hh-cream-l1 .hh70-opt small { color: #D9E3DC !important; }
+html.theme-invert.hh-cream-l1 .hh-toggle { background: var(--cr-card) !important; border: 1.5px dashed #CDBF9E !important; }
+
+
+/* ---------- 7. Results overlay, Boss arenas, chat panels, lime text ---------- */
+html.theme-invert.hh-cream-l1 .hh-endov, html.theme-invert.hh-cream-l1 #hhEnd.hh-endov { background: var(--cr-page) !important; color: var(--cr-ink) !important; }
+
+/* Boss arenas: cream board, green text */
+html.theme-invert.hh-cream-l1 #g17card,
+html.theme-invert.hh-cream-l1 .v39-arena,
+html.theme-invert.hh-cream-l1 #g17intro,
+html.theme-invert.hh-cream-l1 .v39-bintro {
+  background: var(--cr-card) !important;
+  background-color: var(--cr-card) !important;
+  background-image: none !important;
+  color: var(--cr-ink) !important;
+  border: 1.5px solid var(--cr-line) !important;
+  box-shadow: var(--cr-shadow) !important;
+}
+html.theme-invert.hh-cream-l1 #g17 .card, html.theme-invert.hh-cream-l1 #g17card, html.theme-invert.hh-cream-l1 .v39-arena,
+html.theme-invert.hh-cream-l1 #g17, html.theme-invert.hh-cream-l1 #g17 * {
+  --cream: #1E4A3A !important; --cream-dim: #3B4A43 !important; --line: rgba(30, 74, 58, 0.30) !important; --divider: rgba(30, 74, 58, 0.25) !important;
+}
+html.theme-invert.hh-cream-l1 #g17name,
+html.theme-invert.hh-cream-l1 .v39-bname,
+html.theme-invert.hh-cream-l1 #g17intro p,
+html.theme-invert.hh-cream-l1 #g17intro li,
+html.theme-invert.hh-cream-l1 .v39-bintro,
+html.theme-invert.hh-cream-l1 .v39-arena .v39-theme,
+html.theme-invert.hh-cream-l1 #g17intro .v39-theme,
+html.theme-invert.hh-cream-l1 .v39-arena .v39-gname,
+html.theme-invert.hh-cream-l1 #g17stage,
+html.theme-invert.hh-cream-l1 #g17 .v39-bstage,
+html.theme-invert.hh-cream-l1 #g17 .v39-bhead small,
+html.theme-invert.hh-cream-l1 #g17 .v39-ctx .v39-txt,
+html.theme-invert.hh-cream-l1 #g17 .v39-ctx.is-main .v39-txt,
+html.theme-invert.hh-cream-l1 #g17 .v39-ask,
+html.theme-invert.hh-cream-l1 #g17 .v39-say-note,
+html.theme-invert.hh-cream-l1 #g17 .v65-soldhint { color: var(--cr-ink) !important; }
+html.theme-invert.hh-cream-l1 .v39-bname { color: #8A5200 !important; }
+html.theme-invert.hh-cream-l1 #g17intro, html.theme-invert.hh-cream-l1 .v39-bintro { border: 1.5px dashed #CDBF9E !important; }
+html.theme-invert.hh-cream-l1 .v39-arena .v39-stages li { background: var(--cr-inner) !important; color: var(--cr-ink) !important; border: 1.5px solid var(--cr-line) !important; }
+html.theme-invert.hh-cream-l1 .v39-arena .v39-frame,
+html.theme-invert.hh-cream-l1 .v39-arena .v39-slots,
+html.theme-invert.hh-cream-l1 .v39-arena .v39-say,
+html.theme-invert.hh-cream-l1 #g17card .v39-frame,
+html.theme-invert.hh-cream-l1 #g17card .v39-slots,
+html.theme-invert.hh-cream-l1 #g17card .v39-say { background: var(--cr-inner) !important; color: var(--cr-ink) !important; border: 1.5px dashed #CDBF9E !important; }
+html.theme-invert.hh-cream-l1 .v39-arena .v39-face,
+html.theme-invert.hh-cream-l1 .v39-arena .v39-audio,
+html.theme-invert.hh-cream-l1 #g17card .v39-face,
+html.theme-invert.hh-cream-l1 #g17card .v39-audio { background: var(--cr-inner) !important; color: var(--cr-ink) !important; }
+html.theme-invert.hh-cream-l1 .v39-arena .v39-opt,
+html.theme-invert.hh-cream-l1 .v39-arena .v39-chip,
+html.theme-invert.hh-cream-l1 #g17card .v39-opt,
+html.theme-invert.hh-cream-l1 #g17card .v39-chip { background: #F6EDD8 !important; color: #1E4A3A !important; border: 2px solid #8E7F55 !important; }
+html.theme-invert.hh-cream-l1 .v39-arena .v39-slot,
+html.theme-invert.hh-cream-l1 #g17card .v39-slot { border: 2px dashed #8E7F55 !important; }
+html.theme-invert.hh-cream-l1 .v39-arena .v39-slot.full,
+html.theme-invert.hh-cream-l1 #g17card .v39-slot.full { background: #F6EDD8 !important; color: #1E4A3A !important; border: 2px solid #1E4A3A !important; }
+html.theme-invert.hh-cream-l1 .v39-arena .v39-hint.good,
+html.theme-invert.hh-cream-l1 #g17card .v39-hint.good,
+html.theme-invert.hh-cream-l1 .v39-arena .hh-sn-msg.good,
+html.theme-invert.hh-cream-l1 #g17card .hh-sn-msg.good,
+html.theme-invert.hh-cream-l1 #g17 .v39-gap.ok { color: #173A2D !important; }
+html.theme-invert.hh-cream-l1 .v39-arena .v39-hint.bad,
+html.theme-invert.hh-cream-l1 #g17card .v39-hint.bad { color: #8A4A00 !important; }
+html.theme-invert.hh-cream-l1 .v39-arena .v39-stage,
+html.theme-invert.hh-cream-l1 #g17card .v39-stage,
+html.theme-invert.hh-cream-l1 .v39-arena .v39-say-tag,
+html.theme-invert.hh-cream-l1 #g17card .v39-say-tag,
+html.theme-invert.hh-cream-l1 #g17 .hh-cb-row small,
+html.theme-invert.hh-cream-l1 #g17 .hh-bg-face small { color: #A92C61 !important; }
+
+/* CHAT BACK phone panel */
+html.theme-invert.hh-cream-l1 .hh-cb-chat { background: #FBF6EA !important; border-color: var(--cr-line) !important; color: var(--cr-ink) !important; }
+html.theme-invert.hh-cream-l1 .hh-cb-who { background: #EFE4CC !important; color: var(--cr-ink) !important; }
+html.theme-invert.hh-cream-l1 .hh-cb-key { background: #F3EBD8 !important; border-bottom-color: var(--cr-line) !important; }
+html.theme-invert.hh-cream-l1 .hh-cb-draft { color: var(--cr-ink) !important; }
+
+/* Lime text on light surfaces -> dark green (lime chips keep dark text) */
+html.theme-invert.hh-cream-l1 .hh-gd-streak,
+html.theme-invert.hh-cream-l1 .card .hh-gd-streak,
+html.theme-invert.hh-cream-l1 .streak,
+html.theme-invert.hh-cream-l1 #g7score.streak { color: #1E6B45 !important; }
+html.theme-invert.hh-cream-l1 #hStreak, html.theme-invert.hh-cream-l1 #g19 .hh-gd-streak { color: #173A2D !important; }
+
+/* Pale mint captions on the page */
+html.theme-invert.hh-cream-l1 .hh40-wwtip, html.theme-invert.hh-cream-l1 #sEmbed .hh40-wwtip { color: var(--cr-muted) !important; }
+html.theme-invert.hh-cream-l1 .hh-vsp::before { color: var(--cr-muted) !important; }
+
+/* Settings text wordmark (when the logo image is not used) */
+html.theme-invert.hh-cream-l1 .hh-brand, html.theme-invert.hh-cream-l1 .hh-brandtxt { color: var(--cr-ink) !important; }
+html.theme-invert.hh-cream-l1 .hh-brand span, html.theme-invert.hh-cream-l1 .hh-brandtxt span { color: #E0568F !important; }
+
+
+/* ---------- 8. CHAT BACK emoji key on the light panel ---------- */
+html.theme-invert.hh-cream-l1 .hh-cb-key span,
+html.theme-invert.hh-cream-l1 .hh-cb-key span * { color: #1E4A3A !important; }
+html.theme-invert.hh-cream-l1 .label, html.theme-invert.hh-cream-l1 #sOnb .label { color: #4A6056 !important; }
