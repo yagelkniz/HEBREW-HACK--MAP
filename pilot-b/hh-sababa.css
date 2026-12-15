@@ -1,0 +1,65 @@
+/* HEBREW HACK v71: SABABA DAY (section #g19). v71 palette only: green shell + cream game card, pink only on action buttons
+   (.btn and the mic), lime only on small status chips, errors in soft orange (never red), he = blue, she = the original pink.
+   On the cream card the text is dark green; inner boxes are cream with a tan edge or dark green with cream text. */
+#g19{--sbd-ink:#1E4A3A;--sbd-dim:#4A5F55;--sbd-cream:#F6EDD8;--sbd-edge:#8E7F55}
+#g19 .sbd-card{align-items:stretch;justify-content:flex-start;text-align:center;gap:10px;color:var(--sbd-ink)}
+#g19 .sbd-head{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:26px}
+#g19 .sbd-stage{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--sbd-ink)}
+#g19 .hh-gd-streak{background:var(--lime);color:#173A2D!important;padding:2px 10px;border-radius:99px;font-weight:900;font-size:12px}
+#g19 .sbd-intro{display:flex;flex-direction:column;align-items:center;gap:8px}
+#g19 .sbd-gicon{font-size:44px;line-height:1}
+#g19 .sbd-gname{font-size:26px;font-weight:900;letter-spacing:.04em;color:var(--sbd-ink)}
+#g19 .sbd-theme{font-size:15px;line-height:1.45;color:var(--sbd-dim)}
+#g19 .sbd-skill{font-weight:700;color:var(--sbd-ink)}
+#g19 .sbd-intro .hint{color:var(--sbd-dim)}
+#g19 .sbd-cards,#g19 .sbd-stages{list-style:none;display:flex;flex-direction:column;gap:6px;width:100%;margin-top:4px;text-align:left}
+#g19 .sbd-cards li,#g19 .sbd-stages li{position:relative;padding:9px 12px 9px 40px;border-radius:12px;background:var(--sbd-cream);border:1.5px solid var(--sbd-edge);font-size:14px;line-height:1.35;color:var(--sbd-ink)}
+#g19 .sbd-cards li::before,#g19 .sbd-stages li::before{content:attr(data-n);position:absolute;left:10px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;background:var(--sbd-ink);color:#F6EDD8;font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center}
+#g19 .sbd-stages{flex-direction:row;flex-wrap:wrap}
+#g19 .sbd-stages li{flex:1 1 44%;padding-left:36px;font-size:13px;font-weight:800}
+#g19 .sbd-banner{display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px}
+#g19 .sbd-banner h3{font-size:22px;font-weight:900;color:var(--sbd-ink)}
+#g19 .sbd-banner p{font-size:15px;line-height:1.45;color:var(--sbd-dim)}
+#g19 .sbd-bicon{font-size:42px;line-height:1}
+#g19 .sbd-round{display:flex;flex-direction:column;gap:10px}
+#g19 .sbd-timer{height:8px;border-radius:99px;background:rgba(30,74,58,.18);overflow:hidden}
+#g19 .sbd-timer b{display:block;height:100%;width:100%;background:var(--sbd-ink);border-radius:99px;transition:width .1s linear}
+#g19 .sbd-timer.late b{background:var(--oops)}
+#g19 .sbd-who{display:flex;justify-content:center;min-height:56px}
+#g19 .sbd-mystery{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:6px 18px 6px 8px;border-radius:999px;background:var(--sbd-ink);color:#F6EDD8;border:2px solid var(--sbd-ink);font-weight:800;font-size:15px;text-align:left}
+#g19 .sbd-mq{flex:none;width:42px;height:42px;border-radius:50%;background:#F6EDD8;color:var(--sbd-ink);font-size:24px;font-weight:900;display:flex;align-items:center;justify-content:center}
+#g19 .sbd-stagebox{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 10px;border-radius:18px;background:var(--sbd-cream);border:1.5px solid var(--sbd-edge);min-height:112px;justify-content:center}
+#g19 .sbd-play{display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:8px 26px;border-radius:99px;background:var(--sbd-ink);color:#F6EDD8;border:2px solid var(--sbd-ink);font-weight:900;font-size:18px}
+#g19 .sbd-wave{display:inline-flex;align-items:center;gap:3px;height:26px}
+#g19 .sbd-wave i{display:block;width:4px;height:8px;border-radius:2px;background:#F6EDD8}
+#g19 .sbd-wave i:nth-child(2){height:16px}#g19 .sbd-wave i:nth-child(3){height:24px}#g19 .sbd-wave i:nth-child(4){height:14px}
+#g19 .sbd-play.busy .sbd-wave i{animation:sbdWave .6s ease-in-out infinite alternate}
+#g19 .sbd-play.busy .sbd-wave i:nth-child(2){animation-delay:.1s}#g19 .sbd-play.busy .sbd-wave i:nth-child(3){animation-delay:.2s}
+#g19 .sbd-play.busy .sbd-wave i:nth-child(4){animation-delay:.3s}#g19 .sbd-play.busy .sbd-wave i:nth-child(5){animation-delay:.15s}
+@keyframes sbdWave{from{transform:scaleY(.4)}to{transform:scaleY(1.25)}}
+#g19 .sbd-scene{display:flex;align-items:center;gap:12px;text-align:left;padding:4px 6px;font-size:17px;font-weight:800;line-height:1.35;width:100%;color:var(--sbd-ink)}
+#g19 .sbd-sic{font-size:36px;line-height:1}
+#g19 .sbd-bubble{padding:10px 14px;border-radius:14px;background:#FBF7EA;border:1.5px solid var(--sbd-edge);color:var(--sbd-ink);font-size:17px;line-height:1.35;width:100%}
+#g19 .sbd-bn{font-weight:900}#g19 .sbd-bl{font-weight:800}#g19 .sbd-bg{font-style:normal;color:var(--sbd-dim);font-size:14px}
+#g19 .sbd-showwords{margin:0;min-height:36px;font-size:13px;padding:4px 14px}
+#g19 .sbd-q{font-size:15px;font-weight:800;color:var(--sbd-ink);margin:2px 0 0}
+#g19 .sbd-opts{display:flex;flex-direction:column;gap:8px}
+#g19 .sbd-opt{min-height:54px;padding:10px 14px;border-radius:14px;border:2px solid var(--sbd-edge);background:var(--sbd-cream);color:var(--sbd-ink);font:inherit;font-size:18px;font-weight:800}
+#g19 .sbd-opt:active{transform:scale(.98)}
+#g19 .sbd-opt:disabled:not(.ok):not(.bad){opacity:.5}
+html.theme-invert #g19 .sbd-opt.ok,#g19 .sbd-opt.ok{background:var(--sbd-cream)!important;border:3px solid var(--sbd-ink)!important;color:var(--sbd-ink)!important;opacity:1!important}
+html.theme-invert #g19 .sbd-opt.bad,#g19 .sbd-opt.bad{background:var(--oops)!important;border-color:var(--oops)!important;color:#173A2D!important;opacity:1!important}
+#g19 .sbd-opt.glow{box-shadow:0 0 0 3px var(--sbd-ink);animation:hhPulse 1s ease-in-out infinite}
+#g19 .sbd-hint{min-height:22px;margin-top:2px;text-align:left;font-size:15px;line-height:1.4;color:var(--sbd-ink)}
+#g19 .sbd-hint.good{color:var(--sbd-ink);background:#FBF7EA;border-radius:10px;border-left:4px solid var(--lime);padding:6px 10px 6px 12px}
+#g19 .sbd-hint.bad{color:#173A2D;background:var(--oops);border-radius:10px;padding:6px 10px 6px 12px}
+#g19 .sbd-twochip{align-self:center;display:inline-block;padding:4px 12px;border-radius:99px;background:var(--lime);color:#173A2D;font-size:12px;font-weight:900;letter-spacing:.04em}
+#g19 .sbd-say{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:10px;border-top:1.5px dashed var(--sbd-edge)}
+#g19 .sbd-say-tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+#g19 .sbd-say-lat{font-size:24px;font-weight:900;color:var(--sbd-ink)}
+#g19 .sbd-say-en{font-size:14px;color:var(--sbd-dim)}
+#g19 .sbd-say-btns .pill,#g19 .sbd-say-btns .hh-recbtn,#g19 .sbd-say-btns2 .pill{margin:4px 2px 0}
+#g19 .sbd-say-note{min-height:20px;font-size:14px;color:var(--sbd-dim)}
+#g19 .sbd-say-note.good{color:var(--sbd-ink);font-weight:800}
+#g19 .sbd-say-note.bad{color:#8A4A00;font-weight:700}
+#g19card.shake{animation:shake .35s}
