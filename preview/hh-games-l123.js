@@ -61,7 +61,7 @@
 
   /* ---- E. one-line instruction per game (intro + a small line above every round) and a guided first move in round 1 ---- */
   var INSTR = {
-    "L1.7":"Read the message from Noa or Yonatan, then tap the one-word reply you would say.",
+    "L1.7":"A morning at a café with Noa: read or hear what she says, then pick or build your reply.",
     "L1.8":"Meet Noa and Yonatan: tap or build what you say, then say it out loud.",
     "L1.9":"Check the cup: tap ze or zot, then build the question or answer about whose it is.",
     "L1.10":"You are at the counter: tap or build the line you say to Yonatan.",
