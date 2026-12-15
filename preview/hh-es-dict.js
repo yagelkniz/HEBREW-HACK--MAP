@@ -1325,6 +1325,7 @@ window.HH_ES_DICT = {
 "A rooftop party: Noa and Yonatan say hi. Pick or build your reply, then say it.": "Una fiesta en la azotea: Noa y Yonatan te saludan. Elige o arma tu respuesta y luego dila.",
 "Noa and Yonatan text you through one day. Pick or build the reply, then say it.": "Noa y Yonatan te escriben durante un día. Elige o arma la respuesta y luego dila.",
 "Noa and Yonatan talk to you through one day. You do not pick: hear the line, say your reply out loud, then hear the model.": "Noa y Yonatan te hablan durante un día. No eliges: escucha la frase, di tu respuesta en voz alta y luego escucha el modelo.",
+"Noa and Yonatan talk to you through one day. Listen, pick what you say back, then say it out loud if you like.": "Noa y Yonatan te hablan durante un día. Escucha, elige qué respondes y, si quieres, dilo en voz alta.",
 "Look at the photo and build a caption that is true: he or she, one or many, big or small. Then say it.": "Mira la foto y arma un pie de foto verdadero: él o ella, uno o varios, grande o pequeño. Luego dilo.",
 "Café Sababa at rush hour: 12 rounds in 3 stages, from picks to timed replies. Every round ends with you saying it.": "Café Sababa en hora pico: 12 rondas en 3 etapas, de elegir a responder con reloj. Cada ronda termina con que lo dices.",
 "Challenge: 10 photos with groups and traps. The camera changes every time, and the timer drops from 5 to 2.5 seconds.": "Reto: 10 fotos con grupos y trampas. La cámara cambia cada vez y el reloj baja de 5 a 2,5 segundos.",

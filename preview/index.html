@@ -5633,6 +5633,16 @@ const AKEY = "hh_app";
 const A = { name:"", gender:"", read:true, xp:0, streak:0, lastDay:"", step4:{ pos:0, done:[], completed:0 } };
 try{ const s = JSON.parse(localStorage.getItem(AKEY)); if (s){ Object.assign(A, s); A.step4 = Object.assign({ pos:0, done:[], completed:0 }, s.step4); } }catch(e){}
 function saveA(){ try{ localStorage.setItem(AKEY, JSON.stringify(A)); }catch(e){} }
+/* v86 (Eli, Dec 14): Latin letters only. Hebrew script is never shown to learners, and Latin letters can never be turned off,
+   even on a device that saved the old "Show in Hebrew" / "Latin letters off" setting. The toggles are hidden in hh-v86.css. */
+(function(){
+  var changed = A.showHe !== false || A.tr !== true;
+  try{
+    Object.defineProperty(A, "showHe", { configurable:true, enumerable:true, get:function(){ return false; }, set:function(){} });
+    Object.defineProperty(A, "tr", { configurable:true, enumerable:true, get:function(){ return true; }, set:function(){} });
+  }catch(e){ A.showHe = false; A.tr = true; }
+  if (changed) saveA();
+})();
 /* v35 (Eli, Nov 17): the first product is SPEAKING ONLY. Everyone is on the Just speak track; saved "Speak + read" learners move over on load. */
 const SPEAK_ONLY = true;
 if (SPEAK_ONLY && (A.read !== false || (A.mode && A.mode !== "speak"))){ if (A.read !== false) A.tr = true; A.read = false; if (A.mode) A.mode = "speak"; saveA(); }   // Latin letters on, like every Just speak learner
@@ -14407,6 +14417,8 @@ window.PC_FILES = PC_FILES;
 <link rel="stylesheet" href="hh-boss1-v82.css">
 <link rel="stylesheet" href="hh-l2g-v83.css">
 <link rel="stylesheet" href="hh-v84.css">
+<link rel="stylesheet" href="hh-mission.css">
+<link rel="stylesheet" href="hh-v86.css">
 <script src="hh-games-l123.js"></script>
 <script src="hh-v62.js"></script>
 <script src="hh-i18n.js"></script>
@@ -14432,5 +14444,7 @@ window.PC_FILES = PC_FILES;
 <script src="hh-l2g-v83.js"></script>
 <script src="hh-l2g-l21.js"></script>
 <script src="hh-v84.js"></script>
+<script src="hh-mission-data.js"></script>
+<script src="hh-mission.js"></script>
 </body>
 </html>

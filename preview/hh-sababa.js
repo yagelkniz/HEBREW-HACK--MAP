@@ -166,9 +166,12 @@
   }
 
   /* ---------- section ---------- */
-  /* v84 (Eli, Level 1 close-out): SABABA DAY no longer repeats QUICK REPLY. S.mode "say" (default) = hear the line, SAY your reply
-     out loud (no options), then hear the model. "pick" keeps the old pick-then-say flow (not reachable from the lesson). */
-  var S = { st:null, rounds:[], timer:null, tick:0, tleft:0, mode:"say" };
+  /* v84 (Eli, Level 1 close-out): SABABA DAY no longer repeats QUICK REPLY. S.mode "say" = hear the line, SAY your reply
+     out loud (no options), then hear the model. "pick" keeps the old pick-then-say flow.
+     v86 (Eli, Dec 14): back to "pick": every round = hear (or read the scene) and CHOOSE the reply among the options; after a correct
+     pick (or when time is up) an optional "Now say it" step: say it aloud, hear the model, optionally record and play back your voice,
+     continue with Next. Speech is never checked or scored; only the choice counts. */
+  var S = { st:null, rounds:[], timer:null, tick:0, tleft:0, mode:"pick" };
   var TIMER_SEC = 9;
   function tsec(){ return S.mode === "say" ? 12 : TIMER_SEC; }
   function TS(k, vars){ if (S.mode === "say"){ var k2 = "sbd2_" + String(k).replace(/^sbd_/, ""), v = T(k2, vars); if (v && v !== k2) return v; } return T(k, vars); }
@@ -236,7 +239,7 @@
     mount(); loadKnown();
     S.rounds = build();
     if (S.mode === "say") S.rounds.forEach(function(r){ r.say = false; if (!speech.ok) r.timed = false; });   /* no pick step: the say step is the round; no clock without speech check */
-    S.st = { i:0, first:0, said:0, streak:0, best:0, fast:0, phase:"intro", stage:0, sayDone:false };
+    S.st = { i:0, first:0, said:0, streak:0, best:0, fast:0, phase:"intro", stage:0, sayDone:false, missed:[] };
     show("g19");
     byId("g19").hidden = false;
     ["g19round","g19banner","g19end","g19goRow","g19nextRow","g19doneRow"].forEach(function(i){ byId(i).hidden = true; });
@@ -387,14 +390,15 @@
     if (r.hide || r.kind === "hear") revealText(false);
     if (r.hide){ var who = byId("g19who"); who.innerHTML = ""; if (typeof hhWhoBadge === "function") who.append(hhWhoBadge(CAST[r.who])); }
     if (first) s.first++;
+    else if (s.missed){ var spec = R[r.answer]; if (!s.missed.some(function(x){ return x.lat === spec.lat; })) s.missed.push({ lat:spec.lat, en:T(r.mean) }); }   /* v86: end card lists the rounds not right on the first try */
     if (typeof hhStreak === "function") hhStreak(s, first, "g19streak");
     /* the "two jobs" chip when a pair is complete */
     if (r.two && r.pairEnd && !timedOut){
       var tc = byId("g19two"); tc.hidden = false; tc.textContent = T("sbd_two") + ": " + (r.two === "bevakasha" ? "bevakasha" : "slikha");
     }
     s.phase = "answered";
-    var canSay = r.say && !timedOut;
-    if (canSay) openSay(); else byId("g19say").hidden = true;
+    var canSay = S.mode === "pick" ? true : (r.say && !timedOut);   /* v86: optional say step after every round in pick mode */
+    if (canSay){ if (S.mode === "pick") openSayOpt(); else openSay(); } else byId("g19say").hidden = true;
     byId("g19nextRow").hidden = false; byId("g19next").textContent = T("sbd_next");
     try{ var h = byId("g19next"); h.scrollIntoView({ block:"nearest", behavior:"smooth" }); }catch(e){}
   }
@@ -496,7 +500,40 @@
     showHint(T(r.mean), "good", (first ? TS("sbd_ok1") : TS("sbd_ok2")) + " ·");
     finishRound(first, false);
   }
-  function leaveRound(){ stopTimer(); stopListen(); try{ v39MicRelease(); }catch(e){} stopAudio(); }
+  /* ---------- v86: optional "Now say it" after the choice (no speech recognition, no scoring, never blocks) ---------- */
+  function openSayOpt(){
+    var r = cur.r, spec = R[r.answer], box = byId("g19say");
+    box.hidden = false; box.classList.add("sbd86-opt");
+    byId("g19saytag").textContent = T("sbd86_now");
+    byId("g19saylat").textContent = spec.lat; byId("g19sayen").textContent = T(r.mean);
+    var note0 = box.querySelector(".sbd86-optnote");
+    if (!note0){ note0 = el("div", "hint sbd-opt-note sbd86-optnote", ""); box.querySelector(".sbd-say-tag").after(note0); }
+    note0.textContent = T("sbd86_opt");
+    var model = byId("g19model"); model.hidden = false; model.textContent = "\uD83D\uDD0A " + T("sbd_model");
+    model.onclick = function(){ playFiles(spec.model, model); };
+    var rec = byId("g19rec"), mine = byId("g19mine"), close = byId("g19close"), isaid = byId("g19isaid"), note = byId("g19saynote");
+    var canRec = typeof v39Record === "function" && !!navigator.mediaDevices && !!window.MediaRecorder;
+    rec.className = "hh-recbtn"; rec.disabled = false; rec.hidden = !canRec;
+    mine.hidden = true; close.hidden = true; isaid.hidden = true;
+    note.textContent = canRec ? "" : T("sbd86_nomic"); note.className = "hint sbd-say-note";
+    var hb = byId("g19hintbtn"), sb = byId("g19revealbtn"); if (hb) hb.hidden = true; if (sb) sb.hidden = true;
+    rec.textContent = "\uD83C\uDF99 " + T("sbd_rec");
+    rec.onclick = function(){
+      try{ stopAudio(); }catch(e){}
+      v39Record(rec, function(){
+        rec.textContent = "\uD83C\uDF99 " + T("sbd_rec_again");
+        mine.hidden = false; mine.textContent = "\u25B6 " + T("sbd_mine");
+        mine.onclick = function(){ try{ if (!v39Mic.url) return; player.onended = null; player.src = v39Mic.url; var p = player.play(); if (p && p.catch) p.catch(function(){}); }catch(e){} };
+        note.className = "hint sbd-say-note"; note.textContent = T("sbd86_play");
+      }, function(why){
+        if (why === "empty"){ rec.textContent = "\uD83C\uDF99 " + T("sbd_rec"); return; }
+        rec.hidden = true; mine.hidden = true;
+        note.className = "hint sbd-say-note"; note.textContent = why === "blocked" ? T("sbd86_blocked") : T("sbd86_nomic");
+      });
+    };
+    try{ playFiles(spec.model, model); }catch(e){}   /* hear the model once, then say it */
+  }
+  function leaveRound(){ stopTimer(); stopListen(); try{ v39MicRelease(); }catch(e){} try{ if (v39Mic.rec && v39Mic.rec.state === "recording"){ v39Mic.rec.__drop = true; v39Mic.rec.stop(); } }catch(e){} stopAudio(); }
 
   /* ---------- end ---------- */
   function end(){
@@ -504,7 +541,8 @@
     byId("g19round").hidden = true; byId("g19banner").hidden = true; byId("g19nextRow").hidden = true; byId("g19goRow").hidden = true;
     byId("g19bar").style.width = "100%"; byId("g19count").textContent = ""; byId("g19stage").textContent = "🏁 " + T("sbd_name");
     var f = s.first / S.rounds.length;
-    hhEndCard(byId("g19end"), { n:s.first, total:S.rounds.length, what:TS("sbd_what"), best:s.best, fast:s.fast, said:s.said,
+    /* v86: no "said" line (the say step is optional and never counted), and the missed list comes from the choices */
+    hhEndCard(byId("g19end"), { n:s.first, total:S.rounds.length, what:TS("sbd_what"), best:s.best, fast:s.fast, missed:(s.missed || []).slice(), missedTitle:(window.HH_I18N && HH_I18N.lang && HH_I18N.lang() === "es") ? "Lo que fallaste" : "What you missed",
       rank: f >= 0.9 ? T("sbd_rank1") : f >= 0.65 ? T("sbd_rank2") : T("sbd_rank3") });
     byId("g19doneRow").hidden = false; byId("g19done").textContent = T("sbd_cont");
     try{ sfx("win"); }catch(e){}
