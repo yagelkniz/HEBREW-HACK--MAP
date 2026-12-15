@@ -1533,6 +1533,24 @@ main section > .top > .back{display:none}
 #g11mkey span.hh83-hear{cursor:pointer;-webkit-tap-highlight-color:transparent}
 #g11mkey span.hh83-hear:active{transform:scale(.96)}
 </style>
+<style id="hh87-css">
+/* v87: Coffee chat meanings hidden + listening questions */
+.hh87-cc .hh40-row .hh40-en{display:none}
+.hh87-cc .hh40-row.hh87-shown .hh40-en{display:block}
+.hh87-cc-mean{display:inline-block;margin-top:4px;font:inherit;font-size:12px;font-weight:700;color:var(--cream-dim,#5b6b62);background:transparent;border:1px dashed currentColor;border-radius:999px;padding:3px 10px;cursor:pointer}
+.hh87-cc-all{font-size:13px}
+.hh87-q{margin-top:12px;padding:12px;border-radius:16px;background:rgba(0,0,0,.04)}
+.hh87-q-t{font-weight:800;font-size:16px;margin-bottom:8px}
+.hh87-q-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.hh87-q-opt{font:inherit;font-weight:800;font-size:16px;padding:12px 8px;border-radius:14px;border:2px solid rgba(30,74,58,.25);background:#fff;color:#1E4A3A;cursor:pointer;min-height:48px}
+.hh87-q-opt.right{background:#DDF3D8;border-color:#4E9A51}
+.hh87-q-opt.wrong{background:#FBE0DC;border-color:#D9534F;opacity:.7}
+.hh87-q-fb{min-height:1.3em;margin-top:8px;font-size:14px;font-weight:700}
+.hh87-q-fb.good{color:#2E7D32}.hh87-q-fb.bad{color:#C0392B}
+.hh87-q-rep{margin-top:6px}
+.hh87-q-sum{margin-top:12px;font-weight:800;text-align:center}
+#pGo.hh87-locked{opacity:.45}
+</style>
 </head>
 <body>
 <div id="app">
@@ -5683,7 +5701,7 @@ const LESSON_STEP4 = [
     how:"The Magic Four at a café counter. Watch, then it's your turn to order." },
   // v40: Claude P1A (new coffee dialogue) + P1B (new page: hot, cold, big, small, good, gam, ve) with the "At the café" adjectives dialogue
   { type:"dlg", dlg:"p1a", sec:"Listen", icon:"🎧", key:"Coffee chat", name:"Coffee chat", sub:"Yonatan and Noa at the café", xp:5, box:"Yonatan and Noa",
-    note:"Tap ▶ on a line, or Play all. Then say each line with them.", how:"Listen line by line. Want, love, need: who wants what?" },
+    note:"Tap ▶ on a line, or Play all. The meanings are hidden: tap to see them.", how:"Listen first, meanings hidden. Then answer: who wants what?" },
   // STEP 4 plays three games: listen, guided, then against the clock (spec A4, Nov 15; was By Ear, Rush Hour, Café Order). Echo and Swap It are kept in HIDDEN_GAMES below.
   { type:"game", sec:"Play", g:8, icon:"👂", key:"By Ear", name:"BY EAR", sub:"Tap what you hear", xp:10, how:"Listen to I, he, she and you with want, can, need and love. Tap the sentence you heard." },
   /* v63: CAFÉ ORDER and RUSH HOUR moved to Café Phrases (Level 2); the adjectives page moved to Gender & Adjectives (Level 1). */
@@ -7198,7 +7216,7 @@ const PLAN39 = {
 "engine": "chatback",
 "meta": {
 "skill": "the right one-word reaction in one second. Trap: answering \"toda\" with \"toda\", and mixing slikha (sorry) with bevakasha (you're welcome).",
-"theme": "Noa and Yonatan text you through one day. Design cue: 💬 bubbles that pop in fast · label \"Reply in one second\".",
+"theme": "A morning at a café with Noa. Design cue: 💬 bubbles that pop in fast · label \"Reply in one second\".",
 "stages": "1 pick the reaction · 2 build a two-part reply (with ve-at / ve-ata) · 3 build, with a polite trap reply in the chips."
 },
 "rounds": [
@@ -7206,22 +7224,7 @@ const PLAN39 = {
 "n": 1,
 "stage": 1,
 "kind": "",
-"prompt": "🔊 Noa: \"Toda!\"",
-"answer": "Bevakasha!",
-"en": "You're welcome!",
-"wrong": [
-"toda",
-"slikha",
-"lehitraot"
-],
-"hint": "💬 Reply: she thanked you → bevakasha.",
-"v81listen": 1
-},
-{
-"n": 2,
-"stage": 1,
-"kind": "",
-"prompt": "🔊 Yonatan: \"Boker tov!\" 🌅",
+"prompt": "🔊 Noa: \"Boker tov!\" 🌅",
 "answer": "Boker tov!",
 "en": "Good morning!",
 "wrong": [
@@ -7233,10 +7236,25 @@ const PLAN39 = {
 "v81listen": 1
 },
 {
+"n": 2,
+"stage": 1,
+"kind": "",
+"prompt": "🔊 Noa: \"Hine!\" ☕",
+"answer": "Toda raba!",
+"en": "Thanks a lot!",
+"wrong": [
+"bevakasha",
+"slikha",
+"ein ba'aya"
+],
+"hint": "☕ Reply: she gives you coffee → toda raba (bevakasha is for giving).",
+"v81listen": 1
+},
+{
 "n": 3,
 "stage": 2,
 "kind": "",
-"prompt": "Noa: \"Ma nishma?\"",
+"prompt": "🔊 Noa: \"Ma nishma?\"",
 "answer": "Be-seder, ve-at?",
 "en": "Fine, and you?",
 "wrong": [
@@ -7244,13 +7262,14 @@ const PLAN39 = {
 "toda",
 "slikha"
 ],
-"hint": "👧 Person: you ask Noa back, a woman → ve-at."
+"hint": "👧 Person: you ask Noa back, a woman → ve-at.",
+"v81listen": 1
 },
 {
 "n": 4,
 "stage": 2,
 "kind": "",
-"prompt": "You bump into Yonatan 💥",
+"prompt": "💥 You spill Noa's coffee",
 "answer": "Slikha!",
 "en": "Sorry!",
 "wrong": [
@@ -7258,35 +7277,52 @@ const PLAN39 = {
 "bevakasha",
 "yofi"
 ],
-"hint": "💥 Situation: you bumped into him → slikha."
+"hint": "💥 Situation: you spilled her coffee → slikha."
 },
 {
 "n": 5,
 "stage": 3,
 "kind": "",
-"prompt": "Yonatan: \"Slikha!\"",
-"answer": "Ein ba'aya, lehitraot!",
-"en": "No problem, see you!",
+"prompt": "🔊 Noa: \"Ein ba'aya! Hine.\" 🧻",
+"answer": "Toda!",
+"en": "Thanks!",
 "wrong": [
-"toda",
 "bevakasha",
+"slikha",
 "sababa"
 ],
-"hint": "🤝 Reply: he said sorry → ein ba'aya (no problem)."
+"hint": "🧻 Reply: she gives you a napkin → toda (bevakasha is for giving).",
+"v81listen": 1
 },
 {
 "n": 6,
 "stage": 3,
 "kind": "",
-"prompt": "Noa: \"Hine!\" ☕",
-"answer": "Yofi, toda raba!",
-"en": "Great, thanks a lot!",
+"prompt": "🔊 Noa: \"Toda!\" 🧻",
+"answer": "Bevakasha!",
+"en": "You're welcome!",
 "wrong": [
-"bevakasha",
+"toda",
 "slikha",
-"ein ba'aya"
+"lehitraot"
 ],
-"hint": "☕ Reply: she gives you coffee → toda raba (bevakasha is for giving)."
+"hint": "🧻 Reply: you gave the napkin back and she thanked you → bevakasha.",
+"v81listen": 1
+},
+{
+"n": 7,
+"stage": 3,
+"kind": "",
+"prompt": "🔊 Noa: \"Lehitraot!\" 👋",
+"answer": "Sababa, lehitraot!",
+"en": "Cool, see you!",
+"wrong": [
+"toda",
+"slikha",
+"boker tov"
+],
+"hint": "👋 Reply: she says goodbye → lehitraot, with sababa.",
+"v81listen": 1
 }
 ]
 },
@@ -10239,7 +10275,7 @@ function v39Player(host, opts){
   };
   P.paintScene = () => {
     const o = P.r, sc = o.scene, box = q(".v39-scene"); box.innerHTML = "";
-    const V81_LINE = { "Toda!|Noa":"toda-dana.mp3", "Me-eifo at?|Noa":"me-eifo-at_q-dana.mp3" };
+    const V81_LINE = { "Toda!|Noa":"toda-dana.mp3", "Me-eifo at?|Noa":"me-eifo-at_q-dana.mp3", "Boker tov!|Noa":"boker-tov-noa.mp3", "Hine!|Noa":"hine-noa.mp3", "Ma nishma?|Noa":"ma-nishma_q.mp3", "Ein ba'aya! Hine.|Noa":"ein-baaya-hine-noa.mp3", "Lehitraot!|Noa":"lehitraot-noa.mp3" };   /* v87: QUICK REPLY café story, Noa (Maya) clips */
     const clip = sc.line ? (V81_LINE[sc.line + "|" + String(sc.who).replace(/^🔊\s*/, "").trim()] || V39.clipFor(sc.line, V39_AUDIO)) : "";
     if (o.v81 && sc.listen && !clip){ sc.listen = false; o.listen = false; }   /* v81: no clip for this speaker/gender = the round stays as it was */
     /* v81 listen rounds: the prompt is heard, not read. The text shows after the answer (or after 2 misses). No clip = the round stays as it was. */
@@ -10433,7 +10469,7 @@ function lgStart(slot){
   box.append(v39El("div", "v39-gicon", V39_GAMEINFO[slot] ? V39_GAMEINFO[slot].icon : E.icon), v39El("h2", "v39-gname", G.name), v39El("p", "v39-theme", v39Cap(cue[0].trim())));
   if (m.skill) box.append(v39El("p", "hint v39-skill", "🎯 " + v39Cap(m.skill.split(" Trap:")[0])));
   const ol = v39El("ol", "v39-stages"); (m.stages || "").replace(/^Stages:\s*/, "").split(" · ").forEach((s, k) => { const li = v39El("li", "", v39Cap(s.replace(/^\d\s*/, "").replace(/\.$/, ""))); li.dataset.n = k + 1; ol.append(li); });
-  box.append(ol, v39El("p", "hint", "6 rounds · every round ends with 🎙 Say It"));
+  box.append(ol, v39El("p", "hint", G.rounds.length + " rounds · every round ends with 🎙 Say It"));
   $("g16start").textContent = "Start";
 }
 function lgRound(){
@@ -10886,6 +10922,7 @@ if ("serviceWorker" in navigator){
    BY EAR (8), CAFÉ ORDER (5), RUSH HOUR (7): a must-watch hand demo on the first visit (2 rounds by the hand + 1 guided turn),
    "Skip demo ⏭" from the 2nd visit, "?" replays it, hints that name the error, a streak chip, the standard end card + rank. */
 const S4 = { tok:0, on:0, force:false };
+let HH87_EAR_HID = false;   /* v87: BY EAR end screen hid the options with visibility */
 A.s4Demo = A.s4Demo || {};
 const s4Seen = g => !!A.s4Demo[g];
 /* header row (streak · Skip · ?) + the demo label pill, at the top of each STEP 4 game card */
@@ -10931,10 +10968,14 @@ startEar = function(opts){
 };
 starters[8] = startEar;
 nextEar = function(){
+  if (HH87_EAR_HID){ HH87_EAR_HID = false; ["g8opts","g8play","g8slow","g8how"].forEach(id => { $(id).style.visibility = ""; }); }   /* v87 */
   if (e8.demo){ _nextEar(); $("g8count").textContent = S4.practice ? "Your turn" : "Demo"; $("g8bar").style.width = "0%"; return; }
   if (e8.i >= EAR_N() && !e8.endShown){
     e8.endShown = true; earRelease();
-    ["g8opts","g8sent","g8rep","g8nextRow","g8play","g8slow","g8how"].forEach(id => $(id).hidden = true);
+    /* v87: keep the options in the layout (visibility, not hidden). Hiding #g8opts here left it hidden on the next start (Easy -> Challenge, or Play again): no answers to tap. */
+    ["g8sent","g8rep","g8nextRow"].forEach(id => $(id).hidden = true);
+    ["g8opts","g8play","g8slow","g8how"].forEach(id => { $(id).style.visibility = "hidden"; });
+    HH87_EAR_HID = true;
     return hhEndOverlay({ tag:"BY EAR", n:e8.clean, total:EAR_N(), what:"sentences understood on the first try", best:e8.best || 0, said:e8.said, rank:hhRank(8, e8.clean, EAR_N()) }, () => _nextEar());
   }
   _nextEar();
@@ -11830,13 +11871,81 @@ const HH40_TYPES = { dlg:1, adj:1, food:1, reply:1 };
 function hh40Render(p){
   hh40Stop(); clearEmbed();
   paintBar("pBar"); $("pSec").textContent = partLabel(); $("pName").textContent = p.name; $("pHow").textContent = p.how || "";
+  { const g = $("pGo"); g.disabled = false; g.classList.remove("hh87-locked"); }   /* v87 */
   const body = $("pBody"); body.innerHTML = ""; body.className = "hh40-pbody hh40-hebody" + (A.showHe ? "" : " hh40-he-off");
   ({ dlg:hh40Dlg, adj:hh40Adj, food:hh40Food, reply:hh40Reply })[p.type](body, p);
   $("pGo").textContent = L.mode === "single" ? "Done" : "Continue · +" + p.xp + " XP";
   $("pBack").hidden = !canBack();
   go("sPage");
 }
-function hh40Dlg(body, p){ body.append(hh40DlgBox(p.box || "Dialogue", HH40_DATA[p.dlg], p.note)); }
+function hh40Dlg(body, p){ if (p.dlg === "p1a") return hh87Coffee(body, p); body.append(hh40DlgBox(p.box || "Dialogue", HH40_DATA[p.dlg], p.note)); }
+
+/* ---------- v87 (Eli): Coffee chat (p1a) — meanings hidden by default + 3 listening questions after the dialogue ---------- */
+const HH87_CC_Q = [
+  { q:"Who loves tea?", opts:["Noa", "Yonatan"], a:"Noa", line:3 },
+  { q:"Who needs coffee?", opts:["Yonatan", "Noa"], a:"Yonatan", line:6 },
+  { q:"What does Noa need?", opts:["glida", "kafe"], a:"glida", line:7 }
+];
+function hh87Coffee(body, p){
+  const es = () => { try{ return HH_I18N.lang() === "es"; }catch(e){ return false; } };
+  const lines = HH40_DATA.p1a;
+  const box = hh40DlgBox(p.box || "Dialogue", lines, es() ? "Escucha frase por frase. Los significados están ocultos: tócalos para verlos." : "Listen line by line. The meanings are hidden: tap to see them.");
+  box.classList.add("hh87-cc");
+  const rows = [...box.querySelectorAll(".hh40-row")];
+  const allBtn = hh40El("button", "hh40-pill hh87-cc-all", ""); allBtn.type = "button";
+  box.querySelector(".hh40-tools").append(allBtn);
+  const setRow = (r, on) => { r.classList.toggle("hh87-shown", on); const b = r.querySelector(".hh87-cc-mean"); if (b){ b.textContent = on ? (es() ? "Ocultar significado" : "Hide meaning") : (es() ? "Mostrar significado" : "Show meaning"); b.setAttribute("aria-expanded", String(on)); } };
+  const paintAll = () => { const allOn = rows.every(r => r.classList.contains("hh87-shown")); allBtn.textContent = allOn ? (es() ? "Ocultar todos los significados" : "Hide all meanings") : (es() ? "Mostrar todos los significados" : "Show all meanings"); allBtn.setAttribute("aria-pressed", String(allOn)); };
+  rows.forEach(r => {
+    const b = hh40El("button", "hh87-cc-mean", ""); b.type = "button";
+    b.addEventListener("click", () => { setRow(r, !r.classList.contains("hh87-shown")); paintAll(); });
+    r.querySelector(".hh40-txt").append(b);
+    setRow(r, false);
+  });
+  allBtn.addEventListener("click", () => { const allOn = rows.every(r => r.classList.contains("hh87-shown")); rows.forEach(r => setRow(r, !allOn)); paintAll(); });
+  paintAll();
+  body.append(box);
+
+  /* questions */
+  const qb = hh40El("div", "hh40-box hh87-ccq");
+  qb.append(hh40El("h3", "", es() ? "¿Quién quiere qué?" : "Who wants what?"), hh40El("p", "hh40-note", es() ? "3 preguntas cortas sobre la conversación." : "3 short questions about the conversation."));
+  let answered = 0, right = 0;
+  const go = $("pGo"); go.disabled = true; go.classList.add("hh87-locked");
+  HH87_CC_Q.forEach((Q, qi) => {
+    const card = hh40El("div", "hh87-q");
+    card.append(hh40El("div", "hh87-q-t", (qi + 1) + ". " + (es() ? ({ "Who loves tea?":"¿A quién le encanta el té?", "Who needs coffee?":"¿Quién necesita café?", "What does Noa need?":"¿Qué necesita Noa?" })[Q.q] : Q.q)));
+    const opts = hh40El("div", "hh87-q-opts");
+    const fb = hh40El("div", "hh87-q-fb", ""); fb.setAttribute("aria-live", "polite");
+    const rep = hh40El("button", "hh40-pill hh87-q-rep", "▶ " + (es() ? "Escuchar la frase" : "Hear the line")); rep.type = "button"; rep.hidden = true;
+    rep.addEventListener("click", () => hh40Play(lines[Q.line].f, rep));
+    let done = false;
+    Q.opts.forEach(o => {
+      const b = hh40El("button", "hh87-q-opt", o); b.type = "button"; b.dataset.v = o;
+      b.addEventListener("click", () => {
+        if (done) return;
+        const ok = o === Q.a;
+        if (ok){
+          done = true; answered++; if (!card.dataset.missed) right++;
+          [...opts.children].forEach(x => { x.disabled = true; if (x.dataset.v === Q.a) x.classList.add("right"); });
+          fb.className = "hh87-q-fb good"; fb.textContent = (card.dataset.missed ? "" : "") + (es() ? "¡Correcto! " : "Right! ") + lines[Q.line].tr;
+          rep.hidden = false;
+          try{ sfx("good"); }catch(e){}
+          if (answered === HH87_CC_Q.length){ go.disabled = false; go.classList.remove("hh87-locked"); const s = qb.querySelector(".hh87-q-sum"); s.hidden = false; s.textContent = (es() ? "Respuestas correctas a la primera: " : "Right on the first try: ") + right + " / " + HH87_CC_Q.length; }
+        } else {
+          card.dataset.missed = "1"; b.classList.add("wrong"); b.disabled = true;
+          fb.className = "hh87-q-fb bad"; fb.textContent = es() ? "Todavía no. Escucha otra vez la conversación e inténtalo de nuevo." : "Not yet. Listen to the conversation again and try once more.";
+          rep.hidden = false;
+          try{ sfx("bad"); }catch(e){}
+        }
+      });
+      opts.append(b);
+    });
+    card.append(opts, fb, rep); qb.append(card);
+  });
+  const sum = hh40El("p", "hh87-q-sum", ""); sum.hidden = true; qb.append(sum);
+  body.append(qb);
+}
+
 function hh40Adj(body){
   const w = hh40El("div", "hh40-box"); w.append(hh40El("h3", "", "7 new words"), hh40El("p", "hh40-note", "The describing word comes after the food and matches it: blue for he-words (kafe, te, khalav, lekhem, okhel, shokolad), pink for she-words (pitsa, glida)."));
   const tl = hh40El("div", "hh40-tools"); tl.append(hh40HeToggle()); w.append(tl);

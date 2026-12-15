@@ -43,7 +43,8 @@
     bs_ata:   { lat:"Be-seder, ve-ata?", model:["be-seder-ve-ata_q.mp3"],                    he:["בסדר ואתה"], last:["ואתה"] },
     bs_at:    { lat:"Be-seder, ve-at?",  model:["be-seder-ve-at_q.mp3"],                    he:["בסדר ואת"],  last:["ואת"] },
     ve_ata:   { lat:"Ve-ata?",     model:["kw-ve-ata_q.mp3"],                               he:["ואתה"] },
-    ve_at:    { lat:"Ve-at?",      model:["kw-ve-at_q.mp3"],                                he:["ואת"] }
+    ve_at:    { lat:"Ve-at?",      model:["kw-ve-at_q.mp3"],                                he:["ואת"] },
+    efshar:   { lat:"Efshar, bevakasha?", model:["kw-efshar-bevakasha.mp3"],                  he:["אפשר בבקשה"] }   /* v87 */
   };
 
   /* ---------- jobs: one moment each. kind "hear" = a character speaks (audio only); "scene" = a short situation ---------- */
@@ -54,7 +55,7 @@
                             return { kind:"hear", line:l, who:c, answer:"bevakasha", wrong:wrongs(["toda"], ["slikha","boker","hine"], 2), hint:"h_welcome", mean:"m_bevakasha_welcome", say:false, two:"bevakasha" }; },
     sorryReply:function(c){ return { kind:"hear", line:"slikha", who:c, answer:"einbaaya", wrong:wrongs(["bevakasha"], ["toda","boker","sababa"], 2), hint:"h_sorry", mean:"m_einbaaya", say:false, two:"slikha" }; },
     handReply: function(c){ return { kind:"hear", line:"hine", who:c, answer:"todaraba", wrong:wrongs(["bevakasha"], ["slikha","boker","einbaaya"], 2), hint:"h_hand", mean:"m_todaraba", say:false }; },
-    please:    function(c){ return { kind:"scene", icon:"🙏", cap:"sc_please", who:c, answer:"bevakasha", wrong:wrongs(["todaraba"], ["hine","sababa"], 2), hint:"h_please", mean:"m_bevakasha_please", say:false, two:"bevakasha" }; },
+    please:    function(c){ return { kind:"scene", icon:"🙏", cap:"sc_please", who:c, answer:"efshar", wrong:wrongs(["bevakasha","todaraba"], ["hine","sababa"], 2), hint:"h_please", mean:"m_bevakasha_please", say:false, two:"bevakasha" }; },
     excuse:    function(c){ return { kind:"scene", icon:"🚪", cap:"sc_excuse", who:c, answer:"slikha", wrong:wrongs([], ["hine","sababa","toda"], 2), hint:"h_excuse", mean:"m_slikha_excuse", say:false, two:"slikha" }; },
     bump:      function(c){ return { kind:"scene", icon:"💥", cap:"sc_bump", who:c, answer:"slikha", wrong:wrongs([], ["sababa","hine"], 2), hint:"h_bump", mean:"m_slikha_sorry", say:false, two:"slikha" }; },
     handover:  function(c){ return { kind:"scene", icon:"🫴", cap:"sc_hand", who:c, answer:"hine", wrong:wrongs([], ["lehitraot","nishma","toda"], 2), hint:"h_handover", mean:"m_hine", say:false }; },
