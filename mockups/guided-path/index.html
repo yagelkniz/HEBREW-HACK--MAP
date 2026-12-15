@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEBREW HACK · Guided lesson path (mockup)</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root{
+    --page:#F7F3E7; --card:#FFFDF7; --inner:#FBF6EA; --line:#E3D8BF;
+    --ink:#1E4A3A; --ink-deep:#173A2D; --muted:#4A6056;
+    --m:#9CC9F5; --f:#FFA8D2; --u:#E4E2DC; --cta:#FAACCC;
+    --grey-bg:#EFECE4; --grey-line:#DDD8CC; --grey-ink:#8C8A82;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{background:var(--page);color:var(--ink);font-family:"Noto Sans Hebrew",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+    display:flex;justify-content:center}
+  main{width:100%;max-width:390px;padding:14px 16px 96px;position:relative}
+  button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+
+  /* top bar, like the current lesson page */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .menu{background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
+  .logo{height:30px;width:auto}
+  .stats{display:flex;align-items:center;gap:6px}
+  .lang{display:flex;background:var(--ink);border-radius:999px;padding:3px;font-size:11px;font-weight:800}
+  .lang span{padding:3px 7px;border-radius:999px;color:#fff}
+  .lang .on{background:#fff;color:var(--ink)}
+  .xp{background:#DDFB49;border-radius:999px;padding:5px 9px;font-size:12px;font-weight:800}
+
+  /* lesson header + progress */
+  .eyebrow{margin-top:18px;text-align:center;font-size:11px;letter-spacing:.18em;font-weight:800}
+  h1{margin-top:4px;text-align:center;font-size:28px;font-weight:800;line-height:1.15}
+  .intro{margin-top:6px;text-align:center;font-size:14px;color:var(--muted);line-height:1.4}
+  .prog{margin-top:14px;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;
+    box-shadow:0 2px 0 rgba(217,203,168,.45)}
+  .prog-row{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:800}
+  .prog-row span:last-child{color:var(--muted);font-weight:700}
+  .track{margin-top:8px;height:10px;border-radius:999px;background:var(--u);overflow:hidden}
+  .track i{display:block;height:100%;width:33.33%;border-radius:999px;background:var(--m)}
+  .hint{margin-top:12px;text-align:center;font-size:13px;color:var(--muted)}
+
+  /* the path */
+  .path{list-style:none;margin-top:14px;position:relative}
+  .step{position:relative;display:grid;grid-template-columns:40px 1fr;gap:12px;padding-bottom:12px}
+  .step:last-child{padding-bottom:0}
+  .rail{position:relative;display:flex;justify-content:center}
+  .step:not(:last-child) .rail::after{content:"";position:absolute;top:40px;bottom:-12px;left:50%;width:4px;margin-left:-2px;
+    border-radius:2px;background:var(--grey-line)}
+  .step.done:not(:last-child) .rail::after{background:var(--m)}
+  .num{position:relative;z-index:1;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:16px;font-weight:800;border:2px solid var(--line);background:var(--card)}
+  .done .num{background:var(--m);border-color:var(--m);color:var(--ink-deep)}
+  .now .num{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:0 0 0 4px rgba(156,201,245,.55)}
+
+  .card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 14px;
+    box-shadow:0 2px 0 rgba(217,203,168,.45);min-width:0}
+  .row1{display:flex;align-items:center;gap:8px}
+  .sec{font-size:10px;letter-spacing:.14em;font-weight:800;color:var(--muted);background:var(--inner);border:1px solid var(--line);
+    border-radius:999px;padding:2px 7px}
+  .tag{margin-left:auto;font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .tag.done{background:var(--u);color:var(--ink)}
+  .tag.now{background:var(--m);color:var(--ink-deep)}
+  .name{margin-top:6px;font-size:17px;font-weight:800;line-height:1.25;display:flex;align-items:center;gap:7px}
+  .name .ico{display:inline-flex;width:20px;height:20px;flex:none}.name .ico svg{width:20px;height:20px}
+  .what{margin-top:3px;font-size:13.5px;line-height:1.4;color:var(--muted)}
+  .review{margin-top:7px;display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;color:var(--ink);
+    border-bottom:1.5px solid var(--line);padding-bottom:1px}
+
+  /* current step */
+  .now .card{border:2px solid var(--m);box-shadow:0 8px 20px rgba(156,201,245,.45);padding:14px}
+  .now .name{font-size:19px}
+  .cta{margin-top:12px;width:100%;background:var(--cta);color:var(--ink-deep);border-radius:16px;padding:14px 16px;
+    font-size:17px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;
+    box-shadow:0 3px 0 #E58FB2}
+  .cta small{font-size:13px;font-weight:700;opacity:.8}
+
+  /* locked steps */
+  .locked .num{background:var(--grey-bg);border-color:var(--grey-line);color:var(--grey-ink)}
+  .locked .card{background:var(--grey-bg);border-color:var(--grey-line);box-shadow:none;cursor:pointer}
+  .locked .name{color:#6F6D66}
+  .locked .what{color:var(--grey-ink)}
+  .locked .sec{background:transparent;border-color:var(--grey-line);color:var(--grey-ink)}
+  .locked .name .ico{filter:grayscale(1);opacity:.55}
+  .lockline{margin-top:7px;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--grey-ink)}
+  .lockline svg{width:13px;height:13px;flex:none}
+  .locked.shake .card{animation:shake .35s}
+  @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+  /* toast */
+  .toast{position:fixed;left:50%;transform:translate(-50%, 20px);bottom:22px;background:var(--ink);color:#fff;
+    border-radius:999px;padding:11px 18px;font-size:14px;font-weight:800;display:flex;align-items:center;gap:8px;
+    box-shadow:0 8px 24px rgba(23,58,45,.28);opacity:0;pointer-events:none;transition:.2s;white-space:nowrap;z-index:5}
+  .toast.show{opacity:1;transform:translate(-50%, 0)}
+  .toast svg{width:15px;height:15px}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <button class="menu" type="button">⌂ Menu</button>
+    <img class="logo" src="icons/logo-header-v71cream.png" alt="HEBREW HACK">
+    <div class="stats"><div class="lang"><span class="on">EN</span><span>ES</span></div><span class="xp">⚡ 35</span></div>
+  </div>
+
+  <div class="eyebrow">LESSON 3</div>
+  <h1>Thanks, Sorry, Sababa</h1>
+  <p class="intro">One-word reactions, said in a second: thanks, sorry, no problem.</p>
+
+  <div class="prog">
+    <div class="prog-row"><span>Step 4 of 9</span><span>3 steps done</span></div>
+    <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="9" aria-valuenow="3"><i></i></div>
+  </div>
+  <p class="hint">Follow the steps in order. You can review any step you finished.</p>
+
+  <ol class="path" id="path"></ol>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+  <span>Finish step 4 first</span>
+</div>
+
+<script>
+  const LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+  // Real L1.7 parts, in their current order (hh-v87).
+  const STEPS = [
+    { sec:"Warm-up",  ico:'<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5M4 20v-4.5h4.5" fill="none" stroke="#1E4A3A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>', name:"Warm-up",          what:"Review six lines from earlier lessons." },
+    { sec:"Watch",    ico:'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5" fill="#1E4A3A"/><path d="M3 6l3-3h4l-3 3zm7 0l3-3h4l-3 3zm7 0l3-3h1v3z" fill="#1E4A3A"/><path d="M10 9.5v6l5-3z" fill="#F7F3E7"/></svg>', name:"Watch &amp; learn", what:"Watch Teacher Eilai explain the lesson." },
+    { sec:"Learn",    ico:'<svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.2 6-1 9 .8 3-1.8 6-2 9-.8v13c-3-1.2-6-1-9 .8-3-1.8-6-2-9-.8z" fill="#EFE3C8" stroke="#1E4A3A" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 6.3v13" stroke="#1E4A3A" stroke-width="1.6"/></svg>', name:"Explore on your own", what:"Go through the slides and discover the words." },
+    { sec:"Learn",    ico:'<svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2.2" fill="#FFFDF7" stroke="#1E4A3A" stroke-width="1.8"/><rect x="9" y="2.5" width="6" height="3.5" rx="1.2" fill="#9CC9F5" stroke="#1E4A3A" stroke-width="1.4"/><path d="M8.5 10.5h7M8.5 14h7M8.5 17.5h4.5" stroke="#1E4A3A" stroke-width="1.6" stroke-linecap="round"/></svg>', name:"Word key",         what:"Tap to hear each new word and phrase." },
+    { sec:"Play",     ico:'<svg viewBox="0 0 24 24"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5v-3.5H4A1.5 1.5 0 0 1 2.5 15V7A1.5 1.5 0 0 1 4 5.5z" fill="#FFFDF7" stroke="#1E4A3A" stroke-width="1.8" stroke-linejoin="round"/><path d="M7 10h10M7 13h6" stroke="#1E4A3A" stroke-width="1.6" stroke-linecap="round"/></svg>', name:"QUICK REPLY",      what:"Reply to Noa at the café, fast." },
+    { sec:"Play",     ico:'<svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3.4" fill="#FFA8D2" stroke="#1E4A3A" stroke-width="1.6"/><path d="M3.5 20c0-3.6 2.4-6 5.5-6s5.5 2.4 5.5 6z" fill="#FFA8D2" stroke="#1E4A3A" stroke-width="1.6" stroke-linejoin="round"/><path d="M17 6.5a4 4 0 0 1 0 6M19.5 4.5a7.5 7.5 0 0 1 0 10" fill="none" stroke="#1E4A3A" stroke-width="1.7" stroke-linecap="round"/></svg>', name:"SABABA DAY",       what:"Hear Noa and Yonatan, pick your line, then say it." },
+    { sec:"Practice", ico:'<svg viewBox="0 0 24 24"><path d="M5 4h5a2 2 0 1 1 4 0h5v5a2 2 0 1 1 0 4v5h-5a2 2 0 1 0-4 0H5v-5a2 2 0 1 0 0-4z" fill="#9CC9F5" stroke="#1E4A3A" stroke-width="1.6" stroke-linejoin="round"/></svg>', name:"What do you say?", what:"Read the moment and pick the right line." },
+    { sec:"Speak",    ico:'<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3" fill="#FFA8D2" stroke="#1E4A3A" stroke-width="1.7"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6" fill="none" stroke="#1E4A3A" stroke-width="1.8" stroke-linecap="round"/></svg>', name:"Say it",           what:"Hear it and say it, then say it from memory." },
+    { sec:"Finish",   ico:'<svg viewBox="0 0 24 24"><path d="M6 3v18" stroke="#1E4A3A" stroke-width="2" stroke-linecap="round"/><path d="M6 4h13l-2.5 4L19 12H6z" fill="#FFFDF7" stroke="#1E4A3A" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.2 4v3.9h3.3V4zm3.3 3.9V12h3.2V7.9zM6 7.9h3.2V12H6z" fill="#1E4A3A"/></svg>', name:"Now you can…",     what:"See everything you can say now." }
+  ];
+  const DONE = 3, CUR = 3; // indexes: steps 1-3 done, step 4 current
+  const path = document.getElementById("path");
+  STEPS.forEach((s, i) => {
+    const state = i < DONE ? "done" : i === CUR ? "now" : "locked";
+    const li = document.createElement("li");
+    li.className = "step " + state;
+    let extra = "";
+    if (state === "done") extra = '<span class="tag done">Done</span>';
+    if (state === "now")  extra = '<span class="tag now">You are here</span>';
+    let foot = "";
+    if (state === "done") foot = '<span class="review">Review ›</span>';
+    if (state === "now")  foot = '<button class="cta" type="button">Continue <small>· Step ' + (i + 1) + '</small></button>';
+    if (state === "locked") foot = '<span class="lockline">' + LOCK + 'Unlocks after step ' + i + '</span>';
+    li.innerHTML =
+      '<div class="rail"><div class="num">' + (i + 1) + '</div></div>' +
+      '<div class="card" ' + (state === "locked" ? 'role="button" tabindex="0" aria-disabled="true"' : '') + '>' +
+        '<div class="row1"><span class="sec">' + s.sec.toUpperCase() + '</span>' + extra + '</div>' +
+        '<div class="name"><span class="ico" aria-hidden="true">' + s.ico + '</span>' + s.name + '</div>' +
+        '<div class="what">' + s.what + '</div>' + foot +
+      '</div>';
+    path.appendChild(li);
+  });
+
+  const toast = document.getElementById("toast");
+  let timer;
+  function showToast(){ toast.classList.add("show"); clearTimeout(timer); timer = setTimeout(() => toast.classList.remove("show"), 2200); }
+  path.addEventListener("click", e => {
+    const li = e.target.closest(".step.locked"); if (!li) return;
+    li.classList.remove("shake"); void li.offsetWidth; li.classList.add("shake");
+    showToast();
+  });
+  const q = new URLSearchParams(location.search);
+  if (q.get("locked") === "1"){
+    const n = +(q.get("step") || 6);
+    const li = path.children[n - 1]; if (li) li.classList.add("shake");
+    toast.classList.add("show");
+  }
+</script>
+</body>
+</html>
