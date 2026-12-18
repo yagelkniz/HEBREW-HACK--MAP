@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HEBREW HACK Recorder</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root{ --bg:#1E4A3A; --bg2:#173a2e; --panel:#24584a; --cream:#F4F1E8; --coral:#FF6FA5; --blue:#8EC5FF; --muted:#a9c3b8; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:var(--bg2); color:var(--cream); }
+  header{ display:flex; align-items:center; gap:10px; padding:10px 16px; background:var(--bg); }
+  header b{ font-size:16px; letter-spacing:.5px; } header b span{ color:var(--coral); }
+  header small{ color:var(--muted); }
+  main{ display:grid; grid-template-columns: 1fr 340px; gap:12px; padding:12px; }
+  .card{ background:var(--panel); border-radius:14px; padding:12px; }
+  canvas{ width:100%; aspect-ratio:16/9; background:#000; border-radius:10px; display:block; }
+  .row{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:8px 0; }
+  button{ background:var(--cream); color:#123; border:0; border-radius:999px; padding:9px 14px; font-weight:700; cursor:pointer; font-size:14px; }
+  button.rec{ background:var(--coral); color:#fff; }
+  button.ghost{ background:transparent; color:var(--cream); border:1px solid #ffffff44; }
+  button:disabled{ opacity:.4; cursor:default; }
+  label{ font-size:13px; color:var(--muted); }
+  select,input[type=range]{ accent-color:var(--coral); }
+  select{ background:var(--bg2); color:var(--cream); border:1px solid #ffffff33; border-radius:8px; padding:5px; }
+  #status{ font-weight:700; } .dot{ display:inline-block; width:10px; height:10px; border-radius:50%; background:#666; margin-right:6px; vertical-align:middle; }
+  .dot.on{ background:#ff3b3b; animation:blink 1s infinite; } @keyframes blink{ 50%{ opacity:.3; } }
+  #count{ position:fixed; inset:0; display:none; align-items:center; justify-content:center; font-size:180px; font-weight:900; color:var(--coral); background:#0008; z-index:9; }
+  /* teleprompter: shown ONLY here, never drawn into the recording */
+  #promptBox{ height:46vh; overflow:hidden; background:#0d241c; border-radius:10px; padding:16px; position:relative; }
+  #promptText{ font-size:var(--pf,28px); line-height:1.45; white-space:pre-wrap; font-weight:600; }
+  #promptBox::after{ content:""; position:absolute; left:0; right:0; top:28%; height:3px; background:var(--coral); opacity:.5; }
+  textarea{ width:100%; height:110px; background:#0d241c; color:var(--cream); border:1px solid #ffffff33; border-radius:8px; padding:8px; font-size:13px; }
+  .hint{ font-size:12px; color:var(--muted); line-height:1.5; }
+  a#dl{ color:var(--coral); font-weight:700; }
+</style>
+</head>
+<body>
+<header><b>HEBREW <span>HACK</span> Recorder</b><small>screen + your face bubble · 1920×1080 · for Vimeo & the app</small></header>
+
+<main>
+  <section class="card">
+    <canvas id="cv" width="1920" height="1080"></canvas>
+    <div class="row">
+      <button id="bScreen">1 · Choose the Genially tab/window</button>
+      <button id="bCam">2 · Camera + mic on</button>
+      <button id="bRec" class="rec" disabled>● Record</button>
+      <button id="bPause" class="ghost" disabled>Pause</button>
+      <button id="bStop" class="ghost" disabled>■ Stop & save</button>
+      <span><span class="dot" id="dot"></span><span id="status">Ready</span> <span id="time"></span></span>
+    </div>
+    <div class="row">
+      <label>Bubble corner
+        <select id="corner">
+          <option value="br">Bottom right</option><option value="bl" selected>Bottom left</option>
+          <option value="tr">Top right</option><option value="tl">Top left</option>
+        </select></label>
+      <label>Size <input type="range" id="size" min="120" max="360" value="210"></label>
+      <label>Shrink slide to make room <input type="range" id="inset" min="0" max="12" value="0"> </label>
+      <label><input type="checkbox" id="tabAudio"> Record tab audio (🔊 buttons)</label>
+    </div>
+    <div class="hint" id="dlwrap"></div>
+    <div class="hint">
+      Tips: open this page in its <b>own window</b> next to the Genially window (keep both visible — a hidden tab can freeze the video).
+      In step 1 pick the <b>Genially tab or window</b>, not this page. The teleprompter on the right is <b>never recorded</b>.
+      Move the bubble to the corner that has no content (most slides: bottom-left, next to the HEBREW HACK logo), or use "Shrink slide" so nothing is ever covered.
+    </div>
+  </section>
+
+  <aside class="card">
+    <div class="row" style="justify-content:space-between"><b>Teleprompter</b><span class="hint">Space = play/pause · ↑↓ = speed</span></div>
+    <div id="promptBox"><div id="promptText">Paste your script below ↓</div></div>
+    <div class="row">
+      <button class="ghost" id="pPlay">▶ Scroll</button>
+      <button class="ghost" id="pTop">⟲ Top</button>
+      <label>Speed <input type="range" id="pSpeed" min="5" max="120" value="35"></label>
+      <label>Font <input type="range" id="pFont" min="18" max="54" value="28"></label>
+    </div>
+    <textarea id="script" placeholder="Paste the script here…"></textarea>
+  </aside>
+</main>
+<div id="count"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const cv = $("cv"), ctx = cv.getContext("2d"), W = cv.width, H = cv.height;
+const COLORS = { bg:"#1E4A3A", ring:"#FF6FA5", cream:"#F4F1E8" };
+let screenStream = null, camStream = null, recorder = null, chunks = [], t0 = 0, paused = 0, pauseAt = 0, timer = null;
+const screenV = document.createElement("video"), camV = document.createElement("video");
+[screenV, camV].forEach(v => { v.muted = true; v.playsInline = true; });
+
+/* ---------- drawing (driven by a worker clock so it keeps running when this window is not focused) ---------- */
+function draw(){
+  ctx.fillStyle = COLORS.bg; ctx.fillRect(0, 0, W, H);
+  const pad = (+$("inset").value / 100) * W;
+  if (screenStream && screenV.videoWidth){
+    const bw = W - pad * 2, bh = H - pad * 2, r = Math.min(bw / screenV.videoWidth, bh / screenV.videoHeight);
+    const w = screenV.videoWidth * r, h = screenV.videoHeight * r;
+    ctx.drawImage(screenV, (W - w) / 2, (H - h) / 2, w, h);
+  } else {
+    ctx.fillStyle = COLORS.cream; ctx.font = "600 44px system-ui"; ctx.textAlign = "center";
+    ctx.fillText("1 · Choose the Genially tab", W / 2, H / 2);
+  }
+  if (camStream && camV.videoWidth){
+    const d = +$("size").value, m = 36, c = $("corner").value;
+    const x = c.includes("l") ? m : W - d - m, y = c.includes("t") ? m : H - d - m;
+    const cx = x + d / 2, cy = y + d / 2;
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, d / 2, 0, Math.PI * 2); ctx.closePath(); ctx.clip();
+    const vw = camV.videoWidth, vh = camV.videoHeight, s = Math.min(vw, vh);   // centre square crop, mirrored
+    ctx.translate(x + d, y); ctx.scale(-1, 1);
+    ctx.drawImage(camV, (vw - s) / 2, (vh - s) / 2, s, s, 0, 0, d, d);
+    ctx.restore();
+    ctx.lineWidth = 8; ctx.strokeStyle = COLORS.ring; ctx.beginPath(); ctx.arc(cx, cy, d / 2 - 4, 0, Math.PI * 2); ctx.stroke();
+  }
+}
+/* worker clock keeps drawing when this window loses focus; fall back to a normal timer where workers are blocked */
+try{
+  const clock = new Worker(URL.createObjectURL(new Blob(["setInterval(()=>postMessage(0),1000/30)"], { type:"text/javascript" })));
+  clock.onmessage = draw;
+}catch(e){ setInterval(draw, 1000 / 30); }
+/* inside a preview / iframe the browser blocks screen + camera capture */
+if (window.top !== window.self || !navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia){
+  setTimeout(() => setStatus("⚠️ Download this file and open it directly in Chrome — previews block screen & camera recording."), 0);
+}
+
+/* ---------- sources ---------- */
+$("bScreen").onclick = async () => {
+  try{
+    screenStream = await navigator.mediaDevices.getDisplayMedia({ video:{ frameRate:30, width:1920, height:1080 }, audio:true, selfBrowserSurface:"exclude", surfaceSwitching:"include" });
+    screenV.srcObject = screenStream; await screenV.play();
+    screenStream.getVideoTracks()[0].onended = () => { screenStream = null; if (recorder && recorder.state !== "inactive") stop(); };
+    $("bScreen").textContent = "✓ Screen chosen (change)"; ready();
+  }catch(e){ setStatus("Screen not chosen"); }
+};
+$("bCam").onclick = async () => {
+  try{
+    camStream = await navigator.mediaDevices.getUserMedia({ video:{ width:1280, height:720 }, audio:{ echoCancellation:true, noiseSuppression:true } });
+    camV.srcObject = camStream; await camV.play();
+    $("bCam").textContent = "✓ Camera + mic on"; ready();
+  }catch(e){ setStatus("Camera/mic blocked — allow it in the address bar"); }
+};
+function ready(){ $("bRec").disabled = !(screenStream && camStream); }
+
+/* ---------- recording ---------- */
+function pickType(){
+  const list = ["video/mp4;codecs=avc1.640028,mp4a.40.2", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm;codecs=vp8,opus", "video/webm"];
+  return list.find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t)) || "";
+}
+function mixedAudio(){
+  const ac = new AudioContext(), dest = ac.createMediaStreamDestination();
+  if (camStream && camStream.getAudioTracks().length) ac.createMediaStreamSource(new MediaStream(camStream.getAudioTracks())).connect(dest);
+  if ($("tabAudio").checked && screenStream && screenStream.getAudioTracks().length) ac.createMediaStreamSource(new MediaStream(screenStream.getAudioTracks())).connect(dest);
+  return dest.stream.getAudioTracks();
+}
+$("bRec").onclick = async () => {
+  for (const n of [3, 2, 1]){ $("count").style.display = "flex"; $("count").textContent = n; await new Promise(r => setTimeout(r, 800)); }
+  $("count").style.display = "none";
+  const stream = new MediaStream([...cv.captureStream(30).getVideoTracks(), ...mixedAudio()]);
+  const type = pickType();
+  recorder = new MediaRecorder(stream, { mimeType:type, videoBitsPerSecond:8_000_000, audioBitsPerSecond:160_000 });
+  chunks = []; recorder.ondataavailable = e => e.data.size && chunks.push(e.data); recorder.onstop = save;
+  recorder.start(1000); t0 = Date.now(); paused = 0;
+  timer = setInterval(tick, 500); setStatus("Recording", true);
+  $("bRec").disabled = true; $("bPause").disabled = false; $("bStop").disabled = false; $("dlwrap").textContent = "";
+};
+$("bPause").onclick = () => {
+  if (recorder.state === "recording"){ recorder.pause(); pauseAt = Date.now(); $("bPause").textContent = "Resume"; setStatus("Paused"); }
+  else { recorder.resume(); paused += Date.now() - pauseAt; $("bPause").textContent = "Pause"; setStatus("Recording", true); }
+};
+$("bStop").onclick = stop;
+function stop(){ if (recorder && recorder.state !== "inactive") recorder.stop(); clearInterval(timer); setStatus("Saving…"); $("bPause").disabled = $("bStop").disabled = true; }
+function save(){
+  const type = recorder.mimeType || "video/webm", ext = type.includes("mp4") ? "mp4" : "webm";
+  const blob = new Blob(chunks, { type }), url = URL.createObjectURL(blob);
+  const name = "hebrew-hack-lesson-" + new Date().toISOString().slice(0,16).replace(/[:T]/g,"-") + "." + ext;
+  const a = document.createElement("a"); a.href = url; a.download = name; a.id = "dl"; a.textContent = "⬇ Download " + name + " (" + (blob.size/1e6).toFixed(1) + " MB)";
+  $("dlwrap").innerHTML = ""; $("dlwrap").append(a); a.click();
+  setStatus("Saved — upload this file to Vimeo"); ready();
+}
+function tick(){ const s = Math.floor((Date.now() - t0 - paused - (recorder.state === "paused" ? Date.now() - pauseAt : 0)) / 1000); $("time").textContent = Math.floor(s/60) + ":" + String(s%60).padStart(2,"0"); }
+function setStatus(t, on){ $("status").textContent = t; $("dot").classList.toggle("on", !!on); }
+
+/* ---------- teleprompter (not recorded) ---------- */
+let pOn = false, pY = 0, pLast = 0;
+$("script").oninput = () => { $("promptText").textContent = $("script").value || "Paste your script below ↓"; };
+$("pFont").oninput = () => document.documentElement.style.setProperty("--pf", $("pFont").value + "px");
+$("pPlay").onclick = () => { pOn = !pOn; $("pPlay").textContent = pOn ? "⏸ Pause" : "▶ Scroll"; pLast = performance.now(); };
+$("pTop").onclick = () => { pY = 0; $("promptText").style.transform = "translateY(0)"; };
+function pStep(t){ if (pOn){ pY += (+$("pSpeed").value) * (t - pLast) / 1000; $("promptText").style.transform = "translateY(" + (-pY) + "px)"; } pLast = t; requestAnimationFrame(pStep); }
+requestAnimationFrame(pStep);
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "TEXTAREA") return;
+  if (e.code === "Space"){ e.preventDefault(); $("pPlay").click(); }
+  if (e.code === "ArrowUp"){ $("pSpeed").value = +$("pSpeed").value + 5; }
+  if (e.code === "ArrowDown"){ $("pSpeed").value = +$("pSpeed").value - 5; }
+});
+</script>
+</body>
+</html>
