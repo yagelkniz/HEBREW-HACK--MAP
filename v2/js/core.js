@@ -1,0 +1,511 @@
+"use strict";
+/* HEBREW HACK v2 · core: state, text, audio, recorder, shell (onboarding, home, lesson), step router.
+   Content lives in data/course.json. Each step type is an engine in E[...] (this file, scene.js, mech.js, l1.js). */
+
+/* ---------------- state ---------------- */
+const KEY = "hh_v2";
+const S = (() => { try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } })();
+S.lang = S.lang || "en"; S.xp = S.xp || 0; S.streak = S.streak || 0; S.done = S.done || {}; S.hard = S.hard || {}; S.lv = S.lv || 1; S.best = S.best || {};
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+let C = null;              // course data
+const E = {};              // engines by step type
+let VIEW = { name:"home" };
+
+/* ---------------- text ---------------- */
+const es = () => S.lang === "es";
+const tx = (en, esText) => es() ? esText : en;
+const T = s => { if (!s) return ""; if (!es()) return s; return (C && C.es[s]) || s; };   // data string → Spanish when we have it
+const Lo = o => o ? (es() ? (o.es || o.en) : o.en) : "";
+const h = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+/* Latin letters on screen: ts for צ (data still has some tz), never Hebrew script */
+const lat = s => String(s == null ? "" : s).replace(/tz/g, "ts").replace(/Tz/g, "Ts").replace(/TZ/g, "TS").replace(/[\u0590-\u05FF]+/g, "").replace(/\s{2,}/g, " ");
+const H = s => h(lat(s));
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+const nm = () => S.name || "Eli";
+const G = () => S.g === "f" ? "f" : "m";
+const ctx = () => ({ g:G(), name:nm() });
+function bump(k, n){ k = String(k).toLowerCase(); S.hard[k] = Math.max(0, (S.hard[k] || 0) + n); save(); }
+const PRAISE = ["Yofi!", "Sababa!", "Metsuyan!", "Kol ha-kavod!", "Wow!"];
+const praise = () => PRAISE[Math.floor(Math.random() * PRAISE.length)];
+const gcls = g => g === "m" ? "he" : g === "f" ? "she" : "uni";
+
+/* first-person forms for a woman (the data often has the man's form only) */
+const FEM = { rotse:"rotsa", rotze:"rotza", tsarikh:"tsrikha", tzarikh:"tzrikha", ohev:"ohevet", yakhol:"yekhola", gar:"gara", oved:"ovedet", lomed:"lomedet", ba:"ba'a", holekh:"holekhet", sameakh:"smekha", ayef:"ayefa", omed:"omedet", yoshev:"yoshevet", medaber:"medaberet", ohav:"ohevet" };
+function mine(s){   // "Ani rotse / rotsa kafe" → the learner's form; "Ani rotse kafe" → rotsa for a woman
+  s = V39.gform(String(s), G());
+  if (G() === "f" && /^(ken, |lo, )?ani\b/i.test(s)) s = s.replace(/\b([a-z']+)\b/gi, w => { const f = FEM[w.toLowerCase()]; return f ? (w[0] === w[0].toUpperCase() ? cap(f) : f) : w; });
+  return s;
+}
+
+/* ---------------- audio ---------------- */
+const LIVE = "https://yagelkniz.github.io/HEBREW-HACK--MAP/preview/audio/";
+/* on GitHub Pages v2 shares the recordings and video of /preview/ (no fourth copy of the audio) */
+const ONPAGES = /github\.io$/.test(location.hostname);
+const ABASE = ONPAGES ? "../preview/audio/" : "audio/", VBASE = ONPAGES ? "../preview/video/" : "video/";
+const AU = new Audio(); AU.preload = "auto";
+let chainTok = 0, unlocked = false, RATE = 1;
+document.addEventListener("pointerdown", () => {
+  if (unlocked) return; unlocked = true; if (!AU.paused) return;
+  AU._u = true; AU.muted = true; AU.src = ABASE + "ani.mp3";
+  AU.play().then(() => { if (AU._u) AU.pause(); AU.muted = false; AU._u = false; }).catch(() => { AU.muted = false; AU._u = false; });
+}, true);
+function stopAudio(){ chainTok++; try{ AU.pause(); }catch(e){} }
+function play(list, done){
+  list = [].concat(list).filter(Boolean); stopAudio(); const tok = chainTok; let i = 0;
+  const next = () => {
+    if (tok !== chainTok) return;
+    if (i >= list.length){ done && done(); return; }
+    const f = list[i++]; let moved = false, tried = false, wd = null;
+    const go = () => { if (moved || tok !== chainTok) return; moved = true; clearTimeout(wd); setTimeout(next, 140); };
+    AU._u = false; AU.muted = false; AU.onended = go;
+    AU.onerror = () => { if (tok !== chainTok) return; if (!tried){ tried = true; AU.src = LIVE + f; AU.play().catch(() => {}); } else go(); };
+    AU.src = ABASE + f; AU.playbackRate = RATE; wd = setTimeout(go, 12000);
+    AU.play().catch(e => { if (e && e.name === "NotAllowedError") go(); });
+  };
+  next();
+}
+/* which recording says this line? */
+let CLIPS = {}, FILESET = new Set();
+const ckey = s => lat(String(s)).toLowerCase().replace(/[“”"¿¡.,!?;:…()]/g, "").replace(/['’]/g, "").replace(/\s+/g, " ").trim();
+function indexClips(){
+  FILESET = new Set(C.files);
+  const add = (l, c) => { if (l && c && FILESET.has(c)){ const k = ckey(l); if (!CLIPS[k]) CLIPS[k] = c; } };
+  Object.values(C.wk).forEach(a => a.forEach(w => { add(w.lat, w.clip); }));
+  Object.values(C.gtab).forEach(a => a.forEach(w => add(w.lat, w.clip)));
+  Object.values(C.recall.items).forEach(a => a.forEach(w => add(w.lat, w.clip)));
+  C.recall.combos.forEach(w => add(w.lat, w.clip));
+  Object.values(C.g2).forEach(g => (g.cards || []).forEach(w => add(w.lat, w.clip)));
+  ["p1a", "mini", "p2", "words", "ex", "cafe"].forEach(k => (C.h40[k] || []).forEach(w => add(w.tr, w.f)));
+  Object.values(C.lists).forEach(a => a.forEach(w => add(w[0], w[4])));
+  Object.values(C.say).forEach(a => Array.isArray(a) && a.forEach(w => { if (w.id) add(w.tr, w.id + ".mp3"); }));
+}
+function clipOf(line){
+  if (!line) return "";
+  const k = ckey(line); if (CLIPS[k]) return CLIPS[k];
+  const base = k.replace(/\s+/g, "-");
+  const vars = [base, base.replace(/kh/g, "ch"), base.replace(/ts/g, "tz"), base.replace(/kh/g, "ch").replace(/ts/g, "tz"), base.replace(/ch/g, "kh")];
+  for (const v of vars){ if (FILESET.has(v + ".mp3")) return v + ".mp3"; if (FILESET.has(v + "_q.mp3")) return v + "_q.mp3"; if (FILESET.has("kw-" + v + ".mp3")) return "kw-" + v + ".mp3"; if (FILESET.has("kw-" + v + "_q.mp3")) return "kw-" + v + "_q.mp3"; }
+  return "";
+}
+
+/* ---------------- sound effects ---------------- */
+let AC = null;
+function tone(fs, d, type, vol){ try{ AC = AC || new (window.AudioContext || window.webkitAudioContext)(); const t = AC.currentTime;
+  fs.forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = type || "sine"; o.frequency.value = f;
+    g.gain.setValueAtTime(vol || .07, t + i * d); g.gain.exponentialRampToValueAtTime(.0008, t + i * d + d * 1.8);
+    o.connect(g); g.connect(AC.destination); o.start(t + i * d); o.stop(t + i * d + d * 1.9); }); }catch(e){} }
+const sfx = { tap(){ tone([700], .04, "sine", .04); }, pop(){ tone([520, 780], .05, "triangle", .05); }, ok(){ tone([660, 880], .09, "triangle"); },
+  no(){ tone([240, 190], .12, "sine", .05); }, win(){ tone([523, 659, 784, 1046], .11, "triangle"); }, snap(){ tone([1500, 300], .03, "square", .03); }, tick(){ tone([1200], .02, "square", .02); } };
+
+/* ---------------- microphone ---------------- */
+const MIC = { stream:null, failed:false };
+async function micOn(){
+  if (MIC.stream) return true; if (MIC.failed) return false;
+  try{ MIC.stream = await navigator.mediaDevices.getUserMedia({ audio:true }); return !!window.MediaRecorder; }catch(e){ MIC.failed = true; return false; }
+}
+/* a record button: tap to start, tap to stop (auto stop at 5 s). cb(url) */
+function recButton(btn, status, cb){
+  let rec = null, chunks = [];
+  btn.onclick = async () => {
+    if (rec && rec.state === "recording"){ rec.stop(); return; }
+    if (!(await micOn())){ toast(tx("No microphone here. Say it out loud.", "No hay micrófono aquí. Dilo en voz alta.")); cb && cb(null); return; }
+    stopAudio(); chunks = []; try{ rec = new MediaRecorder(MIC.stream); }catch(e){ cb && cb(null); return; }
+    rec.ondataavailable = e => chunks.push(e.data);
+    rec.onstop = () => { btn.classList.remove("on"); btn.textContent = "🎙️"; const url = URL.createObjectURL(new Blob(chunks, { type:rec.mimeType || "audio/webm" })); status && (status.textContent = tx("Compare, or record again", "Compara, o graba otra vez")); cb && cb(url); };
+    rec.start(); btn.classList.add("on"); btn.textContent = "■"; status && (status.textContent = tx("Recording… tap to stop", "Grabando… toca para parar"));
+    setTimeout(() => { if (rec && rec.state === "recording") rec.stop(); }, 5000);
+  };
+}
+function playUrl(u){ if (!u) return; stopAudio(); new Audio(u).play().catch(() => {}); }
+
+/* ---------------- ui helpers ---------------- */
+function toast(m){ const o = $(".toast"); o && o.remove(); const d = document.createElement("div"); d.className = "toast"; d.textContent = m; document.body.appendChild(d); setTimeout(() => d.remove(), 2400); }
+function sheet(html){ const v = document.createElement("div"); v.className = "veil"; v.innerHTML = '<div class="sheet"><div class="grab"></div>' + html + "</div>";
+  v.addEventListener("click", e => { if (e.target === v) v.remove(); }); document.body.appendChild(v); return v; }
+function confetti(){ const c = document.createElement("div"); c.className = "confetti"; const cols = ["#FAACCC", "#DDFB49", "#FFC233", "#3ED598", "#1E4A3A", "#FF9F45"];
+  for (let i = 0; i < 46; i++){ const p = document.createElement("i"); p.style.left = Math.random() * 100 + "%"; p.style.background = cols[i % cols.length]; p.style.animationDelay = Math.random() * .5 + "s"; c.appendChild(p); }
+  document.body.appendChild(c); setTimeout(() => c.remove(), 2600); }
+function flash(){ const f = $("#flash"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go"); }
+function langToggle(){ return '<div class="lang"><button data-lang="en" class="' + (es() ? "" : "on") + '">EN</button><button data-lang="es" class="' + (es() ? "on" : "") + '">ES</button></div>'; }
+document.addEventListener("click", e => { const b = e.target.closest("[data-lang]"); if (b){ S.lang = b.dataset.lang; save(); document.documentElement.lang = S.lang; render(); } });
+function touchStreak(){ const d = new Date(); const day = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate(); if (S.last === day) return;
+  const y = new Date(Date.now() - 864e5), yd = y.getFullYear() + "-" + (y.getMonth() + 1) + "-" + y.getDate(); S.streak = S.last === yd ? S.streak + 1 : 1; S.last = day; }
+const playBtn = (clip, cls) => clip ? '<button class="pb ' + (cls || "") + '" data-clip="' + h(clip) + '" aria-label="Play">▶</button>' : "";
+function bindClips(root){ (root || document).querySelectorAll("[data-clip]").forEach(b => b.onclick = e => { e.stopPropagation(); play(b.dataset.clip.split("|")); }); }
+const alive = v => () => VIEW === v;
+
+/* ---------------- course structure ---------------- */
+const ORDER = () => C.levels.flatMap(l => l.ids);
+const LES = id => C.lessons[id];
+const done = id => (S.done[id] = S.done[id] || []);
+const isDone = (id, i) => done(id).includes(i);
+const parts = id => LES(id).parts;
+const pathOf = id => parts(id).map((p, i) => Object.assign({ i }, p)).filter(p => !p.opt && p.type !== "soon");
+function nextIdx(id){ const n = pathOf(id).find(p => !isDone(id, p.i)); return n ? n.i : -1; }
+function stepOpen(id, i){ const p = parts(id)[i]; return S.open || p.opt || isDone(id, i) || i === nextIdx(id); }
+const lessonDone = id => nextIdx(id) === -1;
+const countable = id => parts(id).filter(p => p.type !== "soon").length;
+function complete(id, i){ if (!isDone(id, i)){ done(id).push(i); S.xp += parts(id)[i].xp || 0; } touchStreak(); save(); }
+function levelOf(id){ return C.levels.find(l => l.ids.includes(id)); }
+function before(id){ const o = ORDER(); return o.slice(0, o.indexOf(id)); }
+const LV_ES = { 1:"Primeras palabras, frases reales", 2:"Vida de café", 3:"Mi gente, mi semana", 4:"Por Israel" };
+const LV_PROM_ES = { 1:"Al final del nivel 1 puedes decir quién eres, de dónde eres, qué quieres y qué tienes.", 2:"Al final del nivel 2 puedes hacer preguntas, pedir y pagar en un café, decir dónde vives y trabajas, decir la hora y unir dos ideas.", 3:"Al final del nivel 3 puedes hablar de tu familia, tus sentimientos y tus pasatiempos, comprar en el mercado, hacer planes por teléfono y planear tu semana.", 4:"Al final del nivel 4 puedes comprar ropa, comer fuera, preguntar el camino, tomar el autobús, planear un fin de semana y contar lo que pasó." };
+function keyword(id){ const L = LES(id); if (/^boss/.test(id)) return ""; const slot = L.slot ? L.slot : ""; if (C.glyph[slot]) return C.glyph[slot][0];
+  const K = { step3:"ani", step4:"rotse", step5:"le'ekhol", step6:"yesh li", step7:"ma?", step8:"tova" }; return K[id] || ""; }
+
+/* ---------------- router ---------------- */
+function go(v){ stopAudio(); VIEW = v; window.scrollTo(0, 0); render(); }
+function render(){
+  document.documentElement.lang = S.lang;
+  if (!S.name || !S.g) return onboarding();
+  if (VIEW.name === "home") return home();
+  if (VIEW.name === "lesson") return lesson(VIEW.id);
+  if (VIEW.name === "step") return openStep(VIEW.id, VIEW.i);
+}
+function openStep(id, i){
+  const p = parts(id)[i];
+  let k = p.type;
+  if (k === "game") k = "g" + p.g + (p.g === 22 ? p.mech : p.g === 20 ? (p.rc || "warm") : "");
+  const eng = E[k];
+  if (!eng){ shell(id, i, '<div class="say"><div class="emo">🛠️</div><p class="q">' + h(p.name) + '</p><p class="sub">' + tx("This game is being rebuilt. Mark it done for now.", "Este juego se está reconstruyendo. Márcalo como hecho por ahora.") + '</p></div><button class="cta" id="dn">' + tx("Done", "Listo") + '</button>'); $("#dn").onclick = () => finishStep(id, i); return; }
+  eng(id, i, p);
+}
+
+/* ---------------- onboarding ---------------- */
+function onboarding(){
+  $("#app").innerHTML = '<div class="top"><img class="logo" src="img/logo.png" alt="HEBREW HACK">' + langToggle() + '</div><div class="gbody" style="gap:16px">' +
+    '<div class="greet card" style="margin:6px 0"><img src="img/avatar.webp" alt=""><div><b>Shalom!</b><span>' + tx("I'm Teacher Eilai. Two quick things and we start.", "Soy Teacher Eilai. Dos cosas rápidas y empezamos.") + '</span></div></div>' +
+    '<div class="card col"><b>' + tx("What's your name?", "¿Cómo te llamas?") + '</b><input class="txt" id="nm" maxlength="18" autocomplete="given-name" placeholder="' + tx("Your first name", "Tu nombre") + '" value="' + h(S.name || "") + '"></div>' +
+    '<div class="card col"><b>' + tx("When people talk to you in Hebrew, they say…", "Cuando te hablan en hebreo, te dicen…") + '</b><div class="gpick"><button class="he ' + (S.g === "m" ? "on" : "") + '" data-g="m"><b>ata</b>' + tx("to a man", "a un hombre") + '</button><button class="she ' + (S.g === "f" ? "on" : "") + '" data-g="f"><b>at</b>' + tx("to a woman", "a una mujer") + '</button></div>' +
+    '<span class="sub" style="text-align:left">' + tx("Hebrew changes some words for a man or a woman (rotse / rotsa). We'll talk to you the right way.", "El hebreo cambia algunas palabras para un hombre o una mujer (rotse / rotsa). Te hablaremos de la forma correcta.") + '</span></div>' +
+    '<div class="card col"><b>' + tx("Where are you starting?", "¿Desde dónde empiezas?") + '</b><span class="sub" style="text-align:left">' + tx("No wrong answer. We'll set up your map.", "No hay respuesta equivocada. Preparamos tu mapa.") + '</span>' +
+    '<div class="col" style="gap:8px"><button class="opt start on" data-st="0"><b>' + tx("Starting from zero", "Empiezo de cero") + '</b><span>' + tx("Never studied Hebrew? Begin with Lesson 1.", "¿Nunca estudiaste hebreo? Empieza por la lección 1.") + '</span></button><button class="opt start" data-st="1"><b>' + tx("I know some Hebrew", "Sé algo de hebreo") + '</b><span>' + tx("A few words or phrases? Every lesson stays open, start where you like.", "¿Unas palabras o frases? Todas las lecciones quedan abiertas, empieza donde quieras.") + '</span></button></div></div>' +
+    '</div><div class="dock"><button class="cta" id="go">' + tx("Start", "Empezar") + '</button></div>';
+  let g = S.g || "", st = 0;
+  $$("[data-g]").forEach(b => b.onclick = () => { g = b.dataset.g; sfx.tap(); $$("[data-g]").forEach(x => x.classList.toggle("on", x === b)); });
+  $$("[data-st]").forEach(b => b.onclick = () => { st = +b.dataset.st; sfx.tap(); $$("[data-st]").forEach(x => x.classList.toggle("on", x === b)); });
+  $("#nm").oninput = e => { S.name = e.target.value.trim() ? cap(e.target.value.trim()) : ""; };
+  $("#go").onclick = () => { const n = $("#nm").value.trim(); if (!n) return toast(tx("Type your name first", "Primero escribe tu nombre")); if (!g) return toast(tx("Pick ata or at", "Elige ata o at"));
+    S.name = cap(n); S.g = g; if (st === 1) S.open = true; save(); sfx.win(); go({ name:"home" }); };
+}
+
+/* ---------------- home ---------------- */
+function topbar(){
+  return '<div class="top"><img class="logo" src="img/logo.png" alt="HEBREW HACK"><span class="chip lime">🔥 ' + S.streak + '</span><span class="chip lime">⚡ ' + S.xp + '</span><button class="ib" id="set" aria-label="Settings">⚙</button></div><div class="pad rowend">' + langToggle() + '</div>';
+}
+function curLesson(){ return ORDER().find(id => !lessonDone(id)) || null; }
+function stat(id){ return { d:done(id).filter(i => parts(id)[i] && parts(id)[i].type !== "soon").length, t:countable(id) }; }
+function home(){
+  const lv = C.levels[S.lv - 1], cur = curLesson();
+  const lvDone = l => l.ids.filter(lessonDone).length;
+  const offs = [0, -58, 56, -36, 62, -52, 34, -20, 0];
+  let nodes = "";
+  lv.ids.forEach((id, k) => {
+    const L = LES(id), boss = /^boss/.test(id), st = stat(id), pct = st.t ? Math.round(st.d / st.t * 100) : 0;
+    const cls = lessonDone(id) ? "done" : id === cur ? "cur" : "";
+    const num = boss ? "★ BOSS " + (C.bossnum[L.n] || C.bossnum[id] || C.levels.indexOf(lv) + 1) : tx("LESSON ", "LECCIÓN ") + (ORDER().filter(x => !/^boss/.test(x)).indexOf(id) + 1);
+    const av = boss ? { boss1:"av-boss1", boss4:"av-boss2", boss2:"av-boss3", boss3:"av-boss4" }[id] : "";
+    nodes += '<button class="node ' + cls + (boss ? " boss" : "") + '" data-node="' + id + '" style="transform:translateX(' + offs[k % offs.length] + 'px)">' +
+      (id === cur ? '<span class="start">' + (st.d ? tx("CONTINUE", "CONTINUAR") : tx("START", "EMPEZAR")) + '</span>' : "") +
+      '<span class="disc">' + (boss ? '<img src="img/' + av + '.webp" alt="">' : H(keyword(id))) + (lessonDone(id) ? '<span class="lk">⭐</span>' : "") + '</span>' +
+      '<small>' + num + '</small>' + (id === "l1_7" ? '<span class="tag">' + tx("NEW", "NUEVO") + '</span>' : "") + '<b>' + h(T(boss ? L.parts[0].name : L.title)) + '</b><i>' + pct + '% · ' + st.d + '/' + st.t + '</i></button>';
+  });
+  const nextLv = C.levels[S.lv];
+  $("#app").innerHTML = topbar() +
+    '<div class="greet card" style="margin:8px 16px 12px"><img src="img/avatar.webp" alt=""><div><b>Shalom, ' + h(nm()) + '!</b><span>' + tx("Short lessons, out loud. Tap the glowing lesson.", "Lecciones cortas, en voz alta. Toca la lección que brilla.") + '</span></div></div>' +
+    '<div class="levels">' + C.levels.map(l => '<button class="lv ' + (l.n === S.lv ? "on" : "") + '" data-lv="' + l.n + '"><small>' + tx("LEVEL ", "NIVEL ") + l.n + '</small><b>' + h(es() ? LV_ES[l.n] : l.title) + '</b><i>' + lvDone(l) + ' / ' + l.ids.length + '</i></button>').join("") + '</div>' +
+    '<div class="promise"><small>' + tx("LEVEL ", "NIVEL ") + lv.n + '</small><h2>' + h(es() ? LV_ES[lv.n] : lv.title) + '</h2><p>' + h(es() ? LV_PROM_ES[lv.n] : lv.promise) + '</p><div class="row"><div class="bar"><i style="width:' + (lvDone(lv) / lv.ids.length * 100) + '%"></i></div><b style="font-size:13px">' + lvDone(lv) + ' / ' + lv.ids.length + ' ' + tx("done", "hechas") + '</b></div></div>' +
+    '<div class="map">' + nodes + '</div><div class="foot">' + (nextLv ? '<button class="ghost sm" data-lv="' + nextLv.n + '">' + tx("Next: Level ", "Sigue: nivel ") + nextLv.n + ' · ' + h(es() ? LV_ES[nextLv.n] : nextLv.title) + ' ›</button>' : tx("The end of the map. Mazal tov!", "Fin del mapa. ¡Mazal tov!")) + '</div>';
+  $$("[data-node]").forEach(b => b.onclick = () => { sfx.pop(); go({ name:"lesson", id:b.dataset.node }); });
+  $$("[data-lv]").forEach(b => b.onclick = () => { S.lv = +b.dataset.lv; save(); sfx.tap(); home(); window.scrollTo(0, 0); });
+  $("#set").onclick = settings;
+}
+function settings(){
+  const v = sheet('<h2>' + tx("Settings", "Ajustes") + '</h2><div class="col"><b>' + tx("Your name", "Tu nombre") + '</b><input class="txt" id="sn" value="' + h(S.name) + '" maxlength="18">' +
+    '<b>' + tx("People talk to you with…", "Te hablan con…") + '</b><div class="gpick"><button class="he ' + (S.g === "m" ? "on" : "") + '" data-sg="m"><b>ata</b>' + tx("to a man", "a un hombre") + '</button><button class="she ' + (S.g === "f" ? "on" : "") + '" data-sg="f"><b>at</b>' + tx("to a woman", "a una mujer") + '</button></div>' +
+    '<label class="tog"><input type="checkbox" id="so" ' + (S.open ? "checked" : "") + '> ' + tx("Open every step (no waiting for the step before)", "Abrir todos los pasos (sin esperar el paso anterior)") + '</label>' +
+    '<button class="cta" id="ssave">' + tx("Save", "Guardar") + '</button><button class="ghost" id="sreset">' + tx("Reset my progress", "Borrar mi progreso") + '</button></div>');
+  let g = S.g;
+  v.querySelectorAll("[data-sg]").forEach(b => b.onclick = () => { g = b.dataset.sg; v.querySelectorAll("[data-sg]").forEach(x => x.classList.toggle("on", x === b)); });
+  v.querySelector("#ssave").onclick = () => { const n = v.querySelector("#sn").value.trim(); if (n) S.name = cap(n); S.g = g; S.open = v.querySelector("#so").checked; save(); v.remove(); render(); };
+  v.querySelector("#sreset").onclick = () => { if (v.dataset.c){ ["done", "hard", "best"].forEach(k => S[k] = {}); S.xp = 0; S.streak = 0; save(); v.remove(); go({ name:"home" }); } else { v.dataset.c = 1; v.querySelector("#sreset").textContent = tx("Tap again to reset", "Toca otra vez para borrar"); } };
+}
+
+/* ---------------- lesson ---------------- */
+const SEC_ES = { "Warm-up":"Calentamiento", Watch:"Mira", Learn:"Aprende", Play:"Juega", Speak:"Habla", Practice:"Práctica", Finish:"Cierre" };
+function lesson(id){
+  const L = LES(id), nx = nextIdx(id), st = stat(id), boss = /^boss/.test(id);
+  const row = (p, i) => {
+    const open = stepOpen(id, i), dn = isDone(id, i), soon = p.type === "soon";
+    const cls = soon ? "soon" : dn ? "done" : i === nx ? "next" : !open ? "lock" : "";
+    const state = soon ? tx("Coming soon", "Muy pronto") : dn ? tx("Done · tap to review", "Hecho · toca para repasar") : i === nx ? tx("Up next", "Sigue") : !open ? "🔒 " + tx("Locked", "Bloqueado") : tx("Tap to open", "Toca para abrir");
+    return '<button class="step ' + cls + '" data-step="' + i + '"><span class="ic">' + (dn ? "⭐" : p.icon || "•") + '</span><span class="tx"><b>' + H(T(p.name)) + (p.opt ? '<span class="tag">' + tx("Optional", "Opcional") + '</span>' : "") + '</b>' +
+      (p.trains ? '<em>' + tx("Trains: ", "Entrena: ") + H(T(p.trains)) + '</em>' : "") + '<span>' + H(T(p.how || p.sub)) + '</span><span class="state">' + state + '</span></span>' + (p.xp ? '<span class="xp">+' + p.xp + '</span>' : "") + '</button>';
+  };
+  let body = "", last = "";
+  parts(id).forEach((p, i) => { if (p.opt) return; if (p.sec !== last){ body += '<div class="sec">' + h(es() ? (SEC_ES[p.sec] || p.sec) : p.sec).toUpperCase() + '</div>'; last = p.sec; } body += row(p, i); });
+  const extras = parts(id).map((p, i) => p.opt ? row(p, i) : "").join("");
+  const nxp = nx >= 0 ? parts(id)[nx] : null;
+  const ctaTxt = !nxp ? tx("Back to my journey", "Volver a mi recorrido") : (done(id).length ? tx("Continue: ", "Continuar: ") : tx("Start: ", "Empezar: ")) + lat(T(nxp.name));
+  const num = boss ? "★ BOSS" : tx("LESSON ", "LECCIÓN ") + (ORDER().filter(x => !/^boss/.test(x)).indexOf(id) + 1);
+  $("#app").innerHTML = '<div class="top"><button class="bk" id="back">⌂ ' + tx("Home", "Inicio") + '</button><span style="margin-left:auto"></span>' + langToggle() + '<span class="chip lime">⚡ ' + S.xp + '</span></div>' +
+    '<div class="lh"><small>' + num + '</small><h1>' + h(T(boss ? L.parts[0].name : L.title)) + '</h1><p>' + h(T(L.intro)) + '</p>' +
+    '<div class="row" style="margin-top:10px"><div class="bar"><i style="width:' + (st.d / st.t * 100) + '%"></i></div><b style="font-size:13px">' + st.d + ' / ' + st.t + '</b>' + (id === "step3" ? '<button class="chip" id="pt">' + tx("Pronouns", "Pronombres") + '</button>' : "") + '</div></div>' +
+    body + (extras ? '<div class="xtra">' + tx("Extra practice", "Práctica extra") + '<span>' + tx("Optional. Open any time.", "Opcional. Ábrela cuando quieras.") + '</span></div>' + extras : "") +
+    (lessonDone(id) ? '<div class="fb good" style="margin:12px 16px 0">' + tx("Lesson complete. Every step stays open for review.", "Lección completada. Puedes repasar cada paso.") + '</div>' : "") +
+    '<div class="dock"><button class="cta" id="cta">' + h(ctaTxt) + '</button></div>';
+  $("#back").onclick = () => go({ name:"home" });
+  $("#pt") && ($("#pt").onclick = pronounSheet);
+  $$("[data-step]").forEach(b => b.onclick = () => {
+    const i = +b.dataset.step, p = parts(id)[i];
+    if (p.type === "soon"){ toast(T(p.sub)); return; }
+    if (!stepOpen(id, i)){ sfx.no(); const k = pathOf(id).findIndex(q => q.i === nx) + 1; toast(tx("Finish step " + k + " first", "Primero termina el paso " + k)); return; }
+    sfx.pop(); go({ name:"step", id, i });
+  });
+  $("#cta").onclick = () => { if (!nxp) go({ name:"home" }); else { sfx.pop(); go({ name:"step", id, i:nx }); } };
+}
+function pronounSheet(){
+  const rows = C.wk.step3.map(r => '<button data-clip="' + r.clip + '"><span class="w ' + ({ m:"tm", f:"tf" }[pg(r)] || "") + '">' + H(r.lat) + '</span><span class="m"><span class="' + gcls(pg(r)) + '">' + h(es() ? r.es : r.en) + '</span></span><span class="p">▶</span></button>').join("");
+  const v = sheet('<h2>' + tx("Pronouns", "Pronombres") + '</h2><div class="legend"><span class="he">' + tx("to / about a man", "a / de un hombre") + '</span><span class="she">' + tx("to / about a woman", "a / de una mujer") + '</span><span class="uni">' + tx("same for everyone", "igual para todos") + '</span></div><div class="wk">' + rows + '</div>');
+  bindClips(v);
+}
+/* gender of a word-key row: m / f / u. "pl" rows: women → f, else m */
+function pg(r){ const g = r.g || ""; if (g === "m" || g === "f") return g; if (g === "pl" || g === "pf") return /women|mujeres|\(f\)|she-word/i.test(r.en) ? "f" : "m"; return ""; }
+
+/* ---------------- game shell ---------------- */
+function shell(id, i, inner, o){
+  o = o || {};
+  $("#app").innerHTML = '<div class="gh"><button class="bk" id="gbk">‹ ' + tx("Lesson", "Lección") + '</button><div class="bar"><i id="gp" style="width:' + (o.p || 0) + '%"></i></div>' +
+    (id === "step3" ? '<button class="chip" id="gpt">' + tx("Pronouns", "Pronombres") + '</button>' : "") + '<span class="chip lime">⚡ ' + S.xp + '</span></div><div class="gbody' + (o.cls ? " " + o.cls : "") + '" id="gb">' + inner + '</div>';
+  $("#gbk").onclick = () => go({ name:"lesson", id });
+  $("#gpt") && ($("#gpt").onclick = pronounSheet);
+  bindClips($("#gb"));
+  return $("#gb");
+}
+const setP = p => { const g = $("#gp"); g && (g.style.width = Math.max(0, Math.min(100, p)) + "%"); };
+function finishStep(id, i, msg){
+  complete(id, i); sfx.win(); confetti();
+  const nx = nextIdx(id);
+  toast((msg || praise()) + (nx >= 0 ? " " + tx("Next: ", "Sigue: ") + lat(T(parts(id)[nx].name)) : ""));
+  setTimeout(() => go({ name:"lesson", id }), 900);
+}
+function howto(title, items, btn, cb, extra){
+  return { html:'<div class="howto"><div class="kicker">' + tx("HOW TO PLAY", "CÓMO SE JUEGA") + '</div><h2>' + title + '</h2>' + items.map(x => '<div class="li"><span>' + x[0] + '</span><span>' + x[1] + '</span></div>').join("") + (extra || "") + '<button class="cta" id="hgo">' + (btn || tx("Go", "Vamos")) + '</button></div>',
+    bind:() => { $("#hgo").onclick = () => { sfx.pop(); cb(); }; } };
+}
+function intro(id, i, title, items, btn, cb, extra){ const x = howto(title, items, btn, cb, extra); shell(id, i, x.html); x.bind(); }
+/* end card: score + say these out loud + done */
+function endCard(id, i, o){
+  const lines = (o.say || []).slice(0, 4);
+  shell(id, i, '<div class="say res"><div class="kicker">' + h(o.kicker || tx("DONE", "LISTO")) + '</div><div class="big">' + h(o.big || "⭐") + '</div>' + (o.sub ? '<span class="sub">' + h(o.sub) + '</span>' : "") +
+    (lines.length ? '<b>🎙 ' + tx("Now say these out loud", "Ahora dilas en voz alta") + '</b><div class="lines">' + lines.map(l => '<button ' + (l.clip ? 'data-clip="' + h(l.clip) + '"' : "") + '><span class="pb">▶</span><b>' + H(l.lat) + '</b><span>' + h(l.en || "") + '</span></button>').join("") + '</div>' : "") +
+    (o.note ? '<div class="fb info" style="font-size:14px;text-align:left">' + o.note + '</div>' : "") + '</div>' + (o.again ? '<button class="ghost" id="again">' + o.again + '</button>' : "") + '<button class="cta" id="dn">' + tx("Done", "Listo") + '</button>', { p:100 });
+  $("#again") && ($("#again").onclick = o.onAgain);
+  $("#dn").onclick = () => finishStep(id, i, o.msg);
+  if (o.win !== false){ sfx.win(); confetti(); }
+}
+
+/* ============================================================ simple steps */
+E.video = (id, i, p) => {
+  if (p.hh77){   // the local Lesson 5 video with speed buttons
+    shell(id, i, '<p class="q">' + H(T(p.name)) + '</p><p class="sub">' + h(T(p.how)) + '</p><video class="iframe" src="' + VBASE + 'rotse-yakhol-720p.mp4" controls playsinline preload="metadata"></video><div class="speeds">' + [0.75, 1, 1.25].map(r => '<button class="chip" data-r="' + r + '">' + r + 'x</button>').join("") + '</div><button class="cta" id="dn">' + tx("I watched it", "Ya lo vi") + '</button>');
+    $$("[data-r]").forEach(b => b.onclick = () => { $("video").playbackRate = +b.dataset.r; });
+  } else {
+    const url = p.url, open = url.replace("player.vimeo.com/video/", "vimeo.com/").replace(/\?.*$/, "");
+    shell(id, i, '<p class="q">' + H(T(p.name)) + '</p><p class="sub">' + h(T(p.how || p.sub)) + '</p><iframe class="iframe" src="' + h(url) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe><a class="ghost" href="' + h(open) + '" target="_blank" rel="noopener">' + tx("Video not showing? Open it", "¿No ves el video? Ábrelo") + ' ↗</a><button class="cta" id="dn">' + tx("I watched it", "Ya lo vi") + '</button>');
+  }
+  $("#dn").onclick = () => finishStep(id, i);
+};
+E.embed = (id, i, p) => {
+  shell(id, i, '<p class="q">' + H(T(p.name)) + '</p><p class="sub">' + h(T(p.how || p.sub)) + '</p><iframe class="iframe tall" src="' + h(p.url) + '" allow="autoplay; fullscreen" allowfullscreen></iframe><a class="ghost" href="' + h(p.url) + '" target="_blank" rel="noopener">' + tx("Open full screen", "Pantalla completa") + ' ↗</a><button class="cta" id="dn">' + tx("I finished this", "Ya lo terminé") + '</button>');
+  $("#dn").onclick = () => finishStep(id, i);
+};
+function wkList(id, p){
+  const l = p.list || "";
+  if (/^v73:/.test(l)) return C.wk[l.slice(4)] || [];
+  if (l === "have") return C.wk.step6; if (l === "qw") return C.wk.step7; if (l === "food") return C.wk.step4;
+  if (/food/i.test(p.key || p.name)) return C.lists.food.map(x => ({ lat:x[0], en:x[1], es:T(x[1]), g:"", clip:x[4], emo:x[2] }));
+  return C.wk[id] || [];
+}
+E.food = (id, i, p) => {
+  const W = wkList(id, p), heard = new Set();
+  const gl = r => { const g = pg(r); if (r.g === "mf"){ const [a, b] = lat(r.lat).split(" / "); return b ? '<span class="tm">' + h(a) + '</span> / <span class="tf">' + h(b) + '</span>' : H(r.lat); } return '<span class="' + ({ m:"tm", f:"tf" }[g] || "") + '">' + H(r.lat) + '</span>'; };
+  const rows = W.map((r, k) => '<button data-k="' + k + '"><span class="w">' + (r.emo ? r.emo + " " : "") + gl(r) + '</span><span class="m"><span class="' + gcls(pg(r)) + '">' + h(es() ? (r.es || T(r.en)) : r.en) + '</span></span><span class="p">▶</span></button>').join("");
+  shell(id, i, '<p class="q">' + H(T(p.name)) + '</p><p class="sub">' + h(T(p.how)) + '</p><div class="legend"><span class="he">' + tx("to / about a man", "a / de un hombre") + '</span><span class="she">' + tx("to / about a woman", "a / de una mujer") + '</span><span class="uni">' + tx("same for everyone", "igual para todos") + '</span></div>' +
+    '<div class="wk">' + rows + '</div><button class="ghost" id="all">▶ ' + tx("Play all", "Escuchar todo") + '</button><button class="cta" id="dn" disabled>' + tx("I've heard them", "Ya las escuché") + ' (0/' + W.length + ')</button>');
+  const need = Math.min(W.length, 6);
+  const mark = k => { heard.add(k); $$("[data-k]").forEach(b => b.classList.toggle("on", +b.dataset.k === k)); const d = $("#dn"); if (!d) return; d.textContent = tx("I've heard them", "Ya las escuché") + " (" + heard.size + "/" + W.length + ")"; setP(heard.size / W.length * 100); if (heard.size >= need) d.disabled = false; };
+  $$("[data-k]").forEach(b => b.onclick = () => { const k = +b.dataset.k; mark(k); play(W[k].clip); });
+  $("#all").onclick = () => { let k = 0; const nx = () => { if (k >= W.length || !$("#all")) return; const kk = k++; mark(kk); play(W[kk].clip, () => setTimeout(nx, 350)); }; nx(); };
+  $("#dn").onclick = () => finishStep(id, i);
+};
+function dlgBlock(lines, hide){
+  return '<div class="dlg">' + lines.map((l, k) => { const sp = l.sp || "Teacher Eilai", P = PEOPLE[sp] || { e:"🧑‍🏫", g:"" };
+    return '<div class="msg' + (sp === "You" ? " me" : "") + '"><span class="av ' + gcls(P.g) + '">' + P.e + '</span><div class="bub"><small>' + h(sp) + '</small>' + H(l.tr) + ' <button class="pb sm" data-clip="' + h(l.f || clipOf(l.tr)) + '">▶</button><span class="en' + (hide ? " hid" : "") + '" data-k="' + k + '">' + h(es() ? T(l.en) : l.en) + '</span></div></div>'; }).join("") + '</div>';
+}
+E.dlg = (id, i, p) => {
+  const L = C.h40[p.dlg] || [];
+  const hide = p.dlg === "p1a";
+  shell(id, i, '<p class="q">' + H(T(p.name)) + '</p><p class="sub">' + h(T(p.note || p.how)) + '</p>' + dlgBlock(L, hide) + '<button class="ghost" id="all">▶ ' + tx("Play all", "Escuchar todo") + '</button><button class="cta" id="dn">' + tx("Done", "Listo") + '</button>');
+  $$(".en.hid").forEach(e => e.onclick = () => e.classList.remove("hid"));
+  $("#all").onclick = () => play(L.map(l => l.f));
+  $("#dn").onclick = () => finishStep(id, i);
+};
+E.adj = (id, i, p) => {
+  const W = C.h40.words, X = C.h40.ex;
+  const row = (r, k, pre) => '<button data-clip="' + h(r.f) + '"><span class="w">' + H(r.tr) + '</span><span class="m"><span class="uni">' + h(es() ? T(r.en) : r.en) + '</span></span><span class="p">▶</span></button>';
+  shell(id, i, '<p class="q">' + H(T(p.name)) + '</p><p class="sub">' + h(T(p.how)) + '</p><div class="kicker">' + tx("7 NEW WORDS", "7 PALABRAS NUEVAS") + '</div><div class="wk">' + W.map(row).join("") + '</div>' +
+    '<div class="kicker">' + tx("EXAMPLES: HE-WORD, SHE-WORD", "EJEMPLOS: MASCULINA, FEMENINA") + '</div><div class="wk">' + X.map(row).join("") + '</div>' +
+    '<div class="kicker">' + tx("TWO SHORT DIALOGUES", "DOS DIÁLOGOS CORTOS") + '</div>' + dlgBlock(C.h40.mini) + dlgBlock(C.h40.cafe) + '<button class="cta" id="dn">' + tx("Done", "Listo") + '</button>');
+  bindClips($("#gb")); $("#dn").onclick = () => finishStep(id, i);
+};
+const PEOPLE = { Yonatan:{ e:"👨🏽", g:"m" }, Noa:{ e:"👩🏻", g:"f" }, Ben:{ e:"👦🏼", g:"m" }, Maya:{ e:"👧🏽", g:"f" }, Yosi:{ e:"👴🏻", g:"m" }, Dana:{ e:"👩🏻", g:"f" }, Yoni:{ e:"👨🏽", g:"m" }, Dani:{ e:"🧑🏽‍🍳", g:"m" }, "Teacher Eilai":{ e:"🧑‍🏫", g:"" }, You:{ e:"🙋", g:"" } };
+
+/* Reply dialogue: they ask → you answer out loud (record) → model → their reaction */
+E.reply = (id, i, p) => {
+  const R = C.reply[p.set]; const gi = G() === "f" ? 1 : 0; let k = 0;
+  const who = R.who, P = PEOPLE[who];
+  const one = () => {
+    if (k >= R.items.length) return endCard(id, i, { kicker:tx("REPLY DIALOGUE DONE", "DIÁLOGO HECHO"), big:"💬 " + R.items.length + " / " + R.items.length });
+    const it = R.items[k]; const q = it.q[gi], qc = (it.qc || [])[gi] || clipOf(q), m = it.m[gi], mc = (it.mc || [])[gi] || clipOf(m);
+    shell(id, i, '<div class="kicker">' + tx("REPLY DIALOGUE", "DIÁLOGO") + ' · ' + (k + 1) + ' / ' + R.items.length + '</div><div class="chat">' +
+      '<div class="msg"><span class="av ' + gcls(P.g) + '">' + P.e + '</span><div class="bub"><small>' + who + '</small>' + H(q) + ' ' + playBtn(qc, "sm") + '<span class="en">' + h(T(it.qen)) + '</span></div></div></div>' +
+      '<div class="ctx"><span style="font-size:24px">🎯</span><div><small>' + tx("YOUR ANSWER", "TU RESPUESTA") + '</small><b>' + h(T(it.cue)) + '</b></div></div>' +
+      '<div class="say" style="padding:14px"><button class="rec" id="rc">🎙️</button><span class="sub" id="rs">' + tx("Record your answer, or say it out loud", "Graba tu respuesta, o dila en voz alta") + '</span><div id="rv"></div></div><button class="cta" id="sh">' + tx("Show the model answer", "Ver la respuesta modelo") + '</button>', { p:k / R.items.length * 100 });
+    setTimeout(() => qc && play(qc), 300);
+    let mine = null; recButton($("#rc"), $("#rs"), u => { mine = u; });
+    $("#sh").onclick = () => {
+      $("#rv").innerHTML = '<div class="tr">' + H(m) + '</div><div class="en">' + h(T(it.men)) + '</div><div class="pair">' + (mc ? '<button class="ghost" id="pm">▶ ' + tx("Model", "Modelo") + '</button>' : "") + (mine ? '<button class="ghost" id="py">▶ ' + tx("You", "Tú") + '</button>' : "") + '</div>' +
+        '<div class="msg" style="margin-top:8px"><span class="av ' + gcls(P.g) + '">' + P.e + '</span><div class="bub"><small>' + who + '</small>' + H(it.r) + '<span class="en">' + h(T(it.ren)) + '</span></div></div>';
+      mc && play(mc); $("#pm") && ($("#pm").onclick = () => play(mc)); $("#py") && ($("#py").onclick = () => playUrl(mine));
+      $("#sh").textContent = tx("Next", "Siguiente"); $("#sh").onclick = () => { k++; one(); };
+    };
+  };
+  intro(id, i, tx("Reply dialogue", "Diálogo de respuesta"), [["💬", h(who) + tx(" asks you a question.", " te hace una pregunta.")], ["🎙️", tx("Answer out loud. Record it if you like.", "Responde en voz alta. Grábate si quieres.")], ["👂", tx("Compare with the model answer, then hear the reaction.", "Compara con la respuesta modelo y escucha la reacción.")]], null, one);
+};
+
+/* ============================================================ speaking + recall */
+/* items for a lesson: recall data first (it has clips), then the Say It set */
+function rcItems(id){
+  const r = C.recall.items[id];
+  if (r) return r.map(x => ({ k:x.k, lat:x.to === "m" || x.to === "f" ? x.lat : x.lat, en:x.en + (x.to === "m" ? tx(" (to a man)", "") : x.to === "f" ? tx(" (to a woman)", "") : ""), es:x.es + (x.to === "m" ? " (a un hombre)" : x.to === "f" ? " (a una mujer)" : ""), clip:x.clip, to:x.to }));
+  return sayItems(id);
+}
+function sayItems(id){
+  const s = C.say[id]; if (!Array.isArray(s)) return (C.wk[id] || []).map(w => ({ k:w.lat, lat:w.lat, en:w.en, es:w.es, clip:w.clip }));
+  return s.map(x => { const t = mine(x.tr); let c = clipOf(t) || (x.id ? (FILESET.has(x.id + ".mp3") ? x.id + ".mp3" : "") : "") || clipOf(x.tr);
+    if (G() === "f" && x.id){ const f = x.id.replace(/rotze/g, "rotza").replace(/tzarich/g, "tzricha").replace(/ohev/g, "ohevet").replace(/yachol/g, "yechola"); if (FILESET.has(f + ".mp3")) c = f + ".mp3"; }
+    return { k:x.id || x.tr, lat:t, en:x.en, es:T(x.en), clip:c, emo:x.emo }; });
+}
+/* Warm-up (6 lines from earlier lessons, hard first) and Say it first (this lesson, before the ring closes) */
+function rateLoop(id, i, items, o){
+  let k = 0;
+  const one = () => {
+    if (k >= items.length) return finishStep(id, i, o.msg);
+    const it = items[k];
+    shell(id, i, '<div class="kicker">' + h(o.kicker) + ' · ' + (k + 1) + ' / ' + items.length + '</div><div class="say"><div class="emo">' + (it.emo || "🗣️") + '</div><div class="en big2">' + h(es() ? it.es : it.en) + '</div>' +
+      (o.ring ? '<svg class="ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle id="rg" cx="22" cy="22" r="19"/></svg>' : "") +
+      '<p class="sub">' + tx("Say it in Hebrew, out loud.", "Dilo en hebreo, en voz alta.") + '</p><div id="rv"></div></div><button class="cta" id="sh">' + tx("Show me", "Muéstramelo") + '</button>', { p:k / items.length * 100 });
+    let t = null;
+    const reveal = () => { clearTimeout(t); $("#rv").innerHTML = '<div class="tr">' + H(it.lat) + '</div>'; it.clip && play(it.clip);
+      $("#sh").outerHTML = '<p class="sub">' + tx("How was it?", "¿Cómo te fue?") + '</p><div class="pair"><button class="ghost" id="hd">' + tx("Hard", "Difícil") + '</button><button class="cta" id="ez">' + tx("Easy", "Fácil") + '</button></div>';
+      $("#ez").onclick = () => { sfx.ok(); bump(it.k, -1); k++; one(); }; $("#hd").onclick = () => { sfx.tap(); bump(it.k, 2); k++; one(); }; };
+    $("#sh").onclick = reveal;
+    if (o.ring){ const rg = $("#rg"); rg.style.transition = "stroke-dashoffset 5s linear"; requestAnimationFrame(() => { rg.style.strokeDashoffset = "120"; }); const v = VIEW; t = setTimeout(() => { if (VIEW === v && $("#sh")) reveal(); }, 5000); }
+  };
+  intro(id, i, o.title, o.how, null, one);
+}
+E.g20warm = (id, i, p) => {
+  const prev = before(id);
+  let pool = [];
+  prev.forEach(l => { const r = C.recall.items[l]; if (r) pool = pool.concat(rcItems(l)); });
+  C.recall.combos.forEach(c => { if (c.need.every(n => prev.includes(n))) pool.push({ k:c.k, lat:c.lat, en:c.en, es:c.es, clip:c.clip }); });
+  if (pool.length < 6) prev.forEach(l => pool = pool.concat(sayItems(l)));
+  pool = pool.filter(x => x.lat);
+  const items = pool.map(x => Object.assign({ w:(S.hard[String(x.k).toLowerCase()] || 0) + Math.random() * .6 }, x)).sort((a, b) => b.w - a.w).slice(0, 6);
+  rateLoop(id, i, items, { kicker:tx("WARM-UP", "CALENTAMIENTO"), title:tx("Warm-up", "Calentamiento"), msg:tx("Warm-up done.", "Calentamiento listo."),
+    how:[["🔁", tx("Six lines from earlier lessons. The ones you found hard come first.", "Seis frases de lecciones anteriores. Las difíciles van primero.")], ["🗣️", tx("See the meaning, say it in Hebrew, then check and rate yourself.", "Mira el significado, dilo en hebreo, luego revisa y califícate.")]] });
+};
+E.g20say = (id, i, p) => {
+  const items = shuffle(rcItems(id)).slice(0, 8);
+  rateLoop(id, i, items, { ring:true, kicker:tx("SAY IT FIRST", "DILO PRIMERO"), title:tx("Say it first", "Dilo primero"), msg:praise(),
+    how:[["⏳", tx("You see the meaning. Say it in Hebrew before the ring closes.", "Ves el significado. Dilo en hebreo antes de que se cierre el círculo.")], ["👂", tx("Then hear the model and rate yourself.", "Luego escucha el modelo y califícate.")]] });
+};
+E.g20 = E.g20warm;
+/* Now you can… */
+E.g21 = (id, i, p) => {
+  const can = C.recall.can[id] || { en:"", es:"" };
+  const lines = rcItems(id).slice(0, 12);
+  shell(id, i, '<div class="say"><div class="emo">🏁</div><div class="kicker">' + tx("NOW YOU CAN…", "AHORA PUEDES…") + '</div><p class="q" style="font-size:19px">' + h(Lo(can)) + '</p><p class="sub">' + tx("Tap a line, hear it, say it once more.", "Toca una línea, escúchala y dila una vez más.") + '</p>' +
+    '<div class="lines">' + lines.map(l => '<button ' + (l.clip ? 'data-clip="' + h(l.clip) + '"' : "") + '><span class="pb">▶</span><b>' + H(l.lat) + '</b><span>' + h(es() ? l.es : l.en) + '</span></button>').join("") + '</div></div><button class="cta" id="dn">' + tx("Finish the lesson", "Terminar la lección") + '</button>', { p:90 });
+  bindClips($("#gb"));
+  $("#dn").onclick = () => {
+    complete(id, i); sfx.win(); confetti();
+    const ld = lessonDone(id), o = ORDER(), nextL = o[o.indexOf(id) + 1];
+    shell(id, i, '<div class="say res"><div class="kicker">' + (ld ? tx("LESSON COMPLETE", "LECCIÓN COMPLETADA") : tx("NICE WORK", "MUY BIEN")) + '</div><div class="big">⭐</div><p class="q">' + h(T(LES(id).title)) + '</p><span class="chip lime" style="align-self:center">⚡ ' + S.xp + ' XP · 🔥 ' + S.streak + '</span>' +
+      (!ld ? '<p class="sub">' + tx("A few steps are still open in this lesson.", "Aún quedan pasos abiertos en esta lección.") + '</p>' : "") + '</div>' +
+      (nextL ? '<button class="cta" id="nl">' + tx("Next: ", "Sigue: ") + h(T(/^boss/.test(nextL) ? LES(nextL).parts[0].name : LES(nextL).title)) + '</button>' : "") + '<button class="ghost" id="hm">' + tx("Back to my journey", "Volver a mi recorrido") + '</button>', { p:100 });
+    $("#nl") && ($("#nl").onclick = () => { S.lv = levelOf(nextL).n; save(); go({ name:"lesson", id:nextL }); });
+    $("#hm").onclick = () => go({ name:"home" });
+  };
+};
+/* Say it: stage 1 hear → say → record & compare; stage 2 from memory */
+E.g23 = (id, i, p) => {
+  const items = sayItems(id); let useMic = false;
+  const stage1 = k => {
+    if (k >= items.length) return stage2();
+    const it = items[k]; let mineUrl = null;
+    shell(id, i, '<div class="kicker">' + tx("SAY IT · 1 / 2 · HEAR IT, SAY IT", "DILO · 1 / 2 · ESCUCHA Y DILO") + ' · ' + (k + 1) + '/' + items.length + '</div><div class="say"><div class="emo">' + (it.emo || "🗣️") + '</div><div class="tr">' + H(it.lat) + '</div><div class="en">' + h(es() ? it.es : it.en) + '</div>' +
+      '<button class="play" id="pl">▶</button>' + (useMic ? '<button class="rec" id="rc">🎙️</button><span class="sub" id="rs">' + tx("Tap to record yourself", "Toca para grabarte") + '</span><div class="pair" id="cmp" style="display:none"><button class="ghost" id="pm">▶ ' + tx("Model", "Modelo") + '</button><button class="ghost" id="py">▶ ' + tx("You", "Tú") + '</button></div>' : '<span class="sub">' + tx("Say it out loud, like the model.", "Dilo en voz alta, como el modelo.") + '</span>') +
+      '</div><button class="cta" id="nx">' + (useMic ? tx("Next", "Siguiente") : tx("I said it", "Ya lo dije")) + '</button>', { p:k / items.length * 50 });
+    const hear = () => { if (!$("#pl")) return; $("#pl").classList.add("on"); play(it.clip, () => { const q = $("#pl"); q && q.classList.remove("on"); }); };
+    $("#pl").onclick = hear; setTimeout(hear, 250);
+    if (useMic){ recButton($("#rc"), $("#rs"), u => { if (!u) return; mineUrl = u; $("#cmp").style.display = "flex"; play(it.clip, () => playUrl(u)); });
+      $("#pm").onclick = () => play(it.clip); $("#py").onclick = () => playUrl(mineUrl); }
+    $("#nx").onclick = () => { sfx.pop(); stage1(k + 1); };
+  };
+  const stage2 = () => {
+    let q = shuffle(items.map((x, j) => j)); const again = new Set(); let n = 0; const total = q.length;
+    const one = () => {
+      if (!q.length) return finishStep(id, i, tx("You said it all!", "¡Lo dijiste todo!"));
+      const it = items[q[0]];
+      shell(id, i, '<div class="kicker">' + tx("SAY IT · 2 / 2 · FROM MEMORY", "DILO · 2 / 2 · DE MEMORIA") + '</div><div class="say"><div class="emo">' + (it.emo || "🗣️") + '</div><div class="en big2">' + h(es() ? it.es : it.en) + '</div><p class="sub">' + tx("Say it in Hebrew, out loud. Then check.", "Dilo en hebreo, en voz alta. Luego revisa.") + '</p><div id="rv"></div></div><button class="cta" id="sh">' + tx("Show me", "Muéstramelo") + '</button>', { p:50 + n / total * 50 });
+      $("#sh").onclick = () => { $("#rv").innerHTML = '<div class="tr">' + H(it.lat) + '</div>'; play(it.clip);
+        $("#sh").outerHTML = '<div class="pair"><button class="ghost" id="nt">' + tx("Not yet", "Todavía no") + '</button><button class="cta" id="gt">' + tx("Got it", "Lo tengo") + '</button></div>';
+        $("#gt").onclick = () => { sfx.ok(); q.shift(); n++; one(); };
+        $("#nt").onclick = () => { sfx.tap(); const x = q.shift(); bump(it.k, 1); if (!again.has(x)){ again.add(x); q.push(x); } else n++; one(); }; };
+    };
+    one();
+  };
+  shell(id, i, '<div class="kicker">' + tx("SAY IT", "DILO") + '</div><div class="say"><div class="emo">🎙️</div><p class="q">' + tx("This part uses your microphone", "Esta parte usa tu micrófono") + '</p><p class="sub">' + tx("Record yourself, then play your voice next to Teacher Eilai's. Nothing is sent anywhere.", "Grábate y escucha tu voz junto a la de Teacher Eilai. No se envía nada.") + '</p>' +
+    '<button class="cta" id="mic">🎙️ ' + tx("Allow the microphone", "Permitir el micrófono") + '</button><button class="ghost" id="nomic">' + tx("No microphone: I'll say it out loud", "Sin micrófono: lo diré en voz alta") + '</button></div>');
+  $("#mic").onclick = async () => { useMic = await micOn(); if (!useMic) toast(tx("No microphone here. Say it out loud.", "No hay micrófono aquí. Dilo en voz alta.")); stage1(0); };
+  $("#nomic").onclick = () => { useMic = false; stage1(0); };
+};
+/* Say them out loud: hear, record, play both */
+E.g12 = (id, i, p) => {
+  const items = sayItems(id); let k = 0, url = null;
+  const one = () => {
+    if (k >= items.length) return finishStep(id, i, tx("All said out loud!", "¡Todo dicho en voz alta!"));
+    const it = items[k]; url = null;
+    shell(id, i, '<div class="kicker">' + tx("SAY THEM OUT LOUD", "DILAS EN VOZ ALTA") + ' · ' + (k + 1) + ' / ' + items.length + '</div><div class="say"><div class="emo">' + (it.emo || "🗣️") + '</div><div class="tr">' + H(it.lat) + '</div><div class="en">' + h(es() ? it.es : it.en) + '</div>' +
+      '<button class="play" id="pl">▶</button><button class="rec" id="rc">🎙️</button><span class="sub" id="rs">' + tx("Hear it, then record yourself", "Escúchala y grábate") + '</span><div class="pair" id="cmp" style="display:none"><button class="ghost" id="pm">▶ ' + tx("Model", "Modelo") + '</button><button class="ghost" id="py">▶ ' + tx("You", "Tú") + '</button></div></div><button class="cta" id="nx">' + tx("Next", "Siguiente") + '</button>', { p:k / items.length * 100 });
+    $("#pl").onclick = () => play(it.clip); setTimeout(() => play(it.clip), 250);
+    recButton($("#rc"), $("#rs"), u => { if (!u) return; url = u; $("#cmp").style.display = "flex"; play(it.clip, () => playUrl(u)); });
+    $("#pm").onclick = () => play(it.clip); $("#py").onclick = () => playUrl(url);
+    $("#nx").onclick = () => { k++; one(); };
+  };
+  intro(id, i, tx("Say them out loud", "Dilas en voz alta"), [["👂", tx("Hear Teacher Eilai.", "Escucha a Teacher Eilai.")], ["🎙️", tx("Record yourself.", "Grábate.")], ["🔁", tx("Play both and compare. No grade, just your ear.", "Escucha las dos y compara. Sin nota, solo tu oído.")]], null, one);
+};
+
+/* ---------------- boot ---------------- */
+async function boot(){
+  try{ const r = await fetch("data/course.json"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
+  if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
+  render();
+}
+window.addEventListener("DOMContentLoaded", boot);
