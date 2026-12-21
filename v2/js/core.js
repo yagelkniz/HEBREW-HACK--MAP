@@ -57,7 +57,7 @@ document.addEventListener("pointerdown", () => {
 }, true);
 function stopAudio(){ chainTok++; try{ AU.pause(); }catch(e){} }
 function play(list, done){
-  list = [].concat(list).filter(Boolean); stopAudio(); const tok = chainTok; let i = 0;
+  list = [].concat(list).flatMap(x => String(x || "").split("|")).filter(Boolean); stopAudio(); const tok = chainTok; let i = 0;
   const next = () => {
     if (tok !== chainTok) return;
     if (i >= list.length){ done && done(); return; }
@@ -85,9 +85,12 @@ function indexClips(){
   Object.values(C.lists).forEach(a => a.forEach(w => add(w[0], w[4])));
   Object.values(C.say).forEach(a => Array.isArray(a) && a.forEach(w => { if (w.id) add(w.tr, w.id + ".mp3"); }));
 }
+/* lines with no single recording: play two clips one after the other */
+const CHAIN = {};
+[["Ein ba'aya! Hine.", "kw-ein-baaya.mp3|hine.mp3"], ["Boker tov! Ma nishma?", "boker-tov-eilai.mp3|kw-ma-nishma_q.mp3"]].forEach(([l, c]) => { CHAIN[ckey(l)] = c; });
 function clipOf(line){
   if (!line) return "";
-  const k = ckey(line); if (CLIPS[k]) return CLIPS[k];
+  const k = ckey(line); if (CLIPS[k]) return CLIPS[k]; if (CHAIN[k]) return CHAIN[k];
   const base = k.replace(/\s+/g, "-");
   const vars = [base, base.replace(/kh/g, "ch"), base.replace(/ts/g, "tz"), base.replace(/kh/g, "ch").replace(/ts/g, "tz"), base.replace(/ch/g, "kh")];
   for (const v of vars){ if (FILESET.has(v + ".mp3")) return v + ".mp3"; if (FILESET.has(v + "_q.mp3")) return v + "_q.mp3"; if (FILESET.has("kw-" + v + ".mp3")) return "kw-" + v + ".mp3"; if (FILESET.has("kw-" + v + "_q.mp3")) return "kw-" + v + "_q.mp3"; }
@@ -463,7 +466,7 @@ E.reply = (id, i, p) => {
   const who = R.who, P = PEOPLE[who];
   const one = () => {
     if (k >= R.items.length) return endCard(id, i, { kicker:tx("REPLY DIALOGUE DONE", "DIÁLOGO HECHO"), big:"💬 " + R.items.length + " / " + R.items.length });
-    const it = R.items[k]; const q = it.q[gi], qc = (it.qc || [])[gi] || clipOf(q), m = it.m[gi], mc = (it.mc || [])[gi] || clipOf(m);
+    const it = R.items[k]; const nmz = t => String(t).replace(/\{name\}/g, nm()); const q = nmz(it.q[gi]), qc = (it.qc || [])[gi] || clipOf(q), m = nmz(it.m[gi]), mc = (it.mc || [])[gi] || clipOf(m); it.men = nmz(it.men);
     shell(id, i, '<div class="kicker">' + tx("REPLY DIALOGUE", "DIÁLOGO") + ' · ' + (k + 1) + ' / ' + R.items.length + '</div><div class="chat">' +
       '<div class="msg"><span class="av ' + gcls(P.g) + '">' + P.e + '</span><div class="bub"><small>' + who + '</small>' + H(q) + ' ' + playBtn(qc, "sm") + '<span class="en">' + h(T(it.qen)) + '</span></div></div></div>' +
       '<div class="ctx"><span style="font-size:24px">🎯</span><div><small>' + tx("YOUR ANSWER", "TU RESPUESTA") + '</small><b>' + h(T(it.cue)) + '</b></div></div>' +
@@ -487,11 +490,26 @@ function rcItems(id){
   if (r) return r.map(x => ({ k:x.k, lat:x.to === "m" || x.to === "f" ? x.lat : x.lat, en:x.en + (x.to === "m" ? tx(" (to a man)", "") : x.to === "f" ? tx(" (to a woman)", "") : ""), es:x.es + (x.to === "m" ? " (a un hombre)" : x.to === "f" ? " (a una mujer)" : ""), clip:x.clip, to:x.to }));
   return sayItems(id);
 }
+const MASC = { rotsa:"rotse", rotza:"rotze", tsrikha:"tsarikh", tzricha:"tzarikh", tzrikha:"tzarikh", ohevet:"ohev", yekhola:"yakhol", yechola:"yachol" };
+const toMasc = s => String(s).replace(/\b([a-z']+)\b/gi, w => { const m = MASC[w.toLowerCase()]; return m ? (w[0] === w[0].toUpperCase() ? cap(m) : m) : w; });
 function sayItems(id){
   const s = C.say[id]; if (!Array.isArray(s)) return (C.wk[id] || []).map(w => ({ k:w.lat, lat:w.lat, en:w.en, es:w.es, clip:w.clip }));
-  return s.map(x => { const t = mine(x.tr); let c = clipOf(t) || (x.id ? (FILESET.has(x.id + ".mp3") ? x.id + ".mp3" : "") : "") || clipOf(x.tr);
-    if (G() === "f" && x.id){ const f = x.id.replace(/rotze/g, "rotza").replace(/tzarich/g, "tzricha").replace(/ohev/g, "ohevet").replace(/yachol/g, "yechola"); if (FILESET.has(f + ".mp3")) c = f + ".mp3"; }
-    return { k:x.id || x.tr, lat:t, en:x.en, es:T(x.en), clip:c, emo:x.emo }; });
+  /* "I" sentences follow the learner: text, English and audio all in the learner's gender (no "(f)" items for a man) */
+  return s.map(x => {
+    const ani = /^(ken, |lo, )?ani\b/i.test(x.tr);
+    const base = ani ? toMasc(x.tr) : x.tr, t = mine(base);
+    const en = ani ? String(x.en).replace(/\s*\((m|f)\)/g, "") : x.en;
+    const itemF = /\b(rotsa|rotza|tsrikha|tzricha|tzrikha|ohevet|yekhola|yechola)\b/i.test(x.tr);
+    let c = clipOf(t);
+    if (!c && x.id){
+      const own = FILESET.has(x.id + ".mp3") ? x.id + ".mp3" : "";
+      if (!ani || (itemF ? "f" : "m") === G()) c = own;
+      else { const sws = G() === "f" ? [x.id.replace(/rotze/g, "rotza").replace(/tzarich|tzarikh/g, "tzricha").replace(/ohev(?!et)/g, "ohevet").replace(/yachol|yakhol/g, "yechola"), x.id.replace(/rotze/g, "rotza").replace(/tzarikh/g, "tzrikha").replace(/ohev(?!et)/g, "ohevet").replace(/yakhol/g, "yekhola")]
+                                     : [x.id.replace(/rotza/g, "rotze").replace(/tzricha|tzrikha/g, "tzarich").replace(/ohevet/g, "ohev").replace(/yechola|yekhola/g, "yachol"), x.id.replace(/rotza/g, "rotze").replace(/tzrikha/g, "tzarikh").replace(/ohevet/g, "ohev").replace(/yekhola/g, "yakhol")];
+             const sw = sws.find(v => v !== x.id && FILESET.has(v + ".mp3")); if (sw) c = sw + ".mp3"; }   /* no recording in the learner's gender: no audio rather than the wrong voice */
+    }
+    return { k:x.id || x.tr, lat:t, en:en, es:T(en), clip:c, emo:x.emo };
+  });
 }
 /* Warm-up (6 lines from earlier lessons, hard first) and Say it first (this lesson, before the ring closes) */
 function rateLoop(id, i, items, o){
@@ -608,7 +626,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1797876181"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1797877018"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
   render();

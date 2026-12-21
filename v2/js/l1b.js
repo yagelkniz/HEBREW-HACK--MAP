@@ -14,8 +14,15 @@ const sayCard = (line, en, clip) => '<div class="saycard"><div class="kicker">�
 E.g8 = (id, i, p) => {
   const SETS = C.l1.EAR_SETS, ORD = C.l1.EAR_ORDER, F = C.l1.EAR_FORMS;
   const make = toks => toks.map(t => t[0] === "@" ? F[t.slice(1)][G()] : t);
-  const rounds = ORD.map(k => { const set = SETS[k]; const it = set[Math.floor(Math.random() * set.length)]; const pool = Object.values(SETS).flat().filter(x => x !== it);
-    const near = shuffle(set.filter(x => x !== it)).slice(0, 2); const opts = shuffle([it].concat(near, shuffle(pool.filter(x => !near.includes(x))).slice(0, 3 - near.length))); return { it, opts }; });
+  /* distractors = minimal pairs: they differ from the target in ONE thing (who, the verb, lo, or the thing), so the ear has to decide */
+  const LEM = { rotze:"want", rotza:"want", "@want":"want", tzarich:"need", tzricha:"need", "@need":"need", ohev:"love", ohevet:"love", "@love":"love", yachol:"can", yechola:"can", "@can":"can" };
+  const feat = x => { const t = x[0]; const v = t.find(w => LEM[w]); return { s:t[0], v:LEM[v] || "", n:t.includes("lo"), o:t.filter(w => w !== t[0] && w !== "lo" && !LEM[w]).join(" ") }; };
+  const dist = (a, b) => { const A = feat(a), B = feat(b); return (A.s !== B.s) + (A.v !== B.v) + (A.n !== B.n) + (A.o !== B.o); };
+  const ALL = Object.values(SETS).flat();
+  const rounds = ORD.map(k => { const set = SETS[k]; const it = set[Math.floor(Math.random() * set.length)];
+    const cands = shuffle(ALL.filter(x => x !== it && x[1] !== it[1])).sort((a, b) => dist(a, it) - dist(b, it));
+    const seen = new Set([it[1]]); const near = []; cands.forEach(x => { if (near.length < 3 && !seen.has(x[1])){ seen.add(x[1]); near.push(x); } });
+    return { it, opts:shuffle([it].concat(near)) }; });
   let k = 0, score = 0;
   const one = () => {
     if (k >= rounds.length) return endCard(id, i, { kicker:"BY EAR", big:"👂 " + score + " / " + rounds.length, say:rounds.slice(-3).map(r => { const t = make(r.it[0]); return { lat:sent(t, r.it[3]), en:r.it[1], clip:fileOf(t, r.it[3]) }; }) });
@@ -26,7 +33,7 @@ E.g8 = (id, i, p) => {
     $("#pl").onclick = hear; setTimeout(hear, 300);
     $$("[data-o]").forEach(b => b.onclick = () => { const x = r.opts[+b.dataset.o];
       if (x === r.it){ if (!tries) score++; sfx.ok(); b.classList.add("ok"); $$(".o4").forEach(o => o.disabled = true); $("#fbx").innerHTML = sayCard(sent(toks, r.it[3]), r.it[1], clip); bindClips($("#fbx")); $("#sd").onclick = () => { k++; one(); }; }
-      else { tries++; sfx.no(); b.classList.add("bad"); hear(); } });
+      else { tries++; sfx.no(); b.classList.add("bad"); if (tries === 1) addRev({ lat:sent(toks, r.it[3]), en:r.it[1], es:T(r.it[1]), clip:clip }, 0); hear(); } });
   };
   intro(id, i, "👂 BY EAR", [["🎧", tx("Listen to I, he, she and you with want, can, need and love.", "Escucha yo, él, ella y tú con querer, poder, necesitar y amar.")], ["👆", tx("Tap the sentence you heard. Look for the trap: the small words.", "Toca la frase que oíste. Ojo con la trampa: las palabras pequeñas.")], ["🎙", tx("Then say it out loud.", "Luego dila en voz alta.")]], null, one);
 };
@@ -51,14 +58,11 @@ E.g11 = (id, i, p) => {
     { st:1, who:"Maya", about:"you", qv:"ohev", qi:"le'ekhol", yes:1 },
     { st:2, who:"Yonatan", about:"you", qv:"rotze", qi:"lalekhet", yes:0, ai:"lishon" },
     { st:2, who:"Noa", about:"you", qv:"rotze", qi:"le'ekhol", yes:0, av:"tzarikh", ai:"lilmod" },
-    { st:2, who:"Dani", about:"you", qv:"yakhol", qi:"ledaber", yes:0, av:"tzarikh", ai:"lishon" },
     { st:3, who:"Dani", about:"Noa", qv:"rotze", qi:"lishtot", yes:1 },
     { st:3, who:"Maya", about:"Yonatan", qv:"yakhol", qi:"lalekhet", yes:0, av:"tzarikh", ai:"lilmod" },
-    { st:3, who:"Yosi", about:"group", qv:"rotze", qi:"le'ekhol", yes:1 },
     { st:3, who:"Noa", about:"group", qv:"tzarikh", qi:"liknot", yes:0, av:"rotze", ai:"lishon" },
     { st:4, who:"Dani", about:"you", emoji:1, qv:"yakhol", qi:"lalekhet", yes:1 },
-    { st:4, who:"Maya", about:"you", emoji:1, qv:"rotze", qi:"lishtot", yes:1 },
-    { st:4, who:"Yonatan", about:"you", emoji:1, qv:"ohev", qi:"le'ekhol", yes:0, av:"rotze", ai:"lishon" }
+    { st:4, who:"Maya", about:"you", emoji:1, qv:"rotze", qi:"lishtot", yes:1 }
   ];
   const buddy = me === "f" ? "Noa" : "Yonatan";
   const subj = r => r.about === "you" ? ["ani", me, 0] : r.about === "group" ? ["anakhnu", me === "f" ? "fp" : "mp", 2] : [PEOPLE[r.about].g === "f" ? "hi" : "hu", PEOPLE[r.about].g, 1];
@@ -86,16 +90,26 @@ E.g11 = (id, i, p) => {
     const card = '<div class="mycard"><small>' + tx("Your answer", "Tu respuesta") + '</small><div class="mc">' + (r.yes ? "👍" : "👎") +
       (pi === 1 ? '<span class="av ' + gcls(PEOPLE[r.about].g) + '">' + PEOPLE[r.about].e + '</span>' : pi === 2 ? '<span>🙋' + PEOPLE[buddy].e + '</span>' : '<span>🙋</span>') +
       '<span>' + VE[av] + '</span><span>' + ACT[ai] + '</span></div><div class="mce">' + h(en) + '</div></div>';
-    let pick = rows.map(() => null), tries = 0;
+    /* advanced rounds: say it first, then the words come as ONE mixed pool (no rows to eliminate from) */
+    const poolMode = r.st >= 3, sayFirst = r.st >= 2;
+    const POOL = poolMode ? shuffle([...new Set(rows.flat())]) : null;
+    let pick = poolMode ? [] : rows.map(() => null), tries = 0, said = !sayFirst;
+    const full = () => poolMode ? pick.length === ans.length : pick.every(Boolean);
+    const chipsHtml = () => poolMode
+      ? '<div class="tiles">' + POOL.map(w => '<button class="tile' + (pick.includes(w) ? " in" : "") + '" data-p="' + h(w) + '">' + H(w) + (ACT[w] ? " " + ACT[w] : "") + '</button>').join("") + '</div>'
+      : rows.map((row, ri) => '<div class="tiles">' + row.map(w => '<button class="tile' + (pick[ri] === w ? " in" : "") + '" data-r="' + ri + '" data-w="' + h(w) + '">' + H(w) + (ri === 3 && ACT[w] ? " " + ACT[w] : "") + '</button>').join("") + '</div>').join("");
     const draw = fb => {
       shell(id, i, scoreHead("💬", "CHAT BACK", '<b>' + (k + 1) + ' / ' + R.length + '</b><span>⭐ ' + score + '</span>') +
-        (k === 3 || k === 6 || k === 10 ? '<span class="banner">' + (k === 3 ? tx("Harder: 👎 means a different answer", "Más difícil: 👎 es otra respuesta") : k === 6 ? tx("Now about other people", "Ahora sobre otras personas") : tx("Last: emoji-only texts", "Al final: mensajes solo con emoji")) + '</span>' : "") +
+        (k === 3 || k === 5 || k === 8 ? '<span class="banner">' + (k === 3 ? tx("Harder: 👎 means a different answer", "Más difícil: 👎 es otra respuesta") : k === 5 ? tx("Now about other people. The words are mixed: put them in order.", "Ahora sobre otras personas. Las palabras están mezcladas: ordénalas.") : tx("Last: emoji-only texts", "Al final: mensajes solo con emoji")) + '</span>' : "") +
         '<div class="stage chatback"><div class="chat"><div class="msg"><span class="av ' + gcls(P.g) + '">' + P.e + '</span><div class="bub"><small>' + r.who + '</small>' + (r.emoji ? '<span style="font-size:34px">' + h(q) + '</span><span class="en">' + tx("Emoji only! Read it, then answer.", "¡Solo emoji! Léelo y responde.") + '</span>' : H(q)) +
         (r.about === "group" ? '<span class="en">' + tx("to you and " + buddy, "a ti y a " + buddy) + '</span>' : "") + '</div></div>' + card +
-        (pick.some(Boolean) ? '<div class="msg me"><div class="bub">' + H(line(pick.filter(Boolean), true)) + '</div></div>' : "") + '</div>' +
-        rows.map((row, ri) => '<div class="tiles">' + row.map(w => '<button class="tile' + (pick[ri] === w ? " in" : "") + '" data-r="' + ri + '" data-w="' + h(w) + '">' + H(w) + (ri === 3 && ACT[w] ? " " + ACT[w] : "") + '</button>').join("") + '</div>').join("") +
-        '<div id="fbx">' + (fb || "") + '</div><button class="cta" id="snd" ' + (pick.every(Boolean) ? "" : "disabled") + '>' + tx("Send", "Enviar") + ' ➤</button></div>', { p:k / R.length * 100 });
+        (said && pick.some(Boolean) ? '<div class="msg me"><div class="bub">' + H(line(pick.filter(Boolean), true)) + '</div></div>' : "") + '</div>' +
+        (said ? chipsHtml() + '<div id="fbx">' + (fb || "") + '</div><button class="cta" id="snd" ' + (full() ? "" : "disabled") + '>' + tx("Send", "Enviar") + ' ➤</button>'
+              : '<div class="sayfirst"><div class="kicker">🗣️ ' + tx("SAY YOUR ANSWER FIRST", "DI TU RESPUESTA PRIMERO") + '</div><p class="sub">' + tx("Read your card and say the whole answer out loud. Then build it.", "Lee tu tarjeta y di la respuesta completa en voz alta. Luego ármala.") + '</p><button class="cta" id="sdf">' + tx("I said it: show the words", "Ya la dije: mostrar las palabras") + '</button></div>') +
+        '</div>', { p:k / R.length * 100 });
+      if (!said){ $("#sdf").onclick = () => { sfx.pop(); said = true; draw(); }; return; }
       $$("[data-r]").forEach(b => b.onclick = () => { sfx.tap(); pick[+b.dataset.r] = b.dataset.w; const c = clipOf(b.dataset.w); if (+b.dataset.r === 3 && c) play(c); draw(); });
+      $$("[data-p]").forEach(b => b.onclick = () => { sfx.tap(); const w = b.dataset.p; if (pick.includes(w)) pick = pick.filter(x => x !== w); else if (pick.length < ans.length){ pick.push(w); const c = ACT[w] && clipOf(w); c && play(c); } draw(); });
       $("#snd").onclick = () => {
         if (pick.join(" ") === ans.join(" ")){
           if (!tries) score++; sfx.ok();
@@ -109,7 +123,8 @@ E.g11 = (id, i, p) => {
                        tx("The verb comes from your card (💭 want · 💪 can · ❗ need · ❤️ love), and the ending from who: a man, a woman, or a group.", "El verbo sale de tu tarjeta (💭 querer · 💪 poder · ❗ necesitar · ❤️ encantar), y la terminación de quién: hombre, mujer o grupo."),
                        tx("Which TO-word? Look at the picture in your card, not the question.", "¿Qué palabra PARA? Mira el dibujo de tu tarjeta, no la pregunta.")][w];
           draw('<div class="fb oops">' + h(why) + '</div>');
-          if (tries >= 2) $$("[data-r]").forEach(b => { if (pick[+b.dataset.r] !== ans[+b.dataset.r] && b.dataset.w === ans[+b.dataset.r]) b.classList.add("glow"); });
+          if (poolMode){ pick = pick.slice(0, Math.max(0, w)); draw('<div class="fb oops">' + h(why) + '</div>'); if (tries >= 2) $$("[data-p]").forEach(b => { if (b.dataset.p === ans[pick.length]) b.classList.add("glow"); }); }
+          else if (tries >= 2) $$("[data-r]").forEach(b => { if (pick[+b.dataset.r] !== ans[+b.dataset.r] && b.dataset.w === ans[+b.dataset.r]) b.classList.add("glow"); });
         }
       };
     };
@@ -232,7 +247,7 @@ E.g19 = (id, i, p) => {
     $$("[data-o]").forEach(b => b.onclick = () => { const o = opts[+b.dataset.o]; if (o === SB.R[r.answer]) win(b); else { tries++; sfx.no(); b.classList.add("bad"); $("#fbx").innerHTML = '<div class="fb oops">' + h(txt(r.hint)) + '</div>'; } });
     if (r.timed){ const bar = $("#tm"); bar.style.transition = "width 9s linear"; requestAnimationFrame(() => requestAnimationFrame(() => bar.style.width = "0%")); tm = setTimeout(() => { if (VIEW === v && !$(".o4.ok")){ tries++; $("#fbx").innerHTML = '<div class="fb oops">' + tx("Time's up. ", "Se acabó el tiempo. ") + h(txt(r.hint)) + '</div>'; } }, 9000); }
   };
-  intro(id, i, "😎 SABABA DAY", [["🌅", tx("Noa and Yonatan talk to you through one day.", "Noa y Yonatan te hablan durante un día.")], ["🔊", tx("Listen (the words are hidden), then pick what you say back.", "Escucha (las palabras están ocultas) y elige qué respondes.")], ["⏱️", tx("Last stage: quick pass-bys with a clock.", "Última etapa: encuentros rápidos con reloj.")]], null, one);
+  intro(id, i, "😎 SABABA DAY", [["🌅", tx("Noa and Yonatan talk to you through one day.", "Noa y Yonatan te hablan durante un día.")], ["🔀", tx("<b>One word, two jobs.</b> bevakasha = please, and you're welcome. slikha = sorry, and excuse me. The moment decides.", "<b>Una palabra, dos usos.</b> bevakasha = por favor, y de nada. slikha = perdón, y permiso. El momento decide.")], ["🔊", tx("Listen (the words are hidden), then pick what you say back.", "Escucha (las palabras están ocultas) y elige qué respondes.")], ["⏱️", tx("Last stage: quick pass-bys with a clock.", "Última etapa: encuentros rápidos con reloj.")]], null, one);
 };
 
 /* ---------------- CAFÉ ORDER: Yonatan asks, you choose and build ---------------- */

@@ -283,24 +283,30 @@ E.g24 = function(id, i, s){
   const WHO = { hu:["yonatan"], hi:["noa"], hem:["yonatan","ben"], hen:["noa","maya"], ata:["yonatan"], at:["noa"], atem:["ben","maya"], aten:["noa","maya"], ani:[], anachnu:["noa","ben"] };
   const FAM = { about:["hu","hi","hem","hen"], to:["ata","at","atem","aten"], me:["ani","anachnu"] };
   const famOf = p => PRON[p].mode === "cam" ? "about" : PRON[p].mode === "call" ? "to" : "me";
-  const CUE = { about:{ e:"📷", t:tx("Talking ABOUT", "Hablando DE") , s:tx("someone who is not here", "alguien que no está aquí") },
-                to:{ e:"📱", t:tx("Talking TO", "Hablando A"), s:tx("someone in front of you", "alguien frente a ti") },
+  const CUE = { about:{ e:"📷", t:tx("Talking ABOUT", "Hablando DE") , s:tx("someone you talk about", "alguien de quien hablas") },
+                to:{ e:"📱", t:tx("Talking TO", "Hablando A"), s:tx("someone you talk to", "alguien a quien le hablas") },
                 me:{ e:"🙋", t:tx("ME", "YO"), s:tx("me, or me + friends", "yo, o yo + amigos") } };
   const tileOf = p => { const ppl = WHO[p]; const me = famOf(p) === "me";
     return (me ? '<span class="pp uni">🙋</span>' : "") + ppl.map(x => '<span class="pp ' + pColor(SP[x].g) + '">' + SP[x].e + '</span>').join(""); };
-  const ST1 = ["hu","hi","hem","hen","ata","at","atem","aten","ani","anachnu"].map(p => ({ st:1, p }));
-  const ST2 = shuffle(["hen","ata","hi","atem","anachnu","hu","aten","at","hem","ani"]).map(p => ({ st:2, p }));
-  const R = ST1.concat(ST2); let k = 0, score = 0, tries = 0;
+  /* 14 rounds: 1) cue shown, ABOUT then TO · 2) cue shown, mixed · 3) no cue: tell ABOUT from TO yourself */
+  const TWIN = { hu:"ata", ata:"hu", hi:"at", at:"hi", hem:"atem", atem:"hem", hen:"aten", aten:"hen", ani:"anachnu", anachnu:"ani" };
+  const ST1 = ["hu","hi","hem","ata","at","aten"].map(p => ({ st:1, p }));
+  const ST2 = shuffle(["hen","anachnu","atem","ani"]).map(p => ({ st:2, p }));
+  const ST3 = shuffle(["at","hu","atem","hen"]).map(p => ({ st:3, p }));
+  const R = ST1.concat(ST2, ST3); let k = 0, score = 0, tries = 0;
   const next = () => { if (!alive()) return; k++; tries = 0; k >= R.length ? end() : draw(); };
   const draw = () => {
     const r = R[k], ok = r.p, f = famOf(ok), cue = CUE[f];
-    const opts = shuffle(FAM[f].slice());
+    const noCue = r.st === 3;
+    let opts;
+    if (noCue){ const sib = FAM[f].find(x => x !== ok && WHO[x].length !== WHO[ok].length) || FAM[f].find(x => x !== ok); opts = shuffle([ok, TWIN[ok], sib, TWIN[sib]]); }
+    else opts = shuffle(FAM[f].slice());
     const first = k === 0 || famOf(R[k - 1].p) !== f || R[k - 1].st !== r.st;
-    const banner = r.st === 2 && k === ST1.length ? '<span class="banner">⚡ ' + tx("Challenge: everything mixed", "Desafío: todo mezclado") + '</span>' : "";
+    const banner = r.st === 2 && k === ST1.length ? '<span class="banner">' + tx("Mixed: ABOUT, TO and ME", "Mezclado: DE, A y YO") + '</span>' : r.st === 3 && k === ST1.length + ST2.length ? '<span class="banner">⚡ ' + tx("Challenge: no hint. About them or to them?", "Desafío: sin pista. ¿De ellos o a ellos?") + '</span>' : "";
     shell(id, i, scoreHead("📸", "SNAP!", '<b>' + (k + 1) + ' / ' + R.length + '</b><span>⭐ ' + score + '</span>') + banner +
-      '<div class="snapcue ' + f + (first && r.st === 1 ? " pop" : "") + '"><b>' + cue.e + ' ' + cue.t + '</b><span>' + cue.s + '</span></div>' +
+      (noCue ? '<div class="snapcue nocue"><b>❓ ' + tx("About them, or to them?", "¿De ellos, o a ellos?") + '</b><span>📷 ' + tx("about", "de") + ' · 📱 ' + tx("to", "a") + '</span></div>' : '<div class="snapcue ' + f + (first && r.st === 1 ? " pop" : "") + '"><b>' + cue.e + ' ' + cue.t + '</b><span>' + cue.s + '</span></div>') +
       '<div class="row" style="justify-content:center;gap:14px;margin:6px 0"><button class="play big" id="pl">▶</button><p class="q" style="text-align:left">' + tx("Who is it? Listen and tap", "¿Quién es? Escucha y toca") + '</p></div>' +
-      '<div class="snapgrid">' + opts.map((x, j) => '<button class="snapt ' + OPT_COLORS[j % 4] + '" data-o="' + x + '"><span class="ppl">' + tileOf(x) + '</span></button>').join("") + '</div><div id="fbx"></div>', { p:k / R.length * 100 });
+      '<div class="snapgrid">' + opts.map((x, j) => '<button class="snapt ' + OPT_COLORS[j % 4] + '" data-o="' + x + '">' + (noCue ? '<span class="mode">' + (famOf(x) === "about" ? "📷" : famOf(x) === "to" ? "📱" : "🙋") + '</span>' : "") + '<span class="ppl">' + tileOf(x) + '</span></button>').join("") + '</div><div id="fbx"></div>', { p:k / R.length * 100 });
     const hear = () => { const b = $("#pl"); b && b.classList.add("on"); play(PRON[ok].clip, () => { const b2 = $("#pl"); b2 && b2.classList.remove("on"); }); };
     $("#pl").onclick = hear; setTimeout(() => alive() && hear(), 300);
     $$("[data-o]").forEach(b => b.onclick = () => {
@@ -313,7 +319,7 @@ E.g24 = function(id, i, s){
       } else {
         sfx.no(); tries++; b.disabled = true; b.classList.add("bad");
         if (tries === 1) addRev({ lat:PRON[ok].lat, en:PRON[ok].en, es:PRON[ok].es, clip:PRON[ok].clip }, 0);
-        $("#fbx").innerHTML = '<div class="fb oops">' + (f === "me" ? tx("Listen again: just me, or me + friends?", "Escucha otra vez: ¿solo yo, o yo + amigos?") : tx("Listen again: one person or a group? A man or a woman?", "Escucha otra vez: ¿una persona o un grupo? ¿Hombre o mujer?")) + '</div>';
+        $("#fbx").innerHTML = '<div class="fb oops">' + (noCue && famOf(x) !== f ? (f === "to" ? tx("You heard a TO word (ata, at, atem, aten): you talk TO them → 📱", "Oíste una palabra A (ata, at, atem, aten): les hablas → 📱") : tx("You heard an ABOUT word (hu, hi, hem, hen): you talk ABOUT them → 📷", "Oíste una palabra DE (hu, hi, hem, hen): hablas de ellos → 📷")) : f === "me" ? tx("Listen again: just me, or me + friends?", "Escucha otra vez: ¿solo yo, o yo + amigos?") : tx("Listen again: one person or a group? A man or a woman?", "Escucha otra vez: ¿una persona o un grupo? ¿Hombre o mujer?")) + '</div>';
         hear();
         if (tries >= 2) $$("[data-o]").forEach(y => { if (y.dataset.o === ok) y.classList.add("glow"); });
       }
@@ -325,7 +331,31 @@ E.g24 = function(id, i, s){
     ["📷", tx("<b>Talking ABOUT</b>: hu, hi, hem, hen", "<b>Hablando DE</b>: hu, hi, hem, hen")],
     ["📱", tx("<b>Talking TO</b>: ata, at, atem, aten", "<b>Hablando A</b>: ata, at, atem, aten")],
     ["🙋", tx("<b>Me</b>: ani, anakhnu", "<b>Yo</b>: ani, anakhnu")],
-    ["⚡", tx("First ABOUT, then TO. Then a challenge with everything mixed.", "Primero DE, luego A. Después un desafío con todo mezclado.")]
+    ["⚡", tx("First ABOUT, then TO, then mixed. Last: no hint, you decide ABOUT or TO.", "Primero DE, luego A, luego mezclado. Al final: sin pista, tú decides DE o A.")]
   ], tx("Start", "Empezar"), () => { k = 0; score = 0; tries = 0; draw(); });
   shell(id, i, ht.html); ht.bind();
+};
+
+/* ============================================================ SAY WHO (Lesson 1): see a situation, say the word, then check */
+E.g25 = function(id, i, s){
+  const WHO = { hu:["yonatan"], hi:["noa"], hem:["yonatan","ben"], hen:["noa","maya"], ata:["yonatan"], at:["noa"], atem:["ben","maya"], aten:["noa","maya"], ani:[], anachnu:["noa","ben"] };
+  const SIT = { cam:{ e:"📷", t:tx("You talk ABOUT", "Hablas DE") }, call:{ e:"📱", t:tx("You talk TO", "Le hablas A") }, selfie:{ e:"🙋", t:tx("You talk about YOURSELF", "Hablas de TI") } };
+  const R = shuffle(["at","hu","anachnu","atem","hi","aten","hem","ani"]);
+  let k = 0, got = 0;
+  const one = () => {
+    if (k >= R.length) return endCard(id, i, { kicker:tx("SAY WHO", "DI QUIÉN"), big:"🗣️ " + got + " / " + R.length });
+    const p = R[k], m = PRON[p].mode, ppl = WHO[p];
+    const names = ppl.map(x => SP[x].n).join(" + ");
+    shell(id, i, '<div class="kicker">' + tx("SAY WHO", "DI QUIÉN") + ' · ' + (k + 1) + ' / ' + R.length + '</div><div class="say">' +
+      '<div class="snapcue ' + (m === "cam" ? "about" : m === "call" ? "to" : "me") + '"><b>' + SIT[m].e + ' ' + (m === "selfie" ? (names ? tx("You + ", "Tú + ") + h(names) + tx(": all of you", ": todos ustedes") : tx("Just you", "Solo tú")) : SIT[m].t + ' ' + h(names)) + '</b></div>' +
+      '<div class="ppl" style="display:flex;gap:6px;justify-content:center;margin:8px 0">' + (m === "selfie" ? '<span class="pp uni">🙋</span>' : "") + ppl.map(x => '<span class="pp ' + pColor(SP[x].g) + '">' + SP[x].e + '</span>').join("") + '</div>' +
+      '<p class="q">' + tx("Which word do you use? Say it out loud.", "¿Qué palabra usas? Dila en voz alta.") + '</p><div id="rv"></div></div><button class="cta" id="sh">' + tx("Show me", "Muéstramelo") + '</button>', { p:k / R.length * 100 });
+    $("#sh").onclick = () => {
+      $("#rv").innerHTML = '<div class="tr">' + PRON[p].lat + '</div><div class="en">' + h(Lo(PRON[p])) + '</div>'; play(PRON[p].clip);
+      $("#sh").outerHTML = '<div class="pair"><button class="ghost" id="nt">' + tx("Not yet", "Todavía no") + '</button><button class="cta" id="gt">' + tx("Got it", "Lo tengo") + '</button></div>';
+      $("#gt").onclick = () => { sfx.ok(); got++; k++; one(); };
+      $("#nt").onclick = () => { sfx.tap(); addRev({ lat:PRON[p].lat, en:PRON[p].en, es:PRON[p].es, clip:PRON[p].clip }, 0); k++; one(); };
+    };
+  };
+  intro(id, i, tx("Say who", "Di quién"), [["👀", tx("See a situation: who are you talking about, or to?", "Mira la situación: ¿de quién hablas, o a quién?")], ["🗣️", tx("Say the word out loud before you check.", "Di la palabra en voz alta antes de revisar.")], ["🔁", tx("Not yet? It goes to your daily Review.", "¿Todavía no? Va a tu repaso diario.")]], null, one);
 };

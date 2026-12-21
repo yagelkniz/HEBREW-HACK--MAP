@@ -59,7 +59,7 @@
   function build(){
     var rounds = [], c1 = pick(["y","n"]);
     /* stage 1: three of five easy moments, voices mixed */
-    sample(["boker","handReply","great","leave","handover"], 3).forEach(function(j, k){
+    sample(["great","leave","handover"], 2).forEach(function(j, k){
       var who = k % 2 === 0 ? c1 : other(c1);
       var r = JOBS[j](who); r.stage = 1; rounds.push(r);
     });
@@ -71,7 +71,7 @@
     pairs.forEach(function(p){ p.forEach(function(r, i){ r.stage = 2; r.say = true; r.pairEnd = (i === 1); rounds.push(r); }); });
     /* stage 3: the voice decides ve-ata or ve-at (both voices, hidden), then you start the chat */
     var c3 = pick(["y","n"]);
-    shuffle([c3, other(c3)]).forEach(function(c){ var r = JOBS.voice(c, true); r.stage = 3; r.say = true; rounds.push(r); });
+    [c3].forEach(function(c){ var r = JOBS.voice(c, true); r.stage = 3; r.say = true; rounds.push(r); });
     var ra = JOBS.ask(pick(["y","n"])); ra.stage = 3; ra.say = true; rounds.push(ra);
     /* stage 4: two timed pass-bys of three beats each */
     var cs = shuffle(["y","n"]);
@@ -80,7 +80,7 @@
       doorway:function(c){ return [JOBS.excuse(c), JOBS.handReply(c), JOBS.bump(c)]; },
       oops:   function(c){ return [JOBS.sorryReply(c), JOBS.handover(c), JOBS.welcome(c)]; }
     };
-    sample(["hallway","doorway","oops"], 2).forEach(function(t, k){
+    sample(["hallway","doorway","oops"], 1).forEach(function(t, k){
       TPL[t](cs[k]).forEach(function(r, i){ r.stage = 4; r.timed = true; r.say = (i === 2); r.scene = k + 1; r.beat = i + 1; rounds.push(r); });
     });
     rounds.forEach(function(r, i){ r.n = i; });
