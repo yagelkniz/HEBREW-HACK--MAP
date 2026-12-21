@@ -87,7 +87,7 @@ function indexClips(){
 }
 /* lines with no single recording: play two clips one after the other */
 const CHAIN = {};
-[["Ein ba'aya! Hine.", "kw-ein-baaya.mp3|hine.mp3"], ["Boker tov! Ma nishma?", "boker-tov-eilai.mp3|kw-ma-nishma_q.mp3"]].forEach(([l, c]) => { CHAIN[ckey(l)] = c; });
+[["Ein ba'aya! Hine.", "kw-ein-baaya.mp3|hine.mp3"], ["Boker tov! Ma nishma?", "boker-tov-eilai.mp3|kw-ma-nishma_q.mp3"], ["Ma ata rotse lishtot?", "s7_08.mp3|kw-lishtot.mp3"]].forEach(([l, c]) => { CHAIN[ckey(l)] = c; });
 function clipOf(line){
   if (!line) return "";
   const k = ckey(line); if (CLIPS[k]) return CLIPS[k]; if (CHAIN[k]) return CHAIN[k];
@@ -626,7 +626,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1797877018"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1797878500"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
   render();

@@ -21,18 +21,32 @@ const head = (g, extra) => '<div class="ghead g2"><span>' + (g.icon || "🎮") +
 E.g22trap = (id, i, p) => {
   const g = g2(id); const deck = shuffle(g.trap || []); let k = 0, life = 3, score = 0;
   const one = () => {
-    if (k >= deck.length || life <= 0) return mechEnd(id, i, g, score, deck.length, g.cards);
+    if (k >= deck.length || life <= 0) return mechEnd(id, i, g, score, deck.length + deck.filter(c => !c.ok && c.fix).length, g.cards);
     const c = deck[k]; const timed = k >= Math.floor(deck.length * .6);
     shell(id, i, head(g, hearts(life) + '<b>' + (k + 1) + ' / ' + deck.length + '</b>') + '<div class="stage trap"><div class="card3"><div class="tr">' + H(c.lat) + '</div><div class="eq">=</div><div class="en big2">' + h(es() ? c.es : c.en) + '</div></div>' + (timed ? '<div class="timer"><i id="tm"></i></div>' : "") +
+      (timed ? '<div class="timer"><i id="tm"></i></div>' : "") +
       '<div class="grid2"><button class="o4 c4" data-a="1">' + tx("True", "Verdad") + '</button><button class="o4 c3" data-a="0">' + tx("Trap", "Trampa") + '</button></div><div id="fbx"></div></div>', { p:k / deck.length * 100 });
     let done = false, t = null; const v = VIEW;
     const answer = a => { if (done) return; done = true; clearTimeout(t); const right = a === c.ok;
       if (right){ score++; sfx.ok(); } else { life--; sfx.no(); }
       $("#fbx").innerHTML = '<div class="fb ' + (right ? "good" : "oops") + '">' + (right ? praise() + " " : "") + (c.ok ? tx("True.", "Verdad.") : "🕵️ " + h(es() ? c.whyEs : c.why)) + '</div>';
       const cl = clipOf(c.lat); cl && c.ok && play(cl);
+      if (!right) addRev({ lat:c.fix || c.lat, en:c.en, es:c.es, clip:clipOf(c.fix || c.lat) }, 0);
+      /* a trap card with a fix: don't stop at "it's wrong", pick the right version, then say it */
+      if (!c.ok && c.fix){ $$("[data-a]").forEach(b => b.disabled = true);
+        const sw = t2 => t2.replace(/\bZe\b/, "@").replace(/\bZot\b/, "Ze").replace("@", "Zot").replace(/\bshelkha\b/, "#").replace(/\bshelakh\b/, "shelkha").replace("#", "shelakh");
+        const opts = shuffle([...new Set([c.fix, c.lat, sw(c.fix)])]);
+        $("#fbx").innerHTML += '<p class="q" style="font-size:17px;margin-top:8px">🛠️ ' + tx("Fix it: which one is right?", "Corrígelo: ¿cuál es la correcta?") + '</p><div class="col" style="gap:8px">' + opts.map((o, j) => '<button class="o4 ' + ["c1","c2","c3"][j] + '" data-fx="' + h(o) + '">' + H(o) + '</button>').join("") + '</div>';
+        $$("[data-fx]").forEach(b => b.onclick = () => { if (b.disabled) return; $$("[data-fx]").forEach(x => x.disabled = true);
+          const ok2 = b.dataset.fx === c.fix; ok2 ? (score++, sfx.ok()) : sfx.no(); $$("[data-fx]").forEach(x => { if (x.dataset.fx === c.fix) x.classList.add(ok2 ? "ok" : "glow"); });
+          if (!ok2) addRev({ lat:c.fix, en:c.en, es:c.es, clip:clipOf(c.fix) }, 0);
+          const fc = clipOf(c.fix); fc && play(fc);
+          $("#fbx").insertAdjacentHTML("beforeend", '<div class="fb good">🗣️ ' + tx("Say it out loud: ", "Dilo en voz alta: ") + '<b>' + H(c.fix) + '</b></div><button class="cta" id="nx">' + tx("Next", "Siguiente") + '</button>');
+          $("#nx").onclick = () => { if (VIEW === v){ k++; one(); } }; });
+        return; }
       setTimeout(() => { if (VIEW === v){ k++; one(); } }, right ? 1300 : 2600); };
     $$("[data-a]").forEach(b => b.onclick = () => answer(b.dataset.a === "1"));
-    if (timed){ const bar = $("#tm"); bar.style.transition = "width 6s linear"; requestAnimationFrame(() => requestAnimationFrame(() => bar.style.width = "0%")); t = setTimeout(() => { if (VIEW === v && !done){ answer(null); } }, 6000); }
+    if (timed && $("#tm")){ const bar = $("#tm"); bar.style.transition = "width 6s linear"; requestAnimationFrame(() => requestAnimationFrame(() => bar.style.width = "0%")); t = setTimeout(() => { if (VIEW === v && !done){ answer(null); } }, 6000); }
   };
   mechIntro(id, i, g, one);
 };
@@ -112,7 +126,7 @@ E.g22flip = (id, i, p) => {
       if (set) set.forEach(alt => { if (alt.toLowerCase() !== core.toLowerCase()){ const W2 = W.slice(); W2[j] = (j === 0 ? cap(alt) : alt) + pn; out.add(W2.join(" ")); } }); });
     return Array.from(out); };
   const one = () => {
-    if (k >= deck.length || life <= 0) return mechEnd(id, i, g, score, deck.length, g.cards);
+    if (k >= deck.length || life <= 0) return mechEnd(id, i, g, score, deck.length + deck.filter(c => !c.ok && c.fix).length, g.cards);
     const r = deck[k], cue = C.cues[r.cue] || { en:r.cue, es:r.cue, g:"u" }; const v = VIEW;
     const opts = shuffle([r.ans].concat(shuffle(swaps(r.ans).filter(x => x !== r.ans && x !== r.src)).slice(0, 2), r.src !== r.ans ? [r.src] : []).slice(0, 4));
     const timed = k >= Math.floor(deck.length * .6);
@@ -123,7 +137,7 @@ E.g22flip = (id, i, p) => {
       $$("[data-o]").forEach(b => { if (b.dataset.o === r.ans) b.classList.add("ok"); else if (b.dataset.o === x) b.classList.add("bad"); });
       const c = clipOf(r.ans); c && play(c); setTimeout(() => { if (VIEW === v){ k++; one(); } }, ok ? 1200 : 2200); };
     $$("[data-o]").forEach(b => b.onclick = () => answer(b.dataset.o));
-    if (timed){ const bar = $("#tm"); bar.style.transition = "width 8s linear"; requestAnimationFrame(() => requestAnimationFrame(() => bar.style.width = "0%")); t = setTimeout(() => { if (VIEW === v && !done) answer(null); }, 8000); }
+    if (timed && $("#tm")){ const bar = $("#tm"); bar.style.transition = "width 8s linear"; requestAnimationFrame(() => requestAnimationFrame(() => bar.style.width = "0%")); t = setTimeout(() => { if (VIEW === v && !done) answer(null); }, 8000); }
   };
   mechIntro(id, i, g, one);
 };

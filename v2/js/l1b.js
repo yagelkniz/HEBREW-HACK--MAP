@@ -143,13 +143,16 @@ E.g13 = (id, i, p) => {
   const GD = C.l1.GD2, TH = C.l1.GD2_THING, NC = C.l1.GD2_NOUNCLIP;
   const PPL = { noa:"Noa", dani:"Dani", yosi:"Yosi", maya:"Maya", yonatan:"Yonatan" };
   const formOf = r => { const ppl = r.who.map(w => PEOPLE[PPL[w]]); if (r.view === "me") return "li"; if (r.view === "us") return "lanu";
-    if (r.view === "to") return ppl.length > 1 ? "lakhem" : ppl[0].g === "f" ? "lakh" : "lekha"; return ppl.length > 1 ? "lahem" : ppl[0].g === "f" ? "la" : "lo"; };
+    const allF = ppl.every(x => x.g === "f");
+    if (r.view === "to") return ppl.length > 1 ? (allF ? "lakhen" : "lakhem") : ppl[0].g === "f" ? "lakh" : "lekha"; return ppl.length > 1 ? (allF ? "lahen" : "lahem") : ppl[0].g === "f" ? "la" : "lo"; };
   const thingIcon = t => /^</.test(TH[t][0]) ? "🧂" : TH[t][0];
   let k = 0, score = 0;
   const one = () => {
     if (k >= GD.rounds.length) return endCard(id, i, { kicker:"GIFT DROP", big:"🎁 " + score + " / " + GD.rounds.length, sub:tx("gifts delivered on the first try", "regalos entregados al primer intento") });
-    const r = GD.rounds[k], stg = k < 4 ? 1 : k < 8 ? 2 : 3, f = formOf(r), ans = [r.no ? "ein" : "yesh", f].concat(r.chips ? [r.t] : []);
-    const rows = [["yesh", "ein"], C.l1.GD2_FORMS].concat(r.chips ? [r.chips] : []);
+    const r = GD.rounds[k], stg = k < 4 ? 1 : k < 8 ? 2 : 3, f = formOf(r);
+    if (!r.chips) r.chips = shuffle([r.t].concat(shuffle(Object.keys(TH).filter(x => x !== r.t)).slice(0, 3)));   /* the thing is always part of the answer */
+    const ans = [r.no ? "ein" : "yesh", f, r.t];
+    const rows = [["yesh", "ein"], C.l1.GD2_FORMS, r.chips];
     const ppl = r.who.map(w => PPL[w]);
     const viewTxt = { me:tx("You", "Tú"), us:tx("You + ", "Tú + ") + ppl.join(" + "), to:tx("Talking TO ", "Hablándole A ") + ppl.join(" + "), about:tx("Talking ABOUT ", "Hablando DE ") + ppl.join(" + ") }[r.view];
     const thEn = TH[r.t][1], thEs = { coffee:"café", tea:"té", water:"agua", milk:"leche", bread:"pan", pizza:"pizza", cake:"pastel", sugar:"azúcar" }[thEn];
@@ -163,21 +166,21 @@ E.g13 = (id, i, p) => {
     const viewIc = { me:"🤳", us:"🤳", to:"📱", about:"📷" }[r.view];
     const clip = r.clip.map(c => NC[c] || (c + ".mp3")).filter(c => FILESET.has(c));
     let pick = rows.map(() => null), tries = 0;
-    const timer = GD.fast[stg - 1];
+    const timer = GD.fast[stg - 1], deadline = Date.now() + (timer || 0) * 1000;
     const draw = fb => {
       shell(id, i, scoreHead("🎁", "GIFT DROP", '<b>' + tx("Stage ", "Etapa ") + stg + '</b><b>' + (k + 1) + ' / ' + GD.rounds.length + '</b><span>⭐ ' + score + '</span>') + '<div class="stage buildgame"><div class="scene2"><div class="whos">' + (r.view === "to" || r.view === "about" ? '<span class="who uni">' + viewIc + ' ' + h(viewTxt) + '</span>' : "") +
         ppl.map(n => '<span class="who ' + gcls(PEOPLE[n].g) + '">' + PEOPLE[n].e + ' ' + n + '</span>').join("") + (r.view === "me" || r.view === "us" ? '<span class="who ' + gcls(G()) + '">🙋 ' + tx("You", "Tú") + '</span>' : "") + '</div>' +
         '<div class="giftbox' + (r.no ? " empty" : "") + '"><span>' + (r.no ? "📭" : "🎁") + '</span><span class="thing">' + (r.no ? '<s>' + thingIcon(r.t) + '</s>' : thingIcon(r.t)) + '</span></div></div>' +
-                '<p class="gdtask"><b>' + (stg === 1 ? tx("Say it in Hebrew: ", "Dilo en hebreo: ") + '“' + h(task) + '”' : h(whoIs)) + '</b><span>' + (r.chips ? tx("Build: yesh / ein + who has it + the thing", "Arma: yesh / ein + quién lo tiene + la cosa") : tx("Build: yesh / ein + who has it", "Arma: yesh / ein + quién lo tiene")) + '</span></p>' +
+                '<p class="gdtask"><b>' + (stg === 1 ? tx("Say it in Hebrew: ", "Dilo en hebreo: ") + '“' + h(task) + '”' : h(whoIs)) + '</b><span>' + tx("Build: yesh / ein + who has it + the thing", "Arma: yesh / ein + quién lo tiene + la cosa") + '</span></p>' +
         (timer && !fb ? '<div class="timer"><i id="tm"></i></div>' : "") +
         '<div class="slot">' + pick.map(x => x ? '<span class="tile in">' + H(x) + '</span>' : '<span class="tile ghosted">…</span>').join("") + '</div>' +
         rows.map((row, ri) => '<div class="tiles">' + row.map(w => '<button class="tile' + (pick[ri] === w ? " in" : "") + '" data-r="' + ri + '" data-w="' + h(w) + '">' + H(w) + (ri === 2 ? " " + thingIcon(w) : "") + '</button>').join("") + '</div>').join("") +
         '<div id="fbx">' + (fb || "") + '</div><button class="cta" id="drop" ' + (pick.every(Boolean) ? "" : "disabled") + '>' + tx("Drop the gift 🎁", "Soltar el regalo 🎁") + '</button></div>', { p:k / GD.rounds.length * 100 });
       $$("[data-r]").forEach(b => b.onclick = () => { sfx.tap(); pick[+b.dataset.r] = b.dataset.w; draw(); });
-      if (timer && !fb && !$("#tm").dataset.go){ const bar = $("#tm"); bar.dataset.go = 1; bar.style.transition = "width " + timer + "s linear"; requestAnimationFrame(() => requestAnimationFrame(() => bar.style.width = "0%")); }
+      if (timer && $("#tm")){ const bar = $("#tm"); const left = Math.max(0, (deadline - Date.now()) / 1000); bar.style.transition = "none"; bar.style.width = (left / timer * 100) + "%"; void bar.offsetWidth; bar.style.transition = "width " + left + "s linear"; bar.style.width = "0%"; }
       $("#drop").onclick = () => { if (pick.join(" ") === ans.join(" ")){ if (!tries) score++; sfx.win(); $("#drop").remove();
           $("#fbx").innerHTML = sayCard(cap(ans.join(" ")) + ".", es() ? "" : task, clip.join("|")); bindClips($("#fbx")); clip.length && play(clip); $("#sd").onclick = () => { k++; one(); }; }
-        else { tries++; sfx.no(); const w = ans.findIndex((x, j) => pick[j] !== x);
+        else { tries++; sfx.no(); if (tries === 1) addRev({ lat:cap(ans.join(" ")) + ".", en:task, es:task, clip:clip.join("|") }, 0); const w = ans.findIndex((x, j) => pick[j] !== x);
           const why = [r.no ? tx("Empty box: ein.", "Caja vacía: ein.") : tx("The gift is there: yesh.", "El regalo está: yesh."), tx("Who has it? ", "¿Quién lo tiene? ") + h(viewTxt) + " → " + f, tx("Which thing is it?", "¿Qué cosa es?")][w];
           pick = rows.map(() => null); draw('<div class="fb oops">' + why + '</div>'); } };
     };
@@ -194,13 +197,15 @@ E.g15 = (id, i, p) => {
   let k = 0, score = 0;
   const one = () => {
     if (k >= R.length) return endCard(id, i, { kicker:"PICTURE TRUTH", big:"📸 " + score + " / " + R.length });
-    const r = R[k], n = N[r.n], fem = n[1] === "f", adj = A[r.a][fem ? 1 : 0];
+    const PL = C.l1.PT2_PL || {};
+    const r = R[k], n = N[r.n], plural = n[1].length === 2, fem = n[1][0] === "f", adj = plural ? PL[r.a][fem ? 1 : 0] : A[r.a][fem ? 1 : 0];
+    const colors = k < 4;   /* gender colors only at the start: later you decide without them */
     const who = r.who ? PPL[r.who] : null, wg = who ? PEOPLE[who].g : null;
     const ans = (who ? [wg === "f" ? "hi" : "hu", VF[r.v][wg === "f" ? 1 : 0]] : []).concat([r.n, adj]);
     const rows = [];
     if (who){ rows.push(["hu", "hi"]); rows.push(VF[r.v]); }
     rows.push(r.things ? r.things : null);
-    rows.push(shuffle(r.m.flatMap(m => [A[m][0], A[m][1]])));
+    rows.push(shuffle(plural ? [A[r.a][0], A[r.a][1], PL[r.a][0], PL[r.a][1]].concat(r.m.filter(m => m !== r.a).flatMap(m => PL[m] || [])).slice(0, 6) : r.m.flatMap(m => [A[m][0], A[m][1]])));
     const R2 = rows.filter(Boolean); let pick = R2.map(() => null), tries = 0;
     const want = ans.length === R2.length ? ans : ans.filter((x, j) => !(j === (who ? 2 : 0) && !r.things));
     const size = r.a === "big" ? 120 : r.a === "small" ? 40 : 80;
@@ -208,18 +213,19 @@ E.g15 = (id, i, p) => {
     const draw = fb => {
       const cap0 = (r.things ? "" : H(r.n) + " ");
       shell(id, i, scoreHead("📸", "PICTURE TRUTH", '<b>' + (k + 1) + ' / ' + R.length + '</b><span>⭐ ' + score + '</span>') + '<div class="stage quickpick"><div class="photo">' + (who ? '<span class="who ' + gcls(wg) + '">' + PEOPLE[who].e + ' ' + who + ' ' + VI[r.v] + '</span>' : "") + '<span style="font-size:' + size + 'px;line-height:1">' + n[0] + '</span>' + (badge ? '<span class="badge">' + badge + '</span>' : "") + '</div>' +
-        '<p class="q" style="font-size:17px;margin:4px 0 0">' + (who ? tx("Write what " + who + " wants: who + verb + the thing + how it is.", "Escribe qué quiere " + who + ": quién + verbo + la cosa + cómo es.") : tx("Write a caption that matches the picture: how is it?", "Escribe un pie de foto que coincida con la imagen: ¿cómo es?")) + '</p>' +
+        '<p class="q" style="font-size:17px;margin:4px 0 0">' + (who ? (r.v === "ohev" ? tx("Write what " + who + " loves: who + verb + the thing + how it is.", "Escribe qué le encanta a " + who + ": quién + verbo + la cosa + cómo es.") : tx("Write what " + who + " wants: who + verb + the thing + how it is.", "Escribe qué quiere " + who + ": quién + verbo + la cosa + cómo es.")) : plural ? tx("A group! Write a caption that matches the picture.", "¡Un grupo! Escribe un pie de foto que coincida.") : tx("Write a caption that matches the picture: how is it?", "Escribe un pie de foto que coincida con la imagen: ¿cómo es?")) + '</p>' +
+        (who ? '<p class="sub" style="margin:0">' + tx("The verb follows the person (" + who + " → " + (wg === "f" ? "hi " + VF[r.v][1] : "hu " + VF[r.v][0]) + "). The adjective follows the thing.", "El verbo sigue a la persona (" + who + "). El adjetivo sigue a la cosa.") + '</p>' : "") +
         '<div class="ptleg">' + r.m.map(m => '<span>' + ({ big:"🔼 " + tx("big picture", "imagen grande"), small:"🔽 " + tx("small picture", "imagen pequeña"), good:"👍 " + tx("good", "bueno"), pretty:"✨ " + tx("pretty", "bonito"), new:"🆕 " + tx("new", "nuevo") })[m] + '</span>').join("") + '</div>' +
-        '<p class="sub" style="margin:0"><span class="tm">' + tx("blue = he-word", "azul = masculina") + '</span> → gadol, tov · <span class="tf">' + tx("pink = she-word", "rosa = femenina") + '</span> → gdola, tova</p>' +
-        '<div class="slot"><span class="kicker" style="width:100%">' + tx("CAPTION", "PIE DE FOTO") + '</span>' + (r.things ? "" : '<span class="tile in ' + (fem ? "fem" : "masc") + '">' + H(r.n) + '</span>') + pick.map(x => x ? '<span class="tile in">' + H(x) + '</span>' : '<span class="tile ghosted">…</span>').join("") + '</div>' +
+        (colors ? '<p class="sub" style="margin:0"><span class="tm">' + tx("blue = he-word", "azul = masculina") + '</span> → gadol, tov · <span class="tf">' + tx("pink = she-word", "rosa = femenina") + '</span> → gdola, tova</p>' : plural ? '<p class="sub" style="margin:0">' + tx("A group: -im (he-words, or mixed) · -ot (she-words)", "Un grupo: -im (masculino o mixto) · -ot (femenino)") + '</p>' : "") +
+        '<div class="slot"><span class="kicker" style="width:100%">' + tx("CAPTION", "PIE DE FOTO") + '</span>' + (r.things ? "" : '<span class="tile in ' + (colors ? (fem ? "fem" : "masc") : "") + '">' + H(r.n) + '</span>') + pick.map(x => x ? '<span class="tile in">' + H(x) + '</span>' : '<span class="tile ghosted">…</span>').join("") + '</div>' +
         R2.map((row, ri) => '<div class="tiles">' + row.map(w => '<button class="tile' + (pick[ri] === w ? " in" : "") + '" data-r="' + ri + '" data-w="' + h(w) + '">' + H(w) + (N[w] ? " " + N[w][0] : "") + '</button>').join("") + '</div>').join("") +
         '<div id="fbx">' + (fb || "") + '</div><button class="cta" id="ck" ' + (pick.every(Boolean) ? "" : "disabled") + '>' + tx("Make it true", "Hazlo verdad") + '</button></div>', { p:k / R.length * 100 });
       $$("[data-r]").forEach(b => b.onclick = () => { sfx.tap(); pick[+b.dataset.r] = b.dataset.w; draw(); });
       $("#ck").onclick = () => { const got = pick.join(" "), need = (who ? ans.join(" ") : (r.things ? r.n + " " + adj : adj));
         if (got === need){ if (!tries) score++; sfx.ok(); const line = cap(ans.join(" ")) + "."; const key = Object.keys(CL).find(x => ckey(x) === ckey(line)); const clip = key ? CL[key] + ".mp3" : clipOf(line);
-          $("#ck").remove(); $("#fbx").innerHTML = sayCard(line, (who ? who + " " + r.v + "s " : "") + (fem ? tx("(she-word) ", "(femenina) ") : tx("(he-word) ", "(masculina) ")) + n[2] + ", " + r.a, clip); bindClips($("#fbx")); clip && play(clip); $("#sd").onclick = () => { k++; one(); }; }
-        else { tries++; sfx.no(); pick = R2.map(() => null);
-          draw('<div class="fb oops">' + (fem ? tx(n[2] + " is a she-word → " + adj + ".", n[2] + " es palabra femenina → " + adj + ".") : tx(n[2] + " is a he-word → " + adj + ".", n[2] + " es palabra masculina → " + adj + ".")) + (who ? " " + who + (wg === "f" ? " → hi " + VF[r.v][1] : " → hu " + VF[r.v][0]) : "") + '</div>'); } };
+          $("#ck").remove(); $("#fbx").innerHTML = sayCard(line, (who ? who + (r.v === "ohev" ? " loves " : " wants ") + (r.a === "big" || r.a === "small" ? "a " : "") + r.a + " " + n[2] : (plural ? cap(r.a) + " " + n[2] : "A " + r.a + " " + n[2])) + (plural ? "" : fem ? tx(" (she-word)", " (femenina)") : tx(" (he-word)", " (masculina)")), clip); bindClips($("#fbx")); clip && play(clip); $("#sd").onclick = () => { k++; one(); }; }
+        else { tries++; sfx.no(); pick = R2.map(() => null); if (tries === 1) addRev({ lat:cap(ans.join(" ")) + ".", en:n[2] + ", " + r.a, es:n[2] + ", " + r.a, clip:clipOf(cap(ans.join(" ")) + ".") }, 0);
+          draw('<div class="fb oops">' + (plural ? tx(n[2] + " is a group" + (fem ? " of she-words → " : " (he-words, or mixed) → ") + adj + ".", n[2] + " es un grupo → " + adj + ".") : fem ? tx(n[2] + " is a she-word → " + adj + ".", n[2] + " es palabra femenina → " + adj + ".") : tx(n[2] + " is a he-word → " + adj + ".", n[2] + " es palabra masculina → " + adj + ".")) + (who ? " " + who + (wg === "f" ? " → hi " + VF[r.v][1] : " → hu " + VF[r.v][0]) : "") + '</div>'); } };
     };
     draw();
   };
@@ -265,16 +271,23 @@ E.g5 = (id, i, p) => {
   };
   const build = (st, o) => {
     const a = o.a.map(res), chips = shuffle(Array.from(new Set(a.concat(o.a.includes("ken") ? ["lo"] : ["ken"], [res("WANT") === a[2] ? (G() === "f" ? "rotse" : "rotsa") : "", "im", "bli"].filter(Boolean)))));
-    let picked = [], tries = 0; n++;
+    let picked = [], tries = 0, said = false; n++;
     const clip = fileOf(o.a.map(res));
+    /* natural answers are accepted: with or without ken / lo at the start */
+    const okAns = [a.join(" "), a.slice(1).join(" ")];
     const draw = fb => {
+      if (!said){
+        shell(id, i, scoreHead("☕", "CAFÉ ORDER", '<span>⭐ ' + score + '</span>') + '<div class="stage chatback"><div class="ctx"><span style="font-size:30px">' + o.icon + '</span><div><small>' + tx("YOUR ORDER", "TU PEDIDO") + '</small><b>' + h(T(o.en)) + '</b></div></div>' +
+          '<div class="sayfirst"><div class="kicker">🗣️ ' + tx("SAY IT FIRST", "DILO PRIMERO") + '</div><p class="sub">' + tx("Say your order in Hebrew, out loud. Then build it.", "Di tu pedido en hebreo, en voz alta. Luego ármalo.") + '</p><button class="cta" id="sdf">' + tx("I said it: build it", "Ya lo dije: armarlo") + '</button></div></div>');
+        $("#sdf").onclick = () => { sfx.pop(); said = true; draw(); }; return;
+      }
       shell(id, i, scoreHead("☕", "CAFÉ ORDER", '<span>⭐ ' + score + '</span>') + '<div class="stage chatback"><div class="ctx"><span style="font-size:30px">' + o.icon + '</span><div><small>' + tx("SAY IT IN HEBREW", "DILO EN HEBREO") + '</small><b>' + h(T(o.en)) + '</b></div></div>' +
         '<div class="slot">' + picked.map((x, j) => '<button class="tile in" data-x="' + j + '">' + H(disp(x)) + '</button>').join("") + '</div><div class="tiles">' + chips.map(c => '<button class="tile' + (picked.includes(c) && picked.filter(x => x === c).length >= a.filter(x => x === c).length ? " used" : "") + '" data-c="' + h(c) + '">' + H(disp(c)) + '</button>').join("") + '</div>' +
         '<div id="fbx">' + (fb || "") + '</div><button class="cta" id="ck" ' + (picked.length ? "" : "disabled") + '>' + tx("Order", "Pedir") + '</button></div>');
       $$("[data-c]").forEach(b => b.onclick = () => { sfx.tap(); picked.push(b.dataset.c); draw(); });
       $$("[data-x]").forEach(b => b.onclick = () => { picked.splice(+b.dataset.x, 1); draw(); });
-      $("#ck").onclick = () => { if (picked.join(" ") === a.join(" ")){ if (!tries) score++; sfx.ok(); $("#ck").remove(); $("#fbx").innerHTML = sayCard(sent(a), T(o.en), clip); bindClips($("#fbx")); clip && play(clip); $("#sd").onclick = () => { step = o.next; one(); }; }
-        else { tries++; sfx.no(); picked = []; draw('<div class="fb oops">' + tx("Start with ken or lo, then ani + the verb for you (", "Empieza con ken o lo, luego ani + el verbo para ti (") + h(lat(res("WANT"))) + ")." + '</div>'); } };
+      $("#ck").onclick = () => { if (okAns.includes(picked.join(" "))){ if (!tries) score++; sfx.ok(); $("#ck").remove(); $("#fbx").innerHTML = sayCard(sent(a), T(o.en), clip); bindClips($("#fbx")); clip && play(clip); $("#sd").onclick = () => { step = o.next; one(); }; }
+        else { tries++; sfx.no(); if (tries === 1) addRev({ lat:sent(a), en:T(o.en), es:T(o.en), clip:clip }, 0); picked = []; draw('<div class="fb oops">' + tx("Start with ken or lo, then ani + the verb for you (", "Empieza con ken o lo, luego ani + el verbo para ti (") + h(lat(res("WANT"))) + ")." + '</div>'); } };
     };
     draw();
   };
