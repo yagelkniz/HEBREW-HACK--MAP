@@ -46,7 +46,7 @@
     please:    function(c){ return { kind:"scene", icon:"🙏", cap:"sc_please", who:c, answer:"efshar", wrong:wrongs(["bevakasha","todaraba"], ["hine","sababa"], 2), hint:"h_please", mean:"m_bevakasha_please", say:false, two:"bevakasha" }; },
     excuse:    function(c){ return { kind:"scene", icon:"🚪", cap:"sc_excuse", who:c, answer:"slikha", wrong:wrongs([], ["hine","sababa","toda"], 2), hint:"h_excuse", mean:"m_slikha_excuse", say:false, two:"slikha" }; },
     bump:      function(c){ return { kind:"scene", icon:"💥", cap:"sc_bump", who:c, answer:"slikha", wrong:wrongs([], ["sababa","hine"], 2), hint:"h_bump", mean:"m_slikha_sorry", say:false, two:"slikha" }; },
-    handover:  function(c){ return { kind:"scene", icon:"🫴", cap:"sc_hand", who:c, answer:"hine", wrong:wrongs([], ["lehitraot","nishma","toda"], 2), hint:"h_handover", mean:"m_hine", say:false }; },
+    handover:  function(c){ return { kind:"scene", icon:"🤲", cap:"sc_hand", who:c, answer:"hine", wrong:wrongs([], ["lehitraot","nishma","toda"], 2), hint:"h_handover", mean:"m_hine", say:false }; },
     great:     function(c){ return { kind:"scene", icon:"😎", cap:"sc_great", who:c, answer:"sababa", wrong:wrongs([], ["slikha","hine","einbaaya"], 2), hint:"h_great", mean:"m_sababa", say:false }; },
     leave:     function(c){ return { kind:"scene", icon:"👋", cap:"sc_leave", who:c, answer:"lehitraot", wrong:wrongs([], ["boker","hine","einbaaya"], 2), hint:"h_leave", mean:"m_lehitraot", say:false }; },
     voice:     function(c, hide){ var m = CAST[c].g === "m";
