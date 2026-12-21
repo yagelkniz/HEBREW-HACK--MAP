@@ -347,15 +347,41 @@ function endCard(id, i, o){
 }
 
 /* ============================================================ simple steps */
+/* video: full screen, 4 speeds (animals), subtitles on/off */
+const SPEEDS = [[0.5, "🐌", "Very slow", "Muy lento"], [0.75, "🐢", "Slow", "Lento"], [1, "🐕", "Normal", "Normal"], [1.25, "🐇", "Fast", "Rápido"]];
+let vimeoApi = null;
+const loadVimeo = () => vimeoApi || (vimeoApi = new Promise((ok, no) => { if (window.Vimeo) return ok(window.Vimeo); const sc = document.createElement("script"); sc.src = "https://player.vimeo.com/api/player.js"; sc.onload = () => ok(window.Vimeo); sc.onerror = () => { vimeoApi = null; no(); }; document.head.appendChild(sc); }));
+const vbar = () => '<div class="vbar"><div class="speeds">' + SPEEDS.map(([r, e, en, sp]) => '<button class="spd' + (r === RATE_V ? " on" : "") + '" data-r="' + r + '" title="' + tx(en, sp) + '" aria-label="' + tx(en, sp) + '"><b>' + e + '</b></button>').join("") + '</div><button class="cc" id="cc">💬 <span id="ccl">' + tx("Subtitles", "Subtítulos") + '</span></button></div>';
+let RATE_V = 1;
 E.video = (id, i, p) => {
-  if (p.hh77){   // the local Lesson 5 video with speed buttons
-    shell(id, i, '<p class="q">' + H(T(p.name)) + '</p><p class="sub">' + h(T(p.how)) + '</p><div class="vwrap" id="vw"><video class="iframe" src="' + VBASE + 'rotse-yakhol-720p.mp4" controls playsinline preload="metadata"></video><button class="vx" id="vx">✕</button></div><button class="ghost" id="fs">⛶ ' + tx("Full screen", "Pantalla completa") + '</button><div class="speeds">' + [0.75, 1, 1.25].map(r => '<button class="chip" data-r="' + r + '">' + r + 'x</button>').join("") + '</div><button class="cta" id="dn">' + tx("I watched it", "Ya lo vi") + '</button>');
-    $$("[data-r]").forEach(b => b.onclick = () => { $("video").playbackRate = +b.dataset.r; });
-  } else {
-    const url = p.url, open = url.replace("player.vimeo.com/video/", "vimeo.com/").replace(/\?.*$/, "");
-    shell(id, i, '<p class="q">' + H(T(p.name)) + '</p><p class="sub">' + h(T(p.how || p.sub)) + '</p><div class="vwrap" id="vw"><iframe class="iframe" src="' + h(url) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe><button class="vx" id="vx">✕</button></div><button class="ghost" id="fs">⛶ ' + tx("Full screen", "Pantalla completa") + '</button><a class="ghost" href="' + h(open) + '" target="_blank" rel="noopener">' + tx("Video not showing? Open it", "¿No ves el video? Ábrelo") + ' ↗</a><button class="cta" id="dn">' + tx("I watched it", "Ya lo vi") + '</button>');
-  }
+  const local = !!p.hh77;
+  const url = p.url || "", open = url.replace("player.vimeo.com/video/", "vimeo.com/").replace(/\?.*$/, "");
+  const media = local ? '<video class="iframe" src="' + VBASE + 'rotse-yakhol-720p.mp4" controls playsinline preload="metadata"></video>'
+                      : '<iframe class="iframe" id="vif" src="' + h(url) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
+  shell(id, i, '<p class="q">' + H(T(p.name)) + '</p><p class="sub">' + h(T(p.how || p.sub)) + '</p><div class="vwrap" id="vw">' + media + '<button class="vx" id="vx">✕</button>' + vbar() + '</div><button class="ghost" id="fs">⛶ ' + tx("Full screen", "Pantalla completa") + '</button>' +
+    (local ? "" : '<a class="ghost" href="' + h(open) + '" target="_blank" rel="noopener">' + tx("Video not showing? Open it", "¿No ves el video? Ábrelo") + ' ↗</a>') + '<button class="cta" id="dn">' + tx("I watched it", "Ya lo vi") + '</button>');
   bindFull();
+  $("#cc").onclick = () => toast(tx("Subtitles for this video are coming soon", "Los subtítulos de este video llegan pronto"));
+  const mark = r => $$(".spd").forEach(b => b.classList.toggle("on", +b.dataset.r === r));
+  let setRate = r => {}, warned = false;
+  if (local){
+    const v = $("video"); v.playbackRate = RATE_V; setRate = r => { v.playbackRate = r; };
+  } else {
+    loadVimeo().then(V => {
+      if (!$("#vif")) return;
+      const pl = new V.Player($("#vif"));
+      setRate = r => pl.setPlaybackRate(r).catch(() => { if (!warned){ warned = true; toast(tx("Speed is not available for this video yet", "La velocidad aún no está disponible para este video")); } });
+      if (RATE_V !== 1) pl.on("play", () => setRate(RATE_V));
+      pl.getTextTracks().then(tr => {
+        if (!tr.length || !$("#cc")) return;
+        const pick = tr.find(t => t.language && t.language.startsWith(S.lang)) || tr.find(t => t.language && t.language.startsWith("en")) || tr[0];
+        let on = S.cc !== false; const cc = $("#cc");
+        const apply = () => { (on ? pl.enableTextTrack(pick.language, pick.kind) : pl.disableTextTrack()).catch(() => {}); $("#ccl").textContent = on ? tx("Subtitles on", "Subtítulos sí") : tx("Subtitles off", "Subtítulos no"); cc.classList.toggle("on", on); };
+        cc.onclick = () => { on = !on; S.cc = on; save(); apply(); }; apply();
+      }).catch(() => {});
+    }).catch(() => {});
+  }
+  $$(".spd").forEach(b => b.onclick = () => { RATE_V = +b.dataset.r; mark(RATE_V); setRate(RATE_V); sfx.tap && sfx.tap(); });
   $("#dn").onclick = () => finishStep(id, i);
 };
 /* full screen, turned sideways where the phone allows it; on iPhone a full-window player instead */
@@ -559,7 +585,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1797869210"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1797869367"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
   render();
