@@ -117,7 +117,7 @@ function recButton(btn, status, cb){
     if (!(await micOn())){ toast(tx("No microphone here. Say it out loud.", "No hay micrófono aquí. Dilo en voz alta.")); cb && cb(null); return; }
     stopAudio(); chunks = []; try{ rec = new MediaRecorder(MIC.stream); }catch(e){ cb && cb(null); return; }
     rec.ondataavailable = e => chunks.push(e.data);
-    rec.onstop = () => { btn.classList.remove("on"); btn.textContent = "🎙️"; const url = URL.createObjectURL(new Blob(chunks, { type:rec.mimeType || "audio/webm" })); status && (status.textContent = tx("Compare, or record again", "Compara, o graba otra vez")); cb && cb(url); };
+    rec.onstop = () => { btn.classList.remove("on"); btn.textContent = "🎙️"; const url = URL.createObjectURL(new Blob(chunks, { type:rec.mimeType || "audio/webm" })); if (status){ status.innerHTML = '<button class="chip mine" type="button">▶ ' + tx("Hear myself", "Escucharme") + '</button> <span>' + tx("or tap 🎙️ to record again", "o toca 🎙️ para grabar otra vez") + '</span>'; status.querySelector(".mine").onclick = () => playUrl(url); } cb && cb(url); };
     rec.start(); btn.classList.add("on"); btn.textContent = "■"; status && (status.textContent = tx("Recording… tap to stop", "Grabando… toca para parar"));
     setTimeout(() => { if (rec && rec.state === "recording") rec.stop(); }, 5000);
   };
@@ -586,7 +586,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1797872165"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1797872297"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
   render();

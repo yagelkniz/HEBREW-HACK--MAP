@@ -170,7 +170,7 @@ E.g18 = function(id, i, s){
   const Q = []; PASS_ROUNDS.filter(r => W.includes(r.w)).forEach(r => { if (r.new) Q.push({ k:"intro", c:r.new }); Q.push({ k:"round", r, v:0 }); });
   const known = []; const missedC = new Set(); let pos = 0, firstTry = 0, rounds = 0;
   const myView = VIEW; const alive = () => VIEW === myView;
-  const dots = () => '<div class="dots">' + [1,2,3,4].map(w => { const cur = Q[pos] && Q[pos].k === "round" ? Q[pos].r.w : (Q[pos] ? (PASS_ROUNDS.find(r => r.new === Q[pos].c) || {}).w : 4); return '<i class="' + (w < cur ? "d" : w === cur ? "c" : "") + '"></i>'; }).join("") + '</div>';
+  const dots = () => '<div class="dots">' + W.map(w => { const cur = Q[pos] && Q[pos].k === "round" ? Q[pos].r.w : (Q[pos] ? (PASS_ROUNDS.find(r => r.new === Q[pos].c) || {}).w : 4); return '<i class="' + (w < cur ? "d" : w === cur ? "c" : "") + '"></i>'; }).join("") + '</div>';
   const step = () => {
     if (!alive()) return;
     if (pos >= Q.length) return review();
@@ -178,6 +178,13 @@ E.g18 = function(id, i, s){
     it.k === "intro" ? intro(it.c) : round(it);
   };
   const intro = c => {
+    const b0 = shell(id, i, dots() + '<div class="panel" style="align-items:center;gap:10px"><div class="kicker">' + tx("NEW COUNTRY", "PAÍS NUEVO") + '</div>' + flagImg(c, "flag big") +
+      '<div class="big">' + CT[c].lat + ' <span style="font-size:20px">= ' + h(Lo(CT[c])) + '</span></div><button class="ghost" id="hc">▶ ' + CT[c].lat + '</button><button class="ghost" id="hf">▶ ' + fromLat(c) + ' <span class="sub">= ' + tx("from ", "de ") + h(Lo(CT[c])) + '</span></button>' +
+      '<button class="cta" id="gk">' + tx("Got it", "Entendido") + '</button></div>', { p:pos / Q.length * 100 });
+    $("#hc").onclick = () => play(cClip(c)); $("#hf").onclick = () => play(fromClip(c)); setTimeout(() => alive() && play(cClip(c)), 250);
+    $("#gk").onclick = () => check(c);
+  };
+  const check = c => {
     const other = shuffle(Object.keys(CT).filter(x => x !== c))[0];
     const opts = shuffle([c, other]);
     const b = shell(id, i, dots() + '<div class="panel"><div class="kicker">' + tx("NEW COUNTRY", "PAÍS NUEVO") + '</div><button class="play" id="pl">▶</button><p class="q">' + tx("Which flag?", "¿Qué bandera?") + '</p><div id="nmx"></div>' +
@@ -202,7 +209,7 @@ E.g18 = function(id, i, s){
       '<div class="pass"><div class="pport">' + tx("PASSPORT", "PASAPORTE") + flagImg(r.c, "") + '<span style="font-size:10px">' + CT[r.c].lat.toUpperCase() + '</span></div>' + pscene(r.p, it.v) + '</div>' +
       '<div class="sent" id="st"><button class="sp" id="pl">▶</button><b>' + h(sent) + '</b></div>' +
       '<p class="sub">' + tx("Does the sentence match the passport and the people?", "¿La frase coincide con el pasaporte y las personas?") + '</p>' +
-      '<div class="grid2" id="ab"><button class="opt" data-a="1">' + tx("MATCH", "COINCIDE") + '</button><button class="opt" data-a="0">' + tx("NOT A MATCH", "NO COINCIDE") + '</button></div><div id="fbx"></div></div>', { p:pos / Q.length * 100 });
+      '<div class="grid2" id="ab"><button class="o4 c2 mt" data-a="1">👍 ' + tx("MATCH", "COINCIDE") + '</button><button class="o4 c3 mt" data-a="0">👎 ' + tx("NOT A MATCH", "NO COINCIDE") + '</button></div><div id="fbx"></div></div>', { p:pos / Q.length * 100 });
     const hear = () => play(clips); $("#pl").onclick = hear; setTimeout(hear, 250);
     const right = cap(PRON[r.p].lat) + " " + fromLat(r.c) + ".";
     const why = '<b>' + PRON[r.p].lat + '</b> = ' + h(Lo(PRON[r.p])) + ' · <b>' + fromLat(r.c) + '</b> = ' + tx("from ", "de ") + h(Lo(CT[r.c]));
