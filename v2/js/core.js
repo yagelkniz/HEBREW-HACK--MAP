@@ -347,14 +347,31 @@ function endCard(id, i, o){
 /* ============================================================ simple steps */
 E.video = (id, i, p) => {
   if (p.hh77){   // the local Lesson 5 video with speed buttons
-    shell(id, i, '<p class="q">' + H(T(p.name)) + '</p><p class="sub">' + h(T(p.how)) + '</p><video class="iframe" src="' + VBASE + 'rotse-yakhol-720p.mp4" controls playsinline preload="metadata"></video><div class="speeds">' + [0.75, 1, 1.25].map(r => '<button class="chip" data-r="' + r + '">' + r + 'x</button>').join("") + '</div><button class="cta" id="dn">' + tx("I watched it", "Ya lo vi") + '</button>');
+    shell(id, i, '<p class="q">' + H(T(p.name)) + '</p><p class="sub">' + h(T(p.how)) + '</p><div class="vwrap" id="vw"><video class="iframe" src="' + VBASE + 'rotse-yakhol-720p.mp4" controls playsinline preload="metadata"></video><button class="vx" id="vx">✕</button></div><button class="ghost" id="fs">⛶ ' + tx("Full screen", "Pantalla completa") + '</button><div class="speeds">' + [0.75, 1, 1.25].map(r => '<button class="chip" data-r="' + r + '">' + r + 'x</button>').join("") + '</div><button class="cta" id="dn">' + tx("I watched it", "Ya lo vi") + '</button>');
     $$("[data-r]").forEach(b => b.onclick = () => { $("video").playbackRate = +b.dataset.r; });
   } else {
     const url = p.url, open = url.replace("player.vimeo.com/video/", "vimeo.com/").replace(/\?.*$/, "");
-    shell(id, i, '<p class="q">' + H(T(p.name)) + '</p><p class="sub">' + h(T(p.how || p.sub)) + '</p><iframe class="iframe" src="' + h(url) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe><a class="ghost" href="' + h(open) + '" target="_blank" rel="noopener">' + tx("Video not showing? Open it", "¿No ves el video? Ábrelo") + ' ↗</a><button class="cta" id="dn">' + tx("I watched it", "Ya lo vi") + '</button>');
+    shell(id, i, '<p class="q">' + H(T(p.name)) + '</p><p class="sub">' + h(T(p.how || p.sub)) + '</p><div class="vwrap" id="vw"><iframe class="iframe" src="' + h(url) + '" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe><button class="vx" id="vx">✕</button></div><button class="ghost" id="fs">⛶ ' + tx("Full screen", "Pantalla completa") + '</button><a class="ghost" href="' + h(open) + '" target="_blank" rel="noopener">' + tx("Video not showing? Open it", "¿No ves el video? Ábrelo") + ' ↗</a><button class="cta" id="dn">' + tx("I watched it", "Ya lo vi") + '</button>');
   }
+  bindFull();
   $("#dn").onclick = () => finishStep(id, i);
 };
+/* full screen, turned sideways where the phone allows it; on iPhone a full-window player instead */
+function bindFull(){
+  const w = $("#vw"), b = $("#fs"), x = $("#vx"); if (!w || !b) return;
+  const exit = () => { w.classList.remove("theater"); document.body.classList.remove("noscroll"); try { screen.orientation && screen.orientation.unlock && screen.orientation.unlock(); } catch(e){} };
+  b.onclick = async () => {
+    const v = w.querySelector("video");
+    if (w.requestFullscreen){
+      try { await w.requestFullscreen(); try { await screen.orientation.lock("landscape"); } catch(e){} return; } catch(e){}
+    }
+    if (v && v.webkitEnterFullscreen){ v.webkitEnterFullscreen(); return; }
+    w.classList.add("theater"); document.body.classList.add("noscroll");
+    toast(tx("Turn your phone sideways ↻", "Gira el teléfono de lado ↻"));
+  };
+  x.onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); exit(); };
+  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) exit(); });
+}
 E.embed = (id, i, p) => {
   shell(id, i, '<p class="q">' + H(T(p.name)) + '</p><p class="sub">' + h(T(p.how || p.sub)) + '</p><iframe class="iframe tall" src="' + h(p.url) + '" allow="autoplay; fullscreen" allowfullscreen></iframe><a class="ghost" href="' + h(p.url) + '" target="_blank" rel="noopener">' + tx("Open full screen", "Pantalla completa") + ' ↗</a><button class="cta" id="dn">' + tx("I finished this", "Ya lo terminé") + '</button>');
   $("#dn").onclick = () => finishStep(id, i);
