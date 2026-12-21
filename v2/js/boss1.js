@@ -52,31 +52,31 @@ E.boss1 = (id, i, p) => {
     { n:3, stage:2, kind:"build", prompt:"🧾 You · want 🍕 pizza 👍 good", answer:"Ani rotse / rotsa pitsa tova.", en:"I want good pizza.", wrong:["ata", "tov", "at"], hint:"🙋 You → ani. 🍕 pitsa is a she-word → tova." }
   ];
   const phase2 = k => {
-    if (k >= P2.length) return banner("⚡", tx("PHASE 3 · RUSH!", "FASE 3 · ¡PRISA!"), tx("Hear an order, tap the right picture. Fast! You have 3 ❤️.", "Escucha un pedido y toca la imagen correcta. ¡Rápido! Tienes 3 ❤️."), () => phase3(0));
+    if (k >= P2.length) return banner("⚡", tx("PHASE 3 · RUSH!", "FASE 3 · ¡PRISA!"), tx("Hear what the customer says, tap what it means. Fast! You have 3 ❤️.", "Escucha lo que dice el cliente y toca lo que significa. ¡Rápido! Tienes 3 ❤️."), () => phase3(0));
     shell(id, i, head(tx("TAKE THE ORDER", "TOMA EL PEDIDO"), k + 1, P2.length) + '<div id="rh" class="stage boss"></div>', { p:(TOTAL - hp) / TOTAL * 100 });
     playRound($("#rh"), P2[k], { skin:"boss", timer:0, first:false, onDone:(s, o) => { hit(s); if (s < 2) miss1({ lat:o.say || o.answer, en:o.en, es:o.en, clip:clipOf(o.answer) }); phase2(k + 1); } });
   };
 
   /* ---------- Phase 3 · Rush (listen, pick the picture, timer + hearts) ---------- */
   const P3 = [
-    { clip:"hi-rotza-kafe.mp3", lat:"Hi rotsa kafe.", en:"She wants coffee.", ok:"👩 💭 ☕", bad:["👨 💭 ☕", "👩 💭 🍵"] },
-    { clip:"hu-rotze-glida-gdola.mp3", lat:"Hu rotse glida gdola.", en:"He wants a big ice cream.", ok:"👨 🍦🐘", bad:["👨 🍦🐜", "👩 🍦🐘"] },
-    { clip:"lo-hi-rotza-mayim.mp3", lat:"Lo, hi rotsa mayim.", en:"No, she wants water.", ok:"👩 💭 💧", bad:["👩 💭 ☕", "👨 💭 💧"] },
-    { clip:"ani-ohev-kafe-chazak.mp3", lat:"Ani ohev kafe khazak.", en:"I love strong coffee.", ok:"🙋 ❤️ ☕💪", bad:["🙋 💭 ☕💪", "👨 ❤️ ☕💪"] },
-    { clip:"ein-lekha-pitsa.mp3", lat:"Ein lekha pitsa.", en:"You don't have pizza.", ok:"📱👨 🚫🍕", bad:["📱👨 🍕", "📷👨 🚫🍕"] }
+    { clip:"hi-rotza-kafe.mp3", lat:"Hi rotsa kafe.", en:"She wants coffee.", ok:["👩 💭 ☕", tx("She wants coffee", "Ella quiere café")], bad:[["👨 💭 ☕", tx("He wants coffee", "Él quiere café")], ["👩 💭 🍵", tx("She wants tea", "Ella quiere té")]] },
+    { clip:"hu-rotze-glida-gdola.mp3", lat:"Hu rotse glida gdola.", en:"He wants a big ice cream.", ok:["👨 🍦🐘", tx("He wants a big ice cream", "Él quiere un helado grande")], bad:[["👨 🍦🐜", tx("He wants a small ice cream", "Él quiere un helado pequeño")], ["👩 🍦🐘", tx("She wants a big ice cream", "Ella quiere un helado grande")]] },
+    { clip:"lo-hi-rotza-mayim.mp3", lat:"Lo, hi rotsa mayim.", en:"No, she wants water.", ok:["👩 💭 💧", tx("No, she wants water", "No, ella quiere agua")], bad:[["👩 💭 ☕", tx("No, she wants coffee", "No, ella quiere café")], ["👨 💭 💧", tx("No, he wants water", "No, él quiere agua")]] },
+    { clip:"ani-ohev-kafe-chazak.mp3", lat:"Ani ohev kafe khazak.", en:"I love strong coffee.", ok:["🙋 ❤️ ☕💪", tx("I love strong coffee", "Me encanta el café fuerte")], bad:[["🙋 💭 ☕💪", tx("I want strong coffee", "Quiero café fuerte")], ["👨 ❤️ ☕💪", tx("He loves strong coffee", "A él le encanta el café fuerte")]] },
+    { clip:"ein-lekha-pitsa.mp3", lat:"Ein lekha pitsa.", en:"You don't have pizza.", ok:["📱👨 🚫🍕", tx("You (to a man) don't have pizza", "Tú (a un hombre) no tienes pizza")], bad:[["📱👨 🍕", tx("You (to a man) have pizza", "Tú (a un hombre) tienes pizza")], ["📷👨 🚫🍕", tx("He doesn't have pizza", "Él no tiene pizza")]] }
   ];
   const phase3 = k => {
     if (k >= P3.length) return banner("💬", tx("PHASE 4 · CHAT WITH NOA", "FASE 4 · CHARLA CON NOA"), tx("Noa asks. Your card tells you what to answer.", "Noa pregunta. Tu tarjeta te dice qué responder."), () => phase4(0));
-    const it = P3[k], opts = shuffle([it.ok].concat(it.bad)); const SEC = 8; let done = false, t0 = Date.now(), tm = null;
+    const it = P3[k], opts = shuffle([it.ok].concat(it.bad)); const SEC = 12; let done = false, t0 = Date.now(), tm = null;
     shell(id, i, head(tx("RUSH!", "¡PRISA!"), k + 1, P3.length) + '<div class="stage boss"><div class="row" style="justify-content:space-between"><span class="hearts">' + "❤️".repeat(hearts) + "🤍".repeat(3 - hearts) + '</span><span class="sub">⏱ ' + SEC + 's</span></div>' +
-      '<div class="timer"><i id="tm"></i></div><div class="row" style="justify-content:center;gap:12px;margin:6px 0"><button class="play big" id="pl">▶</button><p class="q" style="text-align:left">' + tx("Which picture?", "¿Qué imagen?") + '</p></div>' +
-      '<div class="col" style="gap:10px">' + opts.map((x, j) => '<button class="o4 ' + OPT_COLORS[j % 4] + ' rushopt" data-o="' + h(x) + '">' + x + '</button>').join("") + '</div><div id="fbx"></div></div>', { p:(TOTAL - hp) / TOTAL * 100 });
+      '<div class="timer"><i id="tm"></i></div><div class="row" style="justify-content:center;gap:12px;margin:6px 0"><button class="play big" id="pl">▶</button><p class="q" style="text-align:left">' + tx("What did you hear?", "¿Qué escuchaste?") + '</p></div>' +
+      '<div class="col" style="gap:10px">' + opts.map((x, j) => '<button class="o4 ' + OPT_COLORS[j % 4] + ' rushopt" data-o="' + h(x[0]) + '"><span class="re">' + x[0] + '</span><span class="rl">' + h(x[1]) + '</span></button>').join("") + '</div><div id="fbx"></div></div>', { p:(TOTAL - hp) / TOTAL * 100 });
     const bar = $("#tm"); const go = () => { bar.style.transition = "width " + SEC + "s linear"; bar.style.width = "0%"; t0 = Date.now(); tm = setTimeout(() => finish(null), SEC * 1000); };
     $("#pl").onclick = () => play(it.clip); setTimeout(() => { if (!alive()) return; play(it.clip); requestAnimationFrame(() => requestAnimationFrame(go)); }, 300);
     const finish = (pickd) => {
       if (done || !alive()) return; done = true; clearTimeout(tm); $$("[data-o]").forEach(y => y.disabled = true);
-      const right = pickd === it.ok;
-      $$("[data-o]").forEach(y => { if (y.dataset.o === it.ok) y.classList.add(right ? "ok" : "glow"); });
+      const right = pickd === it.ok[0];
+      $$("[data-o]").forEach(y => { if (y.dataset.o === it.ok[0]) y.classList.add(right ? "ok" : "glow"); });
       if (right){ sfx.ok(); hit(2); $("#fbx").innerHTML = '<div class="fb good">' + H(it.lat) + ' = ' + h(it.en) + '</div>'; }
       else { sfx.no(); hearts = Math.max(0, hearts - 1); max += 2; streak = 0; miss1({ lat:it.lat, en:it.en, es:it.en, clip:it.clip });
         $("#fbx").innerHTML = '<div class="fb oops">' + (pickd ? "" : tx("Too slow! ", "¡Muy lento! ")) + H(it.lat) + ' = ' + h(it.en) + '</div>'; play(it.clip); }
