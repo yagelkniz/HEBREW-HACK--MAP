@@ -33,37 +33,94 @@ E.g8 = (id, i, p) => {
 
 /* ---------------- CHAT BACK: build your answer with a TO-word ---------------- */
 E.g11 = (id, i, p) => {
-  const R = C.l1.CB_ROUNDS, V = C.l1.CB_VERB, ACT = C.l1.CB_ACT, INF = C.l1.CB_INF;
-  const VE = { rotze:"💭", yakhol:"💪", tzarikh:"❗", ohev:"❤️" }, VEN = { rotze:"want", yakhol:"can", tzarikh:"need", ohev:"love" };
-  const PPL = { noa:"Noa", dani:"Dani", yosi:"Yosi", maya:"Maya", yonatan:"Yonatan" };
+  /* CHAT BACK v2: a friend asks a yes/no question; YOUR card (👍/👎 + verb + activity) dictates the answer.
+     The answer can't be copied: you switch the person (ata → ani, Noa → hi, atem → anakhnu),
+     and on 👎 the verb or the activity comes from your card, not from the question. Easy → hard. */
+  const V = C.l1.CB_VERB, ACT = C.l1.CB_ACT;
+  const VE = { rotze:"💭", yakhol:"💪", tzarikh:"❗", ohev:"❤️" };
+  const VEN = { rotze:["want","wants"], yakhol:["can","can"], tzarikh:["need","needs"], ohev:["love","loves"] };
+  const VES = { rotze:["quiero","quiere","queremos"], yakhol:["puedo","puede","podemos"], tzarikh:["necesito","necesita","necesitamos"], ohev:["me encanta","le encanta","nos encanta"] };
+  const IEN = { lishon:"sleep", "le'ekhol":"eat", lishtot:"drink", lilmod:"study", liknot:"buy", ledaber:"talk", lalekhet:"go" };
+  const IES = { lishon:"dormir", "le'ekhol":"comer", lishtot:"beber", lilmod:"estudiar", liknot:"comprar", ledaber:"hablar", lalekhet:"ir" };
+  const INF = Object.keys(IEN);
   const vf = (v, f) => lat(V[v][f]);
+  const me = G(), oth = me === "f" ? "m" : "f";
+  const R = [
+    { st:1, who:"Noa", about:"you", qv:"rotze", qi:"lishtot", yes:1 },
+    { st:1, who:"Dani", about:"you", qv:"yakhol", qi:"ledaber", yes:1 },
+    { st:1, who:"Maya", about:"you", qv:"ohev", qi:"le'ekhol", yes:1 },
+    { st:2, who:"Yonatan", about:"you", qv:"rotze", qi:"lalekhet", yes:0, ai:"lishon" },
+    { st:2, who:"Noa", about:"you", qv:"rotze", qi:"le'ekhol", yes:0, av:"tzarikh", ai:"lilmod" },
+    { st:2, who:"Dani", about:"you", qv:"yakhol", qi:"ledaber", yes:0, av:"tzarikh", ai:"lishon" },
+    { st:3, who:"Dani", about:"Noa", qv:"rotze", qi:"lishtot", yes:1 },
+    { st:3, who:"Maya", about:"Yonatan", qv:"yakhol", qi:"lalekhet", yes:0, av:"tzarikh", ai:"lilmod" },
+    { st:3, who:"Yosi", about:"group", qv:"rotze", qi:"le'ekhol", yes:1 },
+    { st:3, who:"Noa", about:"group", qv:"tzarikh", qi:"liknot", yes:0, av:"rotze", ai:"lishon" },
+    { st:4, who:"Dani", about:"you", emoji:1, qv:"yakhol", qi:"lalekhet", yes:1 },
+    { st:4, who:"Maya", about:"you", emoji:1, qv:"rotze", qi:"lishtot", yes:1 },
+    { st:4, who:"Yonatan", about:"you", emoji:1, qv:"ohev", qi:"le'ekhol", yes:0, av:"rotze", ai:"lishon" }
+  ];
+  const buddy = me === "f" ? "Noa" : "Yonatan";
+  const subj = r => r.about === "you" ? ["ani", me, 0] : r.about === "group" ? ["anakhnu", me === "f" ? "fp" : "mp", 2] : [PEOPLE[r.about].g === "f" ? "hi" : "hu", PEOPLE[r.about].g, 1];
+  const line = (w, part) => { if (!w.length) return ""; const t = (w[0] === "ken" || w[0] === "lo") && w.length > 1 ? cap(w[0]) + ", " + w.slice(1).join(" ") : cap(w.join(" ")); return part && w.length < 4 ? t : t + "."; };
   let k = 0, score = 0;
   const one = () => {
     if (k >= R.length) return endCard(id, i, { kicker:"CHAT BACK", big:"💬 " + score + " / " + R.length });
-    const r = R[k], who = PPL[r.who], P = PEOPLE[who]; let q, ans, pr, en;
-    const me = G();
-    if (r.q === "hu"){ q = "Hu " + vf(r.v, "m") + " " + r.inf + "?"; pr = "hu"; ans = ["ken", "hu", vf(r.v, "m"), r.inf]; en = "Yes, he " + VEN[r.v] + "s to…"; }
-    else if (r.q === "youGirls"){ const pf = me === "f" ? "fp" : "mp"; q = (me === "f" ? "Aten " : "Atem ") + vf(r.v, pf) + " " + r.inf + "?"; pr = "anakhnu"; ans = ["ken", "anakhnu", vf(r.v, pf), r.inf]; en = me === "f" ? "Yes, we (women) " + VEN[r.v] + " to…" : "Yes, we " + VEN[r.v] + " to…"; }
-    else if (r.q === "you"){ q = (me === "f" ? "At " + vf(r.v, "f") : "Ata " + vf(r.v, "m")) + " " + r.inf + "?"; pr = "ani"; ans = ["ken", "ani", vf(r.v, me), r.inf]; en = "Yes, I " + VEN[r.v] + " to…"; }
-    else { q = VE[r.v] + " " + (ACT[r.inf] || "") + " ?"; pr = "ani"; ans = ["ani", vf(r.v, me), r.inf]; en = "I " + VEN[r.v] + " to…"; }
-    const forms = ["m", "f", "mp", "fp"].map(f => vf(r.v, f));
-    const infs = shuffle([r.inf].concat(shuffle(INF.filter(x => x !== r.inf)).slice(0, 2)));
-    const rows = [r.emoji ? null : ["ken", "lo"], ["ani", "hu", "hi", "anakhnu"], forms, infs].filter(Boolean);
+    const r = R[k], P = PEOPLE[r.who], av = r.av || r.qv, ai = r.ai || r.qi;
+    const [pr, form, pi] = subj(r);
+    let q;
+    if (r.emoji) q = VE[r.qv] + " " + ACT[r.qi] + " ?";
+    else if (r.about === "you") q = (me === "f" ? "At " + vf(r.qv, "f") : "Ata " + vf(r.qv, "m")) + " " + r.qi + "?";
+    else if (r.about === "group") q = (me === "f" ? "Aten " + vf(r.qv, "fp") : "Atem " + vf(r.qv, "mp")) + " " + r.qi + "?";
+    else q = r.about + " " + vf(r.qv, PEOPLE[r.about].g) + " " + r.qi + "?";
+    const ans = [r.yes ? "ken" : "lo", pr, vf(av, form), ai];
+    const sub = pi === 0 ? tx("I", "yo") : pi === 2 ? tx("we", "nosotros") : (pr === "hi" ? tx("she", "ella") : tx("he", "él"));
+    const en = es() ? (r.yes ? "Sí, " : "No, ") + (pi === 1 ? sub + " " : "") + VES[av][pi] + " " + IES[ai] + "."
+                    : (r.yes ? "Yes, " : "No, ") + sub + " " + VEN[av][pi === 1 ? 1 : 0] + " to " + IEN[ai] + ".";
+    // rows: easy rounds show fewer forms
+    let forms = r.st === 1 ? shuffle([vf(av, me), vf(av, oth)]) : ["m", "f", "mp", "fp"].map(f => vf(av, f));
+    if (r.st > 1){ const right = vf(av, form); const others = shuffle(forms.filter(f => f !== right)); if (av !== r.qv) others[0] = vf(r.qv, form); forms = shuffle([right].concat(others.slice(0, 3))); }
+    const base = [...new Set([ai, r.qi])]; const infs = shuffle(base.concat(shuffle(INF.filter(x => !base.includes(x))).slice(0, 3 - base.length)));
+    const prons = r.st === 1 ? ["ani", "ata", "at"].filter((x, j, a) => a.indexOf(x) === j) : ["ani", "hu", "hi", "anakhnu"];
+    const rows = [["ken", "lo"], prons, forms, infs];
+    const card = '<div class="mycard"><small>' + tx("Your answer", "Tu respuesta") + '</small><div class="mc">' + (r.yes ? "👍" : "👎") +
+      (pi === 1 ? '<span class="av ' + gcls(PEOPLE[r.about].g) + '">' + PEOPLE[r.about].e + '</span>' : pi === 2 ? '<span>🙋' + PEOPLE[buddy].e + '</span>' : '<span>🙋</span>') +
+      '<span>' + VE[av] + '</span><span>' + ACT[ai] + '</span></div></div>';
     let pick = rows.map(() => null), tries = 0;
     const draw = fb => {
-      shell(id, i, scoreHead("💬", "CHAT BACK", '<b>' + (k + 1) + ' / ' + R.length + '</b><span>⭐ ' + score + '</span>') + '<div class="stage chatback"><div class="chat"><div class="msg"><span class="av ' + gcls(P.g) + '">' + P.e + '</span><div class="bub"><small>' + who + '</small>' + (r.emoji ? '<span style="font-size:30px">' + h(q) + '</span>' : H(q) + (r.q === "youGirls" ? '<span class="en">' + (me === "f" ? tx("to you and your friend Noa", "a ti y a tu amiga Noa") : tx("to you and your friend Yonatan", "a ti y a tu amigo Yonatan")) + '</span>' : "")) + '</div></div>' +
-        (pick.some(Boolean) ? '<div class="msg me"><div class="bub">' + H(cap(pick.filter(Boolean).join(" "))) + '</div></div>' : "") + '</div>' +
-        rows.map((row, ri) => '<div class="tiles">' + row.map(w => '<button class="tile' + (pick[ri] === w ? " in" : "") + '" data-r="' + ri + '" data-w="' + h(w) + '">' + H(w) + (ri === rows.length - 1 && ACT[w] ? " " + ACT[w] : "") + '</button>').join("") + '</div>').join("") +
+      shell(id, i, scoreHead("💬", "CHAT BACK", '<b>' + (k + 1) + ' / ' + R.length + '</b><span>⭐ ' + score + '</span>') +
+        (k === 3 || k === 6 || k === 10 ? '<span class="banner">' + (k === 3 ? tx("Harder: 👎 means a different answer", "Más difícil: 👎 es otra respuesta") : k === 6 ? tx("Now about other people", "Ahora sobre otras personas") : tx("Last: emoji-only texts", "Al final: mensajes solo con emoji")) + '</span>' : "") +
+        '<div class="stage chatback"><div class="chat"><div class="msg"><span class="av ' + gcls(P.g) + '">' + P.e + '</span><div class="bub"><small>' + r.who + '</small>' + (r.emoji ? '<span style="font-size:34px">' + h(q) + '</span><span class="en">' + tx("Emoji only! Read it, then answer.", "¡Solo emoji! Léelo y responde.") + '</span>' : H(q)) +
+        (r.about === "group" ? '<span class="en">' + tx("to you and " + buddy, "a ti y a " + buddy) + '</span>' : "") + '</div></div>' + card +
+        (pick.some(Boolean) ? '<div class="msg me"><div class="bub">' + H(line(pick.filter(Boolean), true)) + '</div></div>' : "") + '</div>' +
+        rows.map((row, ri) => '<div class="tiles">' + row.map(w => '<button class="tile' + (pick[ri] === w ? " in" : "") + '" data-r="' + ri + '" data-w="' + h(w) + '">' + H(w) + (ri === 3 && ACT[w] ? " " + ACT[w] : "") + '</button>').join("") + '</div>').join("") +
         '<div id="fbx">' + (fb || "") + '</div><button class="cta" id="snd" ' + (pick.every(Boolean) ? "" : "disabled") + '>' + tx("Send", "Enviar") + ' ➤</button></div>', { p:k / R.length * 100 });
-      $$("[data-r]").forEach(b => b.onclick = () => { sfx.tap(); pick[+b.dataset.r] = b.dataset.w; const c = clipOf(b.dataset.w); if (+b.dataset.r === rows.length - 1 && c) play(c); draw(); });
-      $("#snd").onclick = () => { const built = pick.join(" "); if (built === ans.join(" ")){ if (!tries) score++; sfx.ok();
-          $("#fbx").innerHTML = '<div class="msg"><span class="av ' + gcls(P.g) + '">' + P.e + '</span><div class="bub" style="font-size:28px">' + r.back + '</div></div>' + sayCard(cap(ans.join(" ")) + ".", en, ""); $("#snd").remove(); $("#sd").onclick = () => { k++; one(); }; }
-        else { tries++; sfx.no(); const wrongRow = ans.findIndex((w, j) => pick[j] !== w); const why = [tx("Yes or no?", "¿Sí o no?"), tx("Who answers? Look at who asks and about whom.", "¿Quién responde? Mira quién pregunta y de quién."), tx("The verb ending: a man, a woman, or a group?", "La terminación del verbo: ¿hombre, mujer o grupo?"), tx("Which TO-word? Look at the picture.", "¿Qué palabra PARA? Mira el dibujo.")][r.emoji ? wrongRow + 1 : wrongRow];
-          draw('<div class="fb oops">' + h(why) + '</div>'); } };
+      $$("[data-r]").forEach(b => b.onclick = () => { sfx.tap(); pick[+b.dataset.r] = b.dataset.w; const c = clipOf(b.dataset.w); if (+b.dataset.r === 3 && c) play(c); draw(); });
+      $("#snd").onclick = () => {
+        if (pick.join(" ") === ans.join(" ")){
+          if (!tries) score++; sfx.ok();
+          $("#fbx").innerHTML = '<div class="msg"><span class="av ' + gcls(P.g) + '">' + P.e + '</span><div class="bub" style="font-size:28px">' + (r.yes ? "👍😊" : "👌") + '</div></div>' + sayCard(line(ans), en, "");
+          $("#snd").remove(); $("#sd").onclick = () => { k++; one(); };
+        } else {
+          tries++; sfx.no(); if (tries === 1) addRev({ lat:line(ans), en:en, es:en, clip:"" }, 0);
+          const w = ans.findIndex((x, j) => pick[j] !== x);
+          const why = [tx("Yes or no? Look at 👍 / 👎 in your card.", "¿Sí o no? Mira 👍 / 👎 en tu tarjeta."),
+                       tx("Who is it about? You → ani · " + buddy + " and you → anakhnu · a woman → hi · a man → hu.", "¿De quién se trata? Tú → ani · " + buddy + " y tú → anakhnu · una mujer → hi · un hombre → hu."),
+                       tx("The verb comes from your card (💭 want · 💪 can · ❗ need · ❤️ love), and the ending from who: a man, a woman, or a group.", "El verbo sale de tu tarjeta (💭 querer · 💪 poder · ❗ necesitar · ❤️ encantar), y la terminación de quién: hombre, mujer o grupo."),
+                       tx("Which TO-word? Look at the picture in your card, not the question.", "¿Qué palabra PARA? Mira el dibujo de tu tarjeta, no la pregunta.")][w];
+          draw('<div class="fb oops">' + h(why) + '</div>');
+          if (tries >= 2) $$("[data-r]").forEach(b => { if (pick[+b.dataset.r] !== ans[+b.dataset.r] && b.dataset.w === ans[+b.dataset.r]) b.classList.add("glow"); });
+        }
+      };
     };
     draw();
   };
-  intro(id, i, "💬 CHAT BACK", [["📱", tx("A friend texts you a question.", "Un amigo te manda una pregunta.")], ["🧩", tx("Build your answer: who, the verb, the TO-word.", "Arma tu respuesta: quién, el verbo, la palabra PARA.")], ["😀", tx("Some texts are only emoji: 💭 want · 💪 can · ❗ need · ❤️ love.", "Algunos mensajes son solo emoji: 💭 querer · 💪 poder · ❗ necesitar · ❤️ amar.")], ["➤", tx("Send it, then say it.", "Envíalo y dilo.")]], null, one);
+  intro(id, i, "💬 CHAT BACK", [
+    ["📱", tx("A friend texts you a question.", "Un amigo te manda una pregunta.")],
+    ["🃏", tx("Your card tells you what to answer: 👍 or 👎, the verb, the activity.", "Tu tarjeta te dice qué responder: 👍 o 👎, el verbo, la actividad.")],
+    ["😀", tx("💭 want · 💪 can · ❗ need · ❤️ love", "💭 querer · 💪 poder · ❗ necesitar · ❤️ encantar")],
+    ["🔁", tx("Don't copy the question: they ask ata, you answer ani.", "No copies la pregunta: te dicen ata, respondes ani.")],
+    ["➤", tx("Send it, then say it out loud.", "Envíalo y dilo en voz alta.")]], null, one);
 };
 
 /* ---------------- GIFT DROP: yesh / ein + who has it ---------------- */
