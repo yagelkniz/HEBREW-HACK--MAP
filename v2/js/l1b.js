@@ -43,7 +43,7 @@ E.g11 = (id, i, p) => {
     const r = R[k], who = PPL[r.who], P = PEOPLE[who]; let q, ans, pr, en;
     const me = G();
     if (r.q === "hu"){ q = "Hu " + vf(r.v, "m") + " " + r.inf + "?"; pr = "hu"; ans = ["ken", "hu", vf(r.v, "m"), r.inf]; en = "Yes, he " + VEN[r.v] + "s to…"; }
-    else if (r.q === "youGirls"){ q = "Aten " + vf(r.v, "fp") + " " + r.inf + "?"; pr = "anakhnu"; ans = ["ken", "anakhnu", vf(r.v, "fp"), r.inf]; en = "Yes, we (women) " + VEN[r.v] + " to…"; }
+    else if (r.q === "youGirls"){ const pf = me === "f" ? "fp" : "mp"; q = (me === "f" ? "Aten " : "Atem ") + vf(r.v, pf) + " " + r.inf + "?"; pr = "anakhnu"; ans = ["ken", "anakhnu", vf(r.v, pf), r.inf]; en = me === "f" ? "Yes, we (women) " + VEN[r.v] + " to…" : "Yes, we " + VEN[r.v] + " to…"; }
     else if (r.q === "you"){ q = (me === "f" ? "At " + vf(r.v, "f") : "Ata " + vf(r.v, "m")) + " " + r.inf + "?"; pr = "ani"; ans = ["ken", "ani", vf(r.v, me), r.inf]; en = "Yes, I " + VEN[r.v] + " to…"; }
     else { q = VE[r.v] + " " + (ACT[r.inf] || "") + " ?"; pr = "ani"; ans = ["ani", vf(r.v, me), r.inf]; en = "I " + VEN[r.v] + " to…"; }
     const forms = ["m", "f", "mp", "fp"].map(f => vf(r.v, f));
@@ -51,7 +51,7 @@ E.g11 = (id, i, p) => {
     const rows = [r.emoji ? null : ["ken", "lo"], ["ani", "hu", "hi", "anakhnu"], forms, infs].filter(Boolean);
     let pick = rows.map(() => null), tries = 0;
     const draw = fb => {
-      shell(id, i, scoreHead("💬", "CHAT BACK", '<b>' + (k + 1) + ' / ' + R.length + '</b><span>⭐ ' + score + '</span>') + '<div class="stage chatback"><div class="chat"><div class="msg"><span class="av ' + gcls(P.g) + '">' + P.e + '</span><div class="bub"><small>' + who + '</small>' + (r.emoji ? '<span style="font-size:30px">' + h(q) + '</span>' : H(q) + (r.q === "youGirls" ? '<span class="en">' + tx("to you and your friend Noa", "a ti y a tu amiga Noa") + '</span>' : "")) + '</div></div>' +
+      shell(id, i, scoreHead("💬", "CHAT BACK", '<b>' + (k + 1) + ' / ' + R.length + '</b><span>⭐ ' + score + '</span>') + '<div class="stage chatback"><div class="chat"><div class="msg"><span class="av ' + gcls(P.g) + '">' + P.e + '</span><div class="bub"><small>' + who + '</small>' + (r.emoji ? '<span style="font-size:30px">' + h(q) + '</span>' : H(q) + (r.q === "youGirls" ? '<span class="en">' + (me === "f" ? tx("to you and your friend Noa", "a ti y a tu amiga Noa") : tx("to you and your friend Yonatan", "a ti y a tu amigo Yonatan")) + '</span>' : "")) + '</div></div>' +
         (pick.some(Boolean) ? '<div class="msg me"><div class="bub">' + H(cap(pick.filter(Boolean).join(" "))) + '</div></div>' : "") + '</div>' +
         rows.map((row, ri) => '<div class="tiles">' + row.map(w => '<button class="tile' + (pick[ri] === w ? " in" : "") + '" data-r="' + ri + '" data-w="' + h(w) + '">' + H(w) + (ri === rows.length - 1 && ACT[w] ? " " + ACT[w] : "") + '</button>').join("") + '</div>').join("") +
         '<div id="fbx">' + (fb || "") + '</div><button class="cta" id="snd" ' + (pick.every(Boolean) ? "" : "disabled") + '>' + tx("Send", "Enviar") + ' ➤</button></div>', { p:k / R.length * 100 });

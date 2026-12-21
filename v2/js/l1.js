@@ -166,7 +166,8 @@ function pscene(p, v){
   return '<div class="scene"><span style="font-size:20px">' + MODES[P.mode].e + '</span><div class="ppl">' + you + ppl.map(x => '<span class="pp ' + pColor(SP[x].g) + '">' + SP[x].e + '</span>').join("") + '</div><span class="cap">' + cap2 + '</span></div>';
 }
 E.g18 = function(id, i, s){
-  const Q = []; PASS_ROUNDS.forEach(r => { if (r.new) Q.push({ k:"intro", c:r.new }); Q.push({ k:"round", r, v:0 }); });
+  const W = (parts(id)[i] || {}).worlds || [1,2,3,4];
+  const Q = []; PASS_ROUNDS.filter(r => W.includes(r.w)).forEach(r => { if (r.new) Q.push({ k:"intro", c:r.new }); Q.push({ k:"round", r, v:0 }); });
   const known = []; const missedC = new Set(); let pos = 0, firstTry = 0, rounds = 0;
   const myView = VIEW; const alive = () => VIEW === myView;
   const dots = () => '<div class="dots">' + [1,2,3,4].map(w => { const cur = Q[pos] && Q[pos].k === "round" ? Q[pos].r.w : (Q[pos] ? (PASS_ROUNDS.find(r => r.new === Q[pos].c) || {}).w : 4); return '<i class="' + (w < cur ? "d" : w === cur ? "c" : "") + '"></i>'; }).join("") + '</div>';
@@ -267,3 +268,59 @@ E.g18 = function(id, i, s){
   shell(id, i, ht.html); ht.bind();
 }
 
+
+/* ============================================================ ABOUT or TO? (Lesson 1: replaces SNAP) */
+E.g24 = function(id, i, s){
+  const myView = VIEW; const alive = () => VIEW === myView;
+  const PAIRS = [["hu","ata"],["hi","at"],["hem","atem"],["hen","aten"]];
+  const twin = p => { for (const [a,b] of PAIRS){ if (p === a) return b; if (p === b) return a; } return p === "ani" ? "anachnu" : "ani"; };
+  const sameMode = p => Object.keys(PRON).filter(x => PRON[x].mode === PRON[p].mode && x !== p);
+  const R1 = ["hu","ata","hi","at","ani","atem","hem","aten","hen","anachnu"].map((p, k) => ({ st:1, p, v:k }));
+  const R2 = ["ata","hu","at","hi","hem","aten"].map((p, k) => ({ st:2, p, v:k + 1 }));
+  const R = R1.concat(R2); let k = 0, score = 0, tries = 0;
+  const next = () => { if (!alive()) return; k++; tries = 0; k >= R.length ? end() : draw(); };
+  const draw = () => {
+    const r = R[k]; const ok = r.p;
+    let opts, head, body;
+    if (r.st === 1){
+      opts = shuffle([ok, twin(ok), shuffle(sameMode(ok).filter(x => x !== twin(ok)))[0], shuffle(sameMode(twin(ok)))[0]].filter((x, j, a) => x && a.indexOf(x) === j)).slice(0, 4);
+      if (!opts.includes(ok)) opts[0] = ok;
+      head = '<p class="q">' + tx("Who is it? Pick the word.", "¿Quién es? Elige la palabra.") + '</p>' + pscene(ok, r.v);
+      body = '<div class="opts4">' + opts.map((x, j) => '<button class="o4 ' + OPT_COLORS[j % 4] + '" data-o="' + x + '">' + PRON[x].lat + '</button>').join("") + '</div>';
+    } else {
+      opts = shuffle([ok, twin(ok), shuffle(sameMode(ok))[0]].filter((x, j, a) => a.indexOf(x) === j));
+      head = '<div class="row" style="justify-content:center;gap:14px"><button class="play big" id="pl">▶</button><p class="q" style="text-align:left">' + tx("Listen. Which picture?", "Escucha. ¿Qué imagen?") + '</p></div>';
+      body = '<div class="grid" style="display:grid;gap:10px">' + opts.map(x => '<button class="o4 c' + (opts.indexOf(x) + 1) + '" data-o="' + x + '" style="padding:6px">' + pscene(x, r.v) + '</button>').join("") + '</div>';
+    }
+    shell(id, i, scoreHead("👉", tx("ABOUT or TO?", "¿DE o A?"), '<b>' + (k + 1) + ' / ' + R.length + '</b><span>⭐ ' + score + '</span>') +
+      (r.st === 2 && k === R1.length ? '<span class="banner">' + tx("Now by ear", "Ahora de oído") + '</span>' : "") +
+      '<div class="panel" style="gap:12px">' + head + body + '</div><div id="fbx"></div>', { p:k / R.length * 100 });
+    const hear = () => play(PRON[ok].clip);
+    if (r.st === 2){ $("#pl").onclick = hear; setTimeout(() => alive() && hear(), 250); }
+    $$("[data-o]").forEach(b => b.onclick = () => {
+      if (b.disabled) return; const x = b.dataset.o;
+      if (x === ok){
+        sfx.ok(); if (!tries) score++;
+        $$("[data-o]").forEach(y => y.disabled = true); b.classList.add("ok");
+        const why = PRON[ok].mode === "cam" ? tx("talking ABOUT someone", "hablando DE alguien") : PRON[ok].mode === "call" ? tx("talking TO someone", "hablándole a alguien") : tx("with me", "conmigo");
+        $("#fbx").innerHTML = '<div class="fb good">' + PRON[ok].lat + ' = ' + h(Lo(PRON[ok])) + ' · ' + why + '</div>';
+        if (r.st === 1) play(PRON[ok].clip);
+        setTimeout(next, 1500);
+      } else {
+        sfx.no(); tries++; b.disabled = true; b.classList.add("bad");
+        if (tries === 1 && r.st === 2) addRev({ lat:PRON[ok].lat, en:PRON[ok].en, es:PRON[ok].es, clip:PRON[ok].clip }, 0);
+        const tw = twin(ok) === x;
+        $("#fbx").innerHTML = '<div class="fb oops">' + (tw ? (PRON[x].mode === "call" ? tx("That's talking TO the person. Here you talk ABOUT them.", "Eso es hablarLE a la persona. Aquí hablas DE ella.") : PRON[x].mode === "cam" ? tx("That's talking ABOUT them. Here you talk TO them.", "Eso es hablar DE la persona. Aquí le hablas A ella.") : tx("Count the people: me alone, or me + friends?", "Cuenta: ¿yo solo, o yo + amigos?")) : tx("Look again: how many people, men or women?", "Mira otra vez: ¿cuántas personas, hombres o mujeres?")) + '</div>';
+        if (tries >= 2) $$("[data-o]").forEach(y => { if (y.dataset.o === ok) y.classList.add("glow"); });
+      }
+    });
+  };
+  const end = () => endCard(id, i, { kicker:tx("ABOUT or TO?", "¿DE o A?"), big:"👉 " + score + " / " + R.length });
+  const ht = howto(tx("ABOUT or TO?", "¿DE o A?"), [
+    ["📷", tx("<b>About</b> someone: hu, hi, hem, hen", "<b>De</b> alguien: hu, hi, hem, hen")],
+    ["📱", tx("<b>To</b> someone: ata, at, atem, aten", "<b>A</b> alguien: ata, at, atem, aten")],
+    ["🤳", tx("<b>With me</b>: ani, anakhnu", "<b>Conmigo</b>: ani, anakhnu")],
+    ["🎧", tx("First pick the word for the picture. Then hear a word and pick the picture.", "Primero elige la palabra para la imagen. Luego escucha y elige la imagen.")]
+  ], tx("Start", "Empezar"), () => { k = 0; score = 0; tries = 0; draw(); });
+  shell(id, i, ht.html); ht.bind();
+};
