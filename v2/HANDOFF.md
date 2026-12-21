@@ -1,0 +1,64 @@
+# HEBREW HACK v2: handoff for another AI builder
+
+Read this whole file before you change anything. Last update: Dec 21, 2026 (by Claude).
+
+## What this is
+A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is shown only in Latin letters, never in Hebrew script. It has 4 levels, 30 lessons and 4 Bosses. Level 1 (7 lessons + Boss 1) will be free, and Levels 2–4 will be paid (payment not built yet).
+
+- Live (everything unlocked for testing): https://yagelkniz.github.io/HEBREW-HACK--MAP/v2/?open=1
+- Jump to a lesson: add `#step3`, `#l1_8`, `#l1_7`, `#step4`, `#step5`, `#step8`, `#step6`, `#boss1`, `#step7`, `#l1_9`, `#l1_10`, …
+- Code: this folder (`v2/`) in https://github.com/yagelkniz/HEBREW-HACK--MAP (branch `main`, GitHub Pages)
+
+## Ground rules
+1. **Only `v2/`.** Never edit `/app/`, `/preview/`, `/pilot-b/` or the landing pages. Students use those. Audio and video are read from `../preview/audio/` and `../preview/video/` on Pages, so never move or rename those files.
+2. **One builder at a time.** When you're done, write what you changed at the bottom of this file under "Change log", with the date.
+3. **Bump the cache version after every change.** In `index.html`, every `js/*.js?v=NUMBER` gets a new number, and so does `data/course.json?v=NUMBER` in `js/core.js`. Otherwise phones keep the old version.
+4. **Before you push, test** at 390px wide, as a man AND as a woman (Settings ⚙️ → ata / at). Every step of every lesson must open without console errors.
+
+## Copy rules (all text the learner sees)
+- Hebrew only in Latin letters. Spelling: **ts** (never tz), **kh** for ח/כ, **z** only for ז. Audio file names may still contain tz/ch: that is fine, they are not shown.
+- Never write: KNIZ, fluency, fluent, guarantee, free, transliteration, yalla, checkmark symbols. In Spanish never: gratis, fluidez, garantía, transliteración.
+- Mobile-first (390px). Minimal outside the games, colorful inside them. Keep the logo, the cream background (#F7F3E7) and the dark green (#1E4A3A). Blue = he-word / man, pink = she-word / woman.
+
+## Pedagogy rules (agreed with Eilai)
+- **Closed world:** every Hebrew word in a game, including the wrong options, must be taught in this lesson or an earlier one (word key, video, or an earlier game).
+- **No copying:** the right answer must not be a copy of the question (turn ata → ani, lekha → li; 👎 cards change the activity). Natural echoes like Boker tov → Boker tov are fine.
+- **Easy → hard** inside each game. Mixing everything belongs in the Boss and the daily Review.
+- **Speaking first:** say it out loud before the choices appear. Every lesson ends with spoken practice without choices (a `reply` step).
+- **Gender:** the learner's gender (S.g = "m" / "f") changes ata/at, rotse/rotsa, and the audio. Never play a man's recording for a woman's line. No audio is better than the wrong voice.
+- **Feedback** explains the rule. Mistakes go to the daily Review (`addRev(item, 0)`).
+- **Voices:** Teacher Eilai = word key, Say it, and model answers (how to say it). Noa / Yonatan = characters who talk TO the learner. They never say the learner's lines.
+
+## Architecture
+- `index.html`: the shell and all CSS.
+- Script order: `js/v39.js` (round logic), `js/core.js`, `js/scene.js`, `js/mech.js`, `js/l1.js`, `js/sababa-data.js`, `js/l1b.js`, `js/boss1.js`.
+- `data/course.json`: ALL content. Main keys:
+  - `lessons[id].parts`: the steps of a lesson. `type`: video / food (word key) / game / embed / reply / dlg / adj. `g` = game engine number.
+  - `wk[id]`: word keys (`lat`, `en`, `es`, `g`, `clip`, `emo`).
+  - `say[id]`: Say it sentences.
+  - `plan.games[slot].rounds`: scene games (engine `g16`, pick → build → listen).
+  - `plan.bosses`: Bosses 2–4 (engine `g17`). Boss 1 is its own engine, `js/boss1.js`.
+  - `g2[id]`: the G2 mini-games (trap / pairs / sprint / blink / chain / flip, in `js/mech.js`).
+  - `reply[id]`: the spoken dialogues without choices (`q`/`m` are [man, woman] pairs, `qc`/`mc` are the clips).
+  - `l1.*`: data for the custom Level 1 games (SNAP g24, Say who g25, CHAT BACK g11, GIFT DROP g13, PICTURE TRUTH g15, SABABA DAY g19, CAFÉ ORDER g5, RUSH HOUR g7, BY EAR g8, PASSPORT g18).
+  - `es`: Spanish strings.
+- **Engines:** `E[...]` in the js files. The router is `openStep()` in `core.js`.
+- **Audio:** `clipOf(text)` finds a file by the text ("Ani rotse kafe." → `ani-rotse-kafe.mp3`, it also tries tz/ch variants and `_q`). A new recording only needs the right file name in `../preview/audio/`. Two clips in a row: write `"a.mp3|b.mp3"`, or add the line to `CHAIN` in `core.js`.
+- **State:** localStorage key `hh_v2`. `?open=1` opens every step (teacher view).
+
+## Done so far (Dec 20–21)
+- Full pedagogical review of Lessons 1–10 (closed world, no copying, easy → hard, spoken finales, gender audio, misses to Review).
+- Boss 1 rebuilt: 5 phases (Who's who, Take the order, Rush, Chat with Noa, Closing time).
+- Video player: full screen, 4 speeds (🐌🐢🐕🐇), subtitles on/off through the Vimeo API (the Vimeo videos already have captions).
+- Say it: the learner chooses "Repeat first" or "Straight from memory", with recording and compare.
+- Decisions: me-Artsot ha-Brit (not me-Amerika). Level 1 + Boss 1 free. Gender video part 2 removed.
+
+## Open work (in this order)
+1. **Lessons 11–30:** the same review as Lessons 1–10, five lessons at a time. Don't touch a lesson you were not asked about.
+2. **Bosses 2–4:** rebuild in the style of `js/boss1.js`, after Eilai approves Boss 1.
+3. **Missing recordings:** about 77 lines, listed in the chat with Claude. Eilai is recording them. When the files arrive, only copy them into `preview/audio/` with the exact file names.
+4. **Payment + lock:** Level 1 free. Supabase auth + a provider (Lemon Squeezy or Paddle, not decided). Paid content must really be locked, not only hidden in the UI.
+5. **Make v2 the main app:** only with Eilai's explicit OK.
+
+## Change log
+- 2026-12-21 · Claude · handoff written. Last commit before handoff: see `git log`.
