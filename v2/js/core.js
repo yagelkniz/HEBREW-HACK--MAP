@@ -554,12 +554,13 @@ E.g23 = (id, i, p) => {
     const it = items[k]; let mineUrl = null;
     shell(id, i, '<div class="kicker">' + tx("SAY IT · 1 / 2 · HEAR IT, SAY IT", "DILO · 1 / 2 · ESCUCHA Y DILO") + ' · ' + (k + 1) + '/' + items.length + '</div><div class="say"><div class="emo">' + (it.emo || "🗣️") + '</div><div class="tr">' + H(it.lat) + '</div><div class="en">' + h(es() ? it.es : it.en) + '</div>' +
       '<button class="play" id="pl">▶</button>' + (useMic ? '<button class="rec" id="rc">🎙️</button><span class="sub" id="rs">' + tx("Tap to record yourself", "Toca para grabarte") + '</span><div class="pair" id="cmp" style="display:none"><button class="ghost" id="pm">▶ ' + tx("Model", "Modelo") + '</button><button class="ghost" id="py">▶ ' + tx("You", "Tú") + '</button></div>' : '<span class="sub">' + tx("Say it out loud, like the model.", "Dilo en voz alta, como el modelo.") + '</span>') +
-      '</div><button class="cta" id="nx">' + (useMic ? tx("Next", "Siguiente") : tx("I said it", "Ya lo dije")) + '</button>', { p:k / items.length * 50 });
+      '</div><button class="cta" id="nx">' + (useMic ? tx("Next", "Siguiente") : tx("I said it", "Ya lo dije")) + '</button><button class="ghost" id="tomem">🧠 ' + tx("I know these: straight from memory", "Ya las sé: directo de memoria") + '</button>', { p:k / items.length * 50 });
     const hear = () => { if (!$("#pl")) return; $("#pl").classList.add("on"); play(it.clip, () => { const q = $("#pl"); q && q.classList.remove("on"); }); };
     $("#pl").onclick = hear; setTimeout(hear, 250);
     if (useMic){ recButton($("#rc"), $("#rs"), u => { if (!u) return; mineUrl = u; $("#cmp").style.display = "flex"; play(it.clip, () => playUrl(u)); });
       $("#pm").onclick = () => play(it.clip); $("#py").onclick = () => playUrl(mineUrl); }
     $("#nx").onclick = () => { sfx.pop(); stage1(k + 1); };
+    $("#tomem") && ($("#tomem").onclick = () => { mode = "memory"; S.sayMode = "memory"; save(); stage2(); });
   };
   const stage2 = () => {
     let q = shuffle(items.map((x, j) => j)); const again = new Set(); let n = 0; const total = q.length;
@@ -607,7 +608,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1797874315"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1797874387"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
   render();
