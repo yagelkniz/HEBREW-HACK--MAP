@@ -490,7 +490,7 @@ function rateLoop(id, i, items, o){
     const it = items[k];
     shell(id, i, '<div class="kicker">' + h(o.kicker) + ' · ' + (k + 1) + ' / ' + items.length + '</div><div class="say"><div class="emo">' + (it.emo || "🗣️") + '</div><div class="en big2">' + h(es() ? it.es : it.en) + '</div>' +
       (o.ring ? '<svg class="ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle id="rg" cx="22" cy="22" r="19"/></svg>' : "") +
-      '<p class="sub">' + tx("Say it in Hebrew, out loud.", "Dilo en hebreo, en voz alta.") + '</p><div id="rv"></div></div><button class="cta" id="sh">' + tx("Show me", "Muéstramelo") + '</button>', { p:k / items.length * 100 });
+      '<p class="sub">' + tx("Say it in Hebrew, out loud.", "Dilo en hebreo, en voz alta.") + '</p><div class="row" style="justify-content:center;gap:10px"><button class="rec" id="rc">🎙️</button><span class="sub" id="rs" style="text-align:left">' + tx("Record yourself (optional), then compare", "Grábate (opcional) y luego compara") + '</span></div><div id="rv"></div></div><button class="cta" id="sh">' + tx("Show me", "Muéstramelo") + '</button>', { p:k / items.length * 100 });
     let t = null;
     const reveal = () => { clearTimeout(t); $("#rv").innerHTML = '<div class="tr">' + H(it.lat) + '</div>'; it.clip && play(it.clip);
       $("#sh").outerHTML = '<p class="sub">' + tx("How was it?", "¿Cómo te fue?") + '</p><div class="pair"><button class="ghost" id="hd">' + tx("Hard", "Difícil") + '</button><button class="cta" id="ez">' + tx("Easy", "Fácil") + '</button></div>';
@@ -555,18 +555,28 @@ E.g23 = (id, i, p) => {
     const one = () => {
       if (!q.length) return finishStep(id, i, tx("You said it all!", "¡Lo dijiste todo!"));
       const it = items[q[0]];
-      shell(id, i, '<div class="kicker">' + tx("SAY IT · 2 / 2 · FROM MEMORY", "DILO · 2 / 2 · DE MEMORIA") + '</div><div class="say"><div class="emo">' + (it.emo || "🗣️") + '</div><div class="en big2">' + h(es() ? it.es : it.en) + '</div><p class="sub">' + tx("Say it in Hebrew, out loud. Then check.", "Dilo en hebreo, en voz alta. Luego revisa.") + '</p><div id="rv"></div></div><button class="cta" id="sh">' + tx("Show me", "Muéstramelo") + '</button>', { p:50 + n / total * 50 });
-      $("#sh").onclick = () => { $("#rv").innerHTML = '<div class="tr">' + H(it.lat) + '</div>'; play(it.clip);
+      shell(id, i, '<div class="kicker">' + (mode === "memory" ? tx("SAY IT · FROM MEMORY", "DILO · DE MEMORIA") : tx("SAY IT · 2 / 2 · FROM MEMORY", "DILO · 2 / 2 · DE MEMORIA")) + " · " + (n + 1) + "/" + total + '</div><div class="say"><div class="emo">' + (it.emo || "🗣️") + '</div><div class="en big2">' + h(es() ? it.es : it.en) + '</div><p class="sub">' + tx("Say it in Hebrew, out loud. Then check.", "Dilo en hebreo, en voz alta. Luego revisa.") + '</p><div class="row" style="justify-content:center;gap:10px"><button class="rec" id="rc">🎙️</button><span class="sub" id="rs" style="text-align:left">' + tx("Record yourself (optional), then compare", "Grábate (opcional) y luego compara") + '</span></div><div id="rv"></div></div><button class="cta" id="sh">' + tx("Show me", "Muéstramelo") + '</button>', { p:mode === "memory" ? n / total * 100 : 50 + n / total * 50 });
+      let mine = null; recButton($("#rc"), $("#rs"), u => { mine = u; });
+      $("#sh").onclick = () => { $("#rv").innerHTML = '<div class="tr">' + H(it.lat) + '</div>' + (mine ? '<div class="pair"><button class="ghost" id="pm2" style="flex:1">▶ Eilai</button><button class="ghost" id="py2" style="flex:1">▶ ' + tx("Me", "Yo") + '</button></div>' : ""); play(it.clip); const rr = $("#rc") && $("#rc").parentElement; if (rr && mine) rr.style.display = "none";
+        if (mine){ $("#pm2").onclick = () => play(it.clip); $("#py2").onclick = () => playUrl(mine); }
         $("#sh").outerHTML = '<div class="pair"><button class="ghost" id="nt">' + tx("Not yet", "Todavía no") + '</button><button class="cta" id="gt">' + tx("Got it", "Lo tengo") + '</button></div>';
         $("#gt").onclick = () => { sfx.ok(); q.shift(); n++; one(); };
         $("#nt").onclick = () => { sfx.tap(); const x = q.shift(); bump(it.k, 1); addRev(it, 0); if (!again.has(x)){ again.add(x); q.push(x); } else n++; one(); }; };
     };
     one();
   };
-  shell(id, i, '<div class="kicker">' + tx("SAY IT", "DILO") + '</div><div class="say"><div class="emo">🎙️</div><p class="q">' + tx("This part uses your microphone", "Esta parte usa tu micrófono") + '</p><p class="sub">' + tx("Record yourself, then play your voice next to Teacher Eilai's. Nothing is sent anywhere.", "Grábate y escucha tu voz junto a la de Teacher Eilai. No se envía nada.") + '</p>' +
-    '<button class="cta" id="mic">🎙️ ' + tx("Allow the microphone", "Permitir el micrófono") + '</button><button class="ghost" id="nomic">' + tx("No microphone: I'll say it out loud", "Sin micrófono: lo diré en voz alta") + '</button></div>');
-  $("#mic").onclick = async () => { useMic = await micOn(); if (!useMic) toast(tx("No microphone here. Say it out loud.", "No hay micrófono aquí. Dilo en voz alta.")); stage1(0); };
-  $("#nomic").onclick = () => { useMic = false; stage1(0); };
+  let mode = S.sayMode || "repeat";
+  const start = () => mode === "memory" ? stage2() : stage1(0);
+  shell(id, i, '<div class="kicker">' + tx("SAY IT", "DILO") + '</div><div class="say"><p class="q">' + tx("How do you want to practice?", "¿Cómo quieres practicar?") + '</p>' +
+    '<div class="col" style="gap:8px;width:100%"><button class="opt start smode' + (mode === "repeat" ? " on" : "") + '" data-m="repeat"><b>🦜 ' + tx("Repeat first", "Repite primero") + '</b><span>' + tx("Hear each sentence and say it. Then say them from memory.", "Escucha cada frase y dila. Luego dilas de memoria.") + '</span></button>' +
+    '<button class="opt start smode' + (mode === "memory" ? " on" : "") + '" data-m="memory"><b>🧠 ' + tx("Straight from memory", "Directo de memoria") + '</b><span>' + tx("See it in English, say it in Hebrew. Then check.", "Míralo en español, dilo en hebreo. Luego revisa.") + '</span></button></div>' +
+    '<div id="micx" class="col" style="gap:8px;width:100%' + (mode === "memory" ? ";display:none" : "") + '"><p class="sub">' + tx("Want to record yourself and compare with Teacher Eilai? Nothing is sent anywhere.", "¿Quieres grabarte y comparar con Teacher Eilai? No se envía nada.") + '</p>' +
+    '<button class="cta" id="mic">🎙️ ' + tx("Allow the microphone", "Permitir el micrófono") + '</button><button class="ghost" id="nomic">' + tx("No microphone: I'll say it out loud", "Sin micrófono: lo diré en voz alta") + '</button></div>' +
+    '<button class="cta" id="gom"' + (mode === "memory" ? "" : ' style="display:none"') + '>' + tx("Start", "Empezar") + '</button></div>');
+  $$(".smode").forEach(b => b.onclick = () => { mode = b.dataset.m; S.sayMode = mode; save(); sfx.tap(); $$(".smode").forEach(x => x.classList.toggle("on", x === b)); $("#micx").style.display = mode === "memory" ? "none" : ""; $("#gom").style.display = mode === "memory" ? "" : "none"; });
+  $("#gom").onclick = start;
+  $("#mic").onclick = async () => { useMic = await micOn(); if (!useMic) toast(tx("No microphone here. Say it out loud.", "No hay micrófono aquí. Dilo en voz alta.")); start(); };
+  $("#nomic").onclick = () => { useMic = false; start(); };
 };
 /* Say them out loud: hear, record, play both */
 E.g12 = (id, i, p) => {
@@ -586,7 +596,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1797873073"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1797873184"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
   render();
