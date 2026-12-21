@@ -424,25 +424,36 @@ E.food = (id, i, p) => {
   $("#all").onclick = () => { let k = 0; const nx = () => { if (k >= W.length || !$("#all")) return; const kk = k++; mark(kk); play(W[kk].clip, () => setTimeout(nx, 350)); }; nx(); };
   $("#dn").onclick = () => finishStep(id, i);
 };
+/* subtitles on/off for dialogues: the Hebrew line and the translation, each can be hidden (blurred; tap a line to peek) */
+const dlgBar = () => '<div class="dlgbar"><button class="cc' + (S.dTr === false ? "" : " on") + '" id="dtr">🔤 ' + tx("Hebrew text", "Texto en hebreo") + '</button><button class="cc' + (S.dEn === false ? "" : " on") + '" id="den">🌍 ' + tx("Translation", "Traducción") + '</button></div>';
+function bindDlg(){
+  const app = $("#app"); const apply = () => { app.classList.toggle("no-dtr", S.dTr === false); app.classList.toggle("no-den", S.dEn === false); $("#dtr") && $("#dtr").classList.toggle("on", S.dTr !== false); $("#den") && $("#den").classList.toggle("on", S.dEn !== false); };
+  $("#dtr") && ($("#dtr").onclick = () => { S.dTr = S.dTr === false; save(); apply(); });
+  $("#den") && ($("#den").onclick = () => { S.dEn = S.dEn === false; save(); apply(); });
+  $$(".dlg .dtr, .dlg .en").forEach(e => e.addEventListener("click", () => e.classList.toggle("peek")));
+  apply();
+}
 function dlgBlock(lines, hide){
   return '<div class="dlg">' + lines.map((l, k) => { const sp = l.sp || "Teacher Eilai", P = PEOPLE[sp] || { e:"🧑‍🏫", g:"" };
-    return '<div class="msg' + (sp === "You" ? " me" : "") + '"><span class="av ' + gcls(P.g) + '">' + P.e + '</span><div class="bub"><small>' + h(sp) + '</small>' + H(l.tr) + ' <button class="pb sm" data-clip="' + h(l.f || clipOf(l.tr)) + '">▶</button><span class="en' + (hide ? " hid" : "") + '" data-k="' + k + '">' + h(es() ? T(l.en) : l.en) + '</span></div></div>'; }).join("") + '</div>';
+    return '<div class="msg' + (sp === "You" ? " me" : "") + '"><span class="av ' + gcls(P.g) + '">' + P.e + '</span><div class="bub"><small>' + h(sp) + '</small>' + '<span class="dtr">' + H(l.tr) + '</span> <button class="pb sm" data-clip="' + h(l.f || clipOf(l.tr)) + '">▶</button><span class="en' + (hide ? " hid" : "") + '" data-k="' + k + '">' + h(es() ? T(l.en) : l.en) + '</span></div></div>'; }).join("") + '</div>';
 }
 E.dlg = (id, i, p) => {
   const L = C.h40[p.dlg] || [];
   const hide = p.dlg === "p1a";
-  shell(id, i, '<p class="q">' + H(T(p.name)) + '</p><p class="sub">' + h(T(p.note || p.how)) + '</p>' + dlgBlock(L, hide) + '<button class="ghost" id="all">▶ ' + tx("Play all", "Escuchar todo") + '</button><button class="cta" id="dn">' + tx("Done", "Listo") + '</button>');
+  shell(id, i, '<p class="q">' + H(T(p.name)) + '</p><p class="sub">' + h(T(p.note || p.how)) + '</p>' + dlgBar() + dlgBlock(L, hide) + '<button class="ghost" id="all">▶ ' + tx("Play all", "Escuchar todo") + '</button><button class="cta" id="dn">' + tx("Done", "Listo") + '</button>');
   $$(".en.hid").forEach(e => e.onclick = () => e.classList.remove("hid"));
+  bindDlg();
   $("#all").onclick = () => play(L.map(l => l.f));
   $("#dn").onclick = () => finishStep(id, i);
 };
 E.adj = (id, i, p) => {
   const W = C.h40.words, X = C.h40.ex;
-  const row = (r, k, pre) => '<button data-clip="' + h(r.f) + '"><span class="w">' + H(r.tr) + '</span><span class="m"><span class="uni">' + h(es() ? T(r.en) : r.en) + '</span></span><span class="p">▶</span></button>';
+  const EM = { "kham / khama":"🔥", "kar / kara":"🧊", "gadol / gdola":"🐘", "katan / ktana":"🐜", "tov / tova":"👍", gam:"➕", ve:"🔗", "kafe kham, pitsa khama":"☕🔥 🍕🔥", "khalav kar, glida kara":"🥛🧊 🍦🧊", "lekhem gadol, pitsa gdola":"🍞🐘 🍕🐘", "shokolad katan, glida ktana":"🍫🐜 🍦🐜", "kafe tov, pitsa tova":"☕👍 🍕👍", "Ani gam rotse kafe.":"🙋➕☕", "kafe ve te":"☕🔗🍵" };
+  const row = (r, k, pre) => '<button data-clip="' + h(r.f) + '"><span class="w">' + (EM[r.tr] ? '<span class="wem">' + EM[r.tr] + '</span> ' : "") + H(r.tr) + '</span><span class="m"><span class="uni">' + h(es() ? T(r.en) : r.en) + '</span></span><span class="p">▶</span></button>';
   shell(id, i, '<p class="q">' + H(T(p.name)) + '</p><p class="sub">' + h(T(p.how)) + '</p><div class="kicker">' + tx("7 NEW WORDS", "7 PALABRAS NUEVAS") + '</div><div class="wk">' + W.map(row).join("") + '</div>' +
     '<div class="kicker">' + tx("EXAMPLES: HE-WORD, SHE-WORD", "EJEMPLOS: MASCULINA, FEMENINA") + '</div><div class="wk">' + X.map(row).join("") + '</div>' +
-    '<div class="kicker">' + tx("TWO SHORT DIALOGUES", "DOS DIÁLOGOS CORTOS") + '</div>' + dlgBlock(C.h40.mini) + dlgBlock(C.h40.cafe) + '<button class="cta" id="dn">' + tx("Done", "Listo") + '</button>');
-  bindClips($("#gb")); $("#dn").onclick = () => finishStep(id, i);
+    '<div class="kicker">' + tx("TWO SHORT DIALOGUES", "DOS DIÁLOGOS CORTOS") + '</div>' + dlgBar() + dlgBlock(C.h40.mini) + dlgBlock(C.h40.cafe) + '<button class="cta" id="dn">' + tx("Done", "Listo") + '</button>');
+  bindClips($("#gb")); bindDlg(); $("#dn").onclick = () => finishStep(id, i);
 };
 const PEOPLE = { Yonatan:{ e:"👨🏽", g:"m" }, Noa:{ e:"👩🏻", g:"f" }, Ben:{ e:"👦🏼", g:"m" }, Maya:{ e:"👧🏽", g:"f" }, Yosi:{ e:"👴🏻", g:"m" }, Dana:{ e:"👩🏻", g:"f" }, Yoni:{ e:"👨🏽", g:"m" }, Dani:{ e:"🧑🏽‍🍳", g:"m" }, "Teacher Eilai":{ e:"🧑‍🏫", g:"" }, You:{ e:"🙋", g:"" } };
 
@@ -596,7 +607,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1797873592"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1797873713"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
   render();
