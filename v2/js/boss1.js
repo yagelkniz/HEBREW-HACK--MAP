@@ -99,7 +99,7 @@ E.boss1 = (id, i, p) => {
     const it = P4[k]; let pick = it.rows.map(() => null), tries = 0;
     const draw = fb => {
       shell(id, i, head(tx("CHAT WITH NOA", "CHARLA CON NOA"), k + 1, P4.length) + '<div class="stage chatback"><div class="chat"><div class="msg"><span class="av she">👩🏻</span><div class="bub"><small>Noa</small>' + H(it.q) + '</div></div>' +
-        '<div class="mycard"><small>' + tx("Your answer", "Tu respuesta") + '</small><div class="mc">' + it.card + '</div></div>' +
+        '<div class="mycard"><small>' + tx("Your answer", "Tu respuesta") + '</small><div class="mc">' + it.card + '</div><div class="mce">' + h(it.en) + '</div></div>' +
         (pick.some(Boolean) ? '<div class="msg me"><div class="bub">' + H(line(pick.filter(Boolean))) + '</div></div>' : "") + '</div>' +
         it.rows.map((row, ri) => '<div class="tiles">' + shuffle(row.slice()).map(w => '<button class="tile' + (pick[ri] === w ? " in" : "") + '" data-r="' + ri + '" data-w="' + h(w) + '">' + H(w) + '</button>').join("") + '</div>').join("") +
         '<div id="fbx">' + (fb || "") + '</div><button class="cta" id="snd" ' + (pick.every(Boolean) ? "" : "disabled") + '>' + tx("Send", "Enviar") + ' ➤</button></div>', { p:(TOTAL - hp) / TOTAL * 100 });

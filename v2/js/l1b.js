@@ -85,7 +85,7 @@ E.g11 = (id, i, p) => {
     const rows = [["ken", "lo"], prons, forms, infs];
     const card = '<div class="mycard"><small>' + tx("Your answer", "Tu respuesta") + '</small><div class="mc">' + (r.yes ? "👍" : "👎") +
       (pi === 1 ? '<span class="av ' + gcls(PEOPLE[r.about].g) + '">' + PEOPLE[r.about].e + '</span>' : pi === 2 ? '<span>🙋' + PEOPLE[buddy].e + '</span>' : '<span>🙋</span>') +
-      '<span>' + VE[av] + '</span><span>' + ACT[ai] + '</span></div></div>';
+      '<span>' + VE[av] + '</span><span>' + ACT[ai] + '</span></div><div class="mce">' + h(en) + '</div></div>';
     let pick = rows.map(() => null), tries = 0;
     const draw = fb => {
       shell(id, i, scoreHead("💬", "CHAT BACK", '<b>' + (k + 1) + ' / ' + R.length + '</b><span>⭐ ' + score + '</span>') +
