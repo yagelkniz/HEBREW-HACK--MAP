@@ -299,13 +299,19 @@ E.g7 = (id, i, p) => {
   const RS = C.l1.RUSH, ITEMS = C.l1.RUSH_ITEMS, CL = shuffle(C.l1.RUSH3).slice(0, RS.customers);
   const PRO = { hu:"👨", hi:"👩", anachnu:"👫", hem:"👬", hen:"👭" }, VIC = { rotze:"💭", rotza:"💭", rotzim:"💭", rotzot:"💭", tzarich:"❗", tzricha:"❗", tzrichim:"❗", tzrichot:"❗" };
   let k = 0, lives = RS.lives, score = 0;
+  const WHO_EN = { hu:["He","s"], hi:["She","s"], anachnu:["We",""], hem:["They",""], hen:["They",""] };
+  const orderEn = t => { const n = t.includes("lo"), w = WHO_EN[t[0]] || ["", ""], vb = t[n ? 2 : 1], verb = /^tz/.test(vb) ? "need" : "want";
+    return w[0] + (n ? (w[1] ? " doesn't " : " don't ") + verb : " " + verb + w[1]) + " " + ITEMS[t[t.length - 1]][0] + "."; };
   const one = () => {
     if (k >= CL.length || lives <= 0) return endCard(id, i, { kicker:"RUSH HOUR", big:"⏱ " + score + " / " + CL.length, say:CL.slice(0, 3).map(c => ({ lat:sent(c.split("-")), clip:c + ".mp3" })) });
     const toks = CL[k].split("-"), neg = toks.includes("lo"), it = toks[toks.length - 1], pr = toks[0], vb = toks[neg ? 2 : 1];
     const secs = Math.max(RS.fastest, RS.seconds - k * .7); const v = VIEW;
     const pool = shuffle(Array.from(new Set(toks.concat([pr === "hu" ? "hi" : "hu", Object.keys(ITEMS).filter(x => x !== it)[Math.floor(Math.random() * 6)], neg ? "" : "lo"].filter(Boolean)))));
-    let picked = [], over = false;
-    shell(id, i, scoreHead("⏱", "RUSH HOUR", '<span>' + "❤️".repeat(lives) + '</span><b>' + (k + 1) + ' / ' + CL.length + '</b><span>⭐ ' + score + '</span>') + '<div class="stage sprint"><div class="order"><span>' + PRO[pr] + '</span><span>' + (neg ? "🚫" : "") + (VIC[vb] || "💭") + '</span><span>' + ITEMS[it][1] + '</span></div><div class="timer"><i id="tm"></i></div><div class="slot" id="sl"></div><div class="tiles">' +
+    let picked = [], over = false, slipped = false;
+    shell(id, i, scoreHead("⏱", "RUSH HOUR", '<span>' + "❤️".repeat(lives) + '</span><b>' + (k + 1) + ' / ' + CL.length + '</b><span>⭐ ' + score + '</span>') + '<div class="stage sprint"><div class="order"><span>' + PRO[pr] + '</span><span>' + (neg ? "🚫" : "") + (VIC[vb] || "💭") + '</span><span>' + ITEMS[it][1] + '</span></div>' +
+      (k < 3 ? '<p class="q" style="font-size:16px;margin:2px 0">“' + h(orderEn(toks)) + '”</p>' : "") +
+      '<p class="sub" style="margin:0">' + tx("Build the order: who + (lo) + want / need + what", "Arma el pedido: quién + (lo) + quiere / necesita + qué") + ' · 💭 ' + tx("want", "quiere") + ' · ❗ ' + tx("need", "necesita") + ' · 🚫 lo</p>' +
+      '<div class="timer"><i id="tm"></i></div><div class="slot" id="sl"></div><div class="tiles">' +
       pool.map((c, j) => '<button class="tile" data-c="' + j + '">' + H(disp(c)) + '</button>').join("") + '</div><div id="fbx"></div></div>', { p:k / CL.length * 100 });
     const bar = $("#tm"); bar.style.transition = "width " + secs + "s linear"; requestAnimationFrame(() => requestAnimationFrame(() => bar.style.width = "0%"));
     const lose = msg => { if (over) return; over = true; lives--; sfx.no(); $("#fbx").innerHTML = '<div class="fb oops">' + msg + " " + H(sent(toks)) + '</div>'; play(CL[k] + ".mp3"); setTimeout(() => { if (VIEW === v){ k++; one(); } }, 2200); };
@@ -313,7 +319,8 @@ E.g7 = (id, i, p) => {
     $$("[data-c]").forEach(b => b.onclick = () => { if (over) return; const c = pool[+b.dataset.c]; sfx.tap();
       if (c === toks[picked.length]){ picked.push(c); b.classList.add("used"); $("#sl").innerHTML = picked.map(x => '<span class="tile in">' + H(disp(x)) + '</span>').join("");
         if (picked.length === toks.length){ over = true; clearTimeout(t); score++; sfx.ok(); play(CL[k] + ".mp3"); $("#fbx").innerHTML = '<div class="fb good">☕ ' + praise() + '</div>'; setTimeout(() => { if (VIEW === v){ k++; one(); } }, 1200); } }
-      else { clearTimeout(t); lose(tx("Wrong word.", "Palabra equivocada.")); } });
+      else if (!slipped){ slipped = true; sfx.no(); b.classList.add("bad"); setTimeout(() => b.classList.remove("bad"), 500); $("#fbx").innerHTML = '<div class="fb oops">' + tx("Not that word. Look at the order again.", "Esa palabra no. Mira el pedido otra vez.") + '</div>'; }
+      else { clearTimeout(t); addRev({ lat:sent(toks), en:orderEn(toks), es:orderEn(toks), clip:CL[k] + ".mp3" }, 0); lose(tx("Wrong word.", "Palabra equivocada.")); } });
   };
   intro(id, i, "⏱ RUSH HOUR", [["🧾", tx("A customer shows the order: who, want or need, what.", "Un cliente muestra el pedido: quién, quiere o necesita, qué.")], ["🧩", tx("Tap the words in order before the clock runs out.", "Toca las palabras en orden antes de que se acabe el tiempo.")], ["❤️", tx("Three lives. The clock gets faster.", "Tres vidas. El reloj va más rápido.")]], null, one);
 };
