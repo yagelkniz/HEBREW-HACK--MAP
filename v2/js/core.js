@@ -405,7 +405,7 @@ function bindFull(){
   document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) exit(); });
 }
 E.embed = (id, i, p) => {
-  shell(id, i, '<p class="q">' + H(T(p.name)) + '</p><p class="sub">' + h(T(p.how || p.sub)) + '</p><iframe class="iframe tall" src="' + h(p.url) + '" allow="autoplay; fullscreen" allowfullscreen></iframe><a class="ghost" href="' + h(p.url) + '" target="_blank" rel="noopener">' + tx("Open full screen", "Pantalla completa") + ' ↗</a><button class="cta" id="dn">' + tx("I finished this", "Ya lo terminé") + '</button>');
+  shell(id, i, '<p class="q">' + H(T(p.name)) + '</p><p class="sub">' + h(T(p.how || p.sub)) + '</p><iframe class="iframe tall" src="' + h(p.url) + '" allow="autoplay; fullscreen" allowfullscreen></iframe><a class="ghost" href="' + h(p.open || p.url) + '" target="_blank" rel="noopener">' + tx("Open full screen", "Pantalla completa") + ' ↗</a><button class="cta" id="dn">' + tx("I finished this", "Ya lo terminé") + '</button>');
   $("#dn").onclick = () => finishStep(id, i);
 };
 function wkList(id, p){
@@ -626,7 +626,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1797885651"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1797889426"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
   render();
