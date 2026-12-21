@@ -136,15 +136,24 @@ E.g13 = (id, i, p) => {
     const r = GD.rounds[k], stg = k < 4 ? 1 : k < 8 ? 2 : 3, f = formOf(r), ans = [r.no ? "ein" : "yesh", f].concat(r.chips ? [r.t] : []);
     const rows = [["yesh", "ein"], C.l1.GD2_FORMS].concat(r.chips ? [r.chips] : []);
     const ppl = r.who.map(w => PPL[w]);
-    const viewTxt = { me:tx("It's you", "Eres tú"), us:tx("You + ", "Tú + ") + ppl.join(" + "), to:tx("Talking TO ", "Hablándole A ") + ppl.join(" + "), about:tx("Talking ABOUT ", "Hablando DE ") + ppl.join(" + ") }[r.view];
+    const viewTxt = { me:tx("You", "Tú"), us:tx("You + ", "Tú + ") + ppl.join(" + "), to:tx("Talking TO ", "Hablándole A ") + ppl.join(" + "), about:tx("Talking ABOUT ", "Hablando DE ") + ppl.join(" + ") }[r.view];
+    const thEn = TH[r.t][1], thEs = { coffee:"café", tea:"té", water:"agua", milk:"leche", bread:"pan", pizza:"pizza", cake:"pastel", sugar:"azúcar" }[thEn];
+    const many = ppl.length > 1, fem1 = !many && ppl[0] && PEOPLE[ppl[0]].g === "f";
+    const holderEn = { me:"I", us:"We", to:"You", about:many ? "They" : fem1 ? "She" : "He" }[r.view];
+    const holderEs = { me:"Yo", us:"Nosotros", to:"Tú", about:many ? "Ellos" : fem1 ? "Ella" : "Él" }[r.view];
+    const hasEn = r.no ? (r.view === "about" && !many ? " doesn't have " : " don't have ") : (r.view === "about" && !many ? " has " : " have ");
+    const task = es() ? holderEs + (r.no ? " no tengo/tiene " : " tengo/tiene ") + thEs + "." : holderEn + hasEn + thEn + ".";
+    const forW = many ? tx("The gift is for them", "El regalo es para ellos") : fem1 ? tx("The gift is for her", "El regalo es para ella") : tx("The gift is for him", "El regalo es para él");
+    const whoIs = { me:tx("The gift is for you", "El regalo es para ti"), us:tx("The gift is for you and ", "El regalo es para ti y ") + ppl.join(" + "), to:tx("You're talking to ", "Le hablas a ") + ppl.join(" + ") + ". " + forW, about:tx("You're talking about ", "Hablas de ") + ppl.join(" + ") + ". " + forW }[r.view] + (r.no ? tx(", but the box is empty.", ", pero la caja está vacía.") : ".");
     const viewIc = { me:"🤳", us:"🤳", to:"📱", about:"📷" }[r.view];
     const clip = r.clip.map(c => NC[c] || (c + ".mp3")).filter(c => FILESET.has(c));
     let pick = rows.map(() => null), tries = 0;
     const timer = GD.fast[stg - 1];
     const draw = fb => {
-      shell(id, i, scoreHead("🎁", "GIFT DROP", '<b>' + tx("Stage ", "Etapa ") + stg + '</b><b>' + (k + 1) + ' / ' + GD.rounds.length + '</b><span>⭐ ' + score + '</span>') + '<div class="stage buildgame"><div class="scene2"><div class="whos"><span class="who uni">' + viewIc + ' ' + h(viewTxt) + '</span>' +
+      shell(id, i, scoreHead("🎁", "GIFT DROP", '<b>' + tx("Stage ", "Etapa ") + stg + '</b><b>' + (k + 1) + ' / ' + GD.rounds.length + '</b><span>⭐ ' + score + '</span>') + '<div class="stage buildgame"><div class="scene2"><div class="whos">' + (r.view === "to" || r.view === "about" ? '<span class="who uni">' + viewIc + ' ' + h(viewTxt) + '</span>' : "") +
         ppl.map(n => '<span class="who ' + gcls(PEOPLE[n].g) + '">' + PEOPLE[n].e + ' ' + n + '</span>').join("") + (r.view === "me" || r.view === "us" ? '<span class="who ' + gcls(G()) + '">🙋 ' + tx("You", "Tú") + '</span>' : "") + '</div>' +
         '<div class="giftbox' + (r.no ? " empty" : "") + '"><span>' + (r.no ? "📭" : "🎁") + '</span><span class="thing">' + (r.no ? '<s>' + thingIcon(r.t) + '</s>' : thingIcon(r.t)) + '</span></div></div>' +
+                '<p class="gdtask"><b>' + (stg === 1 ? tx("Say it in Hebrew: ", "Dilo en hebreo: ") + '“' + h(task) + '”' : h(whoIs)) + '</b><span>' + (r.chips ? tx("Build: yesh / ein + who has it + the thing", "Arma: yesh / ein + quién lo tiene + la cosa") : tx("Build: yesh / ein + who has it", "Arma: yesh / ein + quién lo tiene")) + '</span></p>' +
         (timer && !fb ? '<div class="timer"><i id="tm"></i></div>' : "") +
         '<div class="slot">' + pick.map(x => x ? '<span class="tile in">' + H(x) + '</span>' : '<span class="tile ghosted">…</span>').join("") + '</div>' +
         rows.map((row, ri) => '<div class="tiles">' + row.map(w => '<button class="tile' + (pick[ri] === w ? " in" : "") + '" data-r="' + ri + '" data-w="' + h(w) + '">' + H(w) + (ri === 2 ? " " + thingIcon(w) : "") + '</button>').join("") + '</div>').join("") +
@@ -152,7 +161,7 @@ E.g13 = (id, i, p) => {
       $$("[data-r]").forEach(b => b.onclick = () => { sfx.tap(); pick[+b.dataset.r] = b.dataset.w; draw(); });
       if (timer && !fb && !$("#tm").dataset.go){ const bar = $("#tm"); bar.dataset.go = 1; bar.style.transition = "width " + timer + "s linear"; requestAnimationFrame(() => requestAnimationFrame(() => bar.style.width = "0%")); }
       $("#drop").onclick = () => { if (pick.join(" ") === ans.join(" ")){ if (!tries) score++; sfx.win(); $("#drop").remove();
-          $("#fbx").innerHTML = sayCard(cap(ans.join(" ")) + ".", "", clip.join("|")); bindClips($("#fbx")); clip.length && play(clip); $("#sd").onclick = () => { k++; one(); }; }
+          $("#fbx").innerHTML = sayCard(cap(ans.join(" ")) + ".", es() ? "" : task, clip.join("|")); bindClips($("#fbx")); clip.length && play(clip); $("#sd").onclick = () => { k++; one(); }; }
         else { tries++; sfx.no(); const w = ans.findIndex((x, j) => pick[j] !== x);
           const why = [r.no ? tx("Empty box: ein.", "Caja vacía: ein.") : tx("The gift is there: yesh.", "El regalo está: yesh."), tx("Who has it? ", "¿Quién lo tiene? ") + h(viewTxt) + " → " + f, tx("Which thing is it?", "¿Qué cosa es?")][w];
           pick = rows.map(() => null); draw('<div class="fb oops">' + why + '</div>'); } };
