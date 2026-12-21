@@ -26,7 +26,8 @@ const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
-const nm = () => S.name || "Eli";
+const latinName = n => /^[A-Za-zÀ-ÿ'’ .-]+$/.test(n || "") && /[A-Za-z]/.test(n || "");
+const nm = () => latinName(S.name) ? S.name : "Eli";
 const G = () => S.g === "f" ? "f" : "m";
 const ctx = () => ({ g:G(), name:nm() });
 function bump(k, n){ k = String(k).toLowerCase(); S.hard[k] = Math.max(0, (S.hard[k] || 0) + n); save(); }
@@ -194,7 +195,7 @@ function keyword(id){ const L = LES(id); if (/^boss/.test(id)) return ""; const 
 function go(v){ stopAudio(); VIEW = v; window.scrollTo(0, 0); render(); }
 function render(){
   document.documentElement.lang = S.lang;
-  if (!S.name || !S.g) return onboarding();
+  if (!S.name || !S.g || !latinName(S.name)) return onboarding();
   if (VIEW.name === "home") return home();
   if (VIEW.name === "lesson") return lesson(VIEW.id);
   if (VIEW.name === "step") return openStep(VIEW.id, VIEW.i);
@@ -213,7 +214,7 @@ function openStep(id, i){
 function onboarding(){
   $("#app").innerHTML = '<div class="top"><img class="logo" src="img/logo.png" alt="HEBREW HACK">' + langToggle() + '</div><div class="gbody" style="gap:16px">' +
     '<div class="greet card" style="margin:6px 0"><img src="img/avatar.webp" alt=""><div><b>Shalom!</b><span>' + tx("I'm Teacher Eilai. Two quick things and we start.", "Soy Teacher Eilai. Dos cosas rápidas y empezamos.") + '</span></div></div>' +
-    '<div class="card col"><b>' + tx("What's your name?", "¿Cómo te llamas?") + '</b><input class="txt" id="nm" maxlength="18" autocomplete="given-name" placeholder="' + tx("Your first name", "Tu nombre") + '" value="' + h(S.name || "") + '"></div>' +
+    '<div class="card col"><b>' + tx("What's your name?", "¿Cómo te llamas?") + '</b><input class="txt" id="nm" maxlength="18" autocomplete="given-name" placeholder="' + tx("Your first name, in English letters", "Tu nombre, en letras latinas") + '" value="' + h(S.name || "") + '"></div>' +
     '<div class="card col"><b>' + tx("When people talk to you in Hebrew, they say…", "Cuando te hablan en hebreo, te dicen…") + '</b><div class="gpick"><button class="he ' + (S.g === "m" ? "on" : "") + '" data-g="m"><b>ata</b>' + tx("to a man", "a un hombre") + '</button><button class="she ' + (S.g === "f" ? "on" : "") + '" data-g="f"><b>at</b>' + tx("to a woman", "a una mujer") + '</button></div>' +
     '<span class="sub" style="text-align:left">' + tx("Hebrew changes some words for a man or a woman (rotse / rotsa). We'll talk to you the right way.", "El hebreo cambia algunas palabras para un hombre o una mujer (rotse / rotsa). Te hablaremos de la forma correcta.") + '</span></div>' +
     '<div class="card col"><b>' + tx("Where are you starting?", "¿Desde dónde empiezas?") + '</b><span class="sub" style="text-align:left">' + tx("No wrong answer. We'll set up your map.", "No hay respuesta equivocada. Preparamos tu mapa.") + '</span>' +
@@ -223,7 +224,7 @@ function onboarding(){
   $$("[data-g]").forEach(b => b.onclick = () => { g = b.dataset.g; sfx.tap(); $$("[data-g]").forEach(x => x.classList.toggle("on", x === b)); });
   $$("[data-st]").forEach(b => b.onclick = () => { st = +b.dataset.st; sfx.tap(); $$("[data-st]").forEach(x => x.classList.toggle("on", x === b)); });
   $("#nm").oninput = e => { S.name = e.target.value.trim() ? cap(e.target.value.trim()) : ""; };
-  $("#go").onclick = () => { const n = $("#nm").value.trim(); if (!n) return toast(tx("Type your name first", "Primero escribe tu nombre")); if (!g) return toast(tx("Pick ata or at", "Elige ata o at"));
+  $("#go").onclick = () => { const n = $("#nm").value.trim(); if (!n) return toast(tx("Type your name first", "Primero escribe tu nombre")); if (!latinName(n)) return toast(tx("Type your name in English letters, like Dana", "Escribe tu nombre en letras latinas, como Dana")); if (!g) return toast(tx("Pick ata or at", "Elige ata o at"));
     S.name = cap(n); S.g = g; if (st === 1) S.open = true; save(); sfx.win(); go({ name:"home" }); };
 }
 
@@ -268,7 +269,7 @@ function settings(){
     '<button class="cta" id="ssave">' + tx("Save", "Guardar") + '</button><button class="ghost" id="sreset">' + tx("Reset my progress", "Borrar mi progreso") + '</button></div>');
   let g = S.g;
   v.querySelectorAll("[data-sg]").forEach(b => b.onclick = () => { g = b.dataset.sg; v.querySelectorAll("[data-sg]").forEach(x => x.classList.toggle("on", x === b)); });
-  v.querySelector("#ssave").onclick = () => { const n = v.querySelector("#sn").value.trim(); if (n) S.name = cap(n); S.g = g; S.open = v.querySelector("#so").checked; save(); v.remove(); render(); };
+  v.querySelector("#ssave").onclick = () => { const n = v.querySelector("#sn").value.trim(); if (n && !latinName(n)) return toast(tx("Type your name in English letters, like Dana", "Escribe tu nombre en letras latinas, como Dana")); if (n) S.name = cap(n); S.g = g; S.open = v.querySelector("#so").checked; save(); v.remove(); render(); };
   v.querySelector("#sreset").onclick = () => { if (v.dataset.c){ ["done", "hard", "best"].forEach(k => S[k] = {}); S.xp = 0; S.streak = 0; save(); v.remove(); go({ name:"home" }); } else { v.dataset.c = 1; v.querySelector("#sreset").textContent = tx("Tap again to reset", "Toca otra vez para borrar"); } };
 }
 
@@ -585,7 +586,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1797872004"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1797872165"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
   render();
