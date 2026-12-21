@@ -5,7 +5,7 @@
 /* ---------------- state ---------------- */
 const KEY = "hh_v2";
 const S = (() => { try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } })();
-S.lang = S.lang || "en"; S.xp = S.xp || 0; S.streak = S.streak || 0; S.done = S.done || {}; S.hard = S.hard || {}; S.lv = S.lv || 1; S.best = S.best || {};
+S.lang = S.lang || "en"; S.xp = S.xp || 0; S.streak = S.streak || 0; S.done = S.done || {}; S.hard = S.hard || {}; S.lv = S.lv || 1; S.best = S.best || {}; S.rev = S.rev || {};
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
 let C = null;              // course data
 const E = {};              // engines by step type
@@ -137,6 +137,38 @@ const playBtn = (clip, cls) => clip ? '<button class="pb ' + (cls || "") + '" da
 function bindClips(root){ (root || document).querySelectorAll("[data-clip]").forEach(b => b.onclick = e => { e.stopPropagation(); play(b.dataset.clip.split("|")); }); }
 const alive = v => () => VIEW === v;
 
+/* ---------------- daily Review: graduated interval recall (Pimsleur) ----------------
+   Every item has a box. Box 0 = due tomorrow, then 1, 3, 7, 14, 30 days. Easy moves it up a box, Hard sends it back to box 0. */
+const GAPS = [1, 1, 3, 7, 14, 30];
+function dayStr(d){ d = d || new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function inDays(n){ return dayStr(new Date(Date.now() + n * 864e5)); }
+function addRev(it, box){
+  if (!it || !it.lat) return; const k = ckey(it.lat); if (!k) return;
+  const old = S.rev[k]; box = box || 0;
+  if (old && old.b <= box && box > 0) return;   // already scheduled sooner
+  S.rev[k] = { lat:it.lat, en:it.en || "", es:it.es || it.en || "", clip:it.clip || clipOf(it.lat), emo:it.emo || "", b:box, due:inDays(GAPS[box]) };
+  save();
+}
+const revDue = () => Object.keys(S.rev).filter(k => S.rev[k].due <= dayStr());
+function review(){
+  const keys = shuffle(revDue()).slice(0, 12); let k = 0, said = 0;
+  const one = () => {
+    if (k >= keys.length){ touchStreak(); save(); sfx.win(); confetti();
+      $("#app").innerHTML = '<div class="top"><button class="bk" id="back">⌂ ' + tx("Home", "Inicio") + '</button></div><div class="gbody"><div class="say res"><div class="kicker">' + tx("REVIEW DONE", "REPASO HECHO") + '</div><div class="big">🔁 ' + said + '</div><span class="sub">' + tx("lines said out loud · back tomorrow with new ones", "frases dichas en voz alta · mañana vuelven otras") + '</span></div><button class="cta" id="hm">' + tx("Back to my journey", "Volver a mi recorrido") + '</button></div>';
+      $("#back").onclick = $("#hm").onclick = () => go({ name:"home" }); return; }
+    const it = S.rev[keys[k]];
+    $("#app").innerHTML = '<div class="gh"><button class="bk" id="gbk">⌂ ' + tx("Home", "Inicio") + '</button><div class="bar"><i style="width:' + (k / keys.length * 100) + '%"></i></div><span class="chip lime">⚡ ' + S.xp + '</span></div><div class="gbody"><div class="kicker">🔁 ' + tx("DAILY REVIEW", "REPASO DIARIO") + ' · ' + (k + 1) + ' / ' + keys.length + '</div>' +
+      '<div class="say"><div class="emo">' + (it.emo || "🗣️") + '</div><div class="en big2">' + h(es() ? (it.es || it.en) : it.en) + '</div><svg class="ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle id="rg" cx="22" cy="22" r="19"/></svg><p class="sub">' + tx("Say it in Hebrew, out loud, before the ring closes.", "Dilo en hebreo, en voz alta, antes de que se cierre el círculo.") + '</p><div id="rv"></div></div><button class="cta" id="sh">' + tx("I said it · show me", "Ya lo dije · muéstramelo") + '</button></div>';
+    $("#gbk").onclick = () => go({ name:"home" });
+    const rg = $("#rg"); rg.style.transition = "stroke-dashoffset 6s linear"; requestAnimationFrame(() => requestAnimationFrame(() => rg.style.strokeDashoffset = "120"));
+    $("#sh").onclick = () => { said++; S.xp += 1; $("#rv").innerHTML = '<div class="tr">' + H(it.lat) + '</div>'; it.clip && play(it.clip);
+      $("#sh").outerHTML = '<div class="pair"><button class="ghost" id="hd">' + tx("Hard", "Difícil") + '</button><button class="cta" id="ez">' + tx("Easy", "Fácil") + '</button></div>';
+      $("#ez").onclick = () => { sfx.ok(); it.b = Math.min(it.b + 1, GAPS.length - 1); it.due = inDays(GAPS[it.b]); save(); k++; one(); };
+      $("#hd").onclick = () => { sfx.tap(); it.b = 0; it.due = inDays(1); bump(it.lat, 1); save(); k++; one(); }; };
+  };
+  one();
+}
+
 /* ---------------- course structure ---------------- */
 const ORDER = () => C.levels.flatMap(l => l.ids);
 const LES = id => C.lessons[id];
@@ -164,6 +196,7 @@ function render(){
   if (VIEW.name === "home") return home();
   if (VIEW.name === "lesson") return lesson(VIEW.id);
   if (VIEW.name === "step") return openStep(VIEW.id, VIEW.i);
+  if (VIEW.name === "review") return review();
 }
 function openStep(id, i){
   const p = parts(id)[i];
@@ -216,12 +249,15 @@ function home(){
   const nextLv = C.levels[S.lv];
   $("#app").innerHTML = topbar() +
     '<div class="greet card" style="margin:8px 16px 12px"><img src="img/avatar.webp" alt=""><div><b>Shalom, ' + h(nm()) + '!</b><span>' + tx("Short lessons, out loud. Tap the glowing lesson.", "Lecciones cortas, en voz alta. Toca la lección que brilla.") + '</span></div></div>' +
+    (() => { const n = revDue().length, all = Object.keys(S.rev).length; if (!all) return "";
+      return '<button class="revcard' + (n ? " due" : "") + '" id="rev"><span>🔁</span><span><b>' + tx("Daily review", "Repaso diario") + '</b><i>' + (n ? n + tx(" lines are waiting for you", " frases te esperan") : tx("All done for today. Back tomorrow.", "Todo listo por hoy. Vuelve mañana.")) + '</i></span>' + (n ? '<em>' + Math.min(n, 12) + '</em>' : "") + '</button>'; })() +
     '<div class="levels">' + C.levels.map(l => '<button class="lv ' + (l.n === S.lv ? "on" : "") + '" data-lv="' + l.n + '"><small>' + tx("LEVEL ", "NIVEL ") + l.n + '</small><b>' + h(es() ? LV_ES[l.n] : l.title) + '</b><i>' + lvDone(l) + ' / ' + l.ids.length + '</i></button>').join("") + '</div>' +
     '<div class="promise"><small>' + tx("LEVEL ", "NIVEL ") + lv.n + '</small><h2>' + h(es() ? LV_ES[lv.n] : lv.title) + '</h2><p>' + h(es() ? LV_PROM_ES[lv.n] : lv.promise) + '</p><div class="row"><div class="bar"><i style="width:' + (lvDone(lv) / lv.ids.length * 100) + '%"></i></div><b style="font-size:13px">' + lvDone(lv) + ' / ' + lv.ids.length + ' ' + tx("done", "hechas") + '</b></div></div>' +
     '<div class="map">' + nodes + '</div><div class="foot">' + (nextLv ? '<button class="ghost sm" data-lv="' + nextLv.n + '">' + tx("Next: Level ", "Sigue: nivel ") + nextLv.n + ' · ' + h(es() ? LV_ES[nextLv.n] : nextLv.title) + ' ›</button>' : tx("The end of the map. Mazal tov!", "Fin del mapa. ¡Mazal tov!")) + '</div>';
   $$("[data-node]").forEach(b => b.onclick = () => { sfx.pop(); go({ name:"lesson", id:b.dataset.node }); });
   $$("[data-lv]").forEach(b => b.onclick = () => { S.lv = +b.dataset.lv; save(); sfx.tap(); home(); window.scrollTo(0, 0); });
   $("#set").onclick = settings;
+  const rv = $("#rev"); rv && (rv.onclick = () => { if (!revDue().length) return toast(tx("Nothing due today. Come back tomorrow.", "Nada pendiente hoy. Vuelve mañana.")); sfx.pop(); go({ name:"review" }); });
 }
 function settings(){
   const v = sheet('<h2>' + tx("Settings", "Ajustes") + '</h2><div class="col"><b>' + tx("Your name", "Tu nombre") + '</b><input class="txt" id="sn" value="' + h(S.name) + '" maxlength="18">' +
@@ -412,7 +448,7 @@ function rateLoop(id, i, items, o){
     let t = null;
     const reveal = () => { clearTimeout(t); $("#rv").innerHTML = '<div class="tr">' + H(it.lat) + '</div>'; it.clip && play(it.clip);
       $("#sh").outerHTML = '<p class="sub">' + tx("How was it?", "¿Cómo te fue?") + '</p><div class="pair"><button class="ghost" id="hd">' + tx("Hard", "Difícil") + '</button><button class="cta" id="ez">' + tx("Easy", "Fácil") + '</button></div>';
-      $("#ez").onclick = () => { sfx.ok(); bump(it.k, -1); k++; one(); }; $("#hd").onclick = () => { sfx.tap(); bump(it.k, 2); k++; one(); }; };
+      $("#ez").onclick = () => { sfx.ok(); bump(it.k, -1); k++; one(); }; $("#hd").onclick = () => { sfx.tap(); bump(it.k, 2); addRev(it, 0); k++; one(); }; };
     $("#sh").onclick = reveal;
     if (o.ring){ const rg = $("#rg"); rg.style.transition = "stroke-dashoffset 5s linear"; requestAnimationFrame(() => { rg.style.strokeDashoffset = "120"; }); const v = VIEW; t = setTimeout(() => { if (VIEW === v && $("#sh")) reveal(); }, 5000); }
   };
@@ -444,6 +480,7 @@ E.g21 = (id, i, p) => {
   bindClips($("#gb"));
   $("#dn").onclick = () => {
     complete(id, i); sfx.win(); confetti();
+    rcItems(id).forEach(x => addRev(x, 1));   // the lesson's lines come back for review in a day
     const ld = lessonDone(id), o = ORDER(), nextL = o[o.indexOf(id) + 1];
     shell(id, i, '<div class="say res"><div class="kicker">' + (ld ? tx("LESSON COMPLETE", "LECCIÓN COMPLETADA") : tx("NICE WORK", "MUY BIEN")) + '</div><div class="big">⭐</div><p class="q">' + h(T(LES(id).title)) + '</p><span class="chip lime" style="align-self:center">⚡ ' + S.xp + ' XP · 🔥 ' + S.streak + '</span>' +
       (!ld ? '<p class="sub">' + tx("A few steps are still open in this lesson.", "Aún quedan pasos abiertos en esta lección.") + '</p>' : "") + '</div>' +
@@ -476,7 +513,7 @@ E.g23 = (id, i, p) => {
       $("#sh").onclick = () => { $("#rv").innerHTML = '<div class="tr">' + H(it.lat) + '</div>'; play(it.clip);
         $("#sh").outerHTML = '<div class="pair"><button class="ghost" id="nt">' + tx("Not yet", "Todavía no") + '</button><button class="cta" id="gt">' + tx("Got it", "Lo tengo") + '</button></div>';
         $("#gt").onclick = () => { sfx.ok(); q.shift(); n++; one(); };
-        $("#nt").onclick = () => { sfx.tap(); const x = q.shift(); bump(it.k, 1); if (!again.has(x)){ again.add(x); q.push(x); } else n++; one(); }; };
+        $("#nt").onclick = () => { sfx.tap(); const x = q.shift(); bump(it.k, 1); addRev(it, 0); if (!again.has(x)){ again.add(x); q.push(x); } else n++; one(); }; };
     };
     one();
   };

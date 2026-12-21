@@ -24,6 +24,7 @@ function bigEmoji(text){ const m = String(text).match(/(\p{Extended_Pictographic
 function playRound(host, r, cfg){
   const o = V39.prep(r, ctx(), cfg.skin === "boss" ? "chatback" : cfg.skin);
   const sc = o.scene; let misses = 0, picked = [], done = false, timer = null, left = 0;
+  const first = !!cfg.first && !cfg.timer;   /* Pimsleur anticipation: say it before you see the choices */
   const lineClip = sc.line ? clipOf(sc.line) : "";
   const sayClip = clipOf(o.say) || clipOf(o.answer);
   const listen = o.listen;
@@ -44,11 +45,20 @@ function playRound(host, r, cfg){
   } else {
     body = '<div class="slot" id="slot"></div><div class="tiles" id="tiles">' + o.chips.map((c, k) => '<button class="tile" data-t="' + k + '">' + H(c) + '</button>').join("") + '</div><button class="cta" id="ck" disabled>' + tx("Check", "Revisar") + '</button>';
   }
-  host.innerHTML = '<div class="scene2">' + '<div class="whos">' + whoChips(o, r) + '</div>' + sceneHtml + '</div>' + (cfg.timer ? '<div class="timer"><i id="tm"></i></div>' : "") + body + '<div id="fbx"></div>';
+  host.innerHTML = '<div class="scene2">' + '<div class="whos">' + whoChips(o, r) + '</div>' + sceneHtml + '</div>' + (cfg.timer ? '<div class="timer"><i id="tm"></i></div>' : "") +
+    (first ? '<div class="sayfirst" id="sf"><div class="kicker">🎙 ' + tx("SAY IT FIRST", "DILO PRIMERO") + '</div><svg class="ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle id="rg" cx="22" cy="22" r="19"/></svg><p class="sub">' + tx("What do you answer? Say the whole line out loud, then check the choices.", "¿Qué respondes? Di la frase completa en voz alta y luego mira las opciones.") + '</p><div class="pair"><button class="ghost" id="sfskip">' + tx("Show the choices", "Ver las opciones") + '</button><button class="cta" id="sfsaid">' + tx("I said it", "Ya lo dije") + ' +1⚡</button></div></div>' : "") +
+    '<div id="bodyS"' + (first ? ' style="display:none"' : "") + '>' + body + '</div><div id="fbx"></div>';
   bindClips(host);
   if (lineClip) setTimeout(() => play(lineClip), 250);
   const reveal = () => { const ln = host.querySelector("#ln"); if (ln && listen) ln.innerHTML = H(sc.line); };
   const stopT = () => { clearInterval(timer); timer = null; };
+  if (first){
+    const rg = host.querySelector("#rg"); rg.style.transition = "stroke-dashoffset 6s linear"; requestAnimationFrame(() => requestAnimationFrame(() => rg.style.strokeDashoffset = "120"));
+    const v = VIEW; let opened = false;
+    const open = said => { if (opened) return; opened = true; if (said){ S.xp += 1; save(); sfx.pop(); } host.querySelector("#sf").remove(); host.querySelector("#bodyS").style.display = ""; };
+    host.querySelector("#sfsaid").onclick = () => open(true); host.querySelector("#sfskip").onclick = () => open(false);
+    setTimeout(() => { if (VIEW === v && document.body.contains(host)) open(false); }, 6000);
+  }
   if (cfg.timer){
     left = cfg.timer; const bar = host.querySelector("#tm"); bar.style.transition = "width " + cfg.timer + "s linear"; requestAnimationFrame(() => requestAnimationFrame(() => bar.style.width = "0%"));
     const v = VIEW; timer = setInterval(() => { if (VIEW !== v || !document.body.contains(host)){ stopT(); return; } left -= .25; if (left <= 0){ stopT(); if (!done){ misses = 2; showHint(true); glowRight(); } } }, 250);
@@ -59,9 +69,11 @@ function playRound(host, r, cfg){
   function glowRight(){ host.querySelectorAll("[data-o]").forEach(b => { if (b.dataset.o === o.correct) b.classList.add("glow"); });
     if (o.mode === "build"){ const want = o.tokens[picked.length]; host.querySelectorAll("[data-t]").forEach(b => { if (!b.classList.contains("used") && V39.norm(b.textContent) === want) b.classList.add("glow"); }); } }
   function miss(btn){ misses++; sfx.no(); if (btn){ btn.classList.remove("bad"); void btn.offsetWidth; btn.classList.add("bad"); } showHint(); if (misses >= 2) glowRight(); lineClip && listen && play(lineClip); }
+  const full0 = () => o.mode === "frame" ? (o.before ? o.before + " " : "") + o.correct + (o.glue ? "" : " ") + (o.after || "") + (o.punct || "") : o.answer;
   function win(){
     if (done) return; done = true; stopT(); reveal(); sfx.ok();
     const stars = misses === 0 ? 2 : misses === 1 ? 1 : 0;
+    if (stars < 2) addRev({ lat:o.say || full0(), en:o.sayEn || o.en, clip:clipOf(o.say) || clipOf(o.answer) }, 0);
     host.querySelectorAll(".o4, .tile").forEach(b => b.disabled = true);
     const full = o.mode === "frame" ? (o.before ? o.before + " " : "") + o.correct + (o.glue ? "" : " ") + (o.after || "") + (o.punct || "") : o.answer;
     fb.innerHTML = '<div class="saycard"><div class="kicker">🎙 ' + tx("SAY IT", "DILO") + '</div><div class="tr">' + H(o.say || full) + '</div><div class="en">' + h(es() ? T(o.sayEn || o.en) : (o.sayEn || o.en)) + '</div>' +
@@ -97,7 +109,7 @@ E.g16 = (id, i, p) => {
     const r = Gm.rounds[k];
     const host = shell(id, i, '<div class="ghead ' + Gm.engine + '"><span>' + (info.icon || EN.icon) + ' ' + H(Gm.name) + '</span><b>' + tx("Stage ", "Etapa ") + r.stage + ' · ' + h(tE(EN.stage[r.stage - 1])) + '</b><span>⭐ ' + stars + '</span></div><div class="dots">' + Gm.rounds.map((x, j) => '<i class="' + (j < k ? "d" : j === k ? "c" : "") + '"></i>').join("") + '</div><div id="rh" class="stage ' + Gm.engine + '"></div>', { p:k / Gm.rounds.length * 100 });
     const timer = Gm.engine === "quickpick" && r.stage === 3 ? 8 : 0;
-    playRound($("#rh"), r, { skin:Gm.engine, timer, onDone:(s, o) => { stars += s; if (s === 2) first++; said.push({ lat:o.say || o.answer, en:o.sayEn || o.en, clip:clipOf(o.say) || clipOf(o.answer) }); k++; run(); } });
+    playRound($("#rh"), r, { skin:Gm.engine, timer, first:true, onDone:(s, o) => { stars += s; if (s === 2) first++; said.push({ lat:o.say || o.answer, en:o.sayEn || o.en, clip:clipOf(o.say) || clipOf(o.answer) }); k++; run(); } });
   };
   const end = () => {
     const max = Gm.rounds.length * 2, rank = stars >= max * .8 ? EN.ranks[0] : stars >= max * .5 ? EN.ranks[1] : EN.ranks[2];
@@ -123,7 +135,7 @@ E.g17 = (id, i, p) => {
       shell(id, i, '<div class="arena st' + stage + '"><img class="bossav" src="img/' + BOSS_AV[id] + '.webp" alt=""><div class="banner2">' + (ph.banner || "⚔️") + '</div><div class="kicker light">' + tx("STAGE ", "ETAPA ") + stage + ' · ' + h(tE(ph.name)).toUpperCase() + '</div><p class="sub light">' + B.rounds.filter(x => x.stage === stage).length + tx(" rounds", " rondas") + (stage === 3 ? tx(" · timer on", " · con reloj") : "") + '</p>' + hp() + '<button class="cta" id="go3">' + tx("Fight", "A luchar") + '</button></div>', { p:k / B.rounds.length * 100 });
       sfx.win(); $("#go3").onclick = run; return; }
     shell(id, i, '<div class="arena mini st' + stage + '"><div class="row"><img class="bossav sm" src="img/' + BOSS_AV[id] + '.webp" alt=""><div style="flex:1"><div class="kicker light" style="text-align:left">' + h(PH[stage].tag) + ' · ' + (k + 1) + ' / ' + B.rounds.length + '</div>' + hp() + '</div><b class="light">⭐ ' + stars + '</b></div></div><div id="rh" class="stage boss"></div>', { p:k / B.rounds.length * 100 });
-    playRound($("#rh"), r, { skin:"boss", timer:stage === 3 ? 15 : 0, onDone:(s, o) => { stars += s; if (s === 2) first++; said.push({ lat:o.say || o.answer, en:o.sayEn || o.en, clip:clipOf(o.say) || clipOf(o.answer) }); k++; run(); } });
+    playRound($("#rh"), r, { skin:"boss", timer:stage === 3 ? 15 : 0, first:stage < 3, onDone:(s, o) => { stars += s; if (s === 2) first++; said.push({ lat:o.say || o.answer, en:o.sayEn || o.en, clip:clipOf(o.say) || clipOf(o.answer) }); k++; run(); } });
   };
   const end = () => {
     const max = B.rounds.length * 2, rank = stars >= max * .8 ? B.ranks[0] : stars >= max * .5 ? B.ranks[1] : B.ranks[2];
