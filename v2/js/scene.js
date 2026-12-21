@@ -32,7 +32,7 @@ function playRound(host, r, cfg){
   const P = PEOPLE[sp] || null;
   let sceneHtml = "";
   if (sc.line){
-    sceneHtml = '<div class="msg"><span class="av ' + gcls(P ? P.g : "") + '">' + (P ? P.e : "💬") + '</span><div class="bub"><small>' + h(sc.who || sp) + '</small><span id="ln">' + (listen ? '<span class="hidden-line">• • •</span>' : H(sc.line)) + '</span> ' + (lineClip ? playBtn(lineClip, "sm") : "") + '</div></div>' + (sc.rest ? '<div class="rest">' + H(sc.rest) + '</div>' : "");
+    sceneHtml = '<div class="msg"><span class="av ' + gcls(P ? P.g : "") + '">' + (P ? P.e : "💬") + '</span><div class="bub"><small>' + h(sc.who || sp) + '</small><span id="ln">' + (listen ? '<button class="hidden-line peekbtn" type="button">• • • <small>👁 ' + tx("show", "ver") + '</small></button>' : H(sc.line)) + '</span> ' + (lineClip ? playBtn(lineClip, "sm") : "") + '</div></div>' + (sc.rest ? '<div class="rest">' + H(sc.rest) + '</div>' : "");
   } else {
     const em = cfg.skin === "quickpick" ? bigEmoji(sc.text) : "";
     sceneHtml = (em ? '<div class="pic">' + em + '</div>' : "") + '<div class="prompt">' + H(sc.text) + '</div>';
@@ -51,6 +51,7 @@ function playRound(host, r, cfg){
   bindClips(host);
   if (lineClip) setTimeout(() => play(lineClip), 250);
   const reveal = () => { const ln = host.querySelector("#ln"); if (ln && listen) ln.innerHTML = H(sc.line); };
+  { const pb = host.querySelector(".peekbtn"); pb && (pb.onclick = e => { e.stopPropagation(); reveal(); }); }
   const stopT = () => { clearInterval(timer); timer = null; };
   if (first){
     const rg = host.querySelector("#rg"); rg.style.transition = "stroke-dashoffset 6s linear"; requestAnimationFrame(() => requestAnimationFrame(() => rg.style.strokeDashoffset = "120"));
@@ -125,6 +126,7 @@ const BOSS_OF = { boss1:"COUNTER RUSH", boss4:"RUSH HOUR CAFÉ", boss2:"THE BIG 
 const BOSS_AV = { boss1:"av-boss1", boss4:"av-boss2", boss2:"av-boss3", boss3:"av-boss4" };
 const BOSS_ICON = { boss1:"☕", boss4:"⏱", boss2:"🍽️", boss3:"🗺️" };
 E.g17 = (id, i, p) => {
+  if (id === "boss1" && E.boss1) return E.boss1(id, i, p);
   const B = C.plan.bosses.find(b => b.name === BOSS_OF[id]); if (!B) return E.__missing(id, i, p);
   const PH = C.boss_phase; let k = 0, stars = 0, first = 0, stage = 0; const said = [];
   const hp = () => '<div class="hp"><span>' + BOSS_ICON[id] + '</span><div class="bar boss"><i style="width:' + ((B.rounds.length - k) / B.rounds.length * 100) + '%"></i></div><b>' + (B.rounds.length - k) + '</b></div>';
