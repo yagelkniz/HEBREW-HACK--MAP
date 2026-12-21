@@ -76,7 +76,7 @@ function playRound(host, r, cfg){
     if (stars < 2) addRev({ lat:o.say || full0(), en:o.sayEn || o.en, clip:clipOf(o.say) || clipOf(o.answer) }, 0);
     host.querySelectorAll(".o4, .tile").forEach(b => b.disabled = true);
     const full = o.mode === "frame" ? (o.before ? o.before + " " : "") + o.correct + (o.glue ? "" : " ") + (o.after || "") + (o.punct || "") : o.answer;
-    fb.innerHTML = '<div class="saycard"><div class="kicker">🎙 ' + tx("SAY IT", "DILO") + '</div><div class="tr">' + H(o.say || full) + '</div><div class="en">' + h(es() ? T(o.sayEn || o.en) : (o.sayEn || o.en)) + '</div>' +
+    fb.innerHTML = '<div class="saycard"><div class="kicker">🗣️ ' + tx("NOW SAY IT OUT LOUD", "AHORA DILO EN VOZ ALTA") + '</div><div class="tr">' + H(o.say || full) + '</div><div class="en">' + h(es() ? T(o.sayEn || o.en) : (o.sayEn || o.en)) + '</div>' +
       '<div class="pair">' + (sayClip ? '<button class="ghost" id="hm">▶ ' + tx("Hear it", "Escuchar") + '</button>' : "") + '<button class="rec sm" id="rc">🎙️</button><button class="cta" id="sd">' + tx("I said it", "Ya lo dije") + '</button></div><span class="sub" id="rs"></span></div>';
     if (sayClip){ $("#hm").onclick = () => play(sayClip); setTimeout(() => play(sayClip), 300); }
     recButton(host.querySelector("#rc"), host.querySelector("#rs"), u => { if (u) play(sayClip, () => playUrl(u)); });

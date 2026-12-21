@@ -8,7 +8,7 @@ const disp = t => DISP[t] || lat(t);
 const sent = (tokens, q) => { const s = tokens.map(disp).join(" "); return cap(s) + (q ? "?" : "."); };
 const fileOf = (tokens, q) => { const f = tokens.join("-") + (q ? "_q" : "") + ".mp3"; return FILESET.has(f) ? f : ""; };
 const scoreHead = (icon, name, right) => '<div class="ghead"><span>' + icon + " " + name + '</span>' + (right || "") + '</div>';
-const sayCard = (line, en, clip) => '<div class="saycard"><div class="kicker">🎙 ' + tx("SAY IT", "DILO") + '</div><div class="tr">' + H(line) + '</div>' + (en ? '<div class="en">' + h(en) + '</div>' : "") + '<div class="pair">' + (clip ? '<button class="ghost" data-clip="' + h(clip) + '">▶ ' + tx("Hear it", "Escuchar") + '</button>' : "") + '<button class="cta" id="sd">' + tx("I said it", "Ya lo dije") + '</button></div></div>';
+const sayCard = (line, en, clip) => '<div class="saycard"><div class="kicker">🗣️ ' + tx("NOW SAY IT OUT LOUD", "AHORA DILO EN VOZ ALTA") + '</div><div class="tr">' + H(line) + '</div>' + (en ? '<div class="en">' + h(en) + '</div>' : "") + '<div class="pair">' + (clip ? '<button class="ghost" data-clip="' + h(clip) + '">▶ ' + tx("Hear it", "Escuchar") + '</button>' : "") + '<button class="cta" id="sd">' + tx("I said it", "Ya lo dije") + '</button></div></div>';
 
 /* ---------------- BY EAR: hear a sentence, tap what it means ---------------- */
 E.g8 = (id, i, p) => {
@@ -20,7 +20,7 @@ E.g8 = (id, i, p) => {
   const one = () => {
     if (k >= rounds.length) return endCard(id, i, { kicker:"BY EAR", big:"👂 " + score + " / " + rounds.length, say:rounds.slice(-3).map(r => { const t = make(r.it[0]); return { lat:sent(t, r.it[3]), en:r.it[1], clip:fileOf(t, r.it[3]) }; }) });
     const r = rounds[k], toks = make(r.it[0]), clip = fileOf(toks, r.it[3]); let tries = 0;
-    shell(id, i, scoreHead("👂", "BY EAR", '<b>' + (k + 1) + ' / ' + rounds.length + '</b><span>⭐ ' + score + '</span>') + '<div class="stage quickpick"><button class="play big" id="pl">▶</button><p class="sub">' + tx("Tap the sentence you heard", "Toca la frase que oíste") + '</p><div class="opts4">' +
+    shell(id, i, scoreHead("👂", "BY EAR", '<b>' + (k + 1) + ' / ' + rounds.length + '</b><span>⭐ ' + score + '</span>') + '<div class="stage quickpick"><button class="play big" id="pl">▶</button><p class="sub">' + tx("Tap the sentence you heard, then say it out loud", "Toca la frase que oíste y dila en voz alta") + '</p><div class="opts4">' +
       r.opts.map((x, j) => '<button class="o4 ' + OPT_COLORS[j] + '" data-o="' + j + '"><span style="font-size:26px;display:block">' + x[2] + '</span>' + h(es() ? T(x[1]) : x[1]) + '</button>').join("") + '</div><div id="fbx"></div></div>', { p:k / rounds.length * 100 });
     const hear = () => { if (!$("#pl")) return; $("#pl").classList.add("on"); play(clip, () => { const q = $("#pl"); q && q.classList.remove("on"); }); };
     $("#pl").onclick = hear; setTimeout(hear, 300);
