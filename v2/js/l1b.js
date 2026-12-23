@@ -80,7 +80,7 @@ E.g11 = (id, i, p) => {
     const ans = [r.yes ? "ken" : "lo", pr, vf(av, form), ai];
     const sub = pi === 0 ? tx("I", "yo") : pi === 2 ? tx("we", "nosotros") : (pr === "hi" ? tx("she", "ella") : tx("he", "él"));
     const en = es() ? (r.yes ? "Sí, " : "No, ") + (pi === 1 ? sub + " " : "") + VES[av][pi] + " " + IES[ai] + "."
-                    : (r.yes ? "Yes, " : "No, ") + sub + " " + VEN[av][pi === 1 ? 1 : 0] + " to " + IEN[ai] + ".";
+                    : (r.yes ? "Yes, " : "No, ") + sub + " " + VEN[av][pi === 1 ? 1 : 0] + (av === "yakhol" ? " " : " to ") + IEN[ai] + ".";
     // rows: easy rounds show fewer forms
     let forms = r.st === 1 ? shuffle([vf(av, me), vf(av, oth)]) : ["m", "f", "mp", "fp"].map(f => vf(av, f));
     if (r.st > 1){ const right = vf(av, form); const others = shuffle(forms.filter(f => f !== right)); if (av !== r.qv) others[0] = vf(r.qv, form); forms = shuffle([right].concat(others.slice(0, 3))); }
@@ -88,7 +88,7 @@ E.g11 = (id, i, p) => {
     const prons = r.st === 1 ? ["ani", "ata", "at"].filter((x, j, a) => a.indexOf(x) === j) : ["ani", "hu", "hi", "anakhnu"];
     const rows = [["ken", "lo"], prons, forms, infs];
     const card = '<div class="mycard"><small>' + tx("Your answer", "Tu respuesta") + '</small><div class="mc">' + (r.yes ? "👍" : "👎") +
-      (pi === 1 ? '<span class="av ' + gcls(PEOPLE[r.about].g) + '">' + PEOPLE[r.about].e + '</span>' : pi === 2 ? '<span>🙋' + PEOPLE[buddy].e + '</span>' : '<span>🙋</span>') +
+      (pi === 1 ? '<span class="av ' + gcls(PEOPLE[r.about].g) + '">' + PEOPLE[r.about].e + '</span>' : pi === 2 ? '<span>🙋' + PEOPLE[buddy].e + '</span>' : '<span>' + (me === "f" ? "🙋‍♀️" : "🙋‍♂️") + '</span>') +
       '<span>' + VE[av] + '</span><span>' + ACT[ai] + '</span></div><div class="mce">' + h(en) + '</div></div>';
     /* advanced rounds: say it first, then the words come as ONE mixed pool (no rows to eliminate from) */
     const poolMode = r.st >= 3, sayFirst = r.st >= 2;
