@@ -171,6 +171,18 @@ E.g18 = function(id, i, s){
   const known = []; const missedC = new Set(); let pos = 0, firstTry = 0, rounds = 0;
   const myView = VIEW; const alive = () => VIEW === myView;
   const dots = () => '<div class="dots">' + W.map(w => { const cur = Q[pos] && Q[pos].k === "round" ? Q[pos].r.w : (Q[pos] ? (PASS_ROUNDS.find(r => r.new === Q[pos].c) || {}).w : 4); return '<i class="' + (w < cur ? "d" : w === cur ? "c" : "") + '"></i>'; }).join("") + '</div>';
+  /* before the game: the countries of this check, with sound, and the mi- / me- rule */
+  const CS = Q.filter(x => x.k === "intro").map(x => x.c);
+  const countries = () => {
+    shell(id, i, '<div class="kicker">' + tx("THE COUNTRIES", "LOS PAÍSES") + '</div><p class="q">' + tx("Hear each country before you check passports.", "Escucha cada país antes de revisar pasaportes.") + '</p>' +
+      '<div class="wk">' + CS.map(c => '<button data-cc="' + c + '"><span class="w">' + flagImg(c, "flag sm") + ' ' + CT[c].lat + '</span><span class="m"><span class="uni">' + h(Lo(CT[c])) + '</span></span><span class="p">▶</span></button>' +
+        '<button data-cf="' + c + '"><span class="w" style="padding-left:34px">' + fromLat(c) + '</span><span class="m"><span class="uni">' + tx("from ", "de ") + h(Lo(CT[c])) + '</span></span><span class="p">▶</span></button>').join("") + '</div>' +
+      '<div class="fb info" style="text-align:left">💡 <b>mi-</b> = ' + tx("from", "de") + ': mi-Israel, mi-Kanada. ' + tx("Before an A or E sound it becomes", "Antes de un sonido A o E se vuelve") + ' <b>me-</b>: me-Artsot ha-Brit.</div>' +
+      '<button class="cta" id="go">' + tx("Check passports", "Revisar pasaportes") + ' 🛂</button>');
+    $$("[data-cc]").forEach(b => b.onclick = () => play(cClip(b.dataset.cc)));
+    $$("[data-cf]").forEach(b => b.onclick = () => play(fromClip(b.dataset.cf)));
+    $("#go").onclick = () => { CS.forEach(c => known.push(c)); Q.splice(0, Q.length, ...Q.filter(x => x.k !== "intro")); step(); };
+  };
   const step = () => {
     if (!alive()) return;
     if (pos >= Q.length) return review();
@@ -267,11 +279,11 @@ E.g18 = function(id, i, s){
     $("#dn").onclick = () => finishStep(id, i);
   };
   const ht = howto(tx("PASSPORT CHECK", "CONTROL DE PASAPORTES"), [
-    ["🚩", tx("New country? Hear it and tap its flag.", "¿País nuevo? Escúchalo y toca su bandera.")],
+    ["🚩", tx("First hear the countries and how to say \"from\": mi-Israel.", "Primero escucha los países y cómo decir \"de\": mi-Israel.")],
     ["🛂", tx("Then check: the passport, the people, and one sentence like <b>Hu mi-Tsarfat.</b>", "Luego revisa: el pasaporte, las personas y una frase como <b>Hu mi-Tsarfat.</b>")],
     ["⚖️", tx("Tap <b>MATCH</b> or <b>NOT A MATCH</b>. If it's wrong, only one thing is off: the country or the word for the person. Fix it.", "Toca <b>COINCIDE</b> o <b>NO COINCIDE</b>. Si no coincide, solo una cosa está mal: el país o la palabra de la persona. Corrígela.")],
     ["🔁", tx("No timer. A missed passport comes back later.", "Sin tiempo. Un pasaporte fallado vuelve más tarde.")]
-  ], tx("Open the border", "Abrir la frontera"), step);
+  ], tx("Open the border", "Abrir la frontera"), countries);
   shell(id, i, ht.html); ht.bind();
 }
 
