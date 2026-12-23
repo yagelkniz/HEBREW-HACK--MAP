@@ -424,7 +424,7 @@ E.food = (id, i, p) => {
   const gl = r => { const g = pg(r); if (r.g === "mf"){ const [a, b] = lat(r.lat).split(" / "); return b ? '<span class="tm">' + h(a) + '</span> / <span class="tf">' + h(b) + '</span>' : H(r.lat); } return '<span class="' + ({ m:"tm", f:"tf" }[g] || "") + '">' + H(r.lat) + '</span>'; };
   const rows = W.map((r, k) => '<button data-k="' + k + '"><span class="w">' + (r.emo ? r.emo + " " : "") + gl(r) + '</span><span class="m"><span class="' + gcls(pg(r)) + '">' + h(es() ? (r.es || T(r.en)) : r.en) + '</span></span><span class="p">▶</span></button>').join("");
   shell(id, i, '<p class="q">' + H(T(p.name)) + '</p><p class="sub">' + h(T(p.how)) + '</p><div class="legend"><span class="he">' + tx("to / about a man", "a / de un hombre") + '</span><span class="she">' + tx("to / about a woman", "a / de una mujer") + '</span><span class="uni">' + tx("same for everyone", "igual para todos") + '</span></div>' +
-    '<div class="wk">' + rows + '</div>' + (p.tip ? '<div class="fb info" style="text-align:left">💡 ' + (es() ? (p.tipEs || p.tip) : p.tip) + '</div>' : "") + '<button class="ghost" id="all">▶ ' + tx("Play all", "Escuchar todo") + '</button><button class="cta" id="dn" disabled>' + tx("I've heard them", "Ya las escuché") + ' (0/' + W.length + ')</button>');
+    '<button class="ghost" id="all">▶ ' + tx("Play all", "Escuchar todo") + '</button>' + '<div class="wk">' + rows + '</div>' + (p.tip ? '<div class="fb info" style="text-align:left">💡 ' + (es() ? (p.tipEs || p.tip) : p.tip) + '</div>' : "") + '<button class="cta" id="dn" disabled>' + tx("I've heard them", "Ya las escuché") + ' (0/' + W.length + ')</button>');
   const need = Math.min(W.length, 6);
   const mark = k => { heard.add(k); $$("[data-k]").forEach(b => b.classList.toggle("on", +b.dataset.k === k)); const d = $("#dn"); if (!d) return; d.textContent = tx("I've heard them", "Ya las escuché") + " (" + heard.size + "/" + W.length + ")"; setP(heard.size / W.length * 100); if (heard.size >= need) d.disabled = false; };
   $$("[data-k]").forEach(b => b.onclick = () => { const k = +b.dataset.k; mark(k); play(W[k].clip); });
@@ -446,8 +446,8 @@ function dlgBlock(lines, hide){
 }
 E.dlg = (id, i, p) => {
   const L = C.h40[p.dlg] || [];
-  const hide = p.dlg === "p1a";
-  shell(id, i, '<p class="q">' + H(T(p.name)) + '</p><p class="sub">' + h(T(p.note || p.how)) + '</p>' + dlgBar() + dlgBlock(L, hide) + '<button class="ghost" id="all">▶ ' + tx("Play all", "Escuchar todo") + '</button><button class="cta" id="dn">' + tx("Done", "Listo") + '</button>');
+  const hide = false;
+  shell(id, i, '<p class="q">' + H(T(p.name)) + '</p><p class="sub">' + h(T(p.note || p.how)) + '</p>' + '<button class="ghost" id="all">▶ ' + tx("Play all", "Escuchar todo") + '</button>' + dlgBar() + dlgBlock(L, hide) + '<button class="cta" id="dn">' + tx("Done", "Listo") + '</button>');
   $$(".en.hid").forEach(e => e.onclick = () => e.classList.remove("hid"));
   bindDlg();
   $("#all").onclick = () => play(L.map(l => l.f));
@@ -630,7 +630,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798051930"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1798052542"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
   render();
