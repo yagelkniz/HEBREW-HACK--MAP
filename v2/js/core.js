@@ -523,7 +523,7 @@ function rateLoop(id, i, items, o){
     const it = items[k];
     shell(id, i, '<div class="kicker">' + h(o.kicker) + ' · ' + (k + 1) + ' / ' + items.length + '</div><div class="say"><div class="emo">' + (it.emo || "🗣️") + '</div><div class="en big2">' + h(es() ? it.es : it.en) + '</div>' +
       (o.ring ? '<svg class="ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle id="rg" cx="22" cy="22" r="19"/></svg>' : "") +
-      '<p class="sub">' + tx("Say it in Hebrew, out loud.", "Dilo en hebreo, en voz alta.") + '</p><div class="row" style="justify-content:center;gap:10px"><button class="rec" id="rc">🎙️</button><span class="sub" id="rs" style="text-align:left">' + tx("Optional, then compare with Eilai", "Opcional, luego compara con Eilai") + '</span></div><div id="rv"></div></div><button class="cta" id="sh">' + tx("Show me", "Muéstramelo") + '</button>', { p:k / items.length * 100 });
+      '<p class="askline">' + tx("🗣️ <b>How do you say this in Hebrew?</b><br>Say it out loud, then tap <b>Show me</b>.", "🗣️ <b>¿Cómo se dice en hebreo?</b><br>Dilo en voz alta y toca <b>Muéstramelo</b>.") + '</p><div class="row" style="justify-content:center;gap:10px"><button class="rec" id="rc">🎙️</button><span class="sub" id="rs" style="text-align:left">' + tx("Optional, then compare with Eilai", "Opcional, luego compara con Eilai") + '</span></div><div id="rv"></div></div><button class="cta" id="sh">' + tx("Show me", "Muéstramelo") + '</button>', { p:k / items.length * 100 });
     let t = null;
     const reveal = () => { clearTimeout(t); $("#rv").innerHTML = '<div class="tr">' + H(it.lat) + '</div>'; it.clip && play(it.clip);
       $("#sh").outerHTML = '<p class="sub">' + tx("How was it?", "¿Cómo te fue?") + '</p><div class="pair"><button class="ghost" id="hd">' + tx("Hard", "Difícil") + '</button><button class="cta" id="ez">' + tx("Easy", "Fácil") + '</button></div>';
@@ -589,7 +589,7 @@ E.g23 = (id, i, p) => {
     const one = () => {
       if (!q.length) return finishStep(id, i, tx("You said it all!", "¡Lo dijiste todo!"));
       const it = items[q[0]];
-      shell(id, i, '<div class="kicker">' + (mode === "memory" ? tx("SAY IT · FROM MEMORY", "DILO · DE MEMORIA") : tx("SAY IT · 2 / 2 · FROM MEMORY", "DILO · 2 / 2 · DE MEMORIA")) + " · " + (n + 1) + "/" + total + '</div><div class="say"><div class="emo">' + (it.emo || "🗣️") + '</div><div class="en big2">' + h(es() ? it.es : it.en) + '</div><p class="sub">' + tx("Say it in Hebrew, out loud. Then check.", "Dilo en hebreo, en voz alta. Luego revisa.") + '</p><div class="row" style="justify-content:center;gap:10px"><button class="rec" id="rc">🎙️</button><span class="sub" id="rs" style="text-align:left">' + tx("Optional, then compare with Eilai", "Opcional, luego compara con Eilai") + '</span></div><div id="rv"></div></div><button class="cta" id="sh">' + tx("Show me", "Muéstramelo") + '</button>', { p:mode === "memory" ? n / total * 100 : 50 + n / total * 50 });
+      shell(id, i, '<div class="kicker">' + (mode === "memory" ? tx("SAY IT · FROM MEMORY", "DILO · DE MEMORIA") : tx("SAY IT · 2 / 2 · FROM MEMORY", "DILO · 2 / 2 · DE MEMORIA")) + " · " + (n + 1) + "/" + total + '</div><div class="say"><div class="emo">' + (it.emo || "🗣️") + '</div><div class="en big2">' + h(es() ? it.es : it.en) + '</div><p class="askline">' + tx("🗣️ <b>How do you say this in Hebrew?</b><br>Say it out loud, then tap <b>Show me</b>.", "🗣️ <b>¿Cómo se dice en hebreo?</b><br>Dilo en voz alta y toca <b>Muéstramelo</b>.") + '</p><div class="row" style="justify-content:center;gap:10px"><button class="rec" id="rc">🎙️</button><span class="sub" id="rs" style="text-align:left">' + tx("Optional, then compare with Eilai", "Opcional, luego compara con Eilai") + '</span></div><div id="rv"></div></div><button class="cta" id="sh">' + tx("Show me", "Muéstramelo") + '</button>', { p:mode === "memory" ? n / total * 100 : 50 + n / total * 50 });
       let mine = null; recButton($("#rc"), $("#rs"), u => { mine = u; });
       $("#sh").onclick = () => { $("#rv").innerHTML = '<div class="tr">' + H(it.lat) + '</div>' + (mine ? '<div class="pair"><button class="ghost" id="pm2" style="flex:1">▶ Eilai</button><button class="ghost" id="py2" style="flex:1">▶ ' + tx("Me", "Yo") + '</button></div>' : ""); play(it.clip); const rr = $("#rc") && $("#rc").parentElement; if (rr && mine) rr.style.display = "none";
         if (mine){ $("#pm2").onclick = () => play(it.clip); $("#py2").onclick = () => playUrl(mine); }
@@ -630,7 +630,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798051570"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1798051684"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
   render();
