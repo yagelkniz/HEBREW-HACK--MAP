@@ -115,13 +115,17 @@ async function micOn(){
 /* a record button: tap to start, tap to stop (auto stop at 5 s). cb(url) */
 function recButton(btn, status, cb){
   let rec = null, chunks = [];
+  /* the button says what it does: Record yourself → Stop → Record again */
+  const small = btn.classList.contains("sm");
+  const label = t => { if (small) btn.textContent = t === "stop" ? "■" : "🎙️"; else btn.innerHTML = t === "stop" ? "■ " + tx("Stop", "Parar") : "🎙️ " + (t === "again" ? tx("Record again", "Grabar otra vez") : tx("Record yourself", "Grábate")); };
+  label("first");
   btn.onclick = async () => {
     if (rec && rec.state === "recording"){ rec.stop(); return; }
     if (!(await micOn())){ toast(tx("No microphone here. Say it out loud.", "No hay micrófono aquí. Dilo en voz alta.")); cb && cb(null); return; }
     stopAudio(); chunks = []; try{ rec = new MediaRecorder(MIC.stream); }catch(e){ cb && cb(null); return; }
     rec.ondataavailable = e => chunks.push(e.data);
-    rec.onstop = () => { btn.classList.remove("on"); btn.textContent = "🎙️"; const url = URL.createObjectURL(new Blob(chunks, { type:rec.mimeType || "audio/webm" })); if (status){ status.innerHTML = '<button class="chip mine" type="button">▶ ' + tx("Hear myself", "Escucharme") + '</button> <span>' + tx("or tap 🎙️ to record again", "o toca 🎙️ para grabar otra vez") + '</span>'; status.querySelector(".mine").onclick = () => playUrl(url); } cb && cb(url); };
-    rec.start(); btn.classList.add("on"); btn.textContent = "■"; status && (status.textContent = tx("Recording… tap to stop", "Grabando… toca para parar"));
+    rec.onstop = () => { btn.classList.remove("on"); label("again"); const url = URL.createObjectURL(new Blob(chunks, { type:rec.mimeType || "audio/webm" })); if (status){ status.innerHTML = '<button class="chip mine" type="button">▶ ' + tx("Hear myself", "Escucharme") + '</button>'; status.querySelector(".mine").onclick = () => playUrl(url); } cb && cb(url); };
+    rec.start(); btn.classList.add("on"); label("stop"); status && (status.textContent = tx("Recording… say it now", "Grabando… dilo ahora"));
     setTimeout(() => { if (rec && rec.state === "recording") rec.stop(); }, 5000);
   };
 }
@@ -470,7 +474,7 @@ E.reply = (id, i, p) => {
     shell(id, i, '<div class="kicker">' + tx("REPLY DIALOGUE", "DIÁLOGO") + ' · ' + (k + 1) + ' / ' + R.items.length + '</div><div class="chat">' +
       '<div class="msg"><span class="av ' + gcls(P.g) + '">' + P.e + '</span><div class="bub"><small>' + who + '</small>' + H(q) + ' ' + playBtn(qc, "sm") + '<span class="en">' + h(T(it.qen)) + '</span></div></div></div>' +
       '<div class="ctx"><span style="font-size:24px">🎯</span><div><small>' + tx("YOUR ANSWER", "TU RESPUESTA") + '</small><b>' + h(T(it.cue)) + '</b></div></div>' +
-      '<div class="say" style="padding:14px"><button class="rec" id="rc">🎙️</button><span class="sub" id="rs">' + tx("Record your answer, or say it out loud", "Graba tu respuesta, o dila en voz alta") + '</span><div id="rv"></div></div><button class="cta" id="sh">' + tx("Show the model answer", "Ver la respuesta modelo") + '</button>', { p:k / R.items.length * 100 });
+      '<div class="say" style="padding:14px"><button class="rec" id="rc">🎙️</button><span class="sub" id="rs">' + tx("Optional. Or just say it out loud.", "Opcional. O solo dilo en voz alta.") + '</span><div id="rv"></div></div><button class="cta" id="sh">' + tx("Show the model answer", "Ver la respuesta modelo") + '</button>', { p:k / R.items.length * 100 });
     setTimeout(() => qc && play(qc), 300);
     let mine = null; recButton($("#rc"), $("#rs"), u => { mine = u; });
     $("#sh").onclick = () => {
@@ -519,7 +523,7 @@ function rateLoop(id, i, items, o){
     const it = items[k];
     shell(id, i, '<div class="kicker">' + h(o.kicker) + ' · ' + (k + 1) + ' / ' + items.length + '</div><div class="say"><div class="emo">' + (it.emo || "🗣️") + '</div><div class="en big2">' + h(es() ? it.es : it.en) + '</div>' +
       (o.ring ? '<svg class="ring" viewBox="0 0 44 44"><circle cx="22" cy="22" r="19"/><circle id="rg" cx="22" cy="22" r="19"/></svg>' : "") +
-      '<p class="sub">' + tx("Say it in Hebrew, out loud.", "Dilo en hebreo, en voz alta.") + '</p><div class="row" style="justify-content:center;gap:10px"><button class="rec" id="rc">🎙️</button><span class="sub" id="rs" style="text-align:left">' + tx("Record yourself (optional), then compare", "Grábate (opcional) y luego compara") + '</span></div><div id="rv"></div></div><button class="cta" id="sh">' + tx("Show me", "Muéstramelo") + '</button>', { p:k / items.length * 100 });
+      '<p class="sub">' + tx("Say it in Hebrew, out loud.", "Dilo en hebreo, en voz alta.") + '</p><div class="row" style="justify-content:center;gap:10px"><button class="rec" id="rc">🎙️</button><span class="sub" id="rs" style="text-align:left">' + tx("Optional, then compare with Eilai", "Opcional, luego compara con Eilai") + '</span></div><div id="rv"></div></div><button class="cta" id="sh">' + tx("Show me", "Muéstramelo") + '</button>', { p:k / items.length * 100 });
     let t = null;
     const reveal = () => { clearTimeout(t); $("#rv").innerHTML = '<div class="tr">' + H(it.lat) + '</div>'; it.clip && play(it.clip);
       $("#sh").outerHTML = '<p class="sub">' + tx("How was it?", "¿Cómo te fue?") + '</p><div class="pair"><button class="ghost" id="hd">' + tx("Hard", "Difícil") + '</button><button class="cta" id="ez">' + tx("Easy", "Fácil") + '</button></div>';
@@ -571,7 +575,7 @@ E.g23 = (id, i, p) => {
     if (k >= items.length) return stage2();
     const it = items[k]; let mineUrl = null;
     shell(id, i, '<div class="kicker">' + tx("SAY IT · 1 / 2 · HEAR IT, SAY IT", "DILO · 1 / 2 · ESCUCHA Y DILO") + ' · ' + (k + 1) + '/' + items.length + '</div><div class="say"><div class="emo">' + (it.emo || "🗣️") + '</div><div class="tr">' + H(it.lat) + '</div><div class="en">' + h(es() ? it.es : it.en) + '</div>' +
-      '<button class="play" id="pl">▶</button>' + (useMic ? '<button class="rec" id="rc">🎙️</button><span class="sub" id="rs">' + tx("Tap to record yourself", "Toca para grabarte") + '</span><div class="pair" id="cmp" style="display:none"><button class="ghost" id="pm">▶ ' + tx("Model", "Modelo") + '</button><button class="ghost" id="py">▶ ' + tx("You", "Tú") + '</button></div>' : '<span class="sub">' + tx("Say it out loud, like the model.", "Dilo en voz alta, como el modelo.") + '</span>') +
+      '<button class="play" id="pl">▶</button>' + (useMic ? '<button class="rec" id="rc">🎙️</button><span class="sub" id="rs">' + tx("Then compare with Eilai", "Luego compara con Eilai") + '</span><div class="pair" id="cmp" style="display:none"><button class="ghost" id="pm">▶ ' + tx("Model", "Modelo") + '</button><button class="ghost" id="py">▶ ' + tx("You", "Tú") + '</button></div>' : '<span class="sub">' + tx("Say it out loud, like the model.", "Dilo en voz alta, como el modelo.") + '</span>') +
       '</div><button class="cta" id="nx">' + (useMic ? tx("Next", "Siguiente") : tx("I said it", "Ya lo dije")) + '</button><button class="ghost" id="tomem">🧠 ' + tx("I know these: straight from memory", "Ya las sé: directo de memoria") + '</button>', { p:k / items.length * 50 });
     const hear = () => { if (!$("#pl")) return; $("#pl").classList.add("on"); play(it.clip, () => { const q = $("#pl"); q && q.classList.remove("on"); }); };
     $("#pl").onclick = hear; setTimeout(hear, 250);
@@ -585,7 +589,7 @@ E.g23 = (id, i, p) => {
     const one = () => {
       if (!q.length) return finishStep(id, i, tx("You said it all!", "¡Lo dijiste todo!"));
       const it = items[q[0]];
-      shell(id, i, '<div class="kicker">' + (mode === "memory" ? tx("SAY IT · FROM MEMORY", "DILO · DE MEMORIA") : tx("SAY IT · 2 / 2 · FROM MEMORY", "DILO · 2 / 2 · DE MEMORIA")) + " · " + (n + 1) + "/" + total + '</div><div class="say"><div class="emo">' + (it.emo || "🗣️") + '</div><div class="en big2">' + h(es() ? it.es : it.en) + '</div><p class="sub">' + tx("Say it in Hebrew, out loud. Then check.", "Dilo en hebreo, en voz alta. Luego revisa.") + '</p><div class="row" style="justify-content:center;gap:10px"><button class="rec" id="rc">🎙️</button><span class="sub" id="rs" style="text-align:left">' + tx("Record yourself (optional), then compare", "Grábate (opcional) y luego compara") + '</span></div><div id="rv"></div></div><button class="cta" id="sh">' + tx("Show me", "Muéstramelo") + '</button>', { p:mode === "memory" ? n / total * 100 : 50 + n / total * 50 });
+      shell(id, i, '<div class="kicker">' + (mode === "memory" ? tx("SAY IT · FROM MEMORY", "DILO · DE MEMORIA") : tx("SAY IT · 2 / 2 · FROM MEMORY", "DILO · 2 / 2 · DE MEMORIA")) + " · " + (n + 1) + "/" + total + '</div><div class="say"><div class="emo">' + (it.emo || "🗣️") + '</div><div class="en big2">' + h(es() ? it.es : it.en) + '</div><p class="sub">' + tx("Say it in Hebrew, out loud. Then check.", "Dilo en hebreo, en voz alta. Luego revisa.") + '</p><div class="row" style="justify-content:center;gap:10px"><button class="rec" id="rc">🎙️</button><span class="sub" id="rs" style="text-align:left">' + tx("Optional, then compare with Eilai", "Opcional, luego compara con Eilai") + '</span></div><div id="rv"></div></div><button class="cta" id="sh">' + tx("Show me", "Muéstramelo") + '</button>', { p:mode === "memory" ? n / total * 100 : 50 + n / total * 50 });
       let mine = null; recButton($("#rc"), $("#rs"), u => { mine = u; });
       $("#sh").onclick = () => { $("#rv").innerHTML = '<div class="tr">' + H(it.lat) + '</div>' + (mine ? '<div class="pair"><button class="ghost" id="pm2" style="flex:1">▶ Eilai</button><button class="ghost" id="py2" style="flex:1">▶ ' + tx("Me", "Yo") + '</button></div>' : ""); play(it.clip); const rr = $("#rc") && $("#rc").parentElement; if (rr && mine) rr.style.display = "none";
         if (mine){ $("#pm2").onclick = () => play(it.clip); $("#py2").onclick = () => playUrl(mine); }
@@ -626,7 +630,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798051313"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1798051570"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
   render();

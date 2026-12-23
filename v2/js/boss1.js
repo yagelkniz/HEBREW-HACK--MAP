@@ -125,7 +125,7 @@ E.boss1 = (id, i, p) => {
     if (k >= P5.length) return end();
     const it = P5[k]; let mine2 = null;
     shell(id, i, head(tx("CLOSING TIME", "HORA DE CERRAR"), k + 1, P5.length) + '<div class="say"><div class="emo">' + it.emo + '</div><div class="en big2">' + h(it.en) + '</div><p class="sub">' + tx("Say it in Hebrew, out loud. Then check.", "Dilo en hebreo, en voz alta. Luego revisa.") + '</p>' +
-      '<div class="row" style="justify-content:center;gap:10px"><button class="rec" id="rc">🎙️</button><span class="sub" id="rs" style="text-align:left">' + tx("Record yourself (optional)", "Grábate (opcional)") + '</span></div><div id="rv"></div></div><button class="cta" id="sh">' + tx("Show me", "Muéstramelo") + '</button>', { p:(TOTAL - hp) / TOTAL * 100 });
+      '<div class="row" style="justify-content:center;gap:10px"><button class="rec" id="rc">🎙️</button><span class="sub" id="rs" style="text-align:left">' + tx("Optional", "Opcional") + '</span></div><div id="rv"></div></div><button class="cta" id="sh">' + tx("Show me", "Muéstramelo") + '</button>', { p:(TOTAL - hp) / TOTAL * 100 });
     recButton($("#rc"), $("#rs"), u => { mine2 = u; });
     $("#sh").onclick = () => {
       $("#rv").innerHTML = '<div class="tr">' + H(it.lat) + '</div>' + (mine2 ? '<div class="pair"><button class="ghost" id="pm2" style="flex:1">▶ Eilai</button><button class="ghost" id="py2" style="flex:1">▶ ' + tx("Me", "Yo") + '</button></div>' : "");

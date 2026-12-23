@@ -98,8 +98,8 @@ a{color:inherit}
 .legend{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.legend span{font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px}
 .say{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
 .say .emo{font-size:40px}.tr{font-size:28px;font-weight:900;line-height:1.15}.en{font-size:15px;color:var(--muted);font-weight:700}
-.rec{width:74px;height:74px;border-radius:50%;background:var(--cta);border:2.5px solid var(--deep);font-size:28px;box-shadow:0 4px 0 var(--deep);flex:none}
-.rec.sm{width:52px;height:52px;font-size:20px}.rec.on{background:#E44;animation:pulse 1s infinite}
+.rec{min-width:74px;height:58px;padding:0 20px;border-radius:999px;background:var(--cta);border:2.5px solid var(--deep);font-size:18px;font-weight:800;color:var(--deep);box-shadow:0 4px 0 var(--deep);flex:none;white-space:nowrap}
+.rec.sm{min-width:52px;width:52px;height:52px;padding:0;border-radius:50%;font-size:20px}.rec.on{background:#E44;animation:pulse 1s infinite}
 .play{width:80px;height:80px;border-radius:50%;background:var(--inner);box-shadow:0 0 0 7px rgba(250,172,204,.45),0 4px 0 var(--line);display:grid;place-items:center;font-size:28px}
 .play.on{animation:pulse 1s infinite}@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(250,172,204,.7),0 4px 0 var(--line)}}
 .pair{display:flex;gap:8px;width:100%;align-items:center}.pair>*{flex:1}.pair>.rec{flex:none}
@@ -222,7 +222,7 @@ body.noscroll{overflow:hidden}
 .snapt.c1{background:var(--c1)}.snapt.c2{background:var(--c2)}.snapt.c3{background:var(--c3)}.snapt.c4{background:var(--c4)}
 .snapt{min-height:110px;border-radius:20px;border:0;display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.18)}
 .snapt .ppl{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}.snapt .pp{width:46px;height:46px;font-size:26px;margin:0}
-.chip.mine{background:var(--she);border-color:var(--ink);color:var(--ink);height:38px;font-size:15px}
+.chip.mine{background:var(--she);border-color:var(--ink);color:var(--ink);font-size:15px;white-space:nowrap;padding:8px 14px;height:auto}
 .flag.big{width:170px;display:block;margin:0 auto;box-shadow:0 4px 0 rgba(0,0,0,.15)}
 .o4.mt{min-height:64px;font-size:18px}
 .mycard{align-self:flex-end;background:var(--lime);border:2px solid var(--ink);border-radius:18px;padding:8px 14px;display:flex;flex-direction:column;align-items:center;box-shadow:0 3px 0 var(--ink)}
@@ -243,13 +243,13 @@ body.noscroll{overflow:hidden}
 <body>
 <div id="app"><p class="pad" style="margin-top:40vh;text-align:center;font-weight:800">HEBREW HACK…</p></div>
 <div class="flash" id="flash"></div>
-<script src="js/v39.js?v=1798051313"></script>
-<script src="js/core.js?v=1798051313"></script>
-<script src="js/scene.js?v=1798051313"></script>
-<script src="js/mech.js?v=1798051313"></script>
-<script src="js/l1.js?v=1798051313"></script>
-<script src="js/sababa-data.js?v=1798051313"></script>
-<script src="js/l1b.js?v=1798051313"></script>
-<script src="js/boss1.js?v=1798051313"></script>
+<script src="js/v39.js?v=1798051570"></script>
+<script src="js/core.js?v=1798051570"></script>
+<script src="js/scene.js?v=1798051570"></script>
+<script src="js/mech.js?v=1798051570"></script>
+<script src="js/l1.js?v=1798051570"></script>
+<script src="js/sababa-data.js?v=1798051570"></script>
+<script src="js/l1b.js?v=1798051570"></script>
+<script src="js/boss1.js?v=1798051570"></script>
 </body>
 </html>
