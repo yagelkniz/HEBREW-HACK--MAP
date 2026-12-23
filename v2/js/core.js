@@ -534,13 +534,24 @@ function rateLoop(id, i, items, o){
   intro(id, i, o.title, o.how, null, one);
 }
 E.g20warm = (id, i, p) => {
-  const prev = before(id);
-  let pool = [];
-  prev.forEach(l => { const r = C.recall.items[l]; if (r) pool = pool.concat(rcItems(l)); });
-  C.recall.combos.forEach(c => { if (c.need.every(n => prev.includes(n))) pool.push({ k:c.k, lat:c.lat, en:c.en, es:c.es, clip:c.clip }); });
-  if (pool.length < 6) prev.forEach(l => pool = pool.concat(sayItems(l)));
-  pool = pool.filter(x => x.lat);
-  const items = pool.map(x => Object.assign({ w:(S.hard[String(x.k).toLowerCase()] || 0) + Math.random() * .6 }, x)).sort((a, b) => b.w - a.w).slice(0, 6);
+  /* every earlier lesson feeds the warm-up (its recall lines, or its Say it lines), then a balanced mix:
+     hard ones first (max 3), one from the lesson just before, then one each from different older lessons */
+  const prev = before(id).filter(l => !/^boss/.test(l));
+  const byL = {};
+  prev.forEach(l => { const a = (C.recall.items[l] && C.recall.items[l].length >= 4 ? rcItems(l) : sayItems(l)).filter(x => x.lat); if (a.length) byL[l] = shuffle(a); });
+  const combos = shuffle(C.recall.combos.filter(c => c.need.every(n => prev.includes(n))).map(c => ({ k:c.k, lat:c.lat, en:c.en, es:c.es, clip:c.clip })));
+  if (combos.length) byL._combo = combos;
+  const hardOf = x => S.hard[String(x.k).toLowerCase()] || 0;
+  const items = [], used = new Set(), fromL = {};
+  const take = (l, x) => { if (!x || used.has(x.k) || items.length >= 6) return; used.add(x.k); items.push(x); fromL[l] = (fromL[l] || 0) + 1; };
+  const all = Object.keys(byL).flatMap(l => byL[l].map(x => [l, x]));
+  all.filter(([, x]) => hardOf(x) > 0).sort((a, b) => hardOf(b[1]) - hardOf(a[1])).slice(0, 3).forEach(([l, x]) => take(l, x));
+  const last = prev[prev.length - 1];
+  if (byL[last] && !fromL[last]) take(last, byL[last].find(x => !used.has(x.k)));
+  shuffle(Object.keys(byL).filter(l => !fromL[l])).forEach(l => take(l, byL[l].find(x => !used.has(x.k))));
+  let guard = 0; while (items.length < 6 && all.length && guard++ < 50){ const [l, x] = all[Math.floor(Math.random() * all.length)]; take(l, x); }
+  const nh = items.filter(x => hardOf(x) > 0).length; items.splice(nh, items.length - nh, ...shuffle(items.slice(nh)));
+  window.__warm = items.map(x => x.lat);
   rateLoop(id, i, items, { kicker:tx("WARM-UP", "CALENTAMIENTO"), title:tx("Warm-up", "Calentamiento"), msg:tx("Warm-up done.", "Calentamiento listo."),
     how:[["🔁", tx("Six lines from earlier lessons. The ones you found hard come first.", "Seis frases de lecciones anteriores. Las difíciles van primero.")], ["🗣️", tx("See the meaning, say it in Hebrew, then check and rate yourself.", "Mira el significado, dilo en hebreo, luego revisa y califícate.")]] });
 };
@@ -630,7 +641,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798052681"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1798052919"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
   render();
