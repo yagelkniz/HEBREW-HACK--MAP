@@ -295,7 +295,7 @@ function lesson(id){
   parts(id).forEach((p, i) => { if (p.opt) return; if (p.sec !== last){ body += '<div class="sec">' + h(es() ? (SEC_ES[p.sec] || p.sec) : p.sec).toUpperCase() + '</div>'; last = p.sec; } body += row(p, i); });
   const extras = parts(id).map((p, i) => p.opt ? row(p, i) : "").join("");
   const nxp = nx >= 0 ? parts(id)[nx] : null;
-  const ctaTxt = !nxp ? tx("Back to my journey", "Volver a mi recorrido") : (done(id).length ? tx("Continue: ", "Continuar: ") : tx("Start: ", "Empezar: ")) + lat(T(nxp.name));
+  const ctaTxt = !nxp ? tx("Back to my journey", "Volver a mi recorrido") : (done(id).length ? tx("Continue: ", "Continuar: ") + lat(T(nxp.name)) : tx("Start the lesson ▶", "Empezar la lección ▶"));
   const num = boss ? "★ BOSS" : tx("LESSON ", "LECCIÓN ") + (ORDER().filter(x => !/^boss/.test(x)).indexOf(id) + 1);
   $("#app").innerHTML = '<div class="top"><button class="bk" id="back">⌂ ' + tx("Home", "Inicio") + '</button><span style="margin-left:auto"></span>' + langToggle() + '<span class="chip lime">⚡ ' + S.xp + '</span></div>' +
     '<div class="lh"><small>' + num + '</small><h1>' + h(T(boss ? L.parts[0].name : L.title)) + '</h1><p>' + h(T(L.intro)) + '</p>' +
@@ -641,7 +641,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798052919"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1798053114"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
   render();
