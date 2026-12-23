@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hebrew Hack · Guess the Word</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101a29;color:#f8fbff;font-family:Arial,sans-serif;min-height:100dvh;display:flex;justify-content:center}main{width:min(100%,640px);padding:24px 16px 35px}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}.logo{font-weight:900;letter-spacing:-1px;color:#c9fb66;font-size:21px}.tag{color:#b1bdd1;font-size:14px}.controls{display:flex;gap:8px;flex-wrap:wrap}select,button{font:inherit;border:0;border-radius:12px;padding:13px 16px;cursor:pointer}select{background:#25364b;color:white;min-width:125px}button{font-weight:700}button:focus-visible,select:focus-visible{outline:3px solid #bff861;outline-offset:4px}.scorebar{display:flex;justify-content:space-between;margin:18px 0;color:#d0dbea;font-weight:700}.card{background:#f6f9ed;color:#1c2935;border-radius:24px;padding:30px 22px;text-align:center;min-height:350px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 12px 36px #0003}.eyebrow{font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:900;color:#53654b}.word{font-size:clamp(38px,10vw,64px);font-weight:900;line-height:1.2;margin:14px 0 6px;overflow-wrap:anywhere}.trans{font-size:23px;color:#52694c;margin-bottom:8px}.meaning{font-size:25px;font-weight:700;color:#425c40;margin:0 0 25px}.forbidden{font-size:15px;color:#9a2739;font-weight:900;margin:0 0 12px}.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.chip{background:#ffedec;color:#862d36;border:1px solid #f0cecb;border-radius:10px;padding:10px 13px;font-size:19px;font-weight:700}.actions{display:flex;gap:12px;margin:15px 0}.actions button{flex:1;padding:16px 10px;font-size:18px}#correct,#start{background:#c9fb66;color:#162218}#skip{background:#2b3c54;color:white}#hide{background:transparent;color:#b1bdd1;border:1px solid #435268;width:100%}.muted{color:#b1bdd1;font-size:15px;line-height:1.5}.hidden{display:none!important}#start{width:100%;font-size:20px;margin-top:18px}.intro h1{font-size:38px;letter-spacing:-1.5px;margin:0 0 12px}.intro p{line-height:1.55;color:#b1bdd1}.intro{padding:16px 4px}.timer{font-variant-numeric:tabular-nums}.timer button{padding:6px 10px;background:#25364b;color:white;font-size:14px}.end{color:#334e26;font-size:30px;font-weight:bold}.small{font-size:14px;color:#52694c}
+</style></head><body><main><header><div class="logo">HEBREW HACK</div><div class="tag">Speaking practice</div></header>
+<section id="intro" class="intro"><h1>Guess the word!</h1><p>Open this game on the student's device only. Describe the secret word in Hebrew without saying it or the forbidden words. Your teacher guesses!</p><div class="controls"><select id="level" aria-label="Difficulty"><option value="easy">Easy</option><option value="all">Easy + medium</option><option value="medium">Medium</option></select><select id="script" aria-label="Writing system"><option value="both">Hebrew + transliteration</option><option value="latin">Transliteration only</option><option value="hebrew">Hebrew only</option></select><select id="duration" aria-label="Round duration"><option value="0">No timer</option><option value="60">60 seconds</option><option value="120">2 minutes</option></select></div><button id="start">Start playing</button></section>
+<section id="game" class="hidden"><div class="scorebar"><span id="score">Correct: 0</span><span class="timer" id="time"></span><span id="remaining"></span></div><div class="card" id="card" aria-live="polite"><div id="content"><div class="eyebrow">Describe this word</div><div class="word" id="word"></div><div class="trans" id="trans"></div><div id="meaning" class="meaning"></div><div class="forbidden">DO NOT SAY</div><div class="chips" id="chips"></div></div><div class="hidden" id="cover"><div class="end">Word hidden</div><p>Tap Show when only the student can see.</p></div></div><div class="actions"><button id="skip">Skip</button><button id="correct">Got it!</button></div><button id="hide">Hide word</button><p class="muted" style="text-align:center">Explain in Hebrew. No gestures, translations or forbidden words.</p><button id="restart" style="background:none;color:#b1bdd1;width:100%">New round / settings</button></section>
+<script>
+const raw = [
+["easy", "כלב|kelev|Dog", "חתול|khatul", "חיה|khaya", "לנבוח|linboakh"],
+["easy", "קפה|kafe|Coffee", "לשתות|lishtot", "חלב|khalav", "בוקר|boker"],
+["easy", "בית ספר|beit sefer|School", "מורה|more/mora", "תלמיד|talmid", "ללמוד|lilmod"],
+["easy", "ים|yam|Sea", "מים|mayim", "חוף|khof", "לשחות|liskhot"],
+["easy", "טלפון|telefon|Phone", "לדבר|ledaber", "הודעה|hoda'a", "להתקשר|lehitkasher"],
+["easy", "מיטה|mita|Bed", "לישון|lishon", "לילה|layla", "חדר|kheder"],
+["easy", "מכונית|mekhonit|Car", "לנהוג|linhog", "כביש|kvish", "גלגל|galgal"],
+["easy", "מסעדה|mis'ada|Restaurant", "אוכל|okhel", "מלצר|meltsar", "תפריט|tafrit"],
+["easy", "שמש|shemesh|Sun", "יום|yom", "חם|kham", "אור|or"],
+["easy", "גשם|geshem|Rain", "מים|mayim", "חורף|khoref", "מטרייה|mitriya"],
+["easy", "ספר|sefer|Book", "לקרוא|likro", "עמוד|amud", "סיפור|sipur"],
+["easy", "פיצה|pitsa|Pizza", "גבינה|gvina", "עגבנייה|agvaniya", "איטליה|italya"],
+["easy", "כסף|kesef|Money", "לקנות|liknot", "בנק|bank", "לשלם|leshalem"],
+["easy", "מטוס|matos|Airplane", "לטוס|latus", "שמיים|shamayim", "שדה תעופה|sde te'ufa"],
+["easy", "מקרר|mekarer|Refrigerator", "קר|kar", "אוכל|okhel", "מטבח|mitbakh"],
+["easy", "כדורגל|kaduregel|Soccer", "כדור|kadur", "לשחק|lesakhek", "קבוצה|kvutsa"],
+["easy", "בית חולים|beit kholim|Hospital", "רופא|rofe", "חולה|khole", "אחות|akhot"],
+["easy", "בננה|banana|Banana", "צהוב|tsahov", "פרי|pri", "לאכול|le'ekhol"],
+["easy", "נעליים|na'alayim|Shoes", "רגליים|raglayim", "ללכת|lalekhet", "גרביים|garbayim"],
+["easy", "שעון|sha'on|Clock / watch", "זמן|zman", "שעה|sha'a", "יד|yad"],
+["easy", "יום הולדת|yom huledet|Birthday", "עוגה|uga", "מתנה|matana", "לחגוג|lakhgog"],
+["easy", "מוזיקה|muzika|Music", "שיר|shir", "לשמוע|lishmoa", "לרקוד|lirkod"],
+["easy", "סופרמרקט|supermarket|Supermarket", "לקנות|liknot", "אוכל|okhel", "עגלה|agala"],
+["easy", "רכבת|rakevet|Train", "תחנה|takhana", "לנסוע|linsoa", "מסילה|mesila"],
+["easy", "משפחה|mishpakha|Family", "אמא|ima", "אבא|aba", "ילדים|yeladim"],
+["easy", "מטבח|mitbakh|Kitchen", "לבשל|levashel", "אוכל|okhel", "סיר|sir"],
+["easy", "חלון|khalon|Window", "זכוכית|zkhukhit", "לפתוח|liftoakh", "אור|or"],
+["easy", "גלידה|glida|Ice cream", "קר|kar", "מתוק|matok", "קיץ|kayits"],
+["easy", "מקלחת|miklakhat|Shower", "מים|mayim", "סבון|sabon", "להתקלח|lehitkaleakh"],
+["easy", "אופניים|ofanayim|Bicycle", "לרכוב|lirkov", "גלגלים|galgalim", "כביש|kvish"],
+["medium", "חופשה|khufsha|Vacation", "לטייל|letayel", "מלון|malon", "עבודה|avoda"],
+["medium", "מלון|malon|Hotel", "חדר|kheder", "חופשה|khufsha", "לישון|lishon"],
+["medium", "להתעורר|lehit'orer|To wake up", "לישון|lishon", "בוקר|boker", "שעון|sha'on"],
+["medium", "פקק|pkak|Traffic jam", "מכוניות|mekhoniyot", "כביש|kvish", "תנועה|tnu'a"],
+["medium", "שכן|shakhen|Neighbor", "בית|bayit", "לגור|lagur", "בניין|binyan"],
+["medium", "בריכה|brekha|Swimming pool", "מים|mayim", "לשחות|liskhot", "קיץ|kayits"],
+["medium", "מתנה|matana|Gift", "יום הולדת|yom huledet", "לקנות|liknot", "הפתעה|hafta'a"],
+["medium", "דרכון|darkon|Passport", "לטוס|latus", "מדינה|medina", "תמונה|tmuna"],
+["medium", "מסיבה|mesiba|Party", "חברים|khaverim", "מוזיקה|muzika", "לרקוד|lirkod"],
+["medium", "לצלם|letsalem|To take a photo", "תמונה|tmuna", "מצלמה|matslema", "טלפון|telefon"],
+["medium", "לבחור|livkhor|To choose", "אפשרות|efsharut", "שניים|shnayim", "להחליט|lehakhlit"],
+["medium", "תור|tor|Line / queue", "לחכות|lekhakot", "אנשים|anashim", "זמן|zman"],
+["medium", "מעלית|ma'alit|Elevator", "קומה|koma", "בניין|binyan", "לעלות|la'alot"],
+["medium", "חשבון|kheshbon|Bill / check", "כסף|kesef", "לשלם|leshalem", "מסעדה|mis'ada"],
+["medium", "מזוודה|mizvada|Suitcase", "בגדים|bgadim", "לטוס|latus", "לארוז|le'eroz"],
+["medium", "שוק|shuk|Market", "לקנות|liknot", "מוכר|mokher", "ירקות|yerakot"],
+["medium", "מחשב|makhshev|Computer", "מסך|masakh", "אינטרנט|internet", "מקלדת|makledet"],
+["medium", "לנקות|lenakot|To clean", "מלוכלך|melukhlakh", "בית|bayit", "סבון|sabon"],
+["medium", "חדשות|khadashot|News", "טלוויזיה|televizya", "עיתון|iton", "לשמוע|lishmoa"],
+["medium", "לשכוח|lishkoakh|To forget", "לזכור|lizkor", "ראש|rosh", "שם|shem"],
+["medium", "לקנות|liknot|To buy", "כסף|kesef", "חנות|khanut", "לשלם|leshalem"],
+["medium", "לרקוד|lirkod|To dance", "מוזיקה|muzika", "מסיבה|mesiba", "רגליים|raglayim"],
+["medium", "הפתעה|hafta'a|Surprise", "מתנה|matana", "לא לדעת|lo lada'at", "פתאום|pit'om"],
+["medium", "דירה|dira|Apartment", "בית|bayit", "לגור|lagur", "חדר|kheder"],
+["medium", "חנות בגדים|khanut bgadim|Clothing store", "חולצה|khultsa", "לקנות|liknot", "מכנסיים|mikhnasayim"],
+["medium", "לספר|lesaper|To tell", "סיפור|sipur", "לדבר|ledaber", "לשמוע|lishmoa"],
+["medium", "לחכות|lekhakot|To wait", "זמן|zman", "תור|tor", "עוד מעט|od me’at"],
+["medium", "פגישה|pgisha|Meeting", "להיפגש|lehipagesh", "אנשים|anashim", "לקבוע|likboa"],
+["medium", "מזג אוויר|mezeg avir|Weather", "גשם|geshem", "שמש|shemesh", "טמפרטורה|temperatura"],
+["medium", "להזמין|lehazmin|To order", "מסעדה|mis’ada", "אוכל|okhel", "משלוח|mishloakh"]
+];
+const $=id=>document.getElementById(id);let deck=[],i=0,score=0,hidden=false,mode='both',clock=null,left=0,finished=false;
+function shuffle(a){for(let n=a.length-1;n>0;n--){const j=Math.floor(Math.random()*(n+1));[a[n],a[j]]=[a[j],a[n]]}return a}
+function parts(s){return s.split('|')}
+function render(){if(i>=deck.length){finish();return}const [_,target,...banned]=deck[i];const [he,la,en]=parts(target);$('meaning').textContent=en;$('word').textContent=mode==='latin'?la:he;$('word').dir=mode==='latin'?'ltr':'rtl';$('trans').textContent=mode==='both'?la:'';$('trans').style.display=mode==='both'?'block':'none';$('chips').replaceChildren(...banned.slice(0,_==='easy'?2:3).map(s=>{let [h,l]=parts(s);let c=document.createElement('span');c.className='chip';c.textContent=mode==='latin'?l:mode==='hebrew'?h:h+' · '+l;return c}));$('score').textContent='Correct: '+score;$('remaining').textContent=(deck.length-i)+' left';setHidden(false)}
+function setHidden(v){hidden=v;$('content').classList.toggle('hidden',v);$('cover').classList.toggle('hidden',!v);$('hide').textContent=v?'Show word':'Hide word';$('correct').disabled=v;$('skip').disabled=v}
+function finish(){clearInterval(clock);finished=true;$('content').classList.add('hidden');$('cover').classList.remove('hidden');$('cover').innerHTML='<div class="end">Round complete!</div><p>You guessed '+score+' words.</p>';$('correct').disabled=true;$('skip').disabled=true;$('hide').disabled=true;$('remaining').textContent='Finished';$('score').textContent='Correct: '+score;}
+function tick(){if(left>0){$('time').textContent=Math.floor(left/60)+':'+String(left%60).padStart(2,'0')}else{ $('time').textContent='0:00';finish() }}
+$('start').onclick=()=>{clearInterval(clock);const lvl=$('level').value;mode=$('script').value;deck=shuffle(raw.filter(c=>lvl==='all'||c[0]===lvl));i=0;score=0;finished=false;$('cover').innerHTML='<div class="end">Word hidden</div><p>Tap Show when only the student can see.</p>';$('hide').disabled=false;$('intro').classList.add('hidden');$('game').classList.remove('hidden');render();left=Number($('duration').value);$('time').textContent='';if(left){tick();clock=setInterval(()=>{left--;tick()},1000)}};
+$('correct').onclick=()=>{if(!finished&&!hidden){score++;i++;render()}};
+$('skip').onclick=()=>{if(!finished&&!hidden){i++;render()}};
+$('hide').onclick=()=>{if(!finished)setHidden(!hidden)};
+$('restart').onclick=()=>{clearInterval(clock);$('game').classList.add('hidden');$('intro').classList.remove('hidden')};
+</script></main></body></html>
