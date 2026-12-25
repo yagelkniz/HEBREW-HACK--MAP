@@ -127,6 +127,7 @@ const BOSS_AV = { boss1:"av-boss1", boss4:"av-boss2", boss2:"av-boss3", boss3:"a
 const BOSS_ICON = { boss1:"☕", boss4:"⏱", boss2:"🍽️", boss3:"🗺️" };
 E.g17 = (id, i, p) => {
   if (id === "boss1" && E.boss1) return E.boss1(id, i, p);
+  if (typeof BOSSX !== "undefined" && BOSSX[id] && E.bossx) return E.bossx(id, i, p, BOSSX[id]());
   const B = C.plan.bosses.find(b => b.name === BOSS_OF[id]); if (!B) return E.__missing(id, i, p);
   const PH = C.boss_phase; let k = 0, stars = 0, first = 0, stage = 0; const said = [];
   const hp = () => '<div class="hp"><span>' + BOSS_ICON[id] + '</span><div class="bar boss"><i style="width:' + ((B.rounds.length - k) / B.rounds.length * 100) + '%"></i></div><b>' + (B.rounds.length - k) + '</b></div>';
