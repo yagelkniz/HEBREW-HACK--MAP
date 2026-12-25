@@ -20,7 +20,7 @@ const T = s => { if (!s) return ""; if (!es()) return s; return (C && C.es[s]) |
 const Lo = o => o ? (es() ? (o.es || o.en) : o.en) : "";
 const h = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
 /* Latin letters on screen: ts for צ (data still has some tz), never Hebrew script */
-const lat = s => String(s == null ? "" : s).replace(/tz/g, "ts").replace(/Tz/g, "Ts").replace(/TZ/g, "TS").replace(/[\u0590-\u05FF]+/g, "").replace(/\s{2,}/g, " ");
+const lat = s => String(s == null ? "" : s).replace(/\b([Rr])otz/g, "$1ots").replace(/tz/g, "ts").replace(/Tz/g, "Ts").replace(/TZ/g, "TS").replace(/[\u0590-\u05FF]+/g, "").replace(/\s{2,}/g, " ");
 const H = s => h(lat(s));
 const $ = s => document.querySelector(s);
 const $$ = s => Array.from(document.querySelectorAll(s));
@@ -645,7 +645,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798220579"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1798220940"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
   render();
