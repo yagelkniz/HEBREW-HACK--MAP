@@ -85,3 +85,13 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 - gform tip: in "/" pairs with a prefix, write the prefix on both sides ("ve-tsame / ve-tsme'a").
 - 195 new clips in audio2 (Eilai, Dalit, Maya=Noa, Itai=Yonatan); reaction clips (rc) wired in all reply sets where a clip exists.
 - Known gap: ~720 Level 2–3 strings have no Spanish yet (fall back to English).
+
+## 2026-12-25 · Level 4 pass (lessons 24–30 + Boss 4) + Spanish
+- All 7 scene games: 10 rounds, task prompts, pick → build → listen; listen-and-understand rounds use kind "choose".
+- New spoken finales (reply sets) for l3_2, l3_3, l3_4, l3_5, l3_8, l3_9, l3_10.
+- l3_10: new listening dialogue "Back from Eilat" (h40.p410).
+- Boss THE GRAND TOUR on bossx.js (BOSSX.boss3).
+- wk adds: 12–19 numbers (l3_5), past endings akhalti/akhalta/akhalt/akhla (l3_9), Eikh nasata?/nasat? (l3_10).
+- Fixes: Tel Aviv distractor chips ("be-Tel"), say l3_4 had an English route.
+- ~150 new clips in audio2.
+- Spanish: Levels 2–4 strings in C.es; scene.js now shows the Spanish prompt/hint when es() (prompt key = r.prompt, hint key = r.hint).

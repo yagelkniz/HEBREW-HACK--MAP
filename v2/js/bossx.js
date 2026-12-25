@@ -81,6 +81,37 @@ E.bossx = (id, i, p, D) => {
 /* ---------- content ---------- */
 const BOSSX = {
 
+  /* Level 4 · Out in Israel */
+  boss3: () => {
+    const f = G() === "f";
+    const R = (prompt, answer, en, wrong, hint) => ({ stage:2, kind:"build", prompt, answer, en, wrong, hint });
+    return {
+      name:"THE GRAND TOUR", start:tx("Start the tour", "Empezar el recorrido"),
+      arena:tx("One day across Israel with Noa and Yonatan: the shuk, a fitting room, the station, the beach, dinner. Four quick phases:", "Un día por Israel con Noa y Yonatan: el shuk, un probador, la estación, la playa, la cena. Cuatro fases rápidas:"),
+      phases:[
+        { kind:"build", icon:"🧺", title:tx("MORNING: SHUK & SHOPS", "MAÑANA: SHUK Y TIENDAS"), line:tx("Read the card. Build the Hebrew.", "Lee la tarjeta. Arma el hebreo."), items:[
+          R("🧺 At the shuk. Ask the price of a kilo of oranges 🍊.", "Kama ole kilo tapuzim?", "How much is a kilo of oranges?", ["tapuzot", "ma"], "⚖️ Many oranges → tapuzim."),
+          R("👕 The shirt is big on you. Say it.", "Ha-khultsa gdola alay.", "The shirt is big on me.", ["gadol", "li"], "🧍 On me → alay. / 👕 khultsa is a she-word → gdola."),
+          R("🎫 At the station. Ask for a ticket to Tel Aviv.", "Efshar kartis le-Tel Aviv?", "Can I have a ticket to Tel Aviv?", ["be-Tel Aviv", "otobus"], "➡️ TO Tel Aviv → le-Tel Aviv.")] },
+        { kind:"rush", icon:"⚡", title:tx("ON THE MOVE", "EN MOVIMIENTO"), line:tx("People talk fast. Tap what it means. You have 3 ❤️.", "La gente habla rápido. Toca lo que significa. Tienes 3 ❤️."), items:[
+          { lat:"Tifni yamina.", en:tx("Turn right. (to a woman)", "Gira a la derecha. (a una mujer)"), ok:["➡️", tx("Turn right", "Gira a la derecha")], bad:[["⬅️", tx("Turn left", "Gira a la izquierda")], ["⬆️", tx("Go straight on", "Sigue derecho")]] },
+          { lat:"Esrim dakot.", en:tx("Twenty minutes.", "Veinte minutos."), ok:["⏱️ 20", tx("20 minutes", "20 minutos")], bad:[["⏱️ 12", tx("12 minutes", "12 minutos")], ["⏱️ 2", tx("2 minutes", "2 minutos")]] },
+          { lat:"Ze rakhok.", en:tx("It's far.", "Está lejos."), ok:["📍↔️", tx("It's far", "Está lejos")], bad:[["📍👣", tx("It's close", "Está cerca")], ["⬆️", tx("Straight on", "Derecho")]] },
+          { lat:"Akhalti pitsa.", en:tx("I ate pizza.", "Comí pizza."), ok:["🙋🍕", tx("I ate pizza", "Comí pizza")], bad:[["👩🍕", tx("She ate pizza", "Ella comió pizza")], ["🍕❓", tx("Do you want pizza?", "¿Quieres pizza?")]] },
+          { lat:"Ani holekh letayel.", en:tx("I'm going to hike.", "Voy a hacer senderismo."), ok:["🥾", tx("I'm going to hike", "Voy a caminar")], bad:[["🚗", tx("I'm going to drive", "Voy a manejar")], ["👋", tx("I'm going to visit", "Voy a visitar")]] }] },
+        { kind:"build", icon:"🍽️", title:tx("DINNER", "LA CENA"), line:tx("They ask. Answer them.", "Te preguntan. Responde."), items:[
+          R('Yonatan (the waiter): "Kama atem?" You + Noa 👫.', "Shulkhan le-shnayim, bevakasha.", "A table for two, please.", ["shney", "shtayim"], "👫 The two of you → le-shnayim."),
+          R('Yonatan: "Ma ata mazmin / at mazmina?" You\'re vegetarian 🥗.', "Ani tsimkhoni / tsimkhonit. Salat, bevakasha.", "I'm vegetarian. A salad, please.", ["of", "bli"], "🙋 About you → tsimkhoni (man) / tsimkhonit (woman)."),
+          R('Noa: "Eifo hayita / hayit etmol?" You were at the shuk 🧺.', "Hayiti ba-shuk!", "I was at the market!", ["haya", "be-shuk"], "🧺 THE market → ba-shuk.")] },
+        { kind:"say", icon:"🎤", title:tx("GOOD NIGHT, ISRAEL", "BUENAS NOCHES, ISRAEL"), line:tx("Say these from memory. Record yourself if you want.", "Dilas de memoria. Grábate si quieres."), items:[
+          { en:tx("It was fun! I went to the beach.", "¡Fue divertido! Fui a la playa."), lat:"Haya kef! Halakhti la-yam.", emo:"🎉🏖️" },
+          { en:tx("Can I try it on?", "¿Me lo puedo probar?"), lat:"Efshar limdod?", emo:"👕🪞" },
+          { en:tx("Turn left, and then straight on. (to a man)", "Gira a la izquierda y luego sigue derecho. (a un hombre)"), lat:"Tipne smola ve-az yashar.", emo:"⬅️⬆️" },
+          { en:tx("Your turn: tell what YOU did yesterday, your way. (Example below.)", "Tu turno: cuenta qué hiciste TÚ ayer, a tu manera. (Ejemplo abajo.)"), lat:"Etmol hayiti ba-bayit ve-akhalti pitsa.", emo:"📅✨" }] }
+      ]
+    };
+  },
+
   /* Level 3 · My People, My Week */
   boss2: () => {
     const f = G() === "f";
