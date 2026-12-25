@@ -65,16 +65,16 @@ function play(list, done){
     const go = () => { if (moved || tok !== chainTok) return; moved = true; clearTimeout(wd); setTimeout(next, 140); };
     AU._u = false; AU.muted = false; AU.onended = go;
     AU.onerror = () => { if (tok !== chainTok) return; if (!tried){ tried = true; AU.src = LIVE + f; AU.play().catch(() => {}); } else go(); };
-    AU.src = ABASE + f; AU.playbackRate = RATE; wd = setTimeout(go, 12000);
+    AU.src = (NEWA.has(f) ? "audio2/" : ABASE) + f; AU.playbackRate = RATE; wd = setTimeout(go, 12000);
     AU.play().catch(e => { if (e && e.name === "NotAllowedError") go(); });
   };
   next();
 }
 /* which recording says this line? */
-let CLIPS = {}, FILESET = new Set();
+let CLIPS = {}, FILESET = new Set(), NEWA = new Set();
 const ckey = s => lat(String(s)).toLowerCase().replace(/[“”"¿¡.,!?;:…()]/g, "").replace(/['’]/g, "").replace(/\s+/g, " ").trim();
 function indexClips(){
-  FILESET = new Set(C.files);
+  FILESET = new Set(C.files.concat(C.files2 || [])); NEWA = new Set(C.files2 || []);
   const add = (l, c) => { if (l && c && FILESET.has(c)){ const k = ckey(l); if (!CLIPS[k]) CLIPS[k] = c; } };
   Object.values(C.wk).forEach(a => a.forEach(w => { add(w.lat, w.clip); }));
   Object.values(C.gtab).forEach(a => a.forEach(w => add(w.lat, w.clip)));
@@ -484,7 +484,7 @@ E.reply = (id, i, p) => {
     $("#sh").onclick = () => {
       $("#rv").innerHTML = '<div class="tr">' + H(m) + '</div><div class="en">' + h(T(it.men)) + '</div><div class="pair">' + (mc ? '<button class="ghost" id="pm">▶ ' + tx("Model", "Modelo") + '</button>' : "") + (mine ? '<button class="ghost" id="py">▶ ' + tx("You", "Tú") + '</button>' : "") + '</div>' +
         '<div class="msg" style="margin-top:8px"><span class="av ' + gcls(P.g) + '">' + P.e + '</span><div class="bub"><small>' + who + '</small>' + H(it.r) + '<span class="en">' + h(T(it.ren)) + '</span></div></div>';
-      mc && play(mc); $("#pm") && ($("#pm").onclick = () => play(mc)); $("#py") && ($("#py").onclick = () => playUrl(mine));
+      (mc || it.rc) && play([mc, it.rc].filter(Boolean).join("|")); $("#pm") && ($("#pm").onclick = () => play(mc)); $("#py") && ($("#py").onclick = () => playUrl(mine));
       $("#sh").textContent = tx("Next", "Siguiente"); $("#sh").onclick = () => { k++; one(); };
     };
   };
@@ -645,7 +645,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798213575"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1798220579"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
   render();

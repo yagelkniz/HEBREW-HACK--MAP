@@ -87,17 +87,15 @@ E.g11 = (id, i, p) => {
     const base = [...new Set([ai, r.qi])]; const infs = shuffle(base.concat(shuffle(INF.filter(x => !base.includes(x))).slice(0, 3 - base.length)));
     const prons = r.st === 1 ? ["ani", "ata", "at"].filter((x, j, a) => a.indexOf(x) === j) : ["ani", "hu", "hi", "anakhnu"];
     const rows = [["ken", "lo"], prons, forms, infs];
-    const card = '<div class="mycard"><small>' + tx("Your answer", "Tu respuesta") + '</small><div class="mc">' + (r.yes ? "👍" : "👎") +
-      (pi === 1 ? '<span class="av ' + gcls(PEOPLE[r.about].g) + '">' + PEOPLE[r.about].e + '</span>' : pi === 2 ? '<span>🙋' + PEOPLE[buddy].e + '</span>' : '<span>' + (me === "f" ? "🙋‍♀️" : "🙋‍♂️") + '</span>') +
-      '<span>' + VE[av] + '</span><span>' + ACT[ai] + '</span></div><div class="mce">' + h(en) + '</div></div>';
+    const card = '<div class="mycard"><small>' + tx("Your answer", "Tu respuesta") + '</small><div class="mce big">' + h(en) + '</div></div>';
     /* advanced rounds: say it first, then the words come as ONE mixed pool (no rows to eliminate from) */
     const poolMode = r.st >= 3, sayFirst = r.st >= 2;
     const POOL = poolMode ? shuffle([...new Set(rows.flat())]) : null;
     let pick = poolMode ? [] : rows.map(() => null), tries = 0, said = !sayFirst;
     const full = () => poolMode ? pick.length === ans.length : pick.every(Boolean);
     const chipsHtml = () => poolMode
-      ? '<div class="tiles">' + POOL.map(w => '<button class="tile' + (pick.includes(w) ? " in" : "") + '" data-p="' + h(w) + '">' + H(w) + (ACT[w] ? " " + ACT[w] : "") + '</button>').join("") + '</div>'
-      : rows.map((row, ri) => '<div class="tiles">' + row.map(w => '<button class="tile' + (pick[ri] === w ? " in" : "") + '" data-r="' + ri + '" data-w="' + h(w) + '">' + H(w) + (ri === 3 && ACT[w] ? " " + ACT[w] : "") + '</button>').join("") + '</div>').join("");
+      ? '<div class="tiles">' + POOL.map(w => '<button class="tile' + (pick.includes(w) ? " in" : "") + '" data-p="' + h(w) + '">' + H(w) + (ACT[w] && k < 3 ? " " + ACT[w] : "") + '</button>').join("") + '</div>'
+      : rows.map((row, ri) => '<div class="tiles">' + row.map(w => '<button class="tile' + (pick[ri] === w ? " in" : "") + '" data-r="' + ri + '" data-w="' + h(w) + '">' + H(w) + (ri === 3 && ACT[w] && k < 3 ? " " + ACT[w] : "") + '</button>').join("") + '</div>').join("");
     const draw = fb => {
       shell(id, i, scoreHead("💬", "CHAT BACK", '<b>' + (k + 1) + ' / ' + R.length + '</b><span>⭐ ' + score + '</span>') +
         (k === 3 || k === 5 || k === 8 ? '<span class="banner">' + (k === 3 ? tx("Harder: 👎 means a different answer", "Más difícil: 👎 es otra respuesta") : k === 5 ? tx("Now about other people. The words are mixed: put them in order.", "Ahora sobre otras personas. Las palabras están mezcladas: ordénalas.") : tx("Last: emoji-only texts", "Al final: mensajes solo con emoji")) + '</span>' : "") +
@@ -118,10 +116,10 @@ E.g11 = (id, i, p) => {
         } else {
           tries++; sfx.no(); if (tries === 1) addRev({ lat:line(ans), en:en, es:en, clip:"" }, 0);
           const w = ans.findIndex((x, j) => pick[j] !== x);
-          const why = [tx("Yes or no? Look at 👍 / 👎 in your card.", "¿Sí o no? Mira 👍 / 👎 en tu tarjeta."),
+          const why = [tx("Yes or no? Read your card: Yes… or No…", "¿Sí o no? Lee tu tarjeta: Sí… o No…"),
                        tx("Who is it about? You → ani · " + buddy + " and you → anakhnu · a woman → hi · a man → hu.", "¿De quién se trata? Tú → ani · " + buddy + " y tú → anakhnu · una mujer → hi · un hombre → hu."),
-                       tx("The verb comes from your card (💭 want · 💪 can · ❗ need · ❤️ love), and the ending from who: a man, a woman, or a group.", "El verbo sale de tu tarjeta (💭 querer · 💪 poder · ❗ necesitar · ❤️ encantar), y la terminación de quién: hombre, mujer o grupo."),
-                       tx("Which TO-word? Look at the picture in your card, not the question.", "¿Qué palabra PARA? Mira el dibujo de tu tarjeta, no la pregunta.")][w];
+                       tx("The verb comes from your card (want · can · need · love), and the ending from who: a man, a woman, or a group.", "El verbo sale de tu tarjeta (querer · poder · necesitar · encantar), y la terminación de quién: hombre, mujer o grupo."),
+                       tx("Which TO-word? Read your card, not the question.", "¿Qué palabra PARA? Lee tu tarjeta, no la pregunta.")][w];
           draw('<div class="fb oops">' + h(why) + '</div>');
           if (poolMode){ pick = pick.slice(0, Math.max(0, w)); draw('<div class="fb oops">' + h(why) + '</div>'); if (tries >= 2) $$("[data-p]").forEach(b => { if (b.dataset.p === ans[pick.length]) b.classList.add("glow"); }); }
           else if (tries >= 2) $$("[data-r]").forEach(b => { if (pick[+b.dataset.r] !== ans[+b.dataset.r] && b.dataset.w === ans[+b.dataset.r]) b.classList.add("glow"); });
@@ -132,7 +130,7 @@ E.g11 = (id, i, p) => {
   };
   intro(id, i, "💬 CHAT BACK", [
     ["📱", tx("A friend texts you a question.", "Un amigo te manda una pregunta.")],
-    ["🃏", tx("Your card tells you what to answer: 👍 or 👎, the verb, the activity.", "Tu tarjeta te dice qué responder: 👍 o 👎, el verbo, la actividad.")],
+    ["🃏", tx("Your card tells you what to answer, in English. Say it in Hebrew.", "Tu tarjeta te dice qué responder. Dilo en hebreo.")],
     ["😀", tx("💭 want · 💪 can · ❗ need · ❤️ love", "💭 querer · 💪 poder · ❗ necesitar · ❤️ encantar")],
     ["🔁", tx("Don't copy the question: they ask ata, you answer ani.", "No copies la pregunta: te dicen ata, respondes ani.")],
     ["➤", tx("Send it, then say it out loud.", "Envíalo y dilo en voz alta.")]], null, one);
