@@ -39,7 +39,7 @@ const gcls = g => g === "m" ? "he" : g === "f" ? "she" : "uni";
 const FEM = { rotse:"rotsa", rotze:"rotza", tsarikh:"tsrikha", tzarikh:"tzrikha", ohev:"ohevet", yakhol:"yekhola", gar:"gara", oved:"ovedet", lomed:"lomedet", ba:"ba'a", holekh:"holekhet", sameakh:"smekha", ayef:"ayefa", omed:"omedet", yoshev:"yoshevet", medaber:"medaberet", ohav:"ohevet" };
 function mine(s){   // "Ani rotse / rotsa kafe" → the learner's form; "Ani rotse kafe" → rotsa for a woman
   s = V39.gform(String(s), G());
-  if (G() === "f" && /^(ken, |lo, )?ani\b/i.test(s)) s = s.replace(/\b([a-z']+)\b/gi, w => { const f = FEM[w.toLowerCase()]; return f ? (w[0] === w[0].toUpperCase() ? cap(f) : f) : w; });
+  if (G() === "f" && /^(ken, |lo, )?ani\b/i.test(s)) s = s.replace(/\b([a-z']+)\b(?!-)/gi, w => { const f = FEM[w.toLowerCase()]; return f ? (w[0] === w[0].toUpperCase() ? cap(f) : f) : w; });
   return s;
 }
 
@@ -645,7 +645,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798221353"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1798221827"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
   render();
