@@ -288,23 +288,26 @@ function lesson(id){
     const open = stepOpen(id, i), dn = isDone(id, i), soon = p.type === "soon";
     const cls = soon ? "soon" : dn ? "done" : i === nx ? "next" : !open ? "lock" : "";
     const state = soon ? tx("Coming soon", "Muy pronto") : dn ? tx("Done · tap to review", "Hecho · toca para repasar") : i === nx ? tx("Up next", "Sigue") : !open ? "🔒 " + tx("Locked", "Bloqueado") : tx("Tap to open", "Toca para abrir");
-    return '<button class="step ' + cls + '" data-step="' + i + '"><span class="ic">' + (dn ? "⭐" : p.icon || "•") + '</span><span class="tx"><b>' + H(T(p.name)) + (p.opt ? '<span class="tag">' + tx("Optional", "Opcional") + '</span>' : "") + '</b>' +
+    return '<button class="step ' + cls + '" data-step="' + i + '"><span class="ic">' + (dn ? "⭐" : p.icon || "•") + '</span><span class="tx"><b>' + H(T(p.name)) + "" + '</b>' +
       (p.trains ? '<em>' + tx("Trains: ", "Entrena: ") + H(T(p.trains)) + '</em>' : "") + '<span>' + H(T(p.how || p.sub)) + '</span><span class="state">' + state + '</span></span>' + (p.xp ? '<span class="xp">+' + p.xp + '</span>' : "") + '</button>';
   };
   let body = "", last = "";
   parts(id).forEach((p, i) => { if (p.opt) return; if (p.sec !== last){ body += '<div class="sec">' + h(es() ? (SEC_ES[p.sec] || p.sec) : p.sec).toUpperCase() + '</div>'; last = p.sec; } body += row(p, i); });
   const extras = parts(id).map((p, i) => p.opt ? row(p, i) : "").join("");
   const nxp = nx >= 0 ? parts(id)[nx] : null;
+  const nBonus = parts(id).filter(p => p.opt).length, bonusLeft = parts(id).filter((p, j) => p.opt && !isDone(id, j)).length;
+  const doneBanner = !nxp && !boss && nBonus ? '<div class="bonusdone">✅ ' + tx("Lesson complete!", "¡Lección completa!") + ' ' + (bonusLeft ? '🎁 ' + tx(bonusLeft + " bonus game" + (bonusLeft > 1 ? "s are" : " is") + " waiting for you below, on the house.", bonusLeft + (bonusLeft > 1 ? " juegos bonus te esperan" : " juego bonus te espera") + " abajo, de regalo.") : tx("You played every bonus game too. ⭐", "Jugaste también todos los bonus. ⭐")) + '</div>' : "";
   const ctaTxt = !nxp ? tx("Back to my journey", "Volver a mi recorrido") : (done(id).length ? tx("Continue: ", "Continuar: ") + lat(T(nxp.name)) : tx("Start the lesson ▶", "Empezar la lección ▶"));
   const num = boss ? "★ BOSS" : tx("LESSON ", "LECCIÓN ") + (ORDER().filter(x => !/^boss/.test(x)).indexOf(id) + 1);
   $("#app").innerHTML = '<div class="top"><button class="bk" id="back">⌂ ' + tx("Home", "Inicio") + '</button><span style="margin-left:auto"></span>' + langToggle() + '<span class="chip lime">⚡ ' + S.xp + '</span></div>' +
     '<div class="lh"><small>' + num + '</small><h1>' + h(T(boss ? L.parts[0].name : L.title)) + '</h1><p>' + h(T(L.intro)) + '</p>' +
     '<div class="row" style="margin-top:10px"><div class="bar"><i style="width:' + (st.d / st.t * 100) + '%"></i></div><b style="font-size:13px">' + st.d + ' / ' + st.t + '</b>' + (id === "step3" ? '<button class="chip" id="pt">' + tx("Pronouns", "Pronombres") + '</button>' : "") + '</div></div>' +
-    body + (extras ? '<div class="xtra">' + tx("Extra practice", "Práctica extra") + '<span>' + tx("Optional. Open any time.", "Opcional. Ábrela cuando quieras.") + '</span></div>' + extras : "") +
-    (lessonDone(id) ? '<div class="fb good" style="margin:12px 16px 0">' + tx("Lesson complete. Every step stays open for review.", "Lección completada. Puedes repasar cada paso.") + '</div>' : "") +
+    (lessonDone(id) && doneBanner ? doneBanner : "") + body + (extras ? '<div class="xtra" id="bonus">🎁 ' + tx("BONUS · ON THE HOUSE", "BONUS · DE REGALO") + '<span>' + tx("Extra games, free. Your lesson counts as complete without them.", "Juegos extra, gratis. Tu lección cuenta como completa sin ellos.") + '</span></div>' + extras : "") +
+    (lessonDone(id) && !doneBanner ? '<div class="fb good" style="margin:12px 16px 0">' + tx("Lesson complete. Every step stays open for review.", "Lección completada. Puedes repasar cada paso.") + '</div>' : "") +
     '<div class="dock"><button class="cta" id="cta">' + h(ctaTxt) + '</button></div>';
   $("#back").onclick = () => go({ name:"home" });
   $("#pt") && ($("#pt").onclick = pronounSheet);
+  $(".bonusdone") && ($(".bonusdone").onclick = () => { const b = $("#bonus"); b && b.scrollIntoView({ behavior:"smooth", block:"start" }); });
   $$("[data-step]").forEach(b => b.onclick = () => {
     const i = +b.dataset.step, p = parts(id)[i];
     if (p.type === "soon"){ toast(T(p.sub)); return; }
@@ -335,7 +338,8 @@ const setP = p => { const g = $("#gp"); g && (g.style.width = Math.max(0, Math.m
 function finishStep(id, i, msg){
   complete(id, i); sfx.win(); confetti();
   const nx = nextIdx(id);
-  toast((msg || praise()) + (nx >= 0 ? " " + tx("Next: ", "Sigue: ") + lat(T(parts(id)[nx].name)) : ""));
+  const nb = parts(id).filter(p => p.opt).length;
+  toast((msg || praise()) + (nx >= 0 ? " " + tx("Next: ", "Sigue: ") + lat(T(parts(id)[nx].name)) : nb && !parts(id)[i].opt ? " 🎁 " + tx("Lesson complete! Bonus games are waiting.", "¡Lección completa! Te esperan juegos bonus.") : ""));
   setTimeout(() => go({ name:"lesson", id }), 900);
 }
 function howto(title, items, btn, cb, extra){
@@ -641,7 +645,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798053114"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1798213575"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
   render();
