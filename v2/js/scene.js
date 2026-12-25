@@ -23,7 +23,10 @@ function bigEmoji(text){ const m = String(text).match(/(\p{Extended_Pictographic
 /* one round player. host = element; cfg: {skin, timer, onDone(firstTry)} */
 function playRound(host, r, cfg){
   const o = V39.prep(r, ctx(), cfg.skin === "boss" ? "chatback" : cfg.skin);
-  const sc = o.scene; let misses = 0, picked = [], done = false, timer = null, left = 0;
+  const sc = Object.assign({}, o.scene);
+  if (es() && C.es[r.prompt]){ const t = V39.scene(C.es[r.prompt], ctx()); if (!!t.line === !!sc.line){ sc.text = t.text; sc.rest = t.rest; } }   /* Spanish prompt, same Hebrew line */
+  const hintT = hp => { if (!es() || !C.es[r.hint]) return hp; const a = o.hints, b = V39.hintParts(C.es[r.hint]); return a.length === b.length ? b[a.indexOf(hp)] || hp : (a.length === 1 ? b.join(" / ") : hp); };
+  let misses = 0, picked = [], done = false, timer = null, left = 0;
   const first = !!cfg.first && !cfg.timer;   /* Pimsleur anticipation: say it before you see the choices */
   const lineClip = sc.line ? clipOf(sc.line) : "";
   const sayClip = clipOf(o.say) || clipOf(o.answer);
@@ -66,7 +69,7 @@ function playRound(host, r, cfg){
   }
   const fb = host.querySelector("#fbx");
   function showHint(late){ const focus = o.mode === "build" ? [o.tokens[picked.length] || o.tokens[0]] : [o.correct];
-    const hint = V39.pickHint(o.hints, focus); fb.innerHTML = '<div class="fb oops">' + (late ? tx("Time's up. ", "Se acabó el tiempo. ") : "") + H(hint) + '</div>'; }
+    const hint = hintT(V39.pickHint(o.hints, focus)); fb.innerHTML = '<div class="fb oops">' + (late ? tx("Time's up. ", "Se acabó el tiempo. ") : "") + H(hint) + '</div>'; }
   function glowRight(){ host.querySelectorAll("[data-o]").forEach(b => { if (b.dataset.o === o.correct) b.classList.add("glow"); });
     if (o.mode === "build"){ const want = o.tokens[picked.length]; host.querySelectorAll("[data-t]").forEach(b => { if (!b.classList.contains("used") && V39.norm(b.textContent) === want) b.classList.add("glow"); }); } }
   function miss(btn){ misses++; sfx.no(); if (btn){ btn.classList.remove("bad"); void btn.offsetWidth; btn.classList.add("bad"); } showHint(); if (misses >= 2) glowRight(); lineClip && listen && play(lineClip); }
