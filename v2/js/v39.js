@@ -72,6 +72,10 @@ const V39 = (() => {
     const o = { n:r.n, stage:r.stage, kind:r.kind || "", answer:ans, en, scene:sc, hint:nm(r.hint), hints:hintParts(nm(r.hint)), say, sayEn, listen:sc.listen || r.listen === "answer", listenAns:r.listen === "answer", v81:!!r.v81listen,
       needsAudio:true, timed:false };
     if (otherForm){ const alt = toks(fill(r.answer, { g:other(g), name:ctx.name })); alt.forEach(t => { if (!A.includes(t)) wrong.push(t); }); }
+    if (o.kind === "choose"){   // listen-and-understand: whole options as written; the line heard is what you say after
+      if (sc.line && hasLatin(sc.line)) o.say = sc.line;
+      o.mode = "pick"; o.correct = ans; o.options = twinOrder([ans], wrong.filter(x => x !== ans), r.n % 2 === 0); return o;
+    }
     const single = A.length <= 1 || noLatin || !!paren;
     const allSent = wrong.length && wrong.every(sentenceLike);
     const wantPick = single || allSent || r.stage === 1 || o.kind === "pick";

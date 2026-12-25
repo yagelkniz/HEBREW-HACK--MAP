@@ -74,3 +74,14 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 - L15: r3 cue matches answer; gam / kshe- hints; im tip (with / if); GLUE SPRINT → CLOSE THE GAP (scene slot plan.games["L2.5b"], kind pick).
 - Boss of Level 2 (bossx.js is the source of truth; plan.bosses entry is legacy): Closing time adds one free order.
 - New audio in v2/audio2 (listed in course.json files2). Pronunciation rule for ElevenLabs: write קפה, פיצה, שוקולד, אחיות, הביתה, גרה, אוניברסיטה, סבבה WITHOUT niqud.
+
+## 2026-12-25 · Level 3 pass (lessons 16–23 + Boss 3)
+- All 8 scene games: 10 rounds each, prompts rewritten as tasks (who you talk to, what to say), staged pick → build → listen.
+- Fixes: ra'ev / re'eva + tsame / tsme'a spelling (was raev / raeva / tzame); untaught distractors out (lesakhek, lenasot); wk adds ba'im (l3_6) and yekarim / yekarot (l3_1).
+- New spoken finales (reply sets) for l2_6, l2_8, l2_9, l3_6, l3_1, l3_7, l2_10.
+- l2_10: new listening dialogue "Plan the week" (h40.p310, core, before WEEK PLAN).
+- Boss 3 THE BIG FRIDAY DINNER now runs on bossx.js (BOSSX.boss2): family, table talk rush, questions, say from memory + one free turn.
+- v39.js: new round kind "choose" = listen-and-understand with whole options (fixed L2.2/L2.4/L2.5/L3.1/L3.4/L3.5 rounds that showed English words as chips).
+- gform tip: in "/" pairs with a prefix, write the prefix on both sides ("ve-tsame / ve-tsme'a").
+- 195 new clips in audio2 (Eilai, Dalit, Maya=Noa, Itai=Yonatan); reaction clips (rc) wired in all reply sets where a clip exists.
+- Known gap: ~720 Level 2–3 strings have no Spanish yet (fall back to English).

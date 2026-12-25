@@ -80,6 +80,37 @@ E.bossx = (id, i, p, D) => {
 
 /* ---------- content ---------- */
 const BOSSX = {
+
+  /* Level 3 · My People, My Week */
+  boss2: () => {
+    const f = G() === "f";
+    const R = (prompt, answer, en, wrong, hint) => ({ stage:2, kind:"build", prompt, answer, en, wrong, hint });
+    return {
+      name:"THE BIG FRIDAY DINNER", start:tx("Sit down at the table", "Siéntate a la mesa"),
+      arena:tx("Friday dinner with Noa's family. Yonatan is there too, and questions come from all sides of the table. Four quick phases:", "Cena del viernes con la familia de Noa. Yonatan también está, y llegan preguntas de todos lados de la mesa. Cuatro fases rápidas:"),
+      phases:[
+        { kind:"build", icon:"🍽️", title:tx("MEET THE FAMILY", "CONOCE A LA FAMILIA"), line:tx("Read the card. Build the Hebrew.", "Lee la tarjeta. Arma el hebreo."), items:[
+          R("🍽️ Noa points at a woman 👩. Ask Noa: is this your mom?", "Zot ima shelakh?", "Is this your mom?", ["ze", "shelkha", "sheli"], "👩 ima is a she-word → zot. To Noa → shelakh."),
+          R("🍽️ Tell the table: you have a brother 👦 and a sister 👧.", "Yesh li akh ve-akhot.", "I have a brother and a sister.", ["ein", "o", "akhayot"], "➕ Both → ve-."),
+          R("🍽️ Noa's dad 👨 speaks Hebrew and he is cooking 🍳. Say it.", "Hu medaber ivrit ve-mevashel.", "He speaks Hebrew and is cooking.", ["mevashelet", "levashel"], "👨 Form: hu → mevashel.")] },
+        { kind:"rush", icon:"⚡", title:tx("TABLE TALK", "CHARLA DE MESA"), line:tx("Everyone talks at once. Tap what it means. You have 3 ❤️.", "Todos hablan a la vez. Toca lo que significa. Tienes 3 ❤️."), items:[
+          { lat:"Kar li.", en:tx("I'm cold.", "Tengo frío."), ok:["🥶", tx("I'm cold", "Tengo frío")], bad:[["🥵", tx("I'm hot", "Tengo calor")], ["🥶❓", tx("Are you cold?", "¿Tienes frío?")]] },
+          { lat:"Ha-agvaniyot yekarot.", en:tx("The tomatoes are expensive.", "Los tomates están caros."), ok:["🍅😬", tx("The tomatoes are expensive", "Los tomates están caros")], bad:[["🍅😮", tx("The tomatoes are cheap", "Los tomates están baratos")], ["🍊😬", tx("The oranges are expensive", "Las naranjas están caras")]] },
+          { lat:"Noa ohevet lirkod.", en:tx("Noa loves to dance.", "A Noa le encanta bailar."), ok:["👩💃", tx("Noa loves to dance", "A Noa le encanta bailar")], bad:[["👩🎤", tx("Noa loves to sing", "A Noa le encanta cantar")], ["👨💃", tx("Yonatan loves to dance", "A Yonatan le encanta bailar")]] },
+          { lat:"Ani ba-derekh.", en:tx("I'm on my way.", "Voy en camino."), ok:["🏃", tx("I'm on my way", "Voy en camino")], bad:[["🏠", tx("I'm at home", "Estoy en casa")], ["⏰", tx("I'm running late", "Llego tarde")]] },
+          { lat:"Ze ha-telefon shela.", en:tx("This is her phone.", "Este es su teléfono (de ella)."), ok:["📱👩", tx("This is her phone", "Es el teléfono de ella")], bad:[["📱👨", tx("This is his phone", "Es el teléfono de él")], ["📱🙋", tx("This is my phone", "Es mi teléfono")]] }] },
+        { kind:"build", icon:"💬", title:tx("QUESTIONS FROM ALL SIDES", "PREGUNTAS DE TODOS LADOS"), line:tx("They ask. Answer them.", "Te preguntan. Responde."), items:[
+          R('Grandma: "Kama akhim yesh lekha / lakh?" You have two brothers 👦👦.', "Yesh li shney akhim.", "I have two brothers.", ["shtey", "akhayot", "ein"], "👦👦 akhim are he-words → shney."),
+          R('Yonatan: "Ata ba / at ba\'a iti makhar?" 👎 No, because you work 💼.', "Lo, ki ani oved / ovedet makhar.", "No, because I'm working tomorrow.", ["aval", "az", "o"], "💼 Because → ki."),
+          R('Noa: "Ma shlomkha / shlomekh?" You\'re happy 😄 and hungry 🍕.', "Ani sameakh / smekha ve-ra'ev / ve-re'eva!", "I'm happy and hungry!", ["ayef", "tsame"], "🍕 Hungry → ra'ev / re'eva.")] },
+        { kind:"say", icon:"🎤", title:tx("GOOD NIGHT", "BUENAS NOCHES"), line:tx("Say these from memory. Record yourself if you want.", "Dilas de memoria. Grábate si quieres."), items:[
+          { en:tx("I love to read and to dance.", "Me encanta leer y bailar."), lat:f ? "Ani ohevet likro ve-lirkod." : "Ani ohev likro ve-lirkod.", emo:"📖💃" },
+          { en:tx("Come with me! (to Noa)", "¡Ven conmigo! (a Noa)"), lat:"Boi iti!", emo:"🤝" },
+          { en:tx("Talk later! See you tomorrow!", "¡Hablamos! ¡Nos vemos mañana!"), lat:"Nidaber! Lehitraot makhar!", emo:"📞📅" },
+          { en:tx("Your turn: tell the table about YOUR family, your way. (Example below.)", "Tu turno: cuéntale a la mesa sobre TU familia, a tu manera. (Ejemplo abajo.)"), lat:"Yesh li akh ve-akhot. Ha-horim sheli garim be-Tel Aviv.", emo:"👨‍👩‍👧‍👦✨" }] }
+      ]
+    };
+  },
   /* Level 2 · Café Life */
   boss4: () => {
     const f = G() === "f";
