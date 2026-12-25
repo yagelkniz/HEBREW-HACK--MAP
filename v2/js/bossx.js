@@ -105,7 +105,8 @@ const BOSSX = {
         { kind:"say", icon:"🎤", title:tx("CLOSING TIME", "HORA DE CERRAR"), line:tx("Say 3 sentences from memory. Record yourself if you want.", "Di 3 frases de memoria. Grábate si quieres."), items:[
           { en:tx("Excuse me, what time is it?", "Perdón, ¿qué hora es?"), lat:"Slikha, ma ha-sha'a?", emo:"🙋⌚❓" },
           { en:tx("I live in Tel Aviv.", "Vivo en Tel Aviv."), lat:f ? "Ani gara be-Tel Aviv." : "Ani gar be-Tel Aviv.", emo:"🙋🏙️" },
-          { en:tx("First coffee, then home.", "Primero café, después a casa."), lat:"Kodem kafe, az habayta.", emo:"☕➡️🏠" }] }
+          { en:tx("First coffee, then home.", "Primero café, después a casa."), lat:"Kodem kafe, az habayta.", emo:"☕➡️🏠" },
+          { en:tx("Your turn: order something for YOU, your way. (Example below.)", "Tu turno: pide algo para TI, a tu manera. (Ejemplo abajo.)"), lat:(f ? "Efshar kafe gadol bli sukar, bevakasha." : "Efshar kafe gadol bli sukar, bevakasha."), emo:"🧾✨" }] }
       ]
     };
   }

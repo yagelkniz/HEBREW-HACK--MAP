@@ -62,3 +62,15 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 
 ## Change log
 - 2026-12-21 · Claude · handoff written. Last commit before handoff: see `git log`.
+
+## 2026-12-25 · Level 2 QA pass (external brief, verified)
+- L8: WHO/WHAT/WHERE r9 cue ("You want tea"); Talk with Noa ice-cream line no longer asks a price; akhshav + makhar added to the word key (with audio).
+- L9: whose-coffee round 7 states the claim; "your" says to a man / to a woman.
+- L10: AT THE COUNTER r5 asks "Ha-kafe tov?".
+- L11: number tip reworded as a tiny nuance.
+- L12: untaught distractors out (garim/garot, le-an, Haifa/Yerushalayim); "Eifo hu lomed?" fix (new Noa clip); MEMORY CHAIN → SWITCH IT (flip mech, g2.l2_2.flip; chain data kept).
+- L13: CLOCK RUSH full hours → half hours → ha-sha'a sheva vs be-sheva (11 rounds), ekhad out; BLINK → SAY THE TIME (new E.g26, items in the part).
+- L14: ba'im/eifo distractors out; female learner + Noa → "Le-an aten holkhot? / Anakhnu holkhot" (game + dialogue, new Yonatan clip).
+- L15: r3 cue matches answer; gam / kshe- hints; im tip (with / if); GLUE SPRINT → CLOSE THE GAP (scene slot plan.games["L2.5b"], kind pick).
+- Boss of Level 2 (bossx.js is the source of truth; plan.bosses entry is legacy): Closing time adds one free order.
+- New audio in v2/audio2 (listed in course.json files2). Pronunciation rule for ElevenLabs: write קפה, פיצה, שוקולד, אחיות, הביתה, גרה, אוניברסיטה, סבבה WITHOUT niqud.

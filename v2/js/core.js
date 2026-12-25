@@ -565,6 +565,11 @@ E.g20say = (id, i, p) => {
     how:[["⏳", tx("You see the meaning. Say it in Hebrew before the ring closes.", "Ves el significado. Dilo en hebreo antes de que se cierre el círculo.")], ["👂", tx("Then hear the model and rate yourself.", "Luego escucha el modelo y califícate.")]] });
 };
 E.g20 = E.g20warm;
+/* SAY IT (from a list in the step): see the cue, say it, check, rate — e.g. SAY THE TIME */
+E.g26 = (id, i, p) => {
+  const items = (p.items || []).map(x => ({ k:x.lat, lat:x.lat, en:x.en, es:x.es || x.en, emo:x.emo, clip:clipOf(x.lat) }));
+  rateLoop(id, i, items, { kicker:h(p.name), title:h(p.name), msg:praise(), how:[["👀", h(T(p.how || ""))], ["👂", tx("Then hear the model and rate yourself.", "Luego escucha el modelo y califícate.")]] });
+};
 /* Now you can… */
 E.g21 = (id, i, p) => {
   const can = C.recall.can[id] || { en:"", es:"" };
@@ -645,7 +650,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798224066"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1798225356"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
   render();
