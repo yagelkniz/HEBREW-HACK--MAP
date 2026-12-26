@@ -277,6 +277,7 @@ function emailGate(){
   $("#app").innerHTML = '<div class="top"><img class="logo" src="img/logo.png" alt="HEBREW HACK">' + langToggle() + '</div><div class="gbody" style="gap:16px">' +
     '<div class="greet card" style="margin:6px 0"><img src="img/avatar.webp" alt=""><div><b>' + tx("Two lessons done! 🎉", "¡Dos lecciones hechas! 🎉") + '</b><span>' + tx("You already say hi, your name and where you're from.", "Ya saludas, dices tu nombre y de dónde eres.") + '</span></div></div>' +
     '<div class="card col"><b>' + tx("Level 1 is free. Leave your email to keep going.", "El nivel 1 es gratis. Deja tu email para seguir.") + '</b><input class="txt" id="em" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="you@email.com" value="' + h(S.email || "") + '">' +
+    (() => { const left = C.levels[0].ids.filter(x => !lessonDone(x) && !/^boss/.test(x)).length; return '<span class="sub" style="text-align:left">' + tx("Next: " + h(T(LES(back.id).title)) + ". Still free: " + left + " lessons and Boss 1.", "Sigue: " + h(T(LES(back.id).title)) + ". Todavía gratis: " + left + " lecciones y el jefe 1.") + '</span>'; })() +
     '<span class="sub" style="text-align:left">' + tx("I'll only write to you about the course. Want it removed? Just tell me. – Eilai", "Solo te escribiré sobre el curso. ¿Quieres que lo borre? Solo dímelo. – Eilai") + '</span></div>' +
     '</div><div class="dock"><button class="cta" id="go">' + tx("Keep learning", "Seguir aprendiendo") + '</button><button class="ghost" id="bk">' + tx("Back to the map", "Volver al mapa") + '</button></div>';
   $("#bk").onclick = () => go({ name:"home" });
@@ -758,7 +759,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798262402"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1798262543"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   setTimeout(flushList, 1500);   // retry emails that did not reach the waitlist
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
