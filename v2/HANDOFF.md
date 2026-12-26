@@ -104,3 +104,4 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 - Lesson 18 (l2_8): asuk/asuka, meshu'amam/meshu'amemet (bored, not mesha'amem = boring), ko'es/ko'eset; 2 rounds; BLINK cards.
 - Recall: "Korim li Yoni" → "Korim li Yonatan" (keys unchanged). Style guide updated in the project: EIFO / EIKH / EIN, Noa & Yonatan.
 - 36 new clips (ElevenLabs, gen7). Review page: review/new-dec25.html.
+- Level 1 Spanish: 213 missing strings added (step cards, Say sets, No-choices replies, FIRST CHAT and QUICK REPLY rounds).
