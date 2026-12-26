@@ -106,3 +106,12 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 - 36 new clips (ElevenLabs, gen7). Review page: review/new-dec25.html.
 - Level 1 Spanish: 213 missing strings added (step cards, Say sets, No-choices replies, FIRST CHAT and QUICK REPLY rounds).
 - Step icons unified by step type (76 changed): 🔁 warm-up · 🎬 watch · 📋 word key · 🎮 every game · 🧩 Wordwall · 🎧 dialogue · 🎙 Say it · 🗣️ speaking · 🏁 finish · 🏆 boss.
+
+## Dec 25, 2026 (evening) · Level 1 stage 1 (language fixes)
+- TO-Words dialogue h40.p2: "Ani gam!" → "Gam ani!" (re-recorded), "Ve-ata?", "ve-le'ekhol", "Can you go?".
+- step4 reply: "Tov, bli khalav." (re-recorded). step5 reply: lishmoa/lirot item → "Ata rotse / At rotsa lilmod ivrit? → Ken, ani rotse / rotsa lilmod ivrit!".
+- Say step5: "Ani tsarikh liknot lekhem." (id ani-tsarikh-liknot-lekhem; f form recorded). l1_7: ken / lo and Gam ani! in the word key; Eikh omrim … in Say it.
+- (to a man / to a woman) added to 2nd-person English lines in l1_8, l1_7 and step6.
+- Progress counter (core.js countable / stat) counts required steps only; bonus steps no longer inflate "0 / 9".
+- Source spelling cleaned course-wide (tz → ts, ch → kh in visible text: Say, rounds, bosses, replies, dialogues, word keys, Spanish). Internal keys and audio file names unchanged; clipOf resolution checked before/after (0 regressions). Old Spanish keys still used by l1 engines kept.
+- Decisions (Eilai): all of Level 1 stays free; email after lesson 2; end-of-Level-1 button → waitlist until payment is ready. Analytics: PostHog (Dec spec).

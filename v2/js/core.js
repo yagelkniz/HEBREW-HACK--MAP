@@ -190,7 +190,7 @@ const pathOf = id => parts(id).map((p, i) => Object.assign({ i }, p)).filter(p =
 function nextIdx(id){ const n = pathOf(id).find(p => !isDone(id, p.i)); return n ? n.i : -1; }
 function stepOpen(id, i){ const p = parts(id)[i]; return S.open || p.opt || isDone(id, i) || i === nextIdx(id); }
 const lessonDone = id => nextIdx(id) === -1;
-const countable = id => parts(id).filter(p => p.type !== "soon").length;
+const countable = id => parts(id).filter(p => p.type !== "soon" && !p.opt).length;
 function complete(id, i){ if (!isDone(id, i)){ done(id).push(i); S.xp += parts(id)[i].xp || 0; } touchStreak(); save(); }
 function levelOf(id){ return C.levels.find(l => l.ids.includes(id)); }
 function before(id){ const o = ORDER(); return o.slice(0, o.indexOf(id)); }
@@ -241,7 +241,7 @@ function topbar(){
   return '<div class="top"><img class="logo" src="img/logo.png" alt="HEBREW HACK"><span class="chip lime">🔥 ' + S.streak + '</span><span class="chip lime">⚡ ' + S.xp + '</span><button class="ib" id="set" aria-label="Settings">⚙</button></div><div class="pad rowend">' + langToggle() + '</div>';
 }
 function curLesson(){ return ORDER().find(id => !lessonDone(id)) || null; }
-function stat(id){ return { d:done(id).filter(i => parts(id)[i] && parts(id)[i].type !== "soon").length, t:countable(id) }; }
+function stat(id){ return { d:done(id).filter(i => parts(id)[i] && parts(id)[i].type !== "soon" && !parts(id)[i].opt).length, t:countable(id) }; }
 function home(){
   const lv = C.levels[S.lv - 1], cur = curLesson();
   const lvDone = l => l.ids.filter(lessonDone).length;
@@ -651,7 +651,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798248705"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1798251110"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
   render();
