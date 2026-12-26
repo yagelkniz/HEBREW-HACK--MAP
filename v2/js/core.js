@@ -71,7 +71,7 @@ function play(list, done){
   next();
 }
 /* which recording says this line? */
-const AVER = "1798243164";   /* bump when audio2 files are re-recorded under the same name */
+const AVER = "1798247784";   /* bump when audio2 files are re-recorded under the same name */
 let CLIPS = {}, FILESET = new Set(), NEWA = new Set();
 const ckey = s => lat(String(s)).toLowerCase().replace(/[“”"¿¡.,!?;:…()]/g, "").replace(/['’]/g, "").replace(/\s+/g, " ").trim();
 function indexClips(){
@@ -651,7 +651,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798246520"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1798247784"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
   render();
