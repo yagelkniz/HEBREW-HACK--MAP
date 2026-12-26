@@ -10,7 +10,7 @@ function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} 
 /* Dec 2026: FIRST WORDS was added as step 0 of Pronouns. Shift saved step indices once; a learner who had started the lesson gets the new step as done. */
 if (!S.mig1){ const d = S.done.step3; if (d && d.length) S.done.step3 = [0].concat(d.map(i => i + 1)); S.mig1 = 1; save(); }
 /* ?open=1 opens every step (for the teacher and testers); ?open=0 turns it off */
-(() => { const q = new URLSearchParams(location.search).get("open"); if (q === "1"){ S.open = true; if (!S.name){ S.name = "Eilai"; S.g = S.g || "m"; } save(); } else if (q === "0"){ S.open = false; save(); } })();
+(() => { const q = new URLSearchParams(location.search).get("open"); if (q === "1"){ S.open = true; S.teacher = true; if (!S.name){ S.name = "Eilai"; S.g = S.g || "m"; } save(); } else if (q === "0"){ S.open = false; save(); } })();
 let C = null;              // course data
 const E = {};              // engines by step type
 let VIEW = { name:"home" };
@@ -202,11 +202,34 @@ function keyword(id){ const L = LES(id); if (/^boss/.test(id)) return ""; const 
   const K = { step3:"ani", step4:"rotse", step5:"le'ekhol", step6:"yesh li", step7:"ma?", step8:"tova" }; return K[id] || ""; }
 
 /* ---------------- router ---------------- */
+/* ---------------- waitlist: Supabase table public.waitlist (insert-only for the app; the key is the project's public publishable key) ---------------- */
+const WAITLIST = { url:"https://aucinqkpdqxgaobjifif.supabase.co/rest/v1/waitlist", key:"sb_publishable_z0nouSCjBxTRfcMfR5ITFQ_nP9WBfgg" };
+const FREE_FIRST = 2;   // lessons 1-2 open without an email; all of Level 1 stays free
+const okEmail = e => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e || "") && e.length <= 254;
+function joinList(email, source){
+  return fetch(WAITLIST.url, { method:"POST", headers:{ apikey:WAITLIST.key, "Content-Type":"application/json", Prefer:"return=minimal" }, body:JSON.stringify({ email, source, lang:S.lang }) })
+    .then(r => r.ok || r.status === 409).catch(() => false);
+}
+function flushList(){ (S.listQ || []).slice().forEach(q => joinList(q.e, q.s).then(ok => { if (ok){ S.listQ = (S.listQ || []).filter(x => !(x.e === q.e && x.s === q.s)); save(); } })); }
+function queueList(e, src){ S.listQ = (S.listQ || []).filter(x => !(x.e === e && x.s === src)).concat([{ e:e, s:src }]); save(); flushList(); }
+const needEmail = id => !S.email && !S.teacher && ORDER().indexOf(id) >= FREE_FIRST;
+function emailGate(){
+  const back = VIEW;
+  $("#app").innerHTML = '<div class="top"><img class="logo" src="img/logo.png" alt="HEBREW HACK">' + langToggle() + '</div><div class="gbody" style="gap:16px">' +
+    '<div class="greet card" style="margin:6px 0"><img src="img/avatar.webp" alt=""><div><b>' + tx("Two lessons done! 🎉", "¡Dos lecciones hechas! 🎉") + '</b><span>' + tx("You already say hi, your name and where you're from.", "Ya saludas, dices tu nombre y de dónde eres.") + '</span></div></div>' +
+    '<div class="card col"><b>' + tx("Level 1 is free. Leave your email to keep going.", "El nivel 1 es gratis. Deja tu email para seguir.") + '</b><input class="txt" id="em" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="you@email.com" value="' + h(S.email || "") + '">' +
+    '<span class="sub" style="text-align:left">' + tx("I'll only write to you about the course. Want it removed? Just tell me. – Eilai", "Solo te escribiré sobre el curso. ¿Quieres que lo borre? Solo dímelo. – Eilai") + '</span></div>' +
+    '</div><div class="dock"><button class="cta" id="go">' + tx("Keep learning", "Seguir aprendiendo") + '</button><button class="ghost" id="bk">' + tx("Back to the map", "Volver al mapa") + '</button></div>';
+  $("#bk").onclick = () => go({ name:"home" });
+  $("#go").onclick = () => { const e = $("#em").value.trim().toLowerCase(); if (!okEmail(e)) return toast(tx("Type a valid email, like dana@gmail.com", "Escribe un email válido, como dana@gmail.com"));
+    S.email = e; save(); queueList(e, "after_lesson2"); sfx.win(); go(back); };
+}
 function go(v){ stopAudio(); VIEW = v; window.scrollTo(0, 0); render(); }
 function render(){
   document.documentElement.lang = S.lang;
   if (!S.name || !S.g || !latinName(S.name)) return onboarding();
   if (VIEW.name === "home") return home();
+  if ((VIEW.name === "lesson" || VIEW.name === "step") && needEmail(VIEW.id)) return emailGate();
   if (VIEW.name === "lesson") return lesson(VIEW.id);
   if (VIEW.name === "step") return openStep(VIEW.id, VIEW.i);
   if (VIEW.name === "review") return review();
@@ -360,6 +383,25 @@ function endCard(id, i, o){
   $("#dn").onclick = () => finishStep(id, i, o.msg);
   if (o.win !== false){ sfx.win(); confetti(); }
 }
+
+/* Level 1 finish: what you can say now, a short Level 2 preview, and the waitlist button */
+E.g27 = (id, i, p) => {
+  const lv = C.levels.find(l => l.ids.includes(id)), cans = lv.ids.map(x => C.recall.can[x]).filter(Boolean)
+    .map(c => String(es() ? c.es : c.en).replace(/^(Now you can|Ahora puedes)\s*/i, ""));
+  const prev = (p.preview || []).map(l => '<button data-clip="' + h(l.clip) + '"><span class="pb">▶</span><b>' + H(l.lat) + '</b><span>' + h(es() ? l.es : l.en) + '</span></button>').join("");
+  const joined = !!S.wl;
+  shell(id, i, '<div class="say res"><div class="kicker">' + tx("LEVEL 1 COMPLETE", "NIVEL 1 COMPLETO") + '</div><div class="big">🏆</div>' +
+    '<b>' + tx("You can now say, in Hebrew:", "Ya puedes decir, en hebreo:") + '</b><ul class="cans" style="text-align:left;margin:4px 0 8px;padding-left:20px;line-height:1.45">' + cans.map(c => '<li>' + h(c) + '</li>').join("") + '</ul>' +
+    '<b>' + tx("Next, in Level 2: Café Life", "Después, en el nivel 2: Café Life") + '</b><span class="sub">' + tx("You ask the price, pay, and order like a regular:", "Preguntas el precio, pagas y pides como un cliente habitual:") + '</span><div class="lines">' + prev + '</div>' +
+    '<div class="card col" id="wl" style="margin-top:10px;text-align:left">' + (joined ? '<b>🎉 ' + tx("You're on the list. I'll email you when Level 2 opens.", "Estás en la lista. Te escribiré cuando abra el nivel 2.") + '</b>' :
+      '<b>' + tx("Want Level 2? Get an email when it opens.", "¿Quieres el nivel 2? Recibe un email cuando abra.") + '</b><input class="txt" id="em" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="you@email.com" value="' + h(S.email || "") + '"><button class="cta" id="join">' + tx("Tell me when Level 2 opens", "Avísame cuando abra el nivel 2") + '</button>') + '</div>' +
+    '</div><button class="ghost" id="dn">' + tx("Back to the map", "Volver al mapa") + '</button>', { p:100 });
+  const j = $("#join");
+  j && (j.onclick = () => { const e = $("#em").value.trim().toLowerCase(); if (!okEmail(e)) return toast(tx("Type a valid email, like dana@gmail.com", "Escribe un email válido, como dana@gmail.com"));
+    S.email = S.email || e; S.wl = 1; save(); queueList(e, "level1_end"); sfx.win(); $("#wl").innerHTML = '<b>🎉 ' + tx("You're on the list. I'll email you when Level 2 opens.", "Estás en la lista. Te escribiré cuando abra el nivel 2.") + '</b>'; });
+  $("#dn").onclick = () => finishStep(id, i);
+  sfx.win(); confetti();
+};
 
 /* ============================================================ simple steps */
 /* video: full screen, 4 speeds (animals), subtitles on/off */
@@ -653,7 +695,8 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798259700"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1798260464"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  setTimeout(flushList, 1500);   // retry emails that did not reach the waitlist
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
   render();

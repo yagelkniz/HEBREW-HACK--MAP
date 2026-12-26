@@ -123,3 +123,10 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 - Yesh li: "Ein lakhen sukar." removed from the word key; lakhen / lahen marked bonus; GIFT DROP rounds 7 and 12 no longer need lakhen / lahen, and they are out of its chips (l1.GD2_FORMS).
 - tov added to the Thanks, Sorry, Sababa word key.
 - 8 new clips (gen10). Review page: review/new-dec25.html (W1–W8).
+
+## Dec 25, 2026 (night) · Level 1 stage 3 (end of Level 1 + emails)
+- Supabase project "HEBREW HACK" (aucinqkpdqxgaobjifif): new table public.waitlist (email, source after_lesson2 | level1_end, lang, created_at), RLS on, insert-only policy for anon, unique (lower(email), source). Read it in the Supabase dashboard.
+- core.js: WAITLIST config (project URL + public publishable key), joinList / queueList / flushList (emails that fail are kept in S.listQ and retried on next load).
+- Email gate: lessons after the first two (ORDER index ≥ 2) ask for an email once (S.email). ?open=1 sets S.teacher and skips the gate. Level 1 stays free.
+- boss1: new steps FINAL CHAT (reply.boss1_final, Yonatan, 6 turns, no chips) and LEVEL 1 COMPLETE (new engine E.g27: what you can say now from recall.can, 3 Level 2 lines with audio, waitlist button). Appended after COUNTER RUSH, so saved progress is unchanged.
+- 20 new clips (gen11). Review page: review/new-dec25.html (F1–F20).
