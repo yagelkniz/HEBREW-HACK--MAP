@@ -162,3 +162,12 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 - Email gate: adds 'Next: <lesson>. Still free: N lessons and Boss 1.'
 - Describe it (Gender & Adjectives): picture-code legend 🐘 big, 🐜 small, 👍 good.
 - Level 1 finish: once ACCESS.checkout is set, shows 'See Levels 2–4' (goes to the upgrade screen with the buy link) instead of the waitlist.
+
+## 2026-12-26 night · fixes from the ChatGPT + Grok review of Levels 2–4 (verified first)
+- linsoa = to travel (by car, bus, train), not "to drive": all EN/ES strings in Weekend Plans and its dialogue/recall.
+- Whose Coffee? et tip: "when you want, buy or eat a specific 'the' thing" (the old "after any verb" rule was wrong: gar ba-bayit).
+- Numbers & Shekels tip: everyday shalosh shekel vs standard shlosha shkalim (old text called the other forms "formal").
+- How Do You Feel?: word key now teaches Kham li / Kar li / Kar lekha? Kar lakh? (used in Boss 3 rounds 4 and 11); me'od before or after the feeling.
+- ME-Verbs tip: group forms drop a vowel (mevashlim, meshalmot, mesakhakot), menase → menasa.
+- Yesterday: past-endings line restored in the word key (WHO DID IT? switches person) + endings tip card. Call Me!: "learn these as whole phrases" note.
+- Not done (needs Eilai): "Ve-ha-otobus shelkha? Kama?" → "Eize kav?" (new recording, gender); "Slikha, meltsar!" style; Shuk cognitive load; past-tense jump in WHO DID IT?; boss storylines.
