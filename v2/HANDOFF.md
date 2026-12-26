@@ -175,3 +175,4 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 - Teacher mode (?open=1) no longer sticks: opening the plain link turns it off, so Eilai sees the learner view (Levels 2–4 locked).
 - Upgrade screen: 'Things you'll say next' replaced by 'Can you answer these?' (Eilai's idea): 3 questions from Levels 2–4 by gender, learner tries out loud, reveals the answer + the lesson that teaches it, then 'Not yet? That's normal. After Levels 2–4 you will.'
 - Upgrade screen design: 'What's inside' = 3 bold level cards (emoji, LEVEL n, title, one-line pitch, tap for the lesson list); try-it questions restyled as clean rows with a small 'Show the answer' pill.
+- Price: launch $69 until 2027-01-31 (ACCESS.launch / launchUntil), then $89 automatically (ACCESS.full). Upgrade card shows 'LAUNCH PRICE · until January 31', $89 struck, 'After January 31 the price goes up to $89'.

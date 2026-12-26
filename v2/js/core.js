@@ -213,7 +213,11 @@ function joinList(email, source){
 function flushList(){ (S.listQ || []).slice().forEach(q => joinList(q.e, q.s).then(ok => { if (ok){ S.listQ = (S.listQ || []).filter(x => !(x.e === q.e && x.s === q.s)); save(); } })); }
 function queueList(e, src){ S.listQ = (S.listQ || []).filter(x => !(x.e === e && x.s === src)).concat([{ e:e, s:src }]); save(); flushList(); }
 /* ---------------- paid access: Levels 2-4. Eilai adds a row to Supabase public.learners (email); the code is generated there and he sends it to the buyer. ---------------- */
-const ACCESS = { rpc:"https://aucinqkpdqxgaobjifif.supabase.co/rest/v1/rpc/check_access", checkout:"", price:"$89", taste:"" };   // checkout: paste the payment link here when sales open. taste: a Level 2 lesson id left free (e.g. "step7"), "" = off
+const ACCESS = { rpc:"https://aucinqkpdqxgaobjifif.supabase.co/rest/v1/rpc/check_access", checkout:"", full:"$89", launch:"$69", launchUntil:"2027-01-31", taste:"" };
+/* launch price until the end of launchUntil (learner's local day), then the full price, automatically */
+const onLaunch = () => !!ACCESS.launch && new Date() <= new Date(ACCESS.launchUntil + "T23:59:59");
+Object.defineProperty(ACCESS, "price", { get: () => onLaunch() ? ACCESS.launch : ACCESS.full });
+const untilTxt = () => { const d = new Date(ACCESS.launchUntil + "T12:00:00"); return d.toLocaleDateString(es() ? "es" : "en", { month:"long", day:"numeric" }); };   // checkout: paste the payment link here when sales open. taste: a Level 2 lesson id left free (e.g. "step7"), "" = off
 const TASTE = ACCESS.taste || (/[?&]taste=1/.test(location.search) ? "step7" : "");
 const paid = () => !!S.teacher || (S.tags || []).includes("hh-bundle");
 const lockedPaid = id => !paid() && id !== TASTE && ORDER().indexOf(id) >= C.levels[0].ids.length;
@@ -255,7 +259,9 @@ function upgradeScreen(){
       '<button class="cta" id="l1go">' + tx("Continue Level 1: ", "Seguir el nivel 1: ") + h(T(LES(l1next).title)) + '</button></div>' : "";
   const buy = ACCESS.checkout ? '<a class="cta" id="buy" href="' + h(ACCESS.checkout) + '" target="_blank" rel="noopener">' + tx("Get Levels 2–4 · ", "Obtén los niveles 2–4 · ") + ACCESS.price + '</a>' :
     '<b>' + tx("Levels 2–4 open soon. Get an email when they do:", "Los niveles 2–4 abren pronto. Recibe un email cuando abran:") + '</b><input class="txt" id="wem" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="you@email.com" value="' + h(S.email || "") + '"><button class="cta" id="wjoin">' + tx("Tell me when it opens", "Avísame cuando abra") + '</button>';
-  const value = '<div class="card col" id="wbox" style="text-align:left"><b style="font-size:22px">' + ACCESS.price + ' <span class="sub" style="font-weight:600">' + tx("one payment · no subscription", "un solo pago · sin suscripción") + '</span></b>' +
+  const value = '<div class="card col" id="wbox" style="text-align:left">' + (onLaunch() ? '<span class="tag" style="align-self:flex-start">' + tx("LAUNCH PRICE · until " + untilTxt(), "PRECIO DE LANZAMIENTO · hasta el " + untilTxt()) + '</span>' : '') +
+    '<b style="font-size:26px">' + (onLaunch() ? '<s style="opacity:.45;font-size:20px;font-weight:700">' + ACCESS.full + '</s> ' : '') + ACCESS.price + ' <span class="sub" style="font-weight:600">' + tx("one payment · no subscription", "un solo pago · sin suscripción") + '</span></b>' +
+    (onLaunch() ? '<span class="sub" style="text-align:left">' + tx("After " + untilTxt() + " the price goes up to " + ACCESS.full + ".", "Después del " + untilTxt() + " el precio sube a " + ACCESS.full + ".") + '</span>' : '') +
     '<span class="sub" style="text-align:left">' + tx(nL + " lessons and 3 bosses: about $" + per.toFixed(2) + " a lesson.", nL + " lecciones y 3 jefes: unos $" + per.toFixed(2) + " por lección.") + '</span>' + buy + '</div>';
   $("#app").innerHTML = '<div class="top"><img class="logo" src="img/logo.png" alt="HEBREW HACK">' + langToggle() + '</div><div class="gbody" style="gap:14px;padding-bottom:96px">' +
     '<div class="greet card" style="margin:6px 0"><img src="img/avatar.webp" alt=""><div><b>' + (l1next ? tx("This lesson is in Levels 2–4", "Esta lección está en los niveles 2–4") : tx("Level 1 done. Keep the Hebrew going!", "Nivel 1 hecho. ¡Sigue con el hebreo!")) + '</b><span>' +
@@ -777,7 +783,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798293436"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1798293561"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   setTimeout(flushList, 1500);   // retry emails that did not reach the waitlist
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
