@@ -153,3 +153,8 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 - Days of the week: L3.7 Call Me! word key (2 day lines, Be-eize yom?, be-yom shlishi) + tip card (week starts Sunday) + 2 rounds.
 - L3.9 renamed "Yesterday" (es "Ayer"); conjugation-table line removed from word key; learner says first-person chunks.
 - Audio gen13: 15 clips (Eilai/Dalit/Yonatan/Noa), ~217 credits. Backup: /home/claude/course-backup-pre-night1.json
+
+## 2026-12-26 night · upgrade screen + map
+- Upgrade screen rewritten: if Level 1 isn't finished, a "First, finish Level 1. It's free." card with a button to the next Level 1 lesson; 3 audio previews (Levels 2/3/4); price card "$89 one payment · no subscription · about $3.90 a lesson"; access code folded into a <details>.
+- Map: 🔒 on Level 2–4 tabs and a price line under the level promise when not paid.
+- FREE TASTE switch: ACCESS.taste = "step7" leaves Question Words free (badge on the map). Off by default; preview with ?taste=1. Eilai decides.

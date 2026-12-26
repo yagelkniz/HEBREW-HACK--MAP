@@ -213,28 +213,47 @@ function joinList(email, source){
 function flushList(){ (S.listQ || []).slice().forEach(q => joinList(q.e, q.s).then(ok => { if (ok){ S.listQ = (S.listQ || []).filter(x => !(x.e === q.e && x.s === q.s)); save(); } })); }
 function queueList(e, src){ S.listQ = (S.listQ || []).filter(x => !(x.e === e && x.s === src)).concat([{ e:e, s:src }]); save(); flushList(); }
 /* ---------------- paid access: Levels 2-4. Eilai adds a row to Supabase public.learners (email); the code is generated there and he sends it to the buyer. ---------------- */
-const ACCESS = { rpc:"https://aucinqkpdqxgaobjifif.supabase.co/rest/v1/rpc/check_access", checkout:"", price:"$89" };   // checkout: paste the payment link here when sales open
+const ACCESS = { rpc:"https://aucinqkpdqxgaobjifif.supabase.co/rest/v1/rpc/check_access", checkout:"", price:"$89", taste:"" };   // checkout: paste the payment link here when sales open. taste: a Level 2 lesson id left free (e.g. "step7"), "" = off
+const TASTE = ACCESS.taste || (/[?&]taste=1/.test(location.search) ? "step7" : "");
 const paid = () => !!S.teacher || (S.tags || []).includes("hh-bundle");
-const lockedPaid = id => !paid() && ORDER().indexOf(id) >= C.levels[0].ids.length;
+const lockedPaid = id => !paid() && id !== TASTE && ORDER().indexOf(id) >= C.levels[0].ids.length;
+/* three lines a learner will say in Levels 2-4, played on the upgrade screen */
+const UP_PREVIEW = [
+  { lv:2, lat:"Kama ze ole?", en:"How much is it?", es:"¿Cuánto cuesta?", clip:"kama-ze-ole_q.mp3" },
+  { lv:3, lat:"Yesh li akh ve-akhot.", en:"I have a brother and a sister.", es:"Tengo un hermano y una hermana.", clip:"yesh-li-akh-ve-akhot.mp3" },
+  { lv:4, lat:"Haya kef! Halakhti la-yam.", en:"It was fun! I went to the beach.", es:"¡Fue divertido! Fui a la playa.", clip:"haya-kef-halakhti-la-yam.mp3" }];
 function checkAccess(email, code){
   return fetch(ACCESS.rpc, { method:"POST", headers:{ apikey:WAITLIST.key, "Content-Type":"application/json" }, body:JSON.stringify({ p_email:email, p_code:code }) })
     .then(r => r.ok ? r.json() : undefined).catch(() => undefined);
 }
 function upgradeScreen(){
   const back = VIEW, paidLv = C.levels.slice(1), nL = paidLv.reduce((n, l) => n + l.ids.filter(x => !/^boss/.test(x)).length, 0);
-  const lvRows = paidLv.map(l => '<li><b>' + tx("Level ", "Nivel ") + l.n + ': ' + h(es() ? LV_ES[l.n] : l.title) + '</b> · ' + h(String(T(l.promise || "")).replace(/^(By the end of Level \d+, |Al final del nivel \d+, )/i, "")) + '</li>').join("");
+  const l1 = C.levels[0].ids, l1left = l1.filter(x => !lessonDone(x)), l1next = l1left[0];
+  const per = Math.ceil(parseFloat(String(ACCESS.price).replace(/[^0-9.]/g, "")) / nL * 10) / 10;
+  const lvRows = paidLv.map(l => '<li><b>' + tx("Level ", "Nivel ") + l.n + ': ' + h(es() ? LV_ES[l.n] : l.title) + '</b> · ' + h(String(T(l.promise || "")).replace(/^(By the end of Level \d+, |Al final del nivel \d+, |Al terminar el nivel \d+, )/i, "").replace(/^./, c => c.toUpperCase())) + '</li>').join("");
+  const prev = UP_PREVIEW.filter(l => FILESET.has(l.clip)).map(l => '<button data-clip="' + h(l.clip) + '"><span class="pb">▶</span><b>' + H(l.lat) + '</b><span>' + tx("Level ", "Nivel ") + l.lv + ' · ' + h(es() ? l.es : l.en) + '</span></button>').join("");
+  const nudge = l1next ? '<div class="card col" style="text-align:left;border-color:var(--ink)"><b>' + tx("First, finish Level 1. It's free.", "Primero termina el nivel 1. Es gratis.") + '</b><span class="sub" style="text-align:left">' +
+      tx("You have " + l1left.length + " of " + l1.length + " Level 1 lessons left. Levels 2–4 build on them.", "Te quedan " + l1left.length + " de " + l1.length + " lecciones del nivel 1. Los niveles 2–4 se construyen sobre ellos.") + '</span>' +
+      '<button class="cta" id="l1go">' + tx("Continue Level 1: ", "Seguir el nivel 1: ") + h(T(LES(l1next).title)) + '</button></div>' : "";
   const buy = ACCESS.checkout ? '<a class="cta" id="buy" href="' + h(ACCESS.checkout) + '" target="_blank" rel="noopener">' + tx("Get Levels 2–4 · ", "Obtén los niveles 2–4 · ") + ACCESS.price + '</a>' :
     '<b>' + tx("Levels 2–4 open soon. Get an email when they do:", "Los niveles 2–4 abren pronto. Recibe un email cuando abran:") + '</b><input class="txt" id="wem" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="you@email.com" value="' + h(S.email || "") + '"><button class="cta" id="wjoin">' + tx("Tell me when it opens", "Avísame cuando abra") + '</button>';
-  $("#app").innerHTML = '<div class="top"><img class="logo" src="img/logo.png" alt="HEBREW HACK">' + langToggle() + '</div><div class="gbody" style="gap:14px">' +
-    '<div class="greet card" style="margin:6px 0"><img src="img/avatar.webp" alt=""><div><b>' + tx("This lesson is part of Levels 2–4", "Esta lección es parte de los niveles 2–4") + '</b><span>' + tx("Level 1 is free. The rest of the course is one payment: ", "El nivel 1 es gratis. El resto del curso es un solo pago: ") + ACCESS.price + '.</span></div></div>' +
-    '<div class="card col" style="text-align:left"><b>' + nL + tx(" more lessons, 3 bosses, same app:", " lecciones más, 3 jefes, la misma app:") + '</b><ul style="margin:4px 0;padding-left:20px;line-height:1.45">' + lvRows + '</ul></div>' +
-    '<div class="card col" id="wbox" style="text-align:left">' + buy + '</div>' +
-    '<div class="card col" style="text-align:left"><b>' + tx("Already bought? Enter your access code", "¿Ya compraste? Escribe tu código de acceso") + '</b><input class="txt" id="aem" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="you@email.com" value="' + h(S.email || "") + '"><input class="txt" id="aco" maxlength="12" autocapitalize="characters" autocomplete="one-time-code" placeholder="' + tx("Code from Eilai, e.g. 7F3A9C21", "Código de Eilai, p. ej. 7F3A9C21") + '"><button class="ghost" id="ago">' + tx("Unlock", "Desbloquear") + '</button></div>' +
+  const value = '<div class="card col" id="wbox" style="text-align:left"><b style="font-size:22px">' + ACCESS.price + ' <span class="sub" style="font-weight:600">' + tx("one payment · no subscription", "un solo pago · sin suscripción") + '</span></b>' +
+    '<span class="sub" style="text-align:left">' + tx(nL + " lessons and 3 bosses: about $" + per.toFixed(2) + " a lesson.", nL + " lecciones y 3 jefes: unos $" + per.toFixed(2) + " por lección.") + '</span>' + buy + '</div>';
+  $("#app").innerHTML = '<div class="top"><img class="logo" src="img/logo.png" alt="HEBREW HACK">' + langToggle() + '</div><div class="gbody" style="gap:14px;padding-bottom:96px">' +
+    '<div class="greet card" style="margin:6px 0"><img src="img/avatar.webp" alt=""><div><b>' + (l1next ? tx("This lesson is in Levels 2–4", "Esta lección está en los niveles 2–4") : tx("Level 1 done. Keep the Hebrew going!", "Nivel 1 hecho. ¡Sigue con el hebreo!")) + '</b><span>' +
+      tx("Same teacher, same voices, same short out-loud lessons. Just more you can say.", "El mismo profe, las mismas voces, las mismas lecciones cortas en voz alta. Solo que dices más.") + '</span></div></div>' +
+    nudge +
+    (prev ? '<div class="card col" style="text-align:left"><b>' + tx("Things you'll say next:", "Lo que vas a decir después:") + '</b><div class="lines">' + prev + '</div></div>' : "") +
+    '<div class="card col" style="text-align:left"><b>' + nL + tx(" more lessons, 3 bosses:", " lecciones más, 3 jefes:") + '</b><ul style="margin:4px 0;padding-left:20px;line-height:1.45">' + lvRows + '</ul></div>' +
+    value +
+    '<details class="card col" style="text-align:left"><summary><b>' + tx("Already bought? Enter your access code", "¿Ya compraste? Escribe tu código de acceso") + '</b></summary><div class="col" style="gap:10px;margin-top:10px"><input class="txt" id="aem" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="' + tx("The email you paid with", "El email con el que pagaste") + '" value="' + h(S.email || "") + '"><input class="txt" id="aco" autocapitalize="characters" autocomplete="off" maxlength="12" placeholder="' + tx("Code from Eilai, e.g. 7F3A9C21", "Código de Eilai, ej. 7F3A9C21") + '"><button class="ghost" id="ago">' + tx("Unlock", "Desbloquear") + '</button></div></details>' +
     '</div><div class="dock"><button class="ghost" id="bk">' + tx("Back to the map", "Volver al mapa") + '</button></div>';
+  bindClips($("#app"));
   $("#bk").onclick = () => { S.lv = 1; save(); go({ name:"home" }); };
+  const lg = $("#l1go"); lg && (lg.onclick = () => go({ name:"lesson", id:l1next }));
   const wj = $("#wjoin");
   wj && (wj.onclick = () => { const e = $("#wem").value.trim().toLowerCase(); if (!okEmail(e)) return toast(tx("Type a valid email, like dana@gmail.com", "Escribe un email válido, como dana@gmail.com"));
-    S.email = S.email || e; S.wl = 1; save(); queueList(e, "upgrade"); sfx.win(); $("#wbox").innerHTML = '<b>🎉 ' + tx("You're on the list. I'll email you when Levels 2–4 open.", "Estás en la lista. Te escribiré cuando abran los niveles 2–4.") + '</b>'; });
+    S.email = S.email || e; S.wl = 1; save(); queueList(e, "upgrade"); sfx.win(); $("#wjoin").outerHTML = '<b>🎉 ' + tx("You're on the list. I'll email you when Levels 2–4 open.", "Estás en la lista. Te escribiré cuando abran los niveles 2–4.") + '</b>'; $("#wem").remove(); });
   $("#ago").onclick = () => { const e = $("#aem").value.trim().toLowerCase(), c = $("#aco").value.trim().toUpperCase();
     if (!okEmail(e) || c.length < 6) return toast(tx("Type your email and the code from Eilai", "Escribe tu email y el código de Eilai"));
     $("#ago").disabled = true;
@@ -313,15 +332,15 @@ function home(){
     nodes += '<button class="node ' + cls + (boss ? " boss" : "") + '" data-node="' + id + '" style="transform:translateX(' + offs[k % offs.length] + 'px)">' +
       (id === cur ? '<span class="start">' + (st.d ? tx("CONTINUE", "CONTINUAR") : tx("START", "EMPEZAR")) + '</span>' : "") +
       '<span class="disc">' + (boss ? '<img src="img/' + av + '.webp" alt="">' : H(keyword(id))) + (lessonDone(id) ? '<span class="lk">⭐</span>' : lockedPaid(id) ? '<span class="lk">🔒</span>' : "") + '</span>' +
-      '<small>' + num + '</small>' + (id === "l1_7" ? '<span class="tag">' + tx("NEW", "NUEVO") + '</span>' : "") + '<b>' + h(T(boss ? L.parts[0].name : L.title)) + '</b><i>' + pct + '% · ' + st.d + '/' + st.t + '</i></button>';
+      '<small>' + num + '</small>' + (id === "l1_7" ? '<span class="tag">' + tx("NEW", "NUEVO") + '</span>' : id === TASTE && !paid() ? '<span class="tag">' + tx("FREE TASTE", "PRUEBA GRATIS") + '</span>' : "") + '<b>' + h(T(boss ? L.parts[0].name : L.title)) + '</b><i>' + pct + '% · ' + st.d + '/' + st.t + '</i></button>';
   });
   const nextLv = C.levels[S.lv];
   $("#app").innerHTML = topbar() +
     '<div class="greet card" style="margin:8px 16px 12px"><img src="img/avatar.webp" alt=""><div><b>Shalom, ' + h(nm()) + '!</b><span>' + tx("Short lessons, out loud. Tap the glowing lesson.", "Lecciones cortas, en voz alta. Toca la lección que brilla.") + '</span></div></div>' +
     (() => { const n = revDue().length, all = Object.keys(S.rev).length; if (!all) return "";
       return '<button class="revcard' + (n ? " due" : "") + '" id="rev"><span>🔁</span><span><b>' + tx("Daily review", "Repaso diario") + '</b><i>' + (n ? n + tx(" lines are waiting for you", " frases te esperan") : tx("All done for today. Back tomorrow.", "Todo listo por hoy. Vuelve mañana.")) + '</i></span>' + (n ? '<em>' + Math.min(n, 12) + '</em>' : "") + '</button>'; })() +
-    '<div class="levels">' + C.levels.map(l => '<button class="lv ' + (l.n === S.lv ? "on" : "") + '" data-lv="' + l.n + '"><small>' + tx("LEVEL ", "NIVEL ") + l.n + '</small><b>' + h(es() ? LV_ES[l.n] : l.title) + '</b><i>' + lvDone(l) + ' / ' + l.ids.length + '</i></button>').join("") + '</div>' +
-    '<div class="promise"><small>' + tx("LEVEL ", "NIVEL ") + lv.n + '</small><h2>' + h(es() ? LV_ES[lv.n] : lv.title) + '</h2><p>' + h(es() ? LV_PROM_ES[lv.n] : lv.promise) + '</p><div class="row"><div class="bar"><i style="width:' + (lvDone(lv) / lv.ids.length * 100) + '%"></i></div><b style="font-size:13px">' + lvDone(lv) + ' / ' + lv.ids.length + ' ' + tx("done", "hechas") + '</b></div></div>' +
+    '<div class="levels">' + C.levels.map(l => '<button class="lv ' + (l.n === S.lv ? "on" : "") + '" data-lv="' + l.n + '"><small>' + tx("LEVEL ", "NIVEL ") + l.n + '</small><b>' + h(es() ? LV_ES[l.n] : l.title) + '</b><i>' + (l.n > 1 && !paid() ? '🔒 ' : '') + lvDone(l) + ' / ' + l.ids.length + '</i></button>').join("") + '</div>' +
+    '<div class="promise"><small>' + tx("LEVEL ", "NIVEL ") + lv.n + '</small><h2>' + h(es() ? LV_ES[lv.n] : lv.title) + '</h2><p>' + h(es() ? LV_PROM_ES[lv.n] : lv.promise) + '</p>' + (lv.n > 1 && !paid() ? '<p style="margin-top:6px"><b>🔒 ' + tx("Levels 2–4: one payment of " + ACCESS.price + ".", "Niveles 2–4: un solo pago de " + ACCESS.price + ".") + '</b>' + (TASTE && lv.ids.includes(TASTE) ? ' ' + tx("Its first lesson is a free taste.", "Su primera lección es una prueba gratis.") : '') + '</p>' : '') + '<div class="row"><div class="bar"><i style="width:' + (lvDone(lv) / lv.ids.length * 100) + '%"></i></div><b style="font-size:13px">' + lvDone(lv) + ' / ' + lv.ids.length + ' ' + tx("done", "hechas") + '</b></div></div>' +
     '<div class="map">' + nodes + '</div><div class="foot">' + (nextLv ? '<button class="ghost sm" data-lv="' + nextLv.n + '">' + tx("Next: Level ", "Sigue: nivel ") + nextLv.n + ' · ' + h(es() ? LV_ES[nextLv.n] : nextLv.title) + ' ›</button>' : tx("The end of the map. Mazal tov!", "Fin del mapa. ¡Mazal tov!")) + '</div>';
   $$("[data-node]").forEach(b => b.onclick = () => { sfx.pop(); go({ name:"lesson", id:b.dataset.node }); });
   $$("[data-lv]").forEach(b => b.onclick = () => { S.lv = +b.dataset.lv; save(); sfx.tap(); home(); window.scrollTo(0, 0); });
@@ -728,7 +747,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798262014"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1798262283"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   setTimeout(flushList, 1500);   // retry emails that did not reach the waitlist
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
