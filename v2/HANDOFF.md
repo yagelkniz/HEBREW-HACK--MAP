@@ -158,3 +158,4 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 - Upgrade screen rewritten: if Level 1 isn't finished, a "First, finish Level 1. It's free." card with a button to the next Level 1 lesson; 3 audio previews (Levels 2/3/4); price card "$89 one payment · no subscription · about $3.90 a lesson"; access code folded into a <details>.
 - Map: 🔒 on Level 2–4 tabs and a price line under the level promise when not paid.
 - FREE TASTE switch: ACCESS.taste = "step7" leaves Question Words free (badge on the map). Off by default; preview with ?taste=1. Eilai decides.
+- Onboarding: optional "Why Hebrew?" chips (trip / family / move / roots / fun) → S.why. The upgrade screen shows one line on which level fits that goal. Intro text now "A few quick things".

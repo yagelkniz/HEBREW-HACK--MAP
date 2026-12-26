@@ -217,6 +217,13 @@ const ACCESS = { rpc:"https://aucinqkpdqxgaobjifif.supabase.co/rest/v1/rpc/check
 const TASTE = ACCESS.taste || (/[?&]taste=1/.test(location.search) ? "step7" : "");
 const paid = () => !!S.teacher || (S.tags || []).includes("hh-bundle");
 const lockedPaid = id => !paid() && id !== TASTE && ORDER().indexOf(id) >= C.levels[0].ids.length;
+/* onboarding "Why Hebrew?": one optional tap, used to say on the upgrade screen which level fits */
+const MOTIVES = [
+  { k:"trip", e:"✈️", en:"A trip to Israel", es:"Un viaje a Israel", up:["For your trip: Level 4 is Out in Israel. You buy clothes, eat out, ask the way and take the bus.", "Para tu viaje: el nivel 4 es Out in Israel. Compras ropa, comes afuera, preguntas el camino y tomas el bus."] },
+  { k:"family", e:"👨‍👩‍👧", en:"Family or a partner", es:"Familia o pareja", up:["For your family: Level 3 is My People, My Week. You talk about family and feelings and make plans on the phone.", "Para tu familia: el nivel 3 es My People, My Week. Hablas de la familia y los sentimientos y haces planes por teléfono."] },
+  { k:"move", e:"🏠", en:"Moving to Israel", es:"Mudarme a Israel", up:["For your move: Levels 2–4 cover the café, where you live and work, the shuk, the bus and the phone.", "Para tu mudanza: los niveles 2–4 cubren el café, dónde vives y trabajas, el shuk, el bus y el teléfono."] },
+  { k:"roots", e:"💛", en:"My roots", es:"Mis raíces", up:["For your roots: Levels 2–4 take you from first words to real talk about your people and your week.", "Para tus raíces: los niveles 2–4 te llevan de las primeras palabras a hablar de verdad sobre tu gente y tu semana."] },
+  { k:"fun", e:"🎉", en:"Just for fun", es:"Por diversión", up:null }];
 /* three lines a learner will say in Levels 2-4, played on the upgrade screen */
 const UP_PREVIEW = [
   { lv:2, lat:"Kama ze ole?", en:"How much is it?", es:"¿Cuánto cuesta?", clip:"kama-ze-ole_q.mp3" },
@@ -243,6 +250,7 @@ function upgradeScreen(){
     '<div class="greet card" style="margin:6px 0"><img src="img/avatar.webp" alt=""><div><b>' + (l1next ? tx("This lesson is in Levels 2–4", "Esta lección está en los niveles 2–4") : tx("Level 1 done. Keep the Hebrew going!", "Nivel 1 hecho. ¡Sigue con el hebreo!")) + '</b><span>' +
       tx("Same teacher, same voices, same short out-loud lessons. Just more you can say.", "El mismo profe, las mismas voces, las mismas lecciones cortas en voz alta. Solo que dices más.") + '</span></div></div>' +
     nudge +
+    (() => { const m = MOTIVES.find(x => x.k === S.why); return m && m.up ? '<div class="card col" style="text-align:left"><b>' + m.e + ' ' + h(es() ? m.up[1] : m.up[0]) + '</b></div>' : ""; })() +
     (prev ? '<div class="card col" style="text-align:left"><b>' + tx("Things you'll say next:", "Lo que vas a decir después:") + '</b><div class="lines">' + prev + '</div></div>' : "") +
     '<div class="card col" style="text-align:left"><b>' + nL + tx(" more lessons, 3 bosses:", " lecciones más, 3 jefes:") + '</b><ul style="margin:4px 0;padding-left:20px;line-height:1.45">' + lvRows + '</ul></div>' +
     value +
@@ -298,14 +306,17 @@ function openStep(id, i){
 /* ---------------- onboarding ---------------- */
 function onboarding(){
   $("#app").innerHTML = '<div class="top"><img class="logo" src="img/logo.png" alt="HEBREW HACK">' + langToggle() + '</div><div class="gbody" style="gap:16px">' +
-    '<div class="greet card" style="margin:6px 0"><img src="img/avatar.webp" alt=""><div><b>Shalom!</b><span>' + tx("I'm Teacher Eilai. Two quick things and we start.", "Soy Teacher Eilai. Dos cosas rápidas y empezamos.") + '</span></div></div>' +
+    '<div class="greet card" style="margin:6px 0"><img src="img/avatar.webp" alt=""><div><b>Shalom!</b><span>' + tx("I'm Teacher Eilai. A few quick things and we start.", "Soy Teacher Eilai. Unas cosas rápidas y empezamos.") + '</span></div></div>' +
     '<div class="card col"><b>' + tx("What's your name?", "¿Cómo te llamas?") + '</b><input class="txt" id="nm" maxlength="18" autocomplete="given-name" placeholder="' + tx("Your first name, in English letters", "Tu nombre, en letras latinas") + '" value="' + h(S.name || "") + '"></div>' +
     '<div class="card col"><b>' + tx("When people talk to you in Hebrew, they say…", "Cuando te hablan en hebreo, te dicen…") + '</b><div class="gpick"><button class="he ' + (S.g === "m" ? "on" : "") + '" data-g="m"><b>ata</b>' + tx("to a man", "a un hombre") + '</button><button class="she ' + (S.g === "f" ? "on" : "") + '" data-g="f"><b>at</b>' + tx("to a woman", "a una mujer") + '</button></div>' +
     '<span class="sub" style="text-align:left">' + tx("Hebrew changes some words for a man or a woman (rotse / rotsa). We'll talk to you the right way.", "El hebreo cambia algunas palabras para un hombre o una mujer (rotse / rotsa). Te hablaremos de la forma correcta.") + '</span></div>' +
     '<div class="card col"><b>' + tx("Where are you starting?", "¿Desde dónde empiezas?") + '</b><span class="sub" style="text-align:left">' + tx("No wrong answer. We'll set up your map.", "No hay respuesta equivocada. Preparamos tu mapa.") + '</span>' +
     '<div class="col" style="gap:8px"><button class="opt start on" data-st="0"><b>' + tx("Starting from zero", "Empiezo de cero") + '</b><span>' + tx("Never studied Hebrew? Begin with Lesson 1.", "¿Nunca estudiaste hebreo? Empieza por la lección 1.") + '</span></button><button class="opt start" data-st="1"><b>' + tx("I know some Hebrew", "Sé algo de hebreo") + '</b><span>' + tx("A few words or phrases? Every lesson stays open, start where you like.", "¿Unas palabras o frases? Todas las lecciones quedan abiertas, empieza donde quieras.") + '</span></button></div></div>' +
+    '<div class="card col"><b>' + tx("Why Hebrew? (optional)", "¿Por qué hebreo? (opcional)") + '</b><div class="chips" style="display:flex;flex-wrap:wrap;gap:8px">' +
+      MOTIVES.map(m => '<button class="opt mot' + (S.why === m.k ? " on" : "") + '" data-why="' + m.k + '" style="width:auto;padding:8px 12px"><b>' + m.e + ' ' + h(es() ? m.es : m.en) + '</b></button>').join("") + '</div></div>' +
     '</div><div class="dock"><button class="cta" id="go">' + tx("Start", "Empezar") + '</button></div>';
   let g = S.g || "", st = 0;
+  $$("[data-why]").forEach(b => b.onclick = () => { S.why = S.why === b.dataset.why ? "" : b.dataset.why; sfx.tap(); $$("[data-why]").forEach(x => x.classList.toggle("on", x.dataset.why === S.why)); });
   $$("[data-g]").forEach(b => b.onclick = () => { g = b.dataset.g; sfx.tap(); $$("[data-g]").forEach(x => x.classList.toggle("on", x === b)); });
   $$("[data-st]").forEach(b => b.onclick = () => { st = +b.dataset.st; sfx.tap(); $$("[data-st]").forEach(x => x.classList.toggle("on", x === b)); });
   $("#nm").oninput = e => { S.name = e.target.value.trim() ? cap(e.target.value.trim()) : ""; };
@@ -747,7 +758,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798262283"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1798262402"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   setTimeout(flushList, 1500);   // retry emails that did not reach the waitlist
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
