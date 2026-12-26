@@ -171,3 +171,4 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 - ME-Verbs tip: group forms drop a vowel (mevashlim, meshalmot, mesakhakot), menase → menasa.
 - Yesterday: past-endings line restored in the word key (WHO DID IT? switches person) + endings tip card. Call Me!: "learn these as whole phrases" note.
 - Not done (needs Eilai): "Ve-ha-otobus shelkha? Kama?" → "Eize kav?" (new recording, gender); "Slikha, meltsar!" style; Shuk cognitive load; past-tense jump in WHO DID IT?; boss storylines.
+- Getting Around reply: the bus question now has a woman form (Ve-ha-otobus shelakh? Kama?), new Yonatan clip. The 'Eize kav?' rewrite is still Eilai's call.
