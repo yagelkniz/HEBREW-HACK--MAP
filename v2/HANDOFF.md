@@ -95,3 +95,12 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 - Fixes: Tel Aviv distractor chips ("be-Tel"), say l3_4 had an English route.
 - ~150 new clips in audio2.
 - Spanish: Levels 2–4 strings in C.es; scene.js now shows the Spanish prompt/hint when es() (prompt key = r.prompt, hint key = r.hint).
+
+## Dec 25, 2026 · pedagogy pass (owner-approved)
+- Lesson 3 (l1_7): rescue phrases in the word key (Ani lo mevin / mevina, Efshar le'at, bevakasha?, Od pa'am, bevakasha, Eikh omrim … be-ivrit?) + 3 QUICK REPLY rounds (n7–9; goodbye moved to n10) + Say set + "Now you can".
+- At the Shuk (l3_1): core produce melafefon, tapu'akh, banana added (word key, 2 plural rounds, 3 rounds re-themed). Optional step "SHUK EXTRA" (g22 pairs, deck g2.l3_1x): batsal, gezer, agas, tutim, avati'akh, mango. mech.js: g2(id, p) reads p.deck.
+- Word key engine: optional p.pre / p.preEs card above the list. Used for the lesson 16 bridge card (oved/lomed/gar vs me- verbs) and the His · With Me endings table (li / sheli / iti; im → it-).
+- His · With Me (l3_6): khaver / khavera, Ze khaver sheli, Zot khavera sheli + round 11; tip: with ha- = boyfriend / girlfriend.
+- Lesson 18 (l2_8): asuk/asuka, meshu'amam/meshu'amemet (bored, not mesha'amem = boring), ko'es/ko'eset; 2 rounds; BLINK cards.
+- Recall: "Korim li Yoni" → "Korim li Yonatan" (keys unchanged). Style guide updated in the project: EIFO / EIKH / EIN, Noa & Yonatan.
+- 36 new clips (ElevenLabs, gen7). Review page: review/new-dec25.html.

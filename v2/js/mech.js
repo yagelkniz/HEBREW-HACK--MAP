@@ -2,7 +2,7 @@
 /* The 6 G2 mechanics (game 22) for Levels 2-4: trap, pairs, sprint, blink, chain, flip. Data: v87 HH73_DATA.games[lesson]. */
 
 const M_ES = { "True":"Verdad", "Trap":"Trampa" };
-function g2(id){ return C.g2[id]; }
+function g2(id, p){ return (p && p.deck && C.g2[p.deck]) || C.g2[id]; }
 const mean = c => es() ? (c.es || T(c.en)) : c.en;
 function hearts(n){ return '<span class="hearts">' + "❤️".repeat(Math.max(0, n)) + "🤍".repeat(Math.max(0, 3 - n)) + '</span>'; }
 function mechIntro(id, i, g, start){
@@ -19,7 +19,7 @@ const head = (g, extra) => '<div class="ghead g2"><span>' + (g.icon || "🎮") +
 
 /* TRUE OR TRAP */
 E.g22trap = (id, i, p) => {
-  const g = g2(id); const deck = shuffle(g.trap || []); let k = 0, life = 3, score = 0;
+  const g = g2(id, p); const deck = shuffle(g.trap || []); let k = 0, life = 3, score = 0;
   const one = () => {
     if (k >= deck.length || life <= 0) return mechEnd(id, i, g, score, deck.length + deck.filter(c => !c.ok && c.fix).length, g.cards);
     const c = deck[k]; const timed = k >= Math.floor(deck.length * .6);
@@ -53,7 +53,7 @@ E.g22trap = (id, i, p) => {
 
 /* PAIRS: three waves against the clock */
 E.g22pairs = (id, i, p) => {
-  const g = g2(id); const cards = g.cards.filter(c => c.lat && c.en); const waves = [shuffle(cards).slice(0, 5), shuffle(cards).slice(0, 5), shuffle(cards).slice(0, 6)]; const secs = [45, 35, 28];
+  const g = g2(id, p); const cards = g.cards.filter(c => c.lat && c.en); const waves = [shuffle(cards).slice(0, 5), shuffle(cards).slice(0, 5), shuffle(cards).slice(0, 6)]; const secs = [45, 35, 28];
   let w = 0, score = 0;
   const wave = () => {
     if (w >= waves.length) return mechEnd(id, i, g, score, waves.flat().length, cards);
@@ -71,7 +71,7 @@ E.g22pairs = (id, i, p) => {
 
 /* SPRINT: 12 right before the clock stops */
 E.g22sprint = (id, i, p) => {
-  const g = g2(id); const cards = g.cards.filter(c => c.lat && c.en); let left = 60, right = 0, streak = 0; const v = VIEW; let tick = null;
+  const g = g2(id, p); const cards = g.cards.filter(c => c.lat && c.en); let left = 60, right = 0, streak = 0; const v = VIEW; let tick = null;
   const one = () => {
     if (right >= 12 || left <= 0){ clearInterval(tick); return mechEnd(id, i, g, right, 12, cards); }
     const c = cards[Math.floor(Math.random() * cards.length)]; const opts = shuffle([c].concat(shuffle(cards.filter(x => x.lat !== c.lat)).slice(0, 3)));
@@ -83,7 +83,7 @@ E.g22sprint = (id, i, p) => {
 
 /* BLINK: a line flashes, tap what it meant */
 E.g22blink = (id, i, p) => {
-  const g = g2(id); const cards = g.cards.filter(c => c.lat && c.en); const deck = shuffle(cards).slice(0, 12); let k = 0, life = 3, score = 0;
+  const g = g2(id, p); const cards = g.cards.filter(c => c.lat && c.en); const deck = shuffle(cards).slice(0, 12); let k = 0, life = 3, score = 0;
   const one = () => {
     if (k >= deck.length || life <= 0) return mechEnd(id, i, g, score, deck.length, cards);
     const c = deck[k], ms = Math.max(800, 2400 - k * 140); const v = VIEW;
@@ -102,7 +102,7 @@ E.g22blink = (id, i, p) => {
 
 /* CHAIN: remember the order */
 E.g22chain = (id, i, p) => {
-  const g = g2(id); const items = g.chain || g.cards; let len = 2, life = 3, score = 0, rounds = 0;
+  const g = g2(id, p); const items = g.chain || g.cards; let len = 2, life = 3, score = 0, rounds = 0;
   const one = () => {
     if (rounds >= 7 || life <= 0) return mechEnd(id, i, g, score, 7, g.cards);
     const seq = shuffle(items).slice(0, Math.min(len, items.length)); const pool = shuffle(seq.concat(shuffle(items.filter(x => !seq.includes(x))).slice(0, 2))); const v = VIEW; let got = 0;
@@ -119,7 +119,7 @@ E.g22chain = (id, i, p) => {
 
 /* FLIP: change who it is about */
 E.g22flip = (id, i, p) => {
-  const g = g2(id); const F = g.flip; if (!F || !F.rounds) return E.__missing(id, i, p);
+  const g = g2(id, p); const F = g.flip; if (!F || !F.rounds) return E.__missing(id, i, p);
   const deck = F.rounds; let k = 0, life = 3, score = 0;
   const swaps = ans => { const W = ans.split(" "), out = new Set();
     W.forEach((w, j) => { const core = w.replace(/[.,!?]/g, ""), pn = w.slice(core.length); const set = F.sets.find(s => s.some(x => x.toLowerCase() === core.toLowerCase()));
