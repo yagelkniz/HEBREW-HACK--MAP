@@ -145,3 +145,11 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 - To give a buyer access: Supabase → Table editor → learners → Insert row → email (lowercase) → Save → copy the generated code and send it to the buyer.
 - App (core.js): ACCESS config (rpc URL, checkout link empty until sales open, price $89). lockedPaid(id): every lesson after Level 1 is locked unless S.teacher (?open=1) or S.tags has hh-bundle. Locked lessons show 🔒 on the map and open the upgrade screen: what Levels 2–4 contain, waitlist email (until ACCESS.checkout is set, then a buy button), and "Already bought? Enter your access code" (email + code → check_access → S.tags).
 - Chosen over email-link sign-in for launch: no auth emails to send (Supabase's built-in mail is limited to a few per hour), nothing for the buyer to set up.
+
+## 2026-12-26 night · gap fills (Levels 1–4)
+- Word-key clips fixed: step7 makhar, l1_10 sukar, l2_6 hem mesakhakim. 10 Spanish Say strings added.
+- Numbers: L2.3 Time gets 11/12 (word key + 2 rounds). L3.1 Shuk gets tens + me'a (word key + 2 price rounds).
+- et ha-: L1.9 Whose Coffee word key + tip card + 1 round ("Ani rotse et ha-kafe ha-gadol"); L1.10 Café Phrases word key + 1 round ("Efshar et ha-kheshbon").
+- Days of the week: L3.7 Call Me! word key (2 day lines, Be-eize yom?, be-yom shlishi) + tip card (week starts Sunday) + 2 rounds.
+- L3.9 renamed "Yesterday" (es "Ayer"); conjugation-table line removed from word key; learner says first-person chunks.
+- Audio gen13: 15 clips (Eilai/Dalit/Yonatan/Noa), ~217 credits. Backup: /home/claude/course-backup-pre-night1.json
