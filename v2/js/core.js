@@ -457,12 +457,13 @@ E.g27 = (id, i, p) => {
   shell(id, i, '<div class="say res"><div class="kicker">' + tx("LEVEL 1 COMPLETE", "NIVEL 1 COMPLETO") + '</div><div class="big">🏆</div>' +
     '<b>' + tx("You can now say, in Hebrew:", "Ya puedes decir, en hebreo:") + '</b><ul class="cans" style="text-align:left;margin:4px 0 8px;padding-left:20px;line-height:1.45">' + cans.map(c => '<li>' + h(c) + '</li>').join("") + '</ul>' +
     '<b>' + tx("Next, in Level 2: Café Life", "Después, en el nivel 2: Café Life") + '</b><span class="sub">' + tx("You ask the price, pay, and order like a regular:", "Preguntas el precio, pagas y pides como un cliente habitual:") + '</span><div class="lines">' + prev + '</div>' +
-    '<div class="card col" id="wl" style="margin-top:10px;text-align:left">' + (joined ? '<b>🎉 ' + tx("You're on the list. I'll email you when Level 2 opens.", "Estás en la lista. Te escribiré cuando abra el nivel 2.") + '</b>' :
+    '<div class="card col" id="wl" style="margin-top:10px;text-align:left">' + (ACCESS.checkout && !paid() ? '<b>' + tx("Levels 2–4 are open: one payment of " + ACCESS.price + ".", "Los niveles 2–4 están abiertos: un solo pago de " + ACCESS.price + ".") + '</b><button class="cta" id="see">' + tx("See Levels 2–4", "Ver los niveles 2–4") + '</button>' : joined ? '<b>🎉 ' + tx("You're on the list. I'll email you when Level 2 opens.", "Estás en la lista. Te escribiré cuando abra el nivel 2.") + '</b>' :
       '<b>' + tx("Want Level 2? Get an email when it opens.", "¿Quieres el nivel 2? Recibe un email cuando abra.") + '</b><input class="txt" id="em" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="you@email.com" value="' + h(S.email || "") + '"><button class="cta" id="join">' + tx("Tell me when Level 2 opens", "Avísame cuando abra el nivel 2") + '</button>') + '</div>' +
     '</div><button class="ghost" id="dn">' + tx("Back to the map", "Volver al mapa") + '</button>', { p:100 });
   const j = $("#join");
   j && (j.onclick = () => { const e = $("#em").value.trim().toLowerCase(); if (!okEmail(e)) return toast(tx("Type a valid email, like dana@gmail.com", "Escribe un email válido, como dana@gmail.com"));
     S.email = S.email || e; S.wl = 1; save(); queueList(e, "level1_end"); sfx.win(); $("#wl").innerHTML = '<b>🎉 ' + tx("You're on the list. I'll email you when Level 2 opens.", "Estás en la lista. Te escribiré cuando abra el nivel 2.") + '</b>'; });
+  const se = $("#see"); se && (se.onclick = () => { complete(id, i); go({ name:"lesson", id:C.levels[1].ids[0] }); });
   $("#dn").onclick = () => finishStep(id, i);
   sfx.win(); confetti();
 };
@@ -503,6 +504,7 @@ E.video = (id, i, p) => {
     }).catch(() => {});
   }
   $$(".spd").forEach(b => b.onclick = () => { RATE_V = +b.dataset.r; mark(RATE_V); setRate(RATE_V); sfx.tap && sfx.tap(); });
+  const se = $("#see"); se && (se.onclick = () => { complete(id, i); go({ name:"lesson", id:C.levels[1].ids[0] }); });
   $("#dn").onclick = () => finishStep(id, i);
 };
 /* full screen, turned sideways where the phone allows it; on iPhone a full-window player instead */
@@ -523,6 +525,7 @@ function bindFull(){
 }
 E.embed = (id, i, p) => {
   shell(id, i, '<p class="q">' + H(T(p.name)) + '</p><p class="sub">' + h(T(p.how || p.sub)) + '</p><iframe class="iframe tall" src="' + h(p.url) + '" allow="autoplay; fullscreen" allowfullscreen></iframe><a class="ghost" href="' + h(p.open || p.url) + '" target="_blank" rel="noopener">' + tx("Open full screen", "Pantalla completa") + ' ↗</a><button class="cta" id="dn">' + tx("I finished this", "Ya lo terminé") + '</button>');
+  const se = $("#see"); se && (se.onclick = () => { complete(id, i); go({ name:"lesson", id:C.levels[1].ids[0] }); });
   $("#dn").onclick = () => finishStep(id, i);
 };
 function wkList(id, p){
@@ -542,6 +545,7 @@ E.food = (id, i, p) => {
   const mark = k => { heard.add(k); $$("[data-k]").forEach(b => b.classList.toggle("on", +b.dataset.k === k)); const d = $("#dn"); if (!d) return; d.textContent = tx("I've heard them", "Ya las escuché") + " (" + heard.size + "/" + W.length + ")"; setP(heard.size / W.length * 100); if (heard.size >= need) d.disabled = false; };
   $$("[data-k]").forEach(b => b.onclick = () => { const k = +b.dataset.k; mark(k); play(W[k].clip); });
   $("#all").onclick = () => { let k = 0; const nx = () => { if (k >= W.length || !$("#all")) return; const kk = k++; mark(kk); play(W[kk].clip, () => setTimeout(nx, 350)); }; nx(); };
+  const se = $("#see"); se && (se.onclick = () => { complete(id, i); go({ name:"lesson", id:C.levels[1].ids[0] }); });
   $("#dn").onclick = () => finishStep(id, i);
 };
 /* subtitles on/off for dialogues: the Hebrew line and the translation, each can be hidden (blurred; tap a line to peek) */
@@ -564,6 +568,7 @@ E.dlg = (id, i, p) => {
   $$(".en.hid").forEach(e => e.onclick = () => e.classList.remove("hid"));
   bindDlg();
   $("#all").onclick = () => play(L.map(l => l.f));
+  const se = $("#see"); se && (se.onclick = () => { complete(id, i); go({ name:"lesson", id:C.levels[1].ids[0] }); });
   $("#dn").onclick = () => finishStep(id, i);
 };
 E.adj = (id, i, p) => {
@@ -759,7 +764,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798262543"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1798262588"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   setTimeout(flushList, 1500);   // retry emails that did not reach the waitlist
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }

@@ -160,3 +160,5 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 - FREE TASTE switch: ACCESS.taste = "step7" leaves Question Words free (badge on the map). Off by default; preview with ?taste=1. Eilai decides.
 - Onboarding: optional "Why Hebrew?" chips (trip / family / move / roots / fun) → S.why. The upgrade screen shows one line on which level fits that goal. Intro text now "A few quick things".
 - Email gate: adds 'Next: <lesson>. Still free: N lessons and Boss 1.'
+- Describe it (Gender & Adjectives): picture-code legend 🐘 big, 🐜 small, 👍 good.
+- Level 1 finish: once ACCESS.checkout is set, shows 'See Levels 2–4' (goes to the upgrade screen with the buy link) instead of the waitlist.
