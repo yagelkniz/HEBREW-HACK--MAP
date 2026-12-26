@@ -241,11 +241,14 @@ function upgradeScreen(){
   const back = VIEW, paidLv = C.levels.slice(1), nL = paidLv.reduce((n, l) => n + l.ids.filter(x => !/^boss/.test(x)).length, 0);
   const l1 = C.levels[0].ids, l1left = l1.filter(x => !lessonDone(x)), l1next = l1left[0];
   const per = Math.ceil(parseFloat(String(ACCESS.price).replace(/[^0-9.]/g, "")) / nL * 10) / 10;
-  const lvRows = paidLv.map(l => '<li><b>' + tx("Level ", "Nivel ") + l.n + ': ' + h(es() ? LV_ES[l.n] : l.title) + '</b> · ' + h(String(T(l.promise || "")).replace(/^(By the end of Level \d+, |Al final del nivel \d+, |Al terminar el nivel \d+, )/i, "").replace(/^./, c => c.toUpperCase())) + '</li>').join("");
+  const LV_PITCH = { 2:["☕", "Order, pay and ask questions.", "Pide, paga y pregunta."], 3:["🕯️", "Family, feelings and plans.", "Familia, sentimientos y planes."], 4:["🚌", "Shop, eat out and get around.", "Compra, come afuera y muévete."] };
+  const lvRows = paidLv.map(l => { const pt = LV_PITCH[l.n] || ["", "", ""], ls = l.ids.filter(x => !/^boss/.test(x));
+    return '<details class="lvc"><summary><span class="lve">' + pt[0] + '</span><span class="lvt"><i>' + tx("LEVEL ", "NIVEL ") + l.n + '</i><b>' + h(es() ? LV_ES[l.n] : l.title) + '</b><span>' + h(es() ? pt[2] : pt[1]) + '</span></span><span class="lvm">' + ls.length + tx(" lessons", " lecciones") + ' ▾</span></summary>' +
+      '<ol>' + ls.map(x => '<li>' + h(T(LES(x).title)) + '</li>').join("") + '<li>⚔️ ' + tx("Boss", "Jefe") + '</li></ol></details>'; }).join("");
   const gi = S.g === "f" ? 1 : 0, lvOf = id => (C.levels.find(l => l.ids.includes(id)) || {}).n;
-  const prev = UP_TRY.filter(t => C.lessons[t.id] && FILESET.has(t.qc[gi]) && FILESET.has(t.ac[gi])).map((t, k) => '<div class="card col" style="text-align:left;gap:8px;padding:12px"><button class="ghost" data-clip="' + h(t.qc[gi]) + '" style="justify-content:flex-start;gap:10px"><span class="pb">▶</span><b>' + (k + 1) + '. ' + H(t.q[gi]) + '</b></button>' +
-    '<button class="ghost tryshow" data-k="' + k + '">' + tx("I tried. Show me the answer", "Lo intenté. Muéstrame la respuesta") + '</button>' +
-    '<div class="tryans" id="ta' + k + '" hidden><button class="ghost" data-clip="' + h(t.ac[gi]) + '" style="justify-content:flex-start;gap:10px"><span class="pb">▶</span><b>' + H(t.a[gi]) + '</b></button>' +
+  const prev = UP_TRY.filter(t => C.lessons[t.id] && FILESET.has(t.qc[gi]) && FILESET.has(t.ac[gi])).map((t, k) => '<div class="tryc"><button class="tryq" data-clip="' + h(t.qc[gi]) + '"><span class="pb">▶</span><b>' + H(t.q[gi]) + '</b></button>' +
+    '<button class="tryshow" data-k="' + k + '">' + tx("I tried. Show the answer ▾", "Lo intenté. Ver la respuesta ▾") + '</button>' +
+    '<div class="tryans" id="ta' + k + '" hidden><button class="tryq ans" data-clip="' + h(t.ac[gi]) + '"><span class="pb">▶</span><b>' + H(t.a[gi]) + '</b></button>' +
     '<span class="sub" style="text-align:left">' + h(es() ? t.qes : t.qen) + ' → ' + h(es() ? t.aes : t.aen) + '<br>' + tx("You learn this in Level ", "Esto lo aprendes en el nivel ") + lvOf(t.id) + ' · ' + h(T(LES(t.id).title)) + '</span></div></div>').join("");
   const nudge = l1next ? '<div class="card col" style="text-align:left;border-color:var(--ink)"><b>' + tx("First, finish Level 1. It's free.", "Primero termina el nivel 1. Es gratis.") + '</b><span class="sub" style="text-align:left">' +
       tx("You have " + l1left.length + " of " + l1.length + " Level 1 lessons left. Levels 2–4 build on them.", "Te quedan " + l1left.length + " de " + l1.length + " lecciones del nivel 1. Los niveles 2–4 se construyen sobre ellos.") + '</span>' +
@@ -261,7 +264,7 @@ function upgradeScreen(){
     (() => { const m = MOTIVES.find(x => x.k === S.why); return m && m.up ? '<div class="card col" style="text-align:left"><b>' + m.e + ' ' + h(es() ? m.up[1] : m.up[0]) + '</b></div>' : ""; })() +
     (prev ? '<div class="col" style="gap:10px"><b style="font-size:20px">' + tx("Can you answer these? 🤔", "¿Puedes responder? 🤔") + '</b><span class="sub" style="text-align:left">' + tx("Tap ▶, answer out loud, then check.", "Toca ▶, responde en voz alta y luego revisa.") + '</span>' + prev +
       '<div class="card col" id="trynote" style="text-align:left;border-color:var(--ink)" hidden><b>' + tx("Not yet? That's normal. After Levels 2–4 you will.", "¿Todavía no? Es normal. Después de los niveles 2–4, sí.") + '</b></div></div>' : "") +
-    '<div class="card col" style="text-align:left"><b>' + nL + tx(" more lessons, 3 bosses:", " lecciones más, 3 jefes:") + '</b><ul style="margin:4px 0;padding-left:20px;line-height:1.45">' + lvRows + '</ul></div>' +
+    '<div class="col" style="gap:10px"><b style="font-size:20px">' + tx("What's inside", "Qué incluye") + '</b>' + lvRows + '</div>' +
     value +
     '<details class="card col" style="text-align:left"><summary><b>' + tx("Already bought? Enter your access code", "¿Ya compraste? Escribe tu código de acceso") + '</b></summary><div class="col" style="gap:10px;margin-top:10px"><input class="txt" id="aem" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="' + tx("The email you paid with", "El email con el que pagaste") + '" value="' + h(S.email || "") + '"><input class="txt" id="aco" autocapitalize="characters" autocomplete="off" maxlength="12" placeholder="' + tx("Code from Eilai, e.g. 7F3A9C21", "Código de Eilai, ej. 7F3A9C21") + '"><button class="ghost" id="ago">' + tx("Unlock", "Desbloquear") + '</button></div></details>' +
     '</div><div class="dock"><button class="ghost" id="bk">' + tx("Back to the map", "Volver al mapa") + '</button></div>';
@@ -774,7 +777,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798293322"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1798293436"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   setTimeout(flushList, 1500);   // retry emails that did not reach the waitlist
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
