@@ -65,12 +65,13 @@ function play(list, done){
     const go = () => { if (moved || tok !== chainTok) return; moved = true; clearTimeout(wd); setTimeout(next, 140); };
     AU._u = false; AU.muted = false; AU.onended = go;
     AU.onerror = () => { if (tok !== chainTok) return; if (!tried){ tried = true; AU.src = LIVE + f; AU.play().catch(() => {}); } else go(); };
-    AU.src = (NEWA.has(f) ? "audio2/" : ABASE) + f; AU.playbackRate = RATE; wd = setTimeout(go, 12000);
+    AU.src = NEWA.has(f) ? "audio2/" + f + "?a=" + AVER : ABASE + f; AU.playbackRate = RATE; wd = setTimeout(go, 12000);
     AU.play().catch(e => { if (e && e.name === "NotAllowedError") go(); });
   };
   next();
 }
 /* which recording says this line? */
+const AVER = "1798243164";   /* bump when audio2 files are re-recorded under the same name */
 let CLIPS = {}, FILESET = new Set(), NEWA = new Set();
 const ckey = s => lat(String(s)).toLowerCase().replace(/[“”"¿¡.,!?;:…()]/g, "").replace(/['’]/g, "").replace(/\s+/g, " ").trim();
 function indexClips(){
@@ -650,7 +651,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798236828"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1798243164"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
   render();
