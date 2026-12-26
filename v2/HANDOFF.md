@@ -173,3 +173,4 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 - Not done (needs Eilai): "Ve-ha-otobus shelkha? Kama?" → "Eize kav?" (new recording, gender); "Slikha, meltsar!" style; Shuk cognitive load; past-tense jump in WHO DID IT?; boss storylines.
 - Getting Around reply: the bus question now has a woman form (Ve-ha-otobus shelakh? Kama?), new Yonatan clip. The 'Eize kav?' rewrite is still Eilai's call.
 - Teacher mode (?open=1) no longer sticks: opening the plain link turns it off, so Eilai sees the learner view (Levels 2–4 locked).
+- Upgrade screen: 'Things you'll say next' replaced by 'Can you answer these?' (Eilai's idea): 3 questions from Levels 2–4 by gender, learner tries out loud, reveals the answer + the lesson that teaches it, then 'Not yet? That's normal. After Levels 2–4 you will.'
