@@ -105,3 +105,4 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 - Recall: "Korim li Yoni" → "Korim li Yonatan" (keys unchanged). Style guide updated in the project: EIFO / EIKH / EIN, Noa & Yonatan.
 - 36 new clips (ElevenLabs, gen7). Review page: review/new-dec25.html.
 - Level 1 Spanish: 213 missing strings added (step cards, Say sets, No-choices replies, FIRST CHAT and QUICK REPLY rounds).
+- Step icons unified by step type (76 changed): 🔁 warm-up · 🎬 watch · 📋 word key · 🎮 every game · 🧩 Wordwall · 🎧 dialogue · 🎙 Say it · 🗣️ speaking · 🏁 finish · 🏆 boss.
