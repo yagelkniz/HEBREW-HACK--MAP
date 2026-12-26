@@ -334,8 +334,14 @@ function onboarding(){
     '<div class="col" style="gap:8px"><button class="opt start on" data-st="0"><b>' + tx("Starting from zero", "Empiezo de cero") + '</b><span>' + tx("Never studied Hebrew? Begin with Lesson 1.", "¿Nunca estudiaste hebreo? Empieza por la lección 1.") + '</span></button><button class="opt start" data-st="1"><b>' + tx("I know some Hebrew", "Sé algo de hebreo") + '</b><span>' + tx("A few words or phrases? Every lesson stays open, start where you like.", "¿Unas palabras o frases? Todas las lecciones quedan abiertas, empieza donde quieras.") + '</span></button></div></div>' +
     '<div class="card col"><b>' + tx("Why Hebrew? (optional)", "¿Por qué hebreo? (opcional)") + '</b><div class="chips" style="display:flex;flex-wrap:wrap;gap:8px">' +
       MOTIVES.map(m => '<button class="opt mot' + (S.why === m.k ? " on" : "") + '" data-why="' + m.k + '" style="width:auto;padding:8px 12px"><b>' + m.e + ' ' + h(es() ? m.es : m.en) + '</b></button>').join("") + '</div></div>' +
+    '<div class="card col" style="text-align:left"><b>🎙️ ' + tx("Practice out loud (optional)", "Practica en voz alta (opcional)") + '</b><span class="sub" style="text-align:left">' + tx("Record yourself and compare with Teacher Eilai. Nothing is sent anywhere.", "Grábate y compárate con Teacher Eilai. No se envía nada.") + '</span>' +
+      '<button class="ghost" id="obmic">' + (S.mic === "ok" ? "✓ " + tx("Microphone ready", "Micrófono listo") : tx("Allow the microphone", "Permitir el micrófono")) + '</button></div>' +
     '</div><div class="dock"><button class="cta" id="go">' + tx("Start", "Empezar") + '</button></div>';
   let g = S.g || "", st = 0;
+  $("#obmic").onclick = async () => { const b = $("#obmic"); if (S.mic === "ok") return; b.disabled = true;
+    try{ const st0 = await navigator.mediaDevices.getUserMedia({ audio:true }); st0.getTracks().forEach(t => t.stop()); S.mic = "ok"; sfx.win(); b.textContent = "✓ " + tx("Microphone ready", "Micrófono listo"); }
+    catch(e){ S.mic = "no"; b.textContent = tx("No problem. You can say everything out loud.", "No pasa nada. Puedes decirlo todo en voz alta."); }
+    save(); };
   $$("[data-why]").forEach(b => b.onclick = () => { S.why = S.why === b.dataset.why ? "" : b.dataset.why; sfx.tap(); $$("[data-why]").forEach(x => x.classList.toggle("on", x.dataset.why === S.why)); });
   $$("[data-g]").forEach(b => b.onclick = () => { g = b.dataset.g; sfx.tap(); $$("[data-g]").forEach(x => x.classList.toggle("on", x === b)); });
   $$("[data-st]").forEach(b => b.onclick = () => { st = +b.dataset.st; sfx.tap(); $$("[data-st]").forEach(x => x.classList.toggle("on", x === b)); });
@@ -758,7 +764,7 @@ E.g23 = (id, i, p) => {
     '<div class="col" style="gap:8px;width:100%"><button class="opt start smode' + (mode === "repeat" ? " on" : "") + '" data-m="repeat"><b>🦜 ' + tx("Repeat first", "Repite primero") + '</b><span>' + tx("Hear each sentence and say it. Then say them from memory.", "Escucha cada frase y dila. Luego dilas de memoria.") + '</span></button>' +
     '<button class="opt start smode' + (mode === "memory" ? " on" : "") + '" data-m="memory"><b>🧠 ' + tx("Straight from memory", "Directo de memoria") + '</b><span>' + tx("See it in English, say it in Hebrew. Then check.", "Míralo en español, dilo en hebreo. Luego revisa.") + '</span></button></div>' +
     '<div id="micx" class="col" style="gap:8px;width:100%' + (mode === "memory" ? ";display:none" : "") + '"><p class="sub">' + tx("Want to record yourself and compare with Teacher Eilai? Nothing is sent anywhere.", "¿Quieres grabarte y comparar con Teacher Eilai? No se envía nada.") + '</p>' +
-    '<button class="cta" id="mic">🎙️ ' + tx("Allow the microphone", "Permitir el micrófono") + '</button><button class="ghost" id="nomic">' + tx("No microphone: I'll say it out loud", "Sin micrófono: lo diré en voz alta") + '</button></div>' +
+    '<button class="cta" id="mic">🎙️ ' + (S.mic === "ok" ? tx("Record with the microphone", "Grabar con el micrófono") : tx("Allow the microphone", "Permitir el micrófono")) + '</button><button class="ghost" id="nomic">' + tx("No microphone: I'll say it out loud", "Sin micrófono: lo diré en voz alta") + '</button></div>' +
     '<button class="cta" id="gom"' + (mode === "memory" ? "" : ' style="display:none"') + '>' + tx("Start", "Empezar") + '</button></div>');
   $$(".smode").forEach(b => b.onclick = () => { mode = b.dataset.m; S.sayMode = mode; save(); sfx.tap(); $$(".smode").forEach(x => x.classList.toggle("on", x === b)); $("#micx").style.display = mode === "memory" ? "none" : ""; $("#gom").style.display = mode === "memory" ? "" : "none"; });
   $("#gom").onclick = start;
@@ -783,7 +789,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798293676"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1798294770"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   setTimeout(flushList, 1500);   // retry emails that did not reach the waitlist
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
