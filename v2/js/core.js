@@ -212,6 +212,38 @@ function joinList(email, source){
 }
 function flushList(){ (S.listQ || []).slice().forEach(q => joinList(q.e, q.s).then(ok => { if (ok){ S.listQ = (S.listQ || []).filter(x => !(x.e === q.e && x.s === q.s)); save(); } })); }
 function queueList(e, src){ S.listQ = (S.listQ || []).filter(x => !(x.e === e && x.s === src)).concat([{ e:e, s:src }]); save(); flushList(); }
+/* ---------------- paid access: Levels 2-4. Eilai adds a row to Supabase public.learners (email); the code is generated there and he sends it to the buyer. ---------------- */
+const ACCESS = { rpc:"https://aucinqkpdqxgaobjifif.supabase.co/rest/v1/rpc/check_access", checkout:"", price:"$89" };   // checkout: paste the payment link here when sales open
+const paid = () => !!S.teacher || (S.tags || []).includes("hh-bundle");
+const lockedPaid = id => !paid() && ORDER().indexOf(id) >= C.levels[0].ids.length;
+function checkAccess(email, code){
+  return fetch(ACCESS.rpc, { method:"POST", headers:{ apikey:WAITLIST.key, "Content-Type":"application/json" }, body:JSON.stringify({ p_email:email, p_code:code }) })
+    .then(r => r.ok ? r.json() : undefined).catch(() => undefined);
+}
+function upgradeScreen(){
+  const back = VIEW, paidLv = C.levels.slice(1), nL = paidLv.reduce((n, l) => n + l.ids.filter(x => !/^boss/.test(x)).length, 0);
+  const lvRows = paidLv.map(l => '<li><b>' + tx("Level ", "Nivel ") + l.n + ': ' + h(es() ? LV_ES[l.n] : l.title) + '</b> · ' + h(String(T(l.promise || "")).replace(/^(By the end of Level \d+, |Al final del nivel \d+, )/i, "")) + '</li>').join("");
+  const buy = ACCESS.checkout ? '<a class="cta" id="buy" href="' + h(ACCESS.checkout) + '" target="_blank" rel="noopener">' + tx("Get Levels 2–4 · ", "Obtén los niveles 2–4 · ") + ACCESS.price + '</a>' :
+    '<b>' + tx("Levels 2–4 open soon. Get an email when they do:", "Los niveles 2–4 abren pronto. Recibe un email cuando abran:") + '</b><input class="txt" id="wem" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="you@email.com" value="' + h(S.email || "") + '"><button class="cta" id="wjoin">' + tx("Tell me when it opens", "Avísame cuando abra") + '</button>';
+  $("#app").innerHTML = '<div class="top"><img class="logo" src="img/logo.png" alt="HEBREW HACK">' + langToggle() + '</div><div class="gbody" style="gap:14px">' +
+    '<div class="greet card" style="margin:6px 0"><img src="img/avatar.webp" alt=""><div><b>' + tx("This lesson is part of Levels 2–4", "Esta lección es parte de los niveles 2–4") + '</b><span>' + tx("Level 1 is free. The rest of the course is one payment: ", "El nivel 1 es gratis. El resto del curso es un solo pago: ") + ACCESS.price + '.</span></div></div>' +
+    '<div class="card col" style="text-align:left"><b>' + nL + tx(" more lessons, 3 bosses, same app:", " lecciones más, 3 jefes, la misma app:") + '</b><ul style="margin:4px 0;padding-left:20px;line-height:1.45">' + lvRows + '</ul></div>' +
+    '<div class="card col" id="wbox" style="text-align:left">' + buy + '</div>' +
+    '<div class="card col" style="text-align:left"><b>' + tx("Already bought? Enter your access code", "¿Ya compraste? Escribe tu código de acceso") + '</b><input class="txt" id="aem" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="you@email.com" value="' + h(S.email || "") + '"><input class="txt" id="aco" maxlength="12" autocapitalize="characters" autocomplete="one-time-code" placeholder="' + tx("Code from Eilai, e.g. 7F3A9C21", "Código de Eilai, p. ej. 7F3A9C21") + '"><button class="ghost" id="ago">' + tx("Unlock", "Desbloquear") + '</button></div>' +
+    '</div><div class="dock"><button class="ghost" id="bk">' + tx("Back to the map", "Volver al mapa") + '</button></div>';
+  $("#bk").onclick = () => { S.lv = 1; save(); go({ name:"home" }); };
+  const wj = $("#wjoin");
+  wj && (wj.onclick = () => { const e = $("#wem").value.trim().toLowerCase(); if (!okEmail(e)) return toast(tx("Type a valid email, like dana@gmail.com", "Escribe un email válido, como dana@gmail.com"));
+    S.email = S.email || e; S.wl = 1; save(); queueList(e, "upgrade"); sfx.win(); $("#wbox").innerHTML = '<b>🎉 ' + tx("You're on the list. I'll email you when Levels 2–4 open.", "Estás en la lista. Te escribiré cuando abran los niveles 2–4.") + '</b>'; });
+  $("#ago").onclick = () => { const e = $("#aem").value.trim().toLowerCase(), c = $("#aco").value.trim().toUpperCase();
+    if (!okEmail(e) || c.length < 6) return toast(tx("Type your email and the code from Eilai", "Escribe tu email y el código de Eilai"));
+    $("#ago").disabled = true;
+    checkAccess(e, c).then(tags => { $("#ago").disabled = false;
+      if (tags === undefined) return toast(tx("No connection. Try again in a moment.", "Sin conexión. Inténtalo de nuevo en un momento."));
+      if (!tags || !tags.includes("hh-bundle")) return toast(tx("That email and code don't match. Check the code Eilai sent you.", "El email y el código no coinciden. Revisa el código que te envió Eilai."));
+      S.email = e; S.tags = tags; S.acode = c; save(); sfx.win(); confetti(); toast(tx("Levels 2–4 are open. Enjoy!", "¡Los niveles 2–4 están abiertos! ¡Disfruta!")); go(back); });
+  };
+}
 const needEmail = id => !S.email && !S.teacher && ORDER().indexOf(id) >= FREE_FIRST;
 function emailGate(){
   const back = VIEW;
@@ -229,6 +261,7 @@ function render(){
   document.documentElement.lang = S.lang;
   if (!S.name || !S.g || !latinName(S.name)) return onboarding();
   if (VIEW.name === "home") return home();
+  if ((VIEW.name === "lesson" || VIEW.name === "step") && lockedPaid(VIEW.id)) return upgradeScreen();
   if ((VIEW.name === "lesson" || VIEW.name === "step") && needEmail(VIEW.id)) return emailGate();
   if (VIEW.name === "lesson") return lesson(VIEW.id);
   if (VIEW.name === "step") return openStep(VIEW.id, VIEW.i);
@@ -279,7 +312,7 @@ function home(){
     const av = boss ? { boss1:"av-boss1", boss4:"av-boss2", boss2:"av-boss3", boss3:"av-boss4" }[id] : "";
     nodes += '<button class="node ' + cls + (boss ? " boss" : "") + '" data-node="' + id + '" style="transform:translateX(' + offs[k % offs.length] + 'px)">' +
       (id === cur ? '<span class="start">' + (st.d ? tx("CONTINUE", "CONTINUAR") : tx("START", "EMPEZAR")) + '</span>' : "") +
-      '<span class="disc">' + (boss ? '<img src="img/' + av + '.webp" alt="">' : H(keyword(id))) + (lessonDone(id) ? '<span class="lk">⭐</span>' : "") + '</span>' +
+      '<span class="disc">' + (boss ? '<img src="img/' + av + '.webp" alt="">' : H(keyword(id))) + (lessonDone(id) ? '<span class="lk">⭐</span>' : lockedPaid(id) ? '<span class="lk">🔒</span>' : "") + '</span>' +
       '<small>' + num + '</small>' + (id === "l1_7" ? '<span class="tag">' + tx("NEW", "NUEVO") + '</span>' : "") + '<b>' + h(T(boss ? L.parts[0].name : L.title)) + '</b><i>' + pct + '% · ' + st.d + '/' + st.t + '</i></button>';
   });
   const nextLv = C.levels[S.lv];
@@ -695,7 +728,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798261398"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1798261645"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   setTimeout(flushList, 1500);   // retry emails that did not reach the waitlist
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
