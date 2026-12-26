@@ -39,4 +39,4 @@ button{background:#ff8a70;border:0;color:#fff;border-radius:50%;width:38px;heigh
 <h2>👫 His · With Me · friend</h2><div class="r" data-f="../audio2/khaver.mp3"><span class="n">34</span><button>▶</button><span class="t">khaver</span><span class="v eilai">Eilai</span></div>
 <div class="r" data-f="../audio2/ze-khaver-sheli.mp3"><span class="n">35</span><button>▶</button><span class="t">Ze khaver sheli.</span><span class="v eilai">Eilai</span></div>
 <div class="r" data-f="../audio2/zot-khavera-sheli.mp3"><span class="n">36</span><button>▶</button><span class="t">Zot khavera sheli.</span><span class="v eilai">Eilai</span></div>
-<script>const a=document.getElementById('a');let last;document.querySelectorAll('.r').forEach(r=>r.onclick=()=>{if(last)last.classList.remove('on');last=r;r.classList.add('on');a.src=r.dataset.f;a.play()});</script></body></html>
+<audio id="a"></audio><script>const a=document.getElementById('a');let last;document.querySelectorAll('.r').forEach(r=>r.onclick=()=>{if(last)last.classList.remove('on');last=r;r.classList.add('on');a.src=r.dataset.f;a.play()});</script></body></html>
