@@ -230,11 +230,11 @@ const MOTIVES = [
   { k:"fun", e:"🎉", en:"Just for fun", es:"Por diversión", up:null }];
 /* upgrade screen: "Can you answer?" Three questions from Levels 2-4. The learner tries out loud, then checks; each answer says where it is taught. */
 const UP_TRY = [
-  { id:"l2_2", q:["Eifo ata gar?", "Eifo at gara?"], qc:["eifo-ata-gar_q.mp3", "eifo-at-gara_q.mp3"], qen:"Where do you live?", qes:"¿Dónde vives?",
+  { id:"l2_2", who:["☕", "Yonatan, at his café", "Yonatan, en su café"], q:["Eifo ata gar?", "Eifo at gara?"], qc:["eifo-ata-gar--yonatan.mp3", "eifo-at-gara--yonatan.mp3"], qen:"Where do you live?", qes:"¿Dónde vives?",
     a:["Ani gar be-Tel Aviv.", "Ani gara be-Tel Aviv."], ac:["ani-gar-be-tel-aviv.mp3", "ani-gara-be-tel-aviv.mp3"], aen:"I live in Tel Aviv.", aes:"Vivo en Tel Aviv." },
-  { id:"l2_8", q:["Kar lekha?", "Kar lakh?"], qc:["kar-lekha_q.mp3", "kar-lakh_q.mp3"], qen:"Are you cold?", qes:"¿Tienes frío?",
+  { id:"l2_8", who:["🕯️", "Noa, at Friday dinner", "Noa, en la cena del viernes"], q:["Kar lekha?", "Kar lakh?"], qc:["kar-lekha--noa.mp3", "kar-lakh--noa.mp3"], qen:"Are you cold?", qes:"¿Tienes frío?",
     a:["Kham li.", "Kham li."], ac:["kham-li.mp3", "kham-li.mp3"], aen:"I'm hot.", aes:"Tengo calor." },
-  { id:"l3_9", q:["Eifo hayita etmol?", "Eifo hayit etmol?"], qc:["eifo-hayita-etmol_q.mp3", "eifo-hayit-etmol_q.mp3"], qen:"Where were you yesterday?", qes:"¿Dónde estuviste ayer?",
+  { id:"l3_9", who:["🚌", "Yonatan, the day after your trip", "Yonatan, el día después de tu paseo"], q:["Eifo hayita etmol?", "Eifo hayit etmol?"], qc:["eifo-hayita-etmol--yonatan.mp3", "eifo-hayit-etmol--yonatan.mp3"], qen:"Where were you yesterday?", qes:"¿Dónde estuviste ayer?",
     a:["Hayiti ba-shuk.", "Hayiti ba-shuk."], ac:["hayiti-ba-shuk.mp3", "hayiti-ba-shuk.mp3"], aen:"I was at the market.", aes:"Estuve en el mercado." }];
 
 function checkAccess(email, code){
@@ -250,8 +250,8 @@ function upgradeScreen(){
     return '<details class="lvc"><summary><span class="lve">' + pt[0] + '</span><span class="lvt"><i>' + tx("LEVEL ", "NIVEL ") + l.n + '</i><b>' + h(es() ? LV_ES[l.n] : l.title) + '</b><span>' + h(es() ? pt[2] : pt[1]) + '</span></span><span class="lvm">' + ls.length + tx(" lessons", " lecciones") + ' ▾</span></summary>' +
       '<ol>' + ls.map(x => '<li>' + h(T(LES(x).title)) + '</li>').join("") + '<li>⚔️ ' + tx("Boss", "Jefe") + '</li></ol></details>'; }).join("");
   const gi = S.g === "f" ? 1 : 0, lvOf = id => (C.levels.find(l => l.ids.includes(id)) || {}).n;
-  const prev = UP_TRY.filter(t => C.lessons[t.id] && FILESET.has(t.qc[gi]) && FILESET.has(t.ac[gi])).map((t, k) => '<div class="tryc"><button class="tryq" data-clip="' + h(t.qc[gi]) + '"><span class="pb">▶</span><b>' + H(t.q[gi]) + '</b></button>' +
-    '<button class="tryshow" data-k="' + k + '">' + tx("I tried. Show the answer ▾", "Lo intenté. Ver la respuesta ▾") + '</button>' +
+  const prev = UP_TRY.filter(t => C.lessons[t.id] && FILESET.has(t.qc[gi]) && FILESET.has(t.ac[gi])).map((t, k) => '<div class="tryc"><span class="trywho">' + t.who[0] + ' ' + h(es() ? t.who[2] : t.who[1]) + '</span><button class="tryq" data-clip="' + h(t.qc[gi]) + '"><span class="pb">▶</span><b>' + H(t.q[gi]) + '</b></button>' +
+    '<button class="tryshow" data-k="' + k + '">' + tx("I answered. Show me ▾", "Ya respondí. Muéstrame ▾") + '</button>' +
     '<div class="tryans" id="ta' + k + '" hidden><button class="tryq ans" data-clip="' + h(t.ac[gi]) + '"><span class="pb">▶</span><b>' + H(t.a[gi]) + '</b></button>' +
     '<span class="sub" style="text-align:left">' + h(es() ? t.qes : t.qen) + ' → ' + h(es() ? t.aes : t.aen) + '<br>' + tx("You learn this in Level ", "Esto lo aprendes en el nivel ") + lvOf(t.id) + ' · ' + h(T(LES(t.id).title)) + '</span></div></div>').join("");
   const nudge = l1next ? '<div class="card col" style="text-align:left;border-color:var(--ink)"><b>' + tx("First, finish Level 1. It's free.", "Primero termina el nivel 1. Es gratis.") + '</b><span class="sub" style="text-align:left">' +
@@ -268,8 +268,8 @@ function upgradeScreen(){
       tx("Same teacher, same voices, same short out-loud lessons. Just more you can say.", "El mismo profe, las mismas voces, las mismas lecciones cortas en voz alta. Solo que dices más.") + '</span></div></div>' +
     nudge +
     (() => { const m = MOTIVES.find(x => x.k === S.why); return m && m.up ? '<div class="card col" style="text-align:left"><b>' + m.e + ' ' + h(es() ? m.up[1] : m.up[0]) + '</b></div>' : ""; })() +
-    (prev ? '<div class="col" style="gap:10px"><b style="font-size:20px">' + tx("Can you answer these? 🤔", "¿Puedes responder? 🤔") + '</b><span class="sub" style="text-align:left">' + tx("Tap ▶, answer out loud, then check.", "Toca ▶, responde en voz alta y luego revisa.") + '</span>' + prev +
-      '<div class="card col" id="trynote" style="text-align:left;border-color:var(--ink)" hidden><b>' + tx("Not yet? That's normal. After Levels 2–4 you will.", "¿Todavía no? Es normal. Después de los niveles 2–4, sí.") + '</b></div></div>' : "") +
+    (prev ? '<div class="col" style="gap:10px"><b style="font-size:20px">' + tx("Noa and Yonatan have questions for you", "Noa y Yonatan tienen preguntas para ti") + '</b><span class="sub" style="text-align:left">' + tx("Tap ▶, answer them out loud, then check.", "Toca ▶, respóndeles en voz alta y luego revisa.") + '</span>' + prev +
+      '<div class="card col" id="trynote" style="text-align:left;border-color:var(--ink)" hidden><b>' + tx("Not yet? That's normal. A few lessons ago you couldn't say your name in Hebrew. After Levels 2–4 you'll answer them.", "¿Todavía no? Es normal. Hace unas lecciones no sabías decir tu nombre en hebreo. Después de los niveles 2–4 les vas a responder.") + '</b></div></div>' : "") +
     '<div class="col" style="gap:10px"><b style="font-size:20px">' + tx("What's inside", "Qué incluye") + '</b>' + lvRows + '</div>' +
     value +
     '<details class="card col" style="text-align:left"><summary><b>' + tx("Already bought? Enter your access code", "¿Ya compraste? Escribe tu código de acceso") + '</b></summary><div class="col" style="gap:10px;margin-top:10px"><input class="txt" id="aem" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="' + tx("The email you paid with", "El email con el que pagaste") + '" value="' + h(S.email || "") + '"><input class="txt" id="aco" autocapitalize="characters" autocomplete="off" maxlength="12" placeholder="' + tx("Code from Eilai, e.g. 7F3A9C21", "Código de Eilai, ej. 7F3A9C21") + '"><button class="ghost" id="ago">' + tx("Unlock", "Desbloquear") + '</button></div></details>' +
@@ -783,7 +783,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798293561"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1798293676"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   setTimeout(flushList, 1500);   // retry emails that did not reach the waitlist
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
