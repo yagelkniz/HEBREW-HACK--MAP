@@ -130,3 +130,12 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 - Email gate: lessons after the first two (ORDER index ≥ 2) ask for an email once (S.email). ?open=1 sets S.teacher and skips the gate. Level 1 stays free.
 - boss1: new steps FINAL CHAT (reply.boss1_final, Yonatan, 6 turns, no chips) and LEVEL 1 COMPLETE (new engine E.g27: what you can say now from recall.can, 3 Level 2 lines with audio, waitlist button). Appended after COUNTER RUSH, so saved progress is unchanged.
 - 20 new clips (gen11). Review page: review/new-dec25.html (F1–F20).
+
+## Dec 25, 2026 (night) · fixes from the ChatGPT + Grok review (each claim checked in the app first)
+- FINAL CHAT cues are situations (emoji), not English sentences to translate.
+- Meet & Greet reply: the learner says their OWN country (cue lists Kanada / Meksiko / Israel / Artsot ha-Brit).
+- Boss 1: round 2 → "Ani rotse / rotsa lishtot kafe." (TO-word), round 9 → "Ken, ani yakhol / yekhola ledaber ivrit." (question clips ata-yakhol-ledaber-ivrit_q / at-yekhola-…_q copied from the Yonatan takes).
+- BY EAR: "I love weak coffee" (khalash is not taught in Level 1) → "Ani ohev / ohevet lishtot te." CB_INF: lenasot removed (unused, untaught).
+- Say it (TO-Words): "Ani ohev lishtot." → "Ani ohev lishtot te." (alone it can sound like drinking alcohol); rotse + TO-word lines first.
+- Yesh li word key: li / lekha / lakh = "to me / to you / to him…".
+- Not applied (wrong after checking): "At Noa is not a sentence" (it is: "You're Noa"), "Artzot" (house style is ts), "ledaber is untaught in Magic Four" (it is in its word key), "kafe kham is unnatural", "Sababa, lehitraot is forced" (both natural).
