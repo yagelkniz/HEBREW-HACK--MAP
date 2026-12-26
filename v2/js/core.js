@@ -356,6 +356,49 @@ function topbar(){
 }
 function curLesson(){ return ORDER().find(id => !lessonDone(id)) || null; }
 function stat(id){ return { d:done(id).filter(i => parts(id)[i] && parts(id)[i].type !== "soon" && !parts(id)[i].opt).length, t:countable(id) }; }
+/* ---------------- practice reminders (Web Push; server: Supabase push-subscribe / push-ping / push-send, shared with the older app) ---------------- */
+const PUSH = { fn:"https://aucinqkpdqxgaobjifif.supabase.co/functions/v1", key:"BPL1PjZQQuR2ViXp-vGyuxhhbY-w4Q-a3nqsbPZfCO_7yMVZPwbBfQh1mrZ_lHVa-yD7fQcgDr6z0GG2duR5cqs", min:2, maxAsks:3, gap:3 * 864e5 };
+const pushOK = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent || "") || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const standalone = () => { try{ return matchMedia("(display-mode: standalone)").matches || !!navigator.standalone; }catch(e){ return false; } };
+const appUrl = () => location.origin + location.pathname.replace(/[^\/]*$/, "");
+const b64u = s => { const r = atob((s + "=".repeat((4 - s.length % 4) % 4)).replace(/-/g, "+").replace(/_/g, "/")); return Uint8Array.from(r, c => c.charCodeAt(0)); };
+const pushPost = (fn, body) => fetch(PUSH.fn + "/" + fn, { method:"POST", headers:{ "Content-Type":"application/json" }, body:JSON.stringify(body), keepalive:true });
+if ("serviceWorker" in navigator) { try{ navigator.serviceWorker.register("sw.js").catch(() => {}); }catch(e){} }
+function pushPing(){ const P = S.push || {}; if (!P.on || !P.endpoint || Date.now() - (P.pingAt || 0) < 6e5) return; P.pingAt = Date.now(); S.push = P; save(); pushPost("push-ping", { endpoint:P.endpoint }).catch(() => {}); }
+function pushMode(){
+  const P = S.push || {}, n = C.levels.flatMap(l => l.ids).filter(lessonDone).length;
+  if (/[?&]pushdemo=ios/.test(location.search)) return "ios"; if (/[?&]pushdemo=on/.test(location.search)) return "on";
+  if (P.on || n < PUSH.min || (P.asks || 0) >= PUSH.maxAsks || Date.now() - (P.askedAt || 0) < PUSH.gap) return "";
+  if (isIOS() && !standalone()) return "ios";
+  if (pushOK() && Notification.permission !== "denied") return "on";
+  return "";
+}
+function pushCard(){
+  const m = pushMode(); if (!m) return "";
+  return '<div class="card col" id="pushc" style="margin:0 16px 12px;text-align:left;gap:8px"><b>🔔 ' + (m === "ios" ? tx("Reminders: add to Home Screen first", "Recordatorios: primero añade a la pantalla de inicio") : tx("Practice reminders?", "¿Recordatorios de práctica?")) + '</b>' +
+    '<span class="sub" style="text-align:left" id="pushm">' + (m === "ios" ? tx("On iPhone: tap Share, then Add to Home Screen, and open HEBREW HACK from there. Then you can turn on reminders.", "En iPhone: toca Compartir, luego Añadir a pantalla de inicio, y abre HEBREW HACK desde ahí. Después podrás activar los recordatorios.")
+      : tx("A short nudge when you haven't practiced for a couple of days. Never more than one every two days.", "Un aviso corto cuando llevas un par de días sin practicar. Nunca más de uno cada dos días.")) + '</span>' +
+    '<div class="col" style="gap:8px">' + (m === "ios" ? '<button class="ghost" id="pushno">' + tx("Got it", "Entendido") + '</button>' : '<button class="cta" id="pushgo">🔔 ' + tx("Turn on reminders", "Activar recordatorios") + '</button><button class="tryshow" id="pushno" style="align-self:center">' + tx("Not now", "Ahora no") + '</button>') + '</div></div>';
+}
+function bindPush(){
+  const c = $("#pushc"); if (!c) return;
+  const no = $("#pushno"), go = $("#pushgo");
+  no && (no.onclick = () => { const P = S.push || {}; P.asks = (P.asks || 0) + 1; P.askedAt = Date.now(); S.push = P; save(); c.remove(); });
+  go && (go.onclick = async () => {
+    const say = t => { $("#pushm").textContent = t; c.querySelectorAll("button").forEach(b => b.remove()); };
+    try{
+      const perm = await Notification.requestPermission();
+      if (perm !== "granted"){ const P = S.push || {}; P.asks = PUSH.maxAsks; S.push = P; save(); return say(tx("Notifications are blocked in your browser settings. You can turn them on there.", "Las notificaciones están bloqueadas en tu navegador. Puedes activarlas allí.")); }
+      const reg = await navigator.serviceWorker.ready;
+      const sub = (await reg.pushManager.getSubscription()) || (await reg.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey:b64u(PUSH.key) }));
+      const r = await pushPost("push-subscribe", { subscription:sub.toJSON(), lang:es() ? "es" : "en", gender:S.g || null, app_url:appUrl() });
+      if (!r.ok) throw new Error("server " + r.status);
+      S.push = { on:true, endpoint:sub.endpoint, pingAt:Date.now() }; save(); sfx.win();
+      say(tx("Reminders are on. See you soon!", "Recordatorios activados. ¡Hasta pronto!")); setTimeout(() => c.remove(), 3500);
+    }catch(e){ say(tx("Could not turn on reminders. Try again later.", "No se pudieron activar los recordatorios. Inténtalo más tarde.")); }
+  });
+}
 function home(){
   const lv = C.levels[S.lv - 1], cur = curLesson();
   const lvDone = l => l.ids.filter(lessonDone).length;
@@ -373,7 +416,7 @@ function home(){
   });
   const nextLv = C.levels[S.lv];
   $("#app").innerHTML = topbar() +
-    '<div class="greet card" style="margin:8px 16px 12px"><img src="img/avatar.webp" alt=""><div><b>Shalom, ' + h(nm()) + '!</b><span>' + tx("Short lessons, out loud. Tap the glowing lesson.", "Lecciones cortas, en voz alta. Toca la lección que brilla.") + '</span></div></div>' +
+    '<div class="greet card" style="margin:8px 16px 12px"><img src="img/avatar.webp" alt=""><div><b>Shalom, ' + h(nm()) + '!</b><span>' + tx("Short lessons, out loud. Tap the glowing lesson.", "Lecciones cortas, en voz alta. Toca la lección que brilla.") + '</span></div></div>' + pushCard() +
     (() => { const n = revDue().length, all = Object.keys(S.rev).length; if (!all) return "";
       return '<button class="revcard' + (n ? " due" : "") + '" id="rev"><span>🔁</span><span><b>' + tx("Daily review", "Repaso diario") + '</b><i>' + (n ? n + tx(" lines are waiting for you", " frases te esperan") : tx("All done for today. Back tomorrow.", "Todo listo por hoy. Vuelve mañana.")) + '</i></span>' + (n ? '<em>' + Math.min(n, 12) + '</em>' : "") + '</button>'; })() +
     '<div class="levels">' + C.levels.map(l => '<button class="lv ' + (l.n === S.lv ? "on" : "") + '" data-lv="' + l.n + '"><small>' + tx("LEVEL ", "NIVEL ") + l.n + '</small><b>' + h(es() ? LV_ES[l.n] : l.title) + '</b><i>' + (l.n > 1 && !paid() ? '🔒 ' : '') + lvDone(l) + ' / ' + l.ids.length + '</i></button>').join("") + '</div>' +
@@ -383,6 +426,7 @@ function home(){
   $$("[data-lv]").forEach(b => b.onclick = () => { S.lv = +b.dataset.lv; save(); sfx.tap(); home(); window.scrollTo(0, 0); });
   $("#set").onclick = settings;
   const rv = $("#rev"); rv && (rv.onclick = () => { if (!revDue().length) return toast(tx("Nothing due today. Come back tomorrow.", "Nada pendiente hoy. Vuelve mañana.")); sfx.pop(); go({ name:"review" }); });
+  bindPush(); pushPing();
 }
 function settings(){
   const v = sheet('<h2>' + tx("Settings", "Ajustes") + '</h2><div class="col"><b>' + tx("Your name", "Tu nombre") + '</b><input class="txt" id="sn" value="' + h(S.name) + '" maxlength="18">' +
@@ -789,7 +833,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798294770"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1798295592"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   setTimeout(flushList, 1500);   // retry emails that did not reach the waitlist
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
