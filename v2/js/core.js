@@ -7,6 +7,8 @@ const KEY = "hh_v2";
 const S = (() => { try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } })();
 S.lang = S.lang || "en"; S.xp = S.xp || 0; S.streak = S.streak || 0; S.done = S.done || {}; S.hard = S.hard || {}; S.lv = S.lv || 1; S.best = S.best || {}; S.rev = S.rev || {};
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+/* Dec 2026: FIRST WORDS was added as step 0 of Pronouns. Shift saved step indices once; a learner who had started the lesson gets the new step as done. */
+if (!S.mig1){ const d = S.done.step3; if (d && d.length) S.done.step3 = [0].concat(d.map(i => i + 1)); S.mig1 = 1; save(); }
 /* ?open=1 opens every step (for the teacher and testers); ?open=0 turns it off */
 (() => { const q = new URLSearchParams(location.search).get("open"); if (q === "1"){ S.open = true; if (!S.name){ S.name = "Eilai"; S.g = S.g || "m"; } save(); } else if (q === "0"){ S.open = false; save(); } })();
 let C = null;              // course data
@@ -651,7 +653,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798251110"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1798259700"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
   render();

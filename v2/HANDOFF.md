@@ -115,3 +115,11 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 - Progress counter (core.js countable / stat) counts required steps only; bonus steps no longer inflate "0 / 9".
 - Source spelling cleaned course-wide (tz → ts, ch → kh in visible text: Say, rounds, bosses, replies, dialogues, word keys, Spanish). Internal keys and audio file names unchanged; clipOf resolution checked before/after (0 regressions). Old Spanish keys still used by l1 engines kept.
 - Decisions (Eilai): all of Level 1 stays free; email after lesson 2; end-of-Level-1 button → waitlist until payment is ready. Analytics: PostHog (Dec spec).
+
+## Dec 25, 2026 (night) · Level 1 stage 2 (first minute + easy-to-hard order)
+- Pronouns (step3): new step 0 "FIRST WORDS" (reply set reply.step3_hi, Noa, 4 turns: Shalom! Ani … · Hu Yonatan · At Noa · Shalom, Noa!). core.js runs a one-time migration (S.mig1): saved step3 indices shift +1, and a learner who had started the lesson gets the new step as done.
+- Magic Four word key: rotse → ohev → tsarikh → yakhol (new line, existing clip) → 3rd person / plural. BY EAR order (l1.EAR_ORDER): I want → I love → I need → I can → you → he → she → he.
+- TO-Words word key: core 7 first (lishon, le'ekhol, lishtot, ledaber, lalekhet, liknot, lilmod), then lavo, lirot, lishmoa, la'azor, leshalem, lehazmin (CHAT BACK uses only the core 7).
+- Yesh li: "Ein lakhen sukar." removed from the word key; lakhen / lahen marked bonus; GIFT DROP rounds 7 and 12 no longer need lakhen / lahen, and they are out of its chips (l1.GD2_FORMS).
+- tov added to the Thanks, Sorry, Sababa word key.
+- 8 new clips (gen10). Review page: review/new-dec25.html (W1–W8).
