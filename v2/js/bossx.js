@@ -7,13 +7,16 @@ E.bossx = (id, i, p, D) => {
   let hp = TOTAL, stars = 0, max = 0, streak = 0, best = 0, hearts = 3; const missed = [];
   const head = (phase, k, n) => '<div class="arena mini b1"><div class="row"><img class="bossav sm" src="img/' + BOSS_AV[id] + '.webp" alt=""><div style="flex:1">' +
     '<div class="kicker light" style="text-align:left">' + phase + ' · ' + k + ' / ' + n + '</div>' +
-    '<div class="hp"><span>' + (BOSS_ICON[id] || "★") + '</span><div class="bar boss"><i style="width:' + (hp / TOTAL * 100) + '%"></i></div><b>' + hp + '</b></div></div>' +
+    '<div class="hp"><span>' + (BOSS_ICON[id] || "★") + '</span><div class="bar boss"><i style="width:' + (hp / TOTAL * 100) + '%"></i></div><b>' + (D.clock ? '<span class="bclock">🕗 ' + clockAt() + '</span>' : hp) + '</b></div></div>' +
     '<div class="b1side"><b class="light">⭐ ' + stars + '</b>' + (streak >= 2 ? '<span class="streak">🔥 ×' + streak + '</span>' : "") + '</div></div></div>';
+  /* story clock (optional): D.clock = [from, to]; it moves with your progress */
+  const mins = t => { const [a, b] = t.split(":").map(Number); return a * 60 + b; };
+  const clockAt = () => { const [a, b] = D.clock.map(mins), m = Math.round(a + (b - a) * (TOTAL - hp) / TOTAL); return String(Math.floor(m / 60)).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0"); };
   const hit = s => { stars += s; max += 2; hp = Math.max(0, hp - 1); if (s === 2){ streak++; best = Math.max(best, streak); } else streak = 0; };
   const miss1 = item => { streak = 0; if (item) missed.push(item); };
   const prog = () => ({ p:(TOTAL - hp) / TOTAL * 100 });
   const banner = (f, n, go) => {
-    shell(id, i, '<div class="arena b1ph"><img class="bossav" src="img/' + BOSS_AV[id] + '.webp" alt=""><div class="b1ico">' + f.icon + '</div><div class="kicker light">' + tx("PHASE ", "FASE ") + n + ' · ' + f.title + '</div><p class="sub light">' + f.line + '</p><button class="cta" id="go">' + tx("Go", "Vamos") + ' ➤</button></div>');
+    shell(id, i, '<div class="arena b1ph"><img class="bossav" src="img/' + BOSS_AV[id] + '.webp" alt=""><div class="b1ico">' + f.icon + '</div><div class="kicker light">' + tx("PHASE ", "FASE ") + n + ' · ' + f.title + '</div>' + (f.time ? '<div class="bstime">🕗 ' + f.time + '</div>' : "") + (f.scene ? '<div class="bscene">' + f.scene + '</div>' : "") + '<p class="sub light">' + f.line + '</p><button class="cta" id="go">' + tx("Go", "Vamos") + ' ➤</button></div>');
     sfx.pop(); $("#go").onclick = go;
   };
   const runPhase = (pi) => {
@@ -32,7 +35,7 @@ E.bossx = (id, i, p, D) => {
     if (k >= f.items.length) return next();
     const it = f.items[k], clip = it.clip || clipOf(it.lat), opts = shuffle([it.ok].concat(it.bad)); const SEC = clip ? 12 : 10; let done = false, tm = null;
     shell(id, i, head(f.title, k + 1, f.items.length) + '<div class="stage boss"><div class="row" style="justify-content:space-between"><span class="hearts">' + "❤️".repeat(hearts) + "🤍".repeat(3 - hearts) + '</span><span class="sub">⏱ ' + SEC + 's</span></div>' +
-      '<div class="timer"><i id="tm"></i></div>' +
+      '<div class="timer"><i id="tm"></i></div>' + (it.who ? '<div class="rwho">' + it.who + '</div>' : "") +
       (clip ? '<div class="row" style="justify-content:center;gap:12px;margin:6px 0"><button class="play big" id="pl">▶</button><p class="q" style="text-align:left">' + tx("What did you hear?", "¿Qué escuchaste?") + '</p></div>'
             : '<p class="q">' + tx("What does it mean?", "¿Qué significa?") + '</p><div class="tr" style="text-align:center;margin:4px 0 10px">' + H(it.lat) + '</div>') +
       '<div class="col" style="gap:10px">' + opts.map((x, j) => '<button class="o4 ' + OPT_COLORS[j % 4] + ' rushopt" data-o="' + h(x[0]) + '"><span class="re">' + x[0] + '</span><span class="rl">' + h(x[1]) + '</span></button>').join("") + '</div><div id="fbx"></div></div>', prog());
@@ -68,11 +71,11 @@ E.bossx = (id, i, p, D) => {
   const B = C.plan.bosses.find(b => b.name === BOSS_OF[id]) || { ranks:["Legend", "Regular", "New in Town"] };
   const end = () => {
     missed.forEach(m => addRev(m, 0));
-    const ratio = max ? stars / max : 0, rank = ratio >= .8 ? B.ranks[0] : ratio >= .5 ? B.ranks[1] : B.ranks[2];
+    const RK = D.ranks || B.ranks, ratio = max ? stars / max : 0, rank = ratio >= .8 ? RK[0] : ratio >= .5 ? RK[1] : RK[2];
     S.best[id] = Math.max(S.best[id] || 0, stars); save();
     if (ratio >= .6){ sfx.win(); confetti(); }
     endCard(id, i, { kicker:"🏆 " + tx("BOSS DEFEATED", "BOSS DERROTADO"), big:"⭐ " + stars + " / " + max,
-      sub:rank + " · 🔥 " + tx("best streak ", "mejor racha ") + best + (missed.length ? " · " + missed.length + tx(" lines added to your Review", " frases a tu repaso") : ""), msg:"🏆 " + rank });
+      sub:rank + " · 🔥 " + tx("best streak ", "mejor racha ") + best + (missed.length ? " · " + missed.length + tx(" lines added to your Review", " frases a tu repaso") : ""), msg:"🏆 " + rank, note:D.outro || "" });
   };
   intro(id, i, "★ " + D.name, [[BOSS_ICON[id] || "★", D.arena]].concat(PH.map(f => [f.icon, '<b>' + f.title + '</b>: ' + f.line])), D.start, () => runPhase(0),
     '<img class="bossav big" src="img/' + BOSS_AV[id] + '.webp" alt="">');
@@ -142,33 +145,43 @@ const BOSSX = {
       ]
     };
   },
-  /* Level 2 · Café Life */
+  /* Level 2 · Café Life: one morning, one story. 07:20 → 08:00, your Hebrew class starts at eight. */
   boss4: () => {
     const f = G() === "f";
     const R = (prompt, answer, en, wrong, hint) => ({ stage:2, kind:"build", prompt, answer, en, wrong, hint });
     return {
-      name:"RUSH HOUR CAFÉ", start:tx("Start the rush", "Empezar"),
-      arena:tx("Rush hour at Yonatan's café. Orders, prices, times and plans, all in Hebrew. Four quick phases:", "Hora pico en el café de Yonatan. Pedidos, precios, horas y planes, todo en hebreo. Cuatro fases rápidas:"),
+      name:"RUSH HOUR CAFÉ", start:tx("Start the morning", "Empezar la mañana"), clock:["07:20", "08:00"],
+      arena:tx("07:20. Your Hebrew class starts at 8:00, and first you need a coffee. Yonatan's café is packed. One morning, four quick phases:", "07:20. Tu clase de hebreo empieza a las 8:00 y antes necesitas un café. El café de Yonatan está lleno. Una mañana, cuatro fases rápidas:"),
+      ranks:[tx("Right on time ⏰", "Justo a tiempo ⏰"), tx("Just made it", "Llegaste por poco"), tx("A bit late (it happens!)", "Un poco tarde (¡pasa!)")],
+      outro:tx("🕗 07:59. You sit down in class, coffee in hand. Same time tomorrow?", "🕗 07:59. Te sientas en clase con tu café en la mano. ¿Mañana a la misma hora?"),
       phases:[
-        { kind:"build", icon:"🧾", title:tx("TAKE THE ORDER", "TOMA EL PEDIDO"), line:tx("Read the ticket. Build the Hebrew.", "Lee el ticket. Arma el hebreo."), items:[
-          R("🧾 Noa wants two coffees ☕☕. Say it.", "Hi rotsa shney kafe.", "She wants two coffees.", ["hu", "shtayim", "rotse"], "👩 Noa → hi rotsa. Before a he-word → shney."),
-          R("🧾 A man walks in. Ask him what he wants.", "Ma ata rotse?", "What do you want?", ["mi", "at", "rotsa"], "❓ What → ma. To a man → ata rotse."),
-          R("🧾 Ask how much the big coffee ☕🐘 is.", "Kama ole ha-kafe ha-gadol?", "How much is the big coffee?", ["ma", "katan", "eifo"], "💰 Price → kama ole. THE big coffee → ha-kafe ha-gadol.")] },
-        { kind:"rush", icon:"⚡", title:tx("RUSH!", "¡PRISA!"), line:tx("Customers talk fast. Tap what it means. You have 3 ❤️.", "Los clientes hablan rápido. Toca lo que significa. Tienes 3 ❤️."), items:[
-          { lat:"Ze ole shmone shekel.", en:tx("It costs eight shekels.", "Cuesta ocho shekels."), ok:["🏷️ ₪8", tx("It costs 8 shekels", "Cuesta 8 shekels")], bad:[["🏷️ ₪6", tx("It costs 6 shekels", "Cuesta 6 shekels")], ["🏷️ ₪3", tx("It costs 3 shekels", "Cuesta 3 shekels")]] },
-          { lat:"Ha-sha'a sheva va-khetsi.", en:tx("It's half past seven.", "Son las siete y media."), ok:["🕢 7:30", tx("It's 7:30", "Son las 7:30")], bad:[["🕖 7:00", tx("It's 7:00", "Son las 7:00")], ["🕣 8:30", tx("It's 8:30", "Son las 8:30")]] },
-          { lat:"Ani holekh habayta.", en:tx("I'm going home.", "Me voy a casa."), ok:["➡️🏠", tx("I'm going home", "Me voy a casa")], bad:[["🏠", tx("I'm at home", "Estoy en casa")], ["☕", tx("I want coffee", "Quiero café")]] },
-          { lat:"Zot ha-glida shelakh?", en:tx("Is this your ice cream? (to a woman)", "¿Es tu helado? (a una mujer)"), ok:["🍦❓👩", tx("Is this your ice cream? (to a woman)", "¿Es tu helado? (a una mujer)")], bad:[["🍦❓👨", tx("Is this your ice cream? (to a man)", "¿Es tu helado? (a un hombre)")], ["☕❓👩", tx("Is this your coffee? (to a woman)", "¿Es tu café? (a una mujer)")]] },
-          { lat:"Hi gara be-Eilat.", en:tx("She lives in Eilat.", "Ella vive en Eilat."), ok:["👩🏖️", tx("She lives in Eilat", "Ella vive en Eilat")], bad:[["👨🏖️", tx("He lives in Eilat", "Él vive en Eilat")], ["👩💼", tx("She works in Eilat", "Ella trabaja en Eilat")]] }] },
-        { kind:"build", icon:"💬", title:tx("CHAT WITH YONATAN", "CHARLA CON YONATAN"), line:tx("Yonatan asks. Answer him.", "Yonatan pregunta. Respóndele."), items:[
-          R('Yonatan: "Ata ba / at ba\'a?" 👎 No, BECAUSE you work 💼.', "Lo, ki ani oved / ovedet.", "No, because I work.", ["aval", "o", "gam"], "💼 Because → ki."),
-          R('Yonatan: "Le-an ata holekh / at holekhet?" You\'re going home 🏠.', "Ani holekh / holekhet habayta.", "I'm going home.", ["ba-bayit", "le-an", "holkhim"], "🏠 Going TO home → habayta."),
-          R('Yonatan: "Kama kafe?" You want three ☕☕☕.', "Shalosh kafe, bevakasha.", "Three coffees, please.", ["shesh", "shtey", "sheva"], "🔢 3 → shalosh.")] },
-        { kind:"say", icon:"🎤", title:tx("CLOSING TIME", "HORA DE CERRAR"), line:tx("Say 3 sentences from memory. Record yourself if you want.", "Di 3 frases de memoria. Grábate si quieres."), items:[
-          { en:tx("Excuse me, what time is it?", "Perdón, ¿qué hora es?"), lat:"Slikha, ma ha-sha'a?", emo:"🙋⌚❓" },
-          { en:tx("I live in Tel Aviv.", "Vivo en Tel Aviv."), lat:f ? "Ani gara be-Tel Aviv." : "Ani gar be-Tel Aviv.", emo:"🙋🏙️" },
-          { en:tx("First coffee, then home.", "Primero café, después a casa."), lat:"Kodem kafe, az habayta.", emo:"☕➡️🏠" },
-          { en:tx("Your turn: order something for YOU, your way. (Example below.)", "Tu turno: pide algo para TI, a tu manera. (Ejemplo abajo.)"), lat:(f ? "Efshar kafe gadol bli sukar, bevakasha." : "Efshar kafe gadol bli sukar, bevakasha."), emo:"🧾✨" }] }
+        { kind:"build", icon:"🧾", time:"07:20", title:tx("AT THE COUNTER", "EN EL MOSTRADOR"),
+          scene:tx("It's your turn. Yonatan looks up: “Boker tov!”", "Te toca. Yonatan levanta la vista: “¡Boker tov!”"),
+          line:tx("Yonatan asks. Build your answer.", "Yonatan pregunta. Arma tu respuesta."), items:[
+          R('Yonatan: "Boker tov! Ma ata rotse / at rotsa?" You want a coffee with milk ☕🥛.', "Kafe im khalav, bevakasha.", "A coffee with milk, please.", ["bli", "o", "te"], "🥛 With → im."),
+          R('Yonatan: "Kafe gadol o katan?" You want a big one 🐘.', "Kafe gadol, bevakasha.", "A big coffee, please.", ["katan", "gdola", "o"], "🐘 Big → gadol. Kafe is a he-word → gadol."),
+          R("🧾 Now ask Yonatan how much it is 💰.", "Kama ze ole?", "How much is it?", ["ma", "eifo", "matai"], "💰 How much → kama ze ole.")] },
+        { kind:"rush", icon:"⚡", time:"07:30", title:tx("THE RUSH", "LA PRISA"),
+          scene:tx("The café gets loud. Everyone talks at once, and your phone buzzes.", "El café se llena de ruido. Todos hablan a la vez y tu teléfono vibra."),
+          line:tx("Listen. Tap what it means. You have 3 ❤️.", "Escucha. Toca lo que significa. Tienes 3 ❤️."), items:[
+          { who:"☕ Yonatan", lat:"Ze ole shmone shekel.", en:tx("It costs eight shekels.", "Cuesta ocho shekels."), ok:["🏷️ ₪8", tx("It costs 8 shekels", "Cuesta 8 shekels")], bad:[["🏷️ ₪6", tx("It costs 6 shekels", "Cuesta 6 shekels")], ["🏷️ ₪3", tx("It costs 3 shekels", "Cuesta 3 shekels")]] },
+          { who:tx("📱 Noa, voice message", "📱 Noa, mensaje de voz"), lat:"Ani ba'a be-shmone.", en:tx("I'm coming at eight.", "Llego a las ocho."), ok:["📱🕗", tx("I'm coming at eight", "Llego a las ocho")], bad:[["📱🕖", tx("I'm coming at seven", "Llego a las siete")], ["📱🏠", tx("I'm going home", "Me voy a casa")]] },
+          { who:"☕ Yonatan", lat:"Ha-sha'a sheva va-khetsi.", en:tx("It's half past seven.", "Son las siete y media."), ok:["🕢 7:30", tx("It's 7:30", "Son las 7:30")], bad:[["🕖 7:00", tx("It's 7:00", "Son las 7:00")], ["🕣 8:30", tx("It's 8:30", "Son las 8:30")]] },
+          { who:tx("☕ Yonatan, to a man in the queue", "☕ Yonatan, a un hombre de la fila"), lat:"Ze ha-kafe shelkha?", en:tx("Is this your coffee? (to a man)", "¿Es tu café? (a un hombre)"), ok:["☕❓👨", tx("Is this your coffee? (to a man)", "¿Es tu café? (a un hombre)")], bad:[["☕❓👩", tx("Is this your coffee? (to a woman)", "¿Es tu café? (a una mujer)")], ["☕👍", tx("The coffee is good", "El café está bueno")]] },
+          { who:tx("👨 The man takes a cup", "👨 El hombre toma una taza"), lat:"Ze ha-kafe sheli!", en:tx("That's my coffee!", "¡Ese es mi café!"), ok:["🙋☕", tx("That's my coffee!", "¡Ese es mi café!")], bad:[["👉☕", tx("That's your coffee!", "¡Ese es tu café!")], ["🙋🍦", tx("That's my ice cream!", "¡Ese es mi helado!")]] }] },
+        { kind:"build", icon:"☕", time:"07:45", title:tx("THE MIX-UP", "LA CONFUSIÓN"),
+          scene:tx("The man walks off with a coffee with milk. Wait… that's YOUR coffee!", "El hombre se va con un café con leche. Un momento… ¡ese es TU café!"),
+          line:tx("Speak up, then answer Yonatan. Listen first, the words are hidden.", "Habla, y luego responde a Yonatan. Primero escucha: las palabras están ocultas."), items:[
+          R("☕ The man took YOUR coffee. Ask Yonatan: excuse me, where is my coffee?", "Slikha, eifo ha-kafe sheli?", "Excuse me, where is my coffee?", ["ma", "shelkha", "le-an"], "📍 Where → eifo. MY → sheli."),
+          R('🔊 Yonatan: "Ata lomed / at lomedet ivrit?" He makes you a new coffee. 👍 Yes, at eight 🕗.', "Ken! Ani lomed / lomedet ivrit be-shmone.", "Yes! I study Hebrew at eight.", ["be-sheva", "oved", "ba-bayit"], "🕗 At eight → be-shmone."),
+          R('🔊 Yonatan: "Ve-makhar? Ata ba / at ba\'a?" 👍 Yes, because the coffee is good ☕👍.', "Ken, ki ha-kafe tov!", "Yes, because the coffee is good!", ["aval", "o", "az"], "💡 Because → ki.")] },
+        { kind:"say", icon:"🎤", time:"07:55", title:tx("OUT THE DOOR", "A LA PUERTA"),
+          scene:tx("Coffee in hand, five minutes to class. On the way, say the morning again from memory.", "Café en mano, cinco minutos para la clase. Por el camino, repite la mañana de memoria."),
+          line:tx("Say these from memory. Record yourself if you want.", "Dilas de memoria. Grábate si quieres."), items:[
+          { en:tx("A coffee with milk, please.", "Un café con leche, por favor."), lat:"Kafe im khalav, bevakasha.", emo:"☕🥛" },
+          { en:tx("Excuse me, that's my coffee!", "¡Perdón, ese es mi café!"), lat:"Slikha, ze ha-kafe sheli!", emo:"🙋☕" },
+          { en:tx("First coffee, then Hebrew!", "¡Primero café, después hebreo!"), lat:"Kodem kafe, az ivrit!", emo:"☕➡️📚" },
+          { en:tx("Your turn: tell Yonatan where you live and when you study Hebrew, your way. (Example below.)", "Tu turno: cuéntale a Yonatan dónde vives y cuándo estudias hebreo, a tu manera. (Ejemplo abajo.)"), lat:f ? "Ani gara be-Tel Aviv ve-lomedet ivrit be-shmone." : "Ani gar be-Tel Aviv ve-lomed ivrit be-shmone.", emo:"🏙️🕗✨" }] }
       ]
     };
   }

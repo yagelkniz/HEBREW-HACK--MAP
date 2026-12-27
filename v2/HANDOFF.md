@@ -188,3 +188,9 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 - SHUK SHOUT: checked, already staged 1 plurals → 2 cheap/expensive → 3 ordering and prices. No change.
 - All 33 SWITCH IT / WHO DID IT? / WHO'S DOING IT? / COME WITH ME answers that played no audio now have clips (gen14, Eilai; Dalit for her own lines). Every G2 answer in Levels 2–4 now plays a model.
 - Visual pass (306 screens at 390 px, contact sheets in /home/claude/vis): no overflow or broken layouts. Lesson pages no longer show the grey "Video lesson coming soon" cards (21 lessons); a lesson's video card appears again as soon as the part type changes from soon to video. Boss 3 intro capitalized.
+
+## Dec 27 · Boss 2 (RUSH HOUR CAFÉ, id boss4) rewritten as one story
+- Story: 07:20, your Hebrew class starts at 8:00, first a coffee. Counter (order, size, price) → the rush (price, Noa's voice note, the time, Yonatan asks a man "your coffee?", the man takes it) → the mix-up (where's MY coffee, 🔊 hidden-line answers to Yonatan) → out the door (say from memory + your own version). 15 items, closed-world Level 1–2 words only.
+- Engine (bossx.js, opt-in so Bosses 3–4 are unchanged): D.clock [from,to] shows a story clock in the HUD that moves with progress; phase f.time + f.scene shown on the phase banner; rush item `who` label; D.ranks overrides plan ranks; D.outro shown on the end card.
+- Audio gen15: 17 clips (Yonatan 6, Noa 1, Eilai 8, Dalit 2), ~266 credits. Files in audio2, registered in files2.
+- Tests: t56 boss4 m/f pass; boss2/boss3 still pass; t3 all steps; t84 missing audio 0 / Spanish 0; tb2.py every Boss 2 line has audio + Spanish (m/f, en/es).
