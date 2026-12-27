@@ -84,63 +84,83 @@ E.bossx = (id, i, p, D) => {
 /* ---------- content ---------- */
 const BOSSX = {
 
-  /* Level 4 · Out in Israel */
+  /* Level 4 · Out in Israel: one day trip to Tel Aviv, then you tell Yonatan about it (past tense). 08:00 → 21:00 */
   boss3: () => {
     const f = G() === "f";
     const R = (prompt, answer, en, wrong, hint) => ({ stage:2, kind:"build", prompt, answer, en, wrong, hint });
     return {
-      name:"THE GRAND TOUR", start:tx("Start the tour", "Empezar el recorrido"),
-      arena:tx("One day across Israel with Noa and Yonatan: the shuk, a fitting room, the station, the beach, dinner. Four quick phases:", "Un día por Israel con Noa y Yonatan: el shuk, un probador, la estación, la playa, la cena. Cuatro fases rápidas:"),
+      name:"THE GRAND TOUR", start:tx("Start the day", "Empezar el día"), clock:["08:00", "21:00"],
+      arena:tx("Saturday, 08:00. A day trip to Tel Aviv: the train, a shop, lunch. Tonight Yonatan will want to hear all about it. One day, four quick phases:", "Sábado, 08:00. Un día en Tel Aviv: el tren, una tienda, el almuerzo. Esta noche Yonatan querrá saberlo todo. Un día, cuatro fases rápidas:"),
+      ranks:[tx("Local legend 🗺️", "Leyenda local 🗺️"), tx("Real traveler", "Viajero de verdad"), tx("Still a tourist (that's fine!)", "Todavía turista (¡está bien!)")],
+      outro:tx("🌙 21:00. Train, shirt, lunch, a call with Yonatan: a whole day in Hebrew.", "🌙 21:00. Tren, camisa, almuerzo, una llamada con Yonatan: un día entero en hebreo."),
       phases:[
-        { kind:"build", icon:"🧺", title:tx("MORNING: SHUK & SHOPS", "MAÑANA: SHUK Y TIENDAS"), line:tx("Read the card. Build the Hebrew.", "Lee la tarjeta. Arma el hebreo."), items:[
-          R("🧺 At the shuk. Ask the price of a kilo of oranges 🍊.", "Kama ole kilo tapuzim?", "How much is a kilo of oranges?", ["tapuzot", "ma"], "⚖️ Many oranges → tapuzim."),
-          R("👕 The shirt is big on you. Say it.", "Ha-khultsa gdola alay.", "The shirt is big on me.", ["gadol", "li"], "🧍 On me → alay. / 👕 khultsa is a she-word → gdola."),
-          R("🎫 At the station. Ask for a ticket to Tel Aviv.", "Efshar kartis le-Tel Aviv?", "Can I have a ticket to Tel Aviv?", ["be-Tel Aviv", "otobus"], "➡️ TO Tel Aviv → le-Tel Aviv.")] },
-        { kind:"rush", icon:"⚡", title:tx("ON THE MOVE", "EN MOVIMIENTO"), line:tx("People talk fast. Tap what it means. You have 3 ❤️.", "La gente habla rápido. Toca lo que significa. Tienes 3 ❤️."), items:[
-          { lat:"Tifni yamina.", en:tx("Turn right. (to a woman)", "Gira a la derecha. (a una mujer)"), ok:["➡️", tx("Turn right", "Gira a la derecha")], bad:[["⬅️", tx("Turn left", "Gira a la izquierda")], ["⬆️", tx("Go straight on", "Sigue derecho")]] },
-          { lat:"Esrim dakot.", en:tx("Twenty minutes.", "Veinte minutos."), ok:["⏱️ 20", tx("20 minutes", "20 minutos")], bad:[["⏱️ 12", tx("12 minutes", "12 minutos")], ["⏱️ 2", tx("2 minutes", "2 minutos")]] },
-          { lat:"Ze rakhok.", en:tx("It's far.", "Está lejos."), ok:["📍↔️", tx("It's far", "Está lejos")], bad:[["📍👣", tx("It's close", "Está cerca")], ["⬆️", tx("Straight on", "Derecho")]] },
-          { lat:"Akhalti pitsa.", en:tx("I ate pizza.", "Comí pizza."), ok:["🙋🍕", tx("I ate pizza", "Comí pizza")], bad:[["👩🍕", tx("She ate pizza", "Ella comió pizza")], ["🍕❓", tx("Do you want pizza?", "¿Quieres pizza?")]] },
-          { lat:"Ani holekh letayel.", en:tx("I'm going to hike.", "Voy a hacer senderismo."), ok:["🥾", tx("I'm going to hike", "Voy a caminar")], bad:[["🚗", tx("I'm going to drive", "Voy a manejar")], ["👋", tx("I'm going to visit", "Voy a visitar")]] }] },
-        { kind:"build", icon:"🍽️", title:tx("DINNER", "LA CENA"), line:tx("They ask. Answer them.", "Te preguntan. Responde."), items:[
-          R('Yonatan (the waiter): "Kama atem?" You + Noa 👫.', "Shulkhan le-shnayim, bevakasha.", "A table for two, please.", ["shney", "shtayim"], "👫 The two of you → le-shnayim."),
-          R('Yonatan: "Ma ata mazmin / at mazmina?" You\'re vegetarian 🥗.', "Ani tsimkhoni / tsimkhonit. Salat, bevakasha.", "I'm vegetarian. A salad, please.", ["of", "bli"], "🙋 About you → tsimkhoni (man) / tsimkhonit (woman)."),
-          R('Noa: "Eifo hayita / hayit etmol?" You were at the shuk 🧺.', "Hayiti ba-shuk!", "I was at the market!", ["haya", "be-shuk"], "🧺 THE market → ba-shuk.")] },
-        { kind:"say", icon:"🎤", title:tx("GOOD NIGHT, ISRAEL", "BUENAS NOCHES, ISRAEL"), line:tx("Say these from memory. Record yourself if you want.", "Dilas de memoria. Grábate si quieres."), items:[
-          { en:tx("It was fun! I went to the beach.", "¡Fue divertido! Fui a la playa."), lat:"Haya kef! Halakhti la-yam.", emo:"🎉🏖️" },
-          { en:tx("Can I try it on?", "¿Me lo puedo probar?"), lat:"Efshar limdod?", emo:"👕🪞" },
-          { en:tx("Turn left, and then straight on. (to a man)", "Gira a la izquierda y luego sigue derecho. (a un hombre)"), lat:"Tipne smola ve-az yashar.", emo:"⬅️⬆️" },
-          { en:tx("Your turn: tell what YOU did yesterday, your way. (Example below.)", "Tu turno: cuenta qué hiciste TÚ ayer, a tu manera. (Ejemplo abajo.)"), lat:"Etmol hayiti ba-bayit ve-akhalti pitsa.", emo:"📅✨" }] }
+        { kind:"build", icon:"🚉", time:"08:00", title:tx("THE STATION", "LA ESTACIÓN"),
+          scene:tx("You're at the ticket window. The clerk is waiting.", "Estás en la ventanilla. El empleado te espera."),
+          line:tx("Get your ticket. Build the Hebrew.", "Consigue tu boleto. Arma el hebreo."), items:[
+          R("🎫 Ask for a ticket to Tel Aviv.", "Efshar kartis le-Tel Aviv?", "Can I have a ticket to Tel Aviv?", ["monit", "be-", "eifo"], "🎫 Ticket → kartis. TO Tel Aviv → le-Tel Aviv."),
+          R('Clerk: "Otobus o rakevet?" You want the train 🚆.', "Rakevet, bevakasha.", "The train, please.", ["otobus", "o", "monit"], "🚆 Train → rakevet."),
+          R("⏱ Ask how long it takes.", "Kama zman ze lokeakh?", "How long does it take?", ["ole", "matai", "eifo"], "⏱ How long → kama zman ze lokeakh.")] },
+        { kind:"rush", icon:"⚡", time:"09:00", title:tx("ON THE MOVE", "EN MOVIMIENTO"),
+          scene:tx("Announcements, a busy street, a shop, a restaurant. Hebrew from every side.", "Anuncios, una calle llena, una tienda, un restaurante. Hebreo por todos lados."),
+          line:tx("Listen. Tap what it means. You have 3 ❤️.", "Escucha. Toca lo que significa. Tienes 3 ❤️."), items:[
+          { who:tx("📢 Station announcement", "📢 Anuncio de la estación"), lat:"Ha-rakevet be-shmone.", en:tx("The train is at eight.", "El tren sale a las ocho."), ok:["🚆🕗", tx("The train is at eight", "El tren sale a las ocho")], bad:[["🚌🕗", tx("The bus is at eight", "El autobús sale a las ocho")], ["🚆🕖", tx("The train is at seven", "El tren sale a las siete")]] },
+          { who:tx("🚆 The clerk", "🚆 El empleado"), lat:"Esrim dakot.", en:tx("Twenty minutes.", "Veinte minutos."), ok:["⏱ 20", tx("Twenty minutes", "Veinte minutos")], bad:[["⏱ 10", tx("Ten minutes", "Diez minutos")], ["⏱ 15", tx("Fifteen minutes", "Quince minutos")]] },
+          { who:tx("🚶 A woman, to a man on the street", "🚶 Una mujer, a un hombre en la calle"), lat:"Tipne smola ve-az yashar.", en:tx("Turn left, and then straight on.", "Gira a la izquierda y luego sigue derecho."), ok:["⬅️⬆️", tx("Turn left, then straight on", "Izquierda, luego derecho")], bad:[["➡️⬆️", tx("Turn right, then straight on", "Derecha, luego derecho")], ["⬅️", tx("Turn left", "Gira a la izquierda")]] },
+          { who:tx("👕 The shop assistant", "👕 La vendedora"), lat:"Ze ole eser shekel.", en:tx("It costs ten shekels.", "Cuesta diez shekels."), ok:["🏷️ ₪10", tx("It costs 10 shekels", "Cuesta 10 shekels")], bad:[["🏷️ ₪3", tx("It costs 3 shekels", "Cuesta 3 shekels")], ["🏷️ ₪20", tx("It costs 20 shekels", "Cuesta 20 shekels")]] },
+          { who:tx("🍽️ The waitress", "🍽️ La mesera"), lat:"Hine ha-tafrit.", en:tx("Here's the menu.", "Aquí está el menú."), ok:["📋", tx("Here's the menu", "Aquí está el menú")], bad:[["🧾", tx("Here's the bill", "Aquí está la cuenta")], ["☕", tx("Here's the coffee", "Aquí está el café")]] }] },
+        { kind:"build", icon:"👕", time:"13:00", title:tx("SHOP & LUNCH", "TIENDA Y ALMUERZO"),
+          scene:tx("A shop on Dizengoff, then lunch. People ask you things. Listen first, the words are hidden.", "Una tienda en Dizengoff y luego el almuerzo. Te preguntan cosas. Primero escucha: las palabras están ocultas."),
+          line:tx("Listen, then answer.", "Escucha y luego responde."), items:[
+          R('🔊 Shop assistant: "Ma ata rotse / at rotsa limdod?" You want to try a shirt 👕.', "Ani rotse / rotsa limdod khultsa.", "I want to try on a shirt.", ["simla", "mikhnasayim", "kova"], "👕 Shirt → khultsa."),
+          R("👕🐘 The shirt is too big on you. Ask: is there a smaller size?", "Yesh mida yoter ktana?", "Is there a smaller size?", ["gdola", "ein", "katan"], "🐜 Smaller → yoter ktana. Mida is a she-word → ktana."),
+          R('🔊 Waitress: "Ma ata mazmin / at mazmina?" You\'re vegetarian 🥗.', "Ani tsimkhoni / tsimkhonit, ani mazmin / mazmina salat.", "I'm vegetarian, I'm ordering a salad.", ["kafe", "meltsar", "od"], "🥗 Vegetarian → tsimkhoni / tsimkhonit.")] },
+        { kind:"say", icon:"📞", time:"21:00", title:tx("THE CALL", "LA LLAMADA"),
+          scene:tx("Back home, your phone rings. Yonatan: “Eikh haya?” Tell him about your day.", "Ya en casa, suena tu teléfono. Yonatan: “Eikh haya?” Cuéntale tu día."),
+          line:tx("Now it's the past: say it from memory. Record yourself if you want.", "Ahora en pasado: dilo de memoria. Grábate si quieres."), items:[
+          { en:tx("I was in Tel Aviv! It was fun!", "¡Estuve en Tel Aviv! ¡Fue divertido!"), lat:"Hayiti be-Tel Aviv! Haya kef!", emo:"🏙️🎉" },
+          { en:tx("I went by train and bought a shirt.", "Fui en tren y compré una camisa."), lat:"Nasati ba-rakevet ve-kaniti khultsa.", emo:"🚆👕" },
+          { en:tx("I ate a salad and drank coffee.", "Comí una ensalada y tomé café."), lat:"Akhalti salat ve-shatiti kafe.", emo:"🥗☕" },
+          { en:tx("Your turn: tell Yonatan what YOU did yesterday, your way. (Example below.)", "Tu turno: cuéntale a Yonatan qué hiciste TÚ ayer, a tu manera. (Ejemplo abajo.)"), lat:"Etmol hayiti ba-bayit ve-akhalti pitsa.", emo:"📅✨" }] }
       ]
     };
   },
 
-  /* Level 3 · My People, My Week */
+  /* Level 3 · My People, My Week: one Friday, from Noa's call to good night at her family's table. 17:00 → 22:30 */
   boss2: () => {
     const f = G() === "f";
     const R = (prompt, answer, en, wrong, hint) => ({ stage:2, kind:"build", prompt, answer, en, wrong, hint });
     return {
-      name:"THE BIG FRIDAY DINNER", start:tx("Sit down at the table", "Siéntate a la mesa"),
-      arena:tx("Friday dinner with Noa's family. Yonatan is there too, and questions come from all sides of the table. Four quick phases:", "Cena del viernes con la familia de Noa. Yonatan también está, y llegan preguntas de todos lados de la mesa. Cuatro fases rápidas:"),
+      name:"THE BIG FRIDAY DINNER", start:tx("Answer the phone", "Contestar el teléfono"), clock:["17:00", "22:30"],
+      arena:tx("Friday, 17:00. Your phone rings: it's Noa. Tonight, dinner with her whole family. One evening, four quick phases:", "Viernes, 17:00. Suena tu teléfono: es Noa. Esta noche, cena con toda su familia. Una noche, cuatro fases rápidas:"),
+      ranks:[tx("Guest of honor 🍽️", "Invitado de honor 🍽️"), tx("Part of the family", "Ya eres de la familia"), tx("Still the new guest (that's fine!)", "Todavía el invitado nuevo (¡está bien!)")],
+      outro:tx("🌙 22:30. Noa's grandma packs you leftovers. Next Friday, same table?", "🌙 22:30. La abuela de Noa te da comida para llevar. ¿El próximo viernes, la misma mesa?"),
       phases:[
-        { kind:"build", icon:"🍽️", title:tx("MEET THE FAMILY", "CONOCE A LA FAMILIA"), line:tx("Read the card. Build the Hebrew.", "Lee la tarjeta. Arma el hebreo."), items:[
-          R("🍽️ Noa points at a woman 👩. Ask Noa: is this your mom?", "Zot ima shelakh?", "Is this your mom?", ["ze", "shelkha", "sheli"], "👩 ima is a she-word → zot. To Noa → shelakh."),
-          R("🍽️ Tell the table: you have a brother 👦 and a sister 👧.", "Yesh li akh ve-akhot.", "I have a brother and a sister.", ["ein", "o", "akhayot"], "➕ Both → ve-."),
-          R("🍽️ Noa's dad 👨 speaks Hebrew and he is cooking 🍳. Say it.", "Hu medaber ivrit ve-mevashel.", "He speaks Hebrew and is cooking.", ["mevashelet", "levashel"], "👨 Form: hu → mevashel.")] },
-        { kind:"rush", icon:"⚡", title:tx("TABLE TALK", "CHARLA DE MESA"), line:tx("Everyone talks at once. Tap what it means. You have 3 ❤️.", "Todos hablan a la vez. Toca lo que significa. Tienes 3 ❤️."), items:[
-          { lat:"Ani atsuva.", en:tx("I'm sad. (a woman)", "Estoy triste. (mujer)"), ok:["😢", tx("I'm sad", "Estoy triste")], bad:[["😄", tx("I'm happy", "Estoy feliz")], ["😴", tx("I'm tired", "Estoy cansada")]] },
-          { lat:"Ha-agvaniyot yekarot.", en:tx("The tomatoes are expensive.", "Los tomates están caros."), ok:["🍅😬", tx("The tomatoes are expensive", "Los tomates están caros")], bad:[["🍅😮", tx("The tomatoes are cheap", "Los tomates están baratos")], ["🍊😬", tx("The oranges are expensive", "Las naranjas están caras")]] },
-          { lat:"Noa ohevet lirkod.", en:tx("Noa loves to dance.", "A Noa le encanta bailar."), ok:["👩💃", tx("Noa loves to dance", "A Noa le encanta bailar")], bad:[["👩🎤", tx("Noa loves to sing", "A Noa le encanta cantar")], ["👨💃", tx("Yonatan loves to dance", "A Yonatan le encanta bailar")]] },
-          { lat:"Ani ba-derekh.", en:tx("I'm on my way.", "Voy en camino."), ok:["🏃", tx("I'm on my way", "Voy en camino")], bad:[["🏠", tx("I'm at home", "Estoy en casa")], ["⏰", tx("I'm running late", "Llego tarde")]] },
-          { lat:"Ze ha-telefon shela.", en:tx("This is her phone.", "Este es su teléfono (de ella)."), ok:["📱👩", tx("This is her phone", "Es el teléfono de ella")], bad:[["📱👨", tx("This is his phone", "Es el teléfono de él")], ["📱🙋", tx("This is my phone", "Es mi teléfono")]] }] },
-        { kind:"build", icon:"💬", title:tx("QUESTIONS FROM ALL SIDES", "PREGUNTAS DE TODOS LADOS"), line:tx("They ask. Answer them.", "Te preguntan. Responde."), items:[
-          R('Grandma: "Kama akhim yesh lekha / lakh?" You have two brothers 👦👦.', "Yesh li shney akhim.", "I have two brothers.", ["shtey", "akhayot", "ein"], "👦👦 akhim are he-words → shney."),
-          R('Yonatan: "Ata ba / at ba\'a iti makhar?" 👎 No, because you work 💼.', "Lo, ki ani oved / ovedet makhar.", "No, because I'm working tomorrow.", ["aval", "az", "o"], "💼 Because → ki."),
-          R('Noa: "Ma shlomkha / shlomekh?" You\'re happy 😄 and hungry 🍕.', "Ani sameakh / smekha ve-ra'ev / ve-re'eva!", "I'm happy and hungry!", ["ayef", "tsame"], "🍕 Hungry → ra'ev / re'eva.")] },
-        { kind:"say", icon:"🎤", title:tx("GOOD NIGHT", "BUENAS NOCHES"), line:tx("Say these from memory. Record yourself if you want.", "Dilas de memoria. Grábate si quieres."), items:[
+        { kind:"build", icon:"📞", time:"17:00", title:tx("THE CALL", "LA LLAMADA"),
+          scene:tx("Your phone buzzes. Noa: “Halo?”", "Tu teléfono vibra. Noa: “Halo?”"),
+          line:tx("Noa asks. Build your answer.", "Noa pregunta. Arma tu respuesta."), items:[
+          R('Noa: "Halo? Ata panuy / At pnuya hayom?" 👍 Yes! Ask her where you meet 📍.', "Ken! Eifo nipagesh?", "Yes! Where shall we meet?", ["matai", "mi", "le-an"], "📍 Where → eifo."),
+          R('Noa: "Ba-bayit sheli, be-sheva." 👍 Great! See you at seven 🕖.', "Sababa! Lehitraot be-sheva!", "Great! See you at seven!", ["be-shmone", "makhar", "nidaber"], "🕖 At seven → be-sheva."),
+          R('Noa: "Ve-Yonatan?" 🤝 He is coming with you.', "Yonatan ba iti!", "Yonatan is coming with me!", ["itkha", "ito", "ba'a"], "🤝 With ME → iti.")] },
+        { kind:"rush", icon:"⚡", time:"18:00", title:tx("THE SHUK", "EL SHUK"),
+          scene:tx("On the way you stop at the shuk to buy something for the table. Sellers shout from every side.", "De camino paras en el shuk a comprar algo para la mesa. Los vendedores gritan por todos lados."),
+          line:tx("Listen. Tap what it means. You have 3 ❤️.", "Escucha. Toca lo que significa. Tienes 3 ❤️."), items:[
+          { who:tx("🍅 A seller", "🍅 Un vendedor"), lat:"Ha-agvaniyot eser shekel.", en:tx("The tomatoes are ten shekels.", "Los tomates cuestan diez shekels."), ok:["🍅 ₪10", tx("The tomatoes are 10 shekels", "Los tomates, 10 shekels")], bad:[["🍅 ₪3", tx("The tomatoes are 3 shekels", "Los tomates, 3 shekels")], ["🍊 ₪10", tx("The oranges are 10 shekels", "Las naranjas, 10 shekels")]] },
+          { who:tx("🍊 Another seller", "🍊 Otro vendedor"), lat:"Ha-tapuzim zolim!", en:tx("The oranges are cheap!", "¡Las naranjas están baratas!"), ok:["🍊😮", tx("The oranges are cheap!", "¡Las naranjas están baratas!")], bad:[["🍊😬", tx("The oranges are expensive!", "¡Las naranjas están caras!")], ["🍅😮", tx("The tomatoes are cheap!", "¡Los tomates están baratos!")]] },
+          { who:tx("🍅 The seller", "🍅 El vendedor"), lat:"Kama kilo?", en:tx("How many kilos?", "¿Cuántos kilos?"), ok:["⚖️❓", tx("How many kilos?", "¿Cuántos kilos?")], bad:[["💰❓", tx("How much is it?", "¿Cuánto cuesta?")], ["📍❓", tx("Where?", "¿Dónde?")]] },
+          { who:tx("📱 Yonatan, voice message", "📱 Yonatan, mensaje de voz"), lat:"Ani ba-derekh.", en:tx("I'm on my way.", "Voy en camino."), ok:["🏃", tx("I'm on my way", "Voy en camino")], bad:[["🏠", tx("I'm at home", "Estoy en casa")], ["⏰", tx("I'm running late", "Llego tarde")]] },
+          { who:tx("🥵 Yonatan, arriving", "🥵 Yonatan, al llegar"), lat:"Kham li!", en:tx("I'm hot!", "¡Tengo calor!"), ok:["🥵", tx("I'm hot!", "¡Tengo calor!")], bad:[["🥶", tx("I'm cold!", "¡Tengo frío!")], ["😴", tx("I'm tired!", "¡Estoy cansado!")]] }] },
+        { kind:"build", icon:"🍽️", time:"19:00", title:tx("AT THE TABLE", "EN LA MESA"),
+          scene:tx("Noa's whole family is at the table, and the questions start. Listen first, the words are hidden.", "Toda la familia de Noa está en la mesa y empiezan las preguntas. Primero escucha: las palabras están ocultas."),
+          line:tx("They ask. Answer them.", "Te preguntan. Responde."), items:[
+          R('🔊 Noa\'s grandma: "Kama akhim yesh lekha / lakh?" You have one brother 👦 and two sisters 👧👧.', "Yesh li akh ve-shtey akhayot.", "I have a brother and two sisters.", ["shney", "akhim", "ein"], "👧👧 akhayot are she-words → shtey."),
+          R('🔊 Noa\'s dad, at the stove 🍝: "Ata ra\'ev / At re\'eva?" 👍 Yes, hungry and thirsty!', "Ken, ani ra'ev / re'eva ve-tsame / ve-tsme'a!", "Yes, I'm hungry and thirsty!", ["ayef", "sameakh", "o"], "🥤 Thirsty → tsame / tsme'a."),
+          R('🔊 Yonatan holds up a phone 📱: "Ze ha-telefon shelkha / shelakh?" 👎 No, it\'s Noa\'s 👩.', "Lo, ze ha-telefon shela.", "No, it's her phone.", ["shelo", "sheli", "zot"], "👩 Hers → shela.")] },
+        { kind:"say", icon:"🎤", time:"22:00", title:tx("GOOD NIGHT", "BUENAS NOCHES"),
+          scene:tx("The table is full of plates and laughter. Time to say good night.", "La mesa está llena de platos y risas. Hora de despedirse."),
+          line:tx("Say these from memory. Record yourself if you want.", "Dilas de memoria. Grábate si quieres."), items:[
           { en:tx("I love to read and to dance.", "Me encanta leer y bailar."), lat:f ? "Ani ohevet likro ve-lirkod." : "Ani ohev likro ve-lirkod.", emo:"📖💃" },
-          { en:tx("Come with me! (to Noa)", "¡Ven conmigo! (a Noa)"), lat:"Boi iti!", emo:"🤝" },
-          { en:tx("Talk later! See you tomorrow!", "¡Hablamos! ¡Nos vemos mañana!"), lat:"Nidaber! Lehitraot makhar!", emo:"📞📅" },
+          { en:tx("Let's meet tomorrow? (to Yonatan)", "¿Nos vemos mañana? (a Yonatan)"), lat:"Bo nipagesh makhar?", emo:"🤝📅" },
+          { en:tx("Talk tomorrow! Bye!", "¡Hablamos mañana! ¡Adiós!"), lat:"Nidaber makhar! Lehitraot!", emo:"📞👋" },
           { en:tx("Your turn: tell the table about YOUR family, your way. (Example below.)", "Tu turno: cuéntale a la mesa sobre TU familia, a tu manera. (Ejemplo abajo.)"), lat:"Yesh li akh ve-akhot. Ha-horim sheli garim be-Tel Aviv.", emo:"👨‍👩‍👧‍👦✨" }] }
       ]
     };

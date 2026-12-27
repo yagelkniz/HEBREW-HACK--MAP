@@ -194,3 +194,10 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 - Engine (bossx.js, opt-in so Bosses 3–4 are unchanged): D.clock [from,to] shows a story clock in the HUD that moves with progress; phase f.time + f.scene shown on the phase banner; rush item `who` label; D.ranks overrides plan ranks; D.outro shown on the end card.
 - Audio gen15: 17 clips (Yonatan 6, Noa 1, Eilai 8, Dalit 2), ~266 credits. Files in audio2, registered in files2.
 - Tests: t56 boss4 m/f pass; boss2/boss3 still pass; t3 all steps; t84 missing audio 0 / Spanish 0; tb2.py every Boss 2 line has audio + Spanish (m/f, en/es).
+
+## Dec 27 · Bosses 3 and 4 rewritten as stories (same engine options as Boss 2)
+- Boss 3 (THE BIG FRIDAY DINNER, id boss2), 17:00 → 22:30: Noa's call (free today? where/when, Yonatan comes with me) → the shuk on the way (prices, cheap, how many kilos, Yonatan's voice note, "Kham li!") → at the table, 🔊 hidden lines (grandma: siblings, Noa's dad: hungry/thirsty, whose phone → shela) → good night from memory + your family.
+- Boss 4 (THE GRAND TOUR, id boss3), 08:00 → 21:00: the station (ticket to Tel Aviv, train, how long) → on the move (announcement, 20 minutes, directions, a price, the menu) → shop & lunch, 🔊 (try a shirt, smaller size, vegetarian order) → the call home: tell Yonatan about the day in the past tense + your own.
+- New voices for side characters: Erez (shuk seller), Orly (grandma), David (Noa's dad), Nadav (station), Liron (shop assistant / waitress).
+- Audio gen16: 27 clips, ~330 credits.
+- Tests: t56 boss2/boss3/boss4 m/f pass; tb2.py all three bosses: every line has audio + Spanish (m/f, en/es); t3 all steps; t84 0/0.
