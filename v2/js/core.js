@@ -451,7 +451,7 @@ function lesson(id){
       (p.trains ? '<em>' + tx("Trains: ", "Entrena: ") + H(T(p.trains)) + '</em>' : "") + '<span>' + H(T(p.how || p.sub)) + '</span><span class="state">' + state + '</span></span>' + (p.xp ? '<span class="xp">+' + p.xp + '</span>' : "") + '</button>';
   };
   let body = "", last = "";
-  parts(id).forEach((p, i) => { if (p.opt) return; if (p.sec !== last){ body += '<div class="sec">' + h(es() ? (SEC_ES[p.sec] || p.sec) : p.sec).toUpperCase() + '</div>'; last = p.sec; } body += row(p, i); });
+  parts(id).forEach((p, i) => { if (p.opt || p.type === "soon") return; if (p.sec !== last){ body += '<div class="sec">' + h(es() ? (SEC_ES[p.sec] || p.sec) : p.sec).toUpperCase() + '</div>'; last = p.sec; } body += row(p, i); });
   const extras = parts(id).map((p, i) => p.opt ? row(p, i) : "").join("");
   const nxp = nx >= 0 ? parts(id)[nx] : null;
   const nBonus = parts(id).filter(p => p.opt).length, bonusLeft = parts(id).filter((p, j) => p.opt && !isDone(id, j)).length;
@@ -833,7 +833,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798392220"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
+  try{ const r = await fetch("data/course.json?v=1798392544"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; return; }
   setTimeout(flushList, 1500);   // retry emails that did not reach the waitlist
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }

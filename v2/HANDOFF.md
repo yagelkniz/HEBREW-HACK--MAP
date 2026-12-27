@@ -187,3 +187,4 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 - Yesterday WHO DID IT?: rounds reordered (I/he/she → you → long sentences) and the how-to says so.
 - SHUK SHOUT: checked, already staged 1 plurals → 2 cheap/expensive → 3 ordering and prices. No change.
 - All 33 SWITCH IT / WHO DID IT? / WHO'S DOING IT? / COME WITH ME answers that played no audio now have clips (gen14, Eilai; Dalit for her own lines). Every G2 answer in Levels 2–4 now plays a model.
+- Visual pass (306 screens at 390 px, contact sheets in /home/claude/vis): no overflow or broken layouts. Lesson pages no longer show the grey "Video lesson coming soon" cards (21 lessons); a lesson's video card appears again as soon as the part type changes from soon to video. Boss 3 intro capitalized.
