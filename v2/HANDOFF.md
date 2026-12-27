@@ -180,3 +180,10 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 - Onboarding: optional '🎙️ Practice out loud' card asks for the microphone on tap (stream closed right away, S.mic ok/no). Say it then shows 'Record with the microphone'.
 - Practice reminders (Web Push) in v2: card on the map after 2 finished lessons ('Practice reminders?' → Turn on / Not now, max 3 asks, 3 days apart; iPhone outside the Home Screen app gets 'add to Home Screen first'). Uses the existing server from Dec 11 (Supabase push-subscribe / push-ping / push-send + cron push_send_daily, VAPID key in vault). New v2/sw.js handles push + click only (no caching). ?pushdemo=on|ios forces the card.
 - Supabase cleanup: removed the duplicate push tables/job I created by mistake (push_subs, push_conf, hh-daily-nudge). The unused edge function daily-nudge stays deployed but answers 401 (no config).
+
+## 2026-12-27 · pedagogy close-out (Eilai: "go, record what you need")
+- Getting Around reply: bus question is now "Ve-ata? / Ve-at? Eize otobus?" (eize is taught in Call Me!, earlier). New Yonatan clips m/f.
+- Table for Two SWITCH IT: no more calling the waiter by title ("Slikha, meltsar!", "Meltsarit, efshar tafrit?", "Meltsar, ma ata mamlits?"). Now: "Ha-meltsar tsimkhoni → Ha-meltsarit tsimkhonit", "Ata tsimkhoni? Ani lo → At…", "Slikha, ma ata mamlits? → Slikha, ma at mamlitsa?". meltsar/meltsarit stay in the word key.
+- Yesterday WHO DID IT?: rounds reordered (I/he/she → you → long sentences) and the how-to says so.
+- SHUK SHOUT: checked, already staged 1 plurals → 2 cheap/expensive → 3 ordering and prices. No change.
+- All 33 SWITCH IT / WHO DID IT? / WHO'S DOING IT? / COME WITH ME answers that played no audio now have clips (gen14, Eilai; Dalit for her own lines). Every G2 answer in Levels 2–4 now plays a model.
