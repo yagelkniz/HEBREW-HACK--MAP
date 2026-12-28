@@ -73,7 +73,7 @@ function play(list, done){
   next();
 }
 /* which recording says this line? */
-const AVER = "1798493287";   /* bump when audio2 files are re-recorded under the same name */
+const AVER = "1798493587";   /* bump when audio2 files are re-recorded under the same name */
 let CLIPS = {}, FILESET = new Set(), NEWA = new Set();
 const ckey = s => lat(String(s)).toLowerCase().replace(/[“”"¿¡.,!?;:…()]/g, "").replace(/['’]/g, "").replace(/\s+/g, " ").trim();
 function indexClips(){
@@ -573,6 +573,7 @@ function home(){
   const nextLv = C.levels[S.lv];
   $("#app").innerHTML = topbar() +
     '<div class="greet card" style="margin:8px 16px 12px"><img src="img/avatar.webp" alt=""><div><b>Shalom' + (latinName(S.name) ? ', ' + h(S.name) : '') + '!</b><span>' + tx("Short lessons, out loud. Tap the glowing lesson.", "Lecciones cortas, en voz alta. Toca la lección que brilla.") + '</span></div></div>' + pushCard() +
+    (!S.club && !S.clubNo && ORDER().filter(x => lessonDone(x)).length >= 3 ? '<div style="margin:0 16px 12px" class="col">' + clubCard("home") + '<button class="ghost sm" id="cno">' + tx("Not now", "Ahora no") + '</button></div>' : "") +
     (() => { const n = revDue().length, all = Object.keys(S.rev).length; if (!all) return "";
       return '<button class="revcard' + (n ? " due" : "") + '" id="rev"><span>🔁</span><span><b>' + tx("Daily review", "Repaso diario") + '</b><i>' + (n ? tx("Repeat it to remember it. ", "Repítelo para recordarlo. ") + Math.min(n, 12) + tx(" lines, 2 minutes.", " frases, 2 minutos.") : tx("All done for today. Back tomorrow.", "Todo listo por hoy. Vuelve mañana.")) + '</i></span>' + (n ? '<em class="go">' + tx("Start ▶", "Empezar ▶") + '</em>' : "") + '</button>'; })() +
     '<div class="levels">' + C.levels.map(l => '<button class="lv ' + (l.n === S.lv ? "on" : "") + '" data-lv="' + l.n + '"><small>' + tx("LEVEL ", "NIVEL ") + l.n + '</small><b>' + h(es() ? LV_ES[l.n] : l.title) + '</b><i>' + (l.n > 1 && !paid() ? '🔒 ' : '') + lvDone(l) + ' / ' + l.ids.length + '</i></button>').join("") + '</div>' +
@@ -582,7 +583,8 @@ function home(){
   $$("[data-lv]").forEach(b => b.onclick = () => { S.lv = +b.dataset.lv; save(); sfx.tap(); home(); window.scrollTo(0, 0); });
   $("#set").onclick = settings;
   const rv = $("#rev"); rv && (rv.onclick = () => { if (!revDue().length) return toast(tx("Nothing due today. Come back tomorrow.", "Nada pendiente hoy. Vuelve mañana.")); sfx.pop(); go({ name:"review" }); });
-  bindPush(); pushPing();
+  bindPush(); pushPing(); bindClub();
+  const cn = $("#cno"); cn && (cn.onclick = () => { S.clubNo = 1; save(); home(); });
 }
 function settings(){
   const v = sheet('<h2>' + tx("Settings", "Ajustes") + '</h2><div class="col"><b>' + tx("Your name", "Tu nombre") + '</b><input class="txt" id="sn" value="' + h(S.name) + '" maxlength="18">' +
@@ -682,6 +684,32 @@ function endCard(id, i, o){
   if (o.win !== false){ sfx.win(); confetti(); }
 }
 
+/* HEBREW HACK Club (WhatsApp community): phone + explicit opt-in → public.club_members (insert-only). CLUB.link = the community invite link (empty until Eilai sends it). */
+const CLUB = { url:"https://aucinqkpdqxgaobjifif.supabase.co/rest/v1/club_members", key:WAITLIST.key, link:"" };
+function clubCard(src){
+  if (S.club) return '<div class="card col club" style="text-align:left"><b>💬 ' + tx("You're in the HEBREW HACK Club.", "Estás en el HEBREW HACK Club.") + '</b>' + (CLUB.link ? '<a class="cta" href="' + h(CLUB.link) + '" target="_blank" rel="noopener">' + tx("Open the Club on WhatsApp ▶", "Abrir el Club en WhatsApp ▶") + '</a>' : '') + '</div>';
+  return '<div class="card col club" id="club" data-src="' + h(src) + '" style="text-align:left;gap:10px"><b style="font-size:18px">💬 ' + tx("Join the HEBREW HACK Club", "Únete al HEBREW HACK Club") + '</b>' +
+    '<ul class="wlist" style="margin:0"><li>⏰ ' + tx("A nudge on WhatsApp so you keep your streak", "Un recordatorio por WhatsApp para no perder tu racha") + '</li><li>🎥 ' + tx("Live Zoom classes with Teacher Eilai, on us", "Clases en vivo por Zoom con Teacher Eilai, sin costo") + '</li><li>🏷️ ' + tx("Member-only discounts", "Descuentos solo para miembros") + '</li></ul>' +
+    '<small class="kicker">' + tx("YOUR WHATSAPP NUMBER, WITH COUNTRY CODE", "TU WHATSAPP, CON CÓDIGO DE PAÍS") + '</small><input class="txt" id="cph" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="' + tx("+1 555 123 4567", "+52 55 1234 5678") + '">' +
+    '<label class="clubok"><input type="checkbox" id="cok"> <span>' + tx("Yes, message me on WhatsApp about HEBREW HACK. I can leave anytime.", "Sí, escríbanme por WhatsApp sobre HEBREW HACK. Puedo salir cuando quiera.") + '</span></label>' +
+    '<button class="cta" id="cjoin">' + tx("Join the Club", "Unirme al Club") + '</button></div>';
+}
+function bindClub(){
+  const b = $("#cjoin"); if (!b) return;
+  b.onclick = () => {
+    const ph = $("#cph").value.trim().replace(/\s+/g, " ");
+    if (!/^\+[0-9 ()-]{7,20}$/.test(ph)) return toast(tx("Type your number with the country code, like +1 555 123 4567", "Escribe tu número con el código de país, como +52 55 1234 5678"));
+    if (!$("#cok").checked) return toast(tx("Tick the box so I can message you", "Marca la casilla para que pueda escribirte"));
+    b.disabled = true;
+    const body = { device:S.dev || null, name:S.name || null, email:S.email || null, phone:ph, consent:true, lang:S.lang === "es" ? "es" : "en", gender:S.g || null, src:$("#club").dataset.src || null };
+    fetch(CLUB.url, { method:"POST", headers:{ apikey:CLUB.key, "Content-Type":"application/json", Prefer:"return=minimal" }, body:JSON.stringify(body) })
+      .then(r => { if (!r.ok) throw 0; S.club = 1; save(); track("club_join", body.src); sfx.win();
+        $("#club").outerHTML = '<div class="card col club" style="text-align:left"><b>🎉 ' + tx("You're in! ", "¡Estás dentro! ") + (CLUB.link ? tx("Tap to open the Club on WhatsApp.", "Toca para abrir el Club en WhatsApp.") : tx("Teacher Eilai will message you on WhatsApp soon.", "Teacher Eilai te escribirá pronto por WhatsApp.")) + '</b>' +
+          (CLUB.link ? '<a class="cta" href="' + h(CLUB.link) + '" target="_blank" rel="noopener">' + tx("Open WhatsApp ▶", "Abrir WhatsApp ▶") + '</a>' : '') + '</div>'; })
+      .catch(() => { b.disabled = false; toast(tx("Couldn't save it. Check your internet and try again.", "No se pudo guardar. Revisa tu internet e inténtalo de nuevo.")); });
+  };
+}
+
 /* Level 1 finish: what you can say now, a short Level 2 preview, and the waitlist button */
 E.g27 = (id, i, p) => {
   const lv = C.levels.find(l => l.ids.includes(id)), cans = lv.ids.map(x => C.recall.can[x]).filter(Boolean)
@@ -696,7 +724,8 @@ E.g27 = (id, i, p) => {
     '<b>' + tx("Next, in Level 2: Café Life", "Después, en el nivel 2: Café Life") + '</b><span class="sub">' + tx("You ask the price, pay, and order like a regular:", "Preguntas el precio, pagas y pides como un cliente habitual:") + '</span><div class="lines">' + prev + '</div>' +
     '<div class="card col" id="wl" style="margin-top:10px;text-align:left">' + (ACCESS.checkout && !paid() ? '<b>' + tx("Levels 2–4 are open: one payment of " + ACCESS.price + ".", "Los niveles 2–4 están abiertos: un solo pago de " + ACCESS.price + ".") + '</b><button class="cta" id="see">' + tx("See Levels 2–4", "Ver los niveles 2–4") + '</button>' : joined ? '<b>🎉 ' + tx("You're on the list. I'll email you when Level 2 opens.", "Estás en la lista. Te escribiré cuando abra el nivel 2.") + '</b>' :
       '<b>' + tx("Want Level 2? Get an email when it opens.", "¿Quieres el nivel 2? Recibe un email cuando abra.") + '</b><input class="txt" id="em" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="you@email.com" value="' + h(S.email || "") + '"><small class="sub emnote">' + tx("I'll use it to send you your progress and reminders. No spam.", "Lo usaré para enviarte tu progreso y recordatorios. Sin spam.") + '</small><button class="cta" id="join">' + tx("Tell me when Level 2 opens", "Avísame cuando abra el nivel 2") + '</button>') + '</div>' +
-    '</div><button class="ghost" id="dn">' + tx("Back to the map", "Volver al mapa") + '</button>', { p:100 });
+    '</div>' + clubCard("level1_end") + '<button class="ghost" id="dn">' + tx("Back to the map", "Volver al mapa") + '</button>', { p:100 });
+  bindClub();
   const j = $("#join");
   j && (j.onclick = () => { const e = $("#em").value.trim().toLowerCase(); if (!okEmail(e)) return toast(tx("Type a valid email, like dana@gmail.com", "Escribe un email válido, como dana@gmail.com"));
     S.email = S.email || e; S.wl = 1; save(); queueList(e, "level1_end"); sfx.win(); $("#wl").innerHTML = '<b>🎉 ' + tx("You're on the list. I'll email you when Level 2 opens.", "Estás en la lista. Te escribiré cuando abra el nivel 2.") + '</b>'; });
@@ -1074,7 +1103,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798493287"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; hideSplash(); return; }
+  try{ const r = await fetch("data/course.json?v=1798493587"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; hideSplash(); return; }
   setTimeout(flushList, 1500);   // retry emails that did not reach the waitlist
   RATE = S.rate || 1;
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;

@@ -231,3 +231,8 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 - "Skip to the map →" is a lime pill in the top bar the whole time. It sets S.skipW: the map opens without a name; the first lesson they open asks the old onboarding questions, then goes back to that lesson. Home says "Shalom!" with no name.
 - "I know some" → Noa offers a taste test (7 questions, ~1 min) or "just the map". The test (welcome(), TEST()) is one question per Level 1 lesson in order, all asked, then a scorecard bubble (n/7, ✓/✗ per lesson). Start = first missed lesson. Questions: Ve-hu? → Hu Yonatan (→ step3), Eikh korim lekha/lakh (→ l1_8), Toda raba → Bevakasha (→ l1_7), At ohevet / Ata ohev shokolad (→ step4, new Noa clips *-shokolad-q--noa.mp3), rotse le'ekhol (→ step5), 📸 🍕🐘 Pitsa gdola (→ step8), Yesh lekha/lakh kafe (→ step6). 3 answers + "I don't know yet". All right → boss1. Everything is open (S.open).
 - needEmail: for S.open learners the email screen comes after 2 finished lessons, not on entering lesson 3+.
+
+## HEBREW HACK Club (Dec 28)
+- clubCard(src) + bindClub(): WhatsApp number (must start with +country code) + an opt-in checkbox → POST public.club_members (insert-only for anon; RLS consent = true; read it in the Supabase dashboard). Event "club_join" added to public.events.
+- Shown on the Level 1 finish (src level1_end) and on home after 3 finished lessons (src home, "Not now" sets S.clubNo). S.club = joined.
+- CLUB.link (js/core.js) is empty: paste the WhatsApp community invite link there and the card shows "Open WhatsApp ▶" after joining. Until then: "Teacher Eilai will message you on WhatsApp soon."
