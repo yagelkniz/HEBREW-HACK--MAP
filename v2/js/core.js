@@ -364,8 +364,8 @@ function welcome(){
     } else if (k === 2){
       const want = ["toda", "raba"]; let got = [];
       $("#app").innerHTML = card(3, "🧩", tx("Build it", "Ármala"),
-        '<p class="sub wsub">' + tx("Games put the words together. Tap them in order:", "Los juegos juntan las palabras. Tócalas en orden:") + '</p>' +
-        '<div class="card col"><b>' + tx("Thank you very much!", "¡Muchas gracias!") + ' 🙏</b><div class="slot" id="wslot"></div><div class="tiles" id="wtiles">' +
+        '<p class="sub wsub">' + tx("You want to say this in Hebrew. Tap the words in the right order.", "Quieres decir esto en hebreo. Toca las palabras en el orden correcto.") + '</p>' +
+        '<div class="card col"><small class="kicker">' + tx("YOU WANT TO SAY", "QUIERES DECIR") + '</small><b>🙏 "' + tx("Thank you very much!", "¡Muchas gracias!") + '"</b><div class="slot" id="wslot"></div><div class="tiles" id="wtiles">' +
         shuffle(["raba", "toda", "slikha"]).map(w => '<button class="tile" data-w="' + w + '">' + w + '</button>').join("") + '</div><div class="sub" id="wfb"></div></div>',
         "", tx("Next: the fun part", "Siguiente: lo divertido"), false);
       bind();
@@ -986,7 +986,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798474033"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; hideSplash(); return; }
+  try{ const r = await fetch("data/course.json?v=1798474304"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; hideSplash(); return; }
   setTimeout(flushList, 1500);   // retry emails that did not reach the waitlist
   RATE = S.rate || 1;
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
