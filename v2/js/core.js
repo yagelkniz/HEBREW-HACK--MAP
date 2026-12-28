@@ -73,7 +73,7 @@ function play(list, done){
   next();
 }
 /* which recording says this line? */
-const AVER = "1798493587";   /* bump when audio2 files are re-recorded under the same name */
+const AVER = "1798494088";   /* bump when audio2 files are re-recorded under the same name */
 let CLIPS = {}, FILESET = new Set(), NEWA = new Set();
 const ckey = s => lat(String(s)).toLowerCase().replace(/[“”"¿¡.,!?;:…()]/g, "").replace(/['’]/g, "").replace(/\s+/g, " ").trim();
 function indexClips(){
@@ -373,25 +373,25 @@ function welcome(){
   let dest = null;
   const TEST = () => { const f = g === "f";
     return [
-      { id:"step3", he:"Ve-hu? 👉👨🏽", en:tx("And him? (Yonatan)", "¿Y él? (Yonatan)"), c:"ve-hu--noa.mp3",
+      { id:"step3", he:"Ve-hu? 👉👨🏽", en:tx("And him?", "¿Y él?"), c:"ve-hu--noa.mp3", say:tx("He's Yonatan.", "Él es Yonatan."),
         ok:"Hu Yonatan.", no:["Hi Yonatan.", "Ani Yonatan."] },
-      { id:"l1_8", he:f ? "Shalom! Eikh korim lakh?" : "Shalom! Eikh korim lekha?", en:tx("Hi! What's your name?", "¡Hola! ¿Cómo te llamas?"), c:f ? "shalom-eikh-korim-lakh--noa.mp3" : "shalom-eikh-korim-lekha--noa.mp3",
+      { id:"l1_8", he:f ? "Shalom! Eikh korim lakh?" : "Shalom! Eikh korim lekha?", en:tx("Hi! What's your name?", "¡Hola! ¿Cómo te llamas?"), c:f ? "shalom-eikh-korim-lakh--noa.mp3" : "shalom-eikh-korim-lekha--noa.mp3", say:tx("My name is " + h(name) + ".", "Me llamo " + h(name) + "."),
         ok:"Korim li " + h(name) + ".", no:["Ani mi-Tel Aviv.", "Toda raba."] },
-      { id:"l1_7", he:"Toda raba!", en:tx("(You gave Noa her phone.) Thank you very much!", "(Le diste a Noa su teléfono.) ¡Muchas gracias!"), c:"toda-raba--noa.mp3",
+      { id:"l1_7", he:"Toda raba!", en:tx("Thank you very much!", "¡Muchas gracias!"), c:"toda-raba--noa.mp3", say:tx("You're welcome.", "De nada."),
         ok:"Bevakasha.", no:["Slikha.", "Lehitraot."] },
-      { id:"step4", he:f ? "At ohevet shokolad?" : "Ata ohev shokolad?", en:tx("Do you like chocolate?", "¿Te gusta el chocolate?"), c:f ? "at-ohevet-shokolad-q--noa.mp3" : "ata-ohev-shokolad-q--noa.mp3",
+      { id:"step4", he:f ? "At ohevet shokolad?" : "Ata ohev shokolad?", en:tx("Do you like chocolate?", "¿Te gusta el chocolate?"), c:f ? "at-ohevet-shokolad-q--noa.mp3" : "ata-ohev-shokolad-q--noa.mp3", say:tx("Yes, I like chocolate.", "Sí, me gusta el chocolate."),
         ok:f ? "Ken, ani ohevet shokolad." : "Ken, ani ohev shokolad.", no:[f ? "Ken, ani ohev shokolad." : "Ken, ani ohevet shokolad.", "Ken, ani shokolad."] },
-      { id:"step5", he:f ? "At rotsa le'ekhol?" : "Ata rotse le'ekhol?", en:tx("Do you want to eat?", "¿Quieres comer?"), c:f ? "at-rotsa-leekhol--noa.mp3" : "ata-rotse-leekhol--noa.mp3",
+      { id:"step5", he:f ? "At rotsa le'ekhol?" : "Ata rotse le'ekhol?", en:tx("Do you want to eat?", "¿Quieres comer?"), c:f ? "at-rotsa-leekhol--noa.mp3" : "ata-rotse-leekhol--noa.mp3", say:tx("Yes, I want to eat pizza.", "Sí, quiero comer pizza."),
         ok:f ? "Ken, ani rotsa le'ekhol pitsa." : "Ken, ani rotse le'ekhol pitsa.", no:[f ? "Ken, ani rotsa lishtot pitsa." : "Ken, ani rotse lishtot pitsa.", "Ken, ani le'ekhol pitsa."] },
-      { id:"step8", he:"📸 🍕🐘", en:tx("How do you say this?", "¿Cómo se dice esto?"), c:"",
-        ok:"Pitsa gdola.", no:["Pitsa gadol.", "Pitsa ktana."] },
-      { id:"step6", he:f ? "Yesh lakh kafe?" : "Yesh lekha kafe?", en:tx("Do you have coffee?", "¿Tienes café?"), c:f ? "yesh-lakh-kafe--noa.mp3" : "yesh-lekha-kafe--noa.mp3",
+      { id:"step8", he:f ? "At rotsa pitsa?" : "Ata rotse pitsa?", en:tx("Do you want pizza?", "¿Quieres pizza?"), c:f ? "at-rotsa-pitsa-q--noa.mp3" : "ata-rotse-pitsa-q--noa.mp3", say:tx("Yes, a big pizza! 🍕", "¡Sí, una pizza grande! 🍕"),
+        ok:"Ken, pitsa gdola!", no:["Ken, pitsa gadol!", "Ken, pitsa ktana!"] },
+      { id:"step6", he:f ? "Yesh lakh kafe?" : "Yesh lekha kafe?", en:tx("Do you have coffee?", "¿Tienes café?"), c:f ? "yesh-lakh-kafe--noa.mp3" : "yesh-lekha-kafe--noa.mp3", say:tx("Yes, I have coffee.", "Sí, tengo café."),
         ok:"Ken, yesh li kafe.", no:[f ? "Ken, yesh lakh kafe." : "Ken, yesh lekha kafe.", "Ken, ani kafe."] }
     ]; };
   const placed = (id, all) => typing(800, () => {
     dest = id; const t = (C.lessons[id] || {}).title || "";
-    if (all) them("Wow! 🤩", tx("You already know Level 1. Show me in the Level 1 boss: " + t + ".", "Ya sabes el nivel 1. Demuéstralo en el jefe del nivel 1: " + t + "."), "");
-    else them("Ein ba'aya! 💪", tx("Let's start where you missed: " + t + ". Every lesson is open, so you can jump anywhere.", "Empecemos donde fallaste: " + t + ". Todas las lecciones están abiertas, puedes saltar a cualquiera."), "ein-baaya--noa.mp3");
+    if (all) them("", tx("🤩 You already know Level 1! Show me in the Level 1 boss: " + t + ".", "🤩 ¡Ya sabes el nivel 1! Demuéstralo en el jefe del nivel 1: " + t + "."), "");
+    else them("", tx("Let's start with " + t + ". The lessons before it are open too, if you want a quick review.", "Empecemos con " + t + ". Las lecciones anteriores también están abiertas, si quieres repasar."), "");
     dock('<div class="col" style="gap:8px"><button class="cta pulse" id="wgo">' + tx("Start: ", "Empezar: ") + h(t) + ' ▶</button><button class="ghost" id="wmap">' + tx("See the map instead", "Ver el mapa") + '</button></div>');
     $("#wgo").onclick = () => finish(false); $("#wmap").onclick = () => { dest = null; finish(false); };
   });
@@ -409,9 +409,9 @@ function welcome(){
     typing(k ? 650 : 900, () => {
       them(it.he, it.en, it.c);
       const opts = shuffle([it.ok].concat(it.no));
-      chips(tx("QUESTION ", "PREGUNTA ") + (k + 1) + " / " + items.length, opts.concat(["🤷 " + tx("I don't know yet", "Todavía no lo sé")]), j => {
+      chips(tx("QUESTION ", "PREGUNTA ") + (k + 1) + " / " + items.length + '</small><b class="wcue">' + tx("Say: ", "Di: ") + it.say + '</b><small hidden>', opts.concat(["🤷 " + tx("I don't know yet", "Todavía no lo sé")]), j => {
         const pick = j < opts.length ? opts[j] : null, right = pick === it.ok;
-        res[k] = right; you(pick || "🤷"); right ? sfx.win() : sfx.no();
+        res[k] = right; you((pick || "🤷") + '<i class="wmark' + (right ? " ok" : "") + '">' + (right ? "✓" : "✗") + '</i>'); right ? sfx.win() : sfx.no();
         runTest(k + 1, items);
       });
     });
@@ -422,40 +422,42 @@ function welcome(){
     chips(tx("YOUR ANSWER", "TU RESPUESTA"), ["🌱 " + tx("Zero. Start me from the beginning", "Nada. Empiézame desde el principio"), "📚 " + tx("I know some", "Sé algo")], j => {
       st = j; you(j ? tx("I know some", "Sé algo") : tx("Zero!", "¡Nada!"));
       typing(800, () => {
-        if (j){ them("Yofi!", tx("Want a quick taste test? 7 questions, about a minute. I'll find your level.", "¿Un test rápido? 7 preguntas, un minuto. Te encuentro tu nivel."), "yofi--noa.mp3");
+        if (j){ them("", tx("Want a quick test? 7 questions, about a minute. I'll find your level.", "¿Un test rápido? 7 preguntas, un minuto. Te encuentro tu nivel."), "");
           chips(tx("YOUR ANSWER", "TU RESPUESTA"), ["✅ " + tx("Yes, test me", "Sí, ponme a prueba"), "🗺️ " + tx("No, just show me the map", "No, solo muéstrame el mapa")], t => {
             if (t){ you(tx("Just the map", "Solo el mapa")); finish(false); }
             else { you(tx("Test me!", "¡Ponme a prueba!")); runTest(0, TEST()); }
           }); }
-        else { them("Ein ba'aya! 💪", tx("No problem! In one minute you'll introduce yourself in Hebrew.", "¡No hay problema! En un minuto te presentarás en hebreo."), "ein-baaya--noa.mp3");
+        else { them("", tx("Perfect. In one minute you'll introduce yourself in Hebrew. 💪", "Perfecto. En un minuto te presentarás en hebreo. 💪"), "");
           dock('<button class="cta pulse" id="wgo">' + tx("Start Lesson 1 ▶", "Empezar la lección 1 ▶") + '</button>');
           $("#wgo").onclick = () => finish(false); }
       });
     });
   });
   // 4. Why Hebrew? → Noa answers with what's in it for them
-  const WHY_R = { trip:["Sababa! ✈️", "By Level 4 you'll shop, eat out and take the bus in Israel.", "En el nivel 4 vas a comprar, comer afuera y tomar el bus en Israel.", "sababa--noa.mp3"],
-    family:["Yofi! 💛", "You'll talk with them about family, feelings and plans.", "Vas a hablar con ellos de la familia, los sentimientos y los planes.", "yofi--noa.mp3"],
-    move:["Sababa! 🏠", "We'll get you ready for the café, the shuk and the bus.", "Te preparamos para el café, el shuk y el bus.", "sababa--noa.mp3"],
-    roots:["Yofi! 💛", "Let's bring your Hebrew home.", "Llevemos tu hebreo a casa.", "yofi--noa.mp3"],
-    fun:["Sababa! 🎉", "Then let's have fun with it.", "Entonces vamos a divertirnos.", "sababa--noa.mp3"] };
+  const WHY_R = { trip:["✈️", "By Level 4 you'll shop, eat out and take the bus in Israel.", "En el nivel 4 vas a comprar, comer afuera y tomar el bus en Israel.", "sababa--noa.mp3"],
+    family:["💛", "You'll talk with them about family, feelings and plans.", "Vas a hablar con ellos de la familia, los sentimientos y los planes.", "yofi--noa.mp3"],
+    move:["🏠", "We'll get you ready for the café, the shuk and the bus.", "Te preparamos para el café, el shuk y el bus.", "sababa--noa.mp3"],
+    roots:["💛", "Let's bring your Hebrew home.", "Llevemos tu hebreo a casa.", "yofi--noa.mp3"],
+    fun:["🎉", "Then let's have fun with it.", "Entonces vamos a divertirnos.", "sababa--noa.mp3"] };
   const askWhy = () => typing(900, () => {
     them("", tx("Why do you want to learn Hebrew?", "¿Por qué quieres aprender hebreo?"));
     chips(tx("PICK ONE", "ELIGE UNA"), MOTIVES.map(m => m.e + " " + h(es() ? m.es : m.en)), j => {
       const m = MOTIVES[j]; why = m.k; you(m.e + " " + h(es() ? m.es : m.en));
-      const r = WHY_R[m.k]; typing(800, () => { them(r[0], tx(r[1], r[2]), r[3]); askLevel(); });
+      const r = WHY_R[m.k]; typing(800, () => { them("", r[0] + " " + tx(r[1], r[2]), ""); askLevel(); });
     });
   });
   // 3. ata or at?
   const askG = () => typing(900, () => {
-    them("", tx("Nice to meet you, " + h(name) + "! In Hebrew I say <b>ata</b> to a man and <b>at</b> to a woman. Which one for you?", "¡Mucho gusto, " + h(name) + "! En hebreo digo <b>ata</b> a un hombre y <b>at</b> a una mujer. ¿Cuál para ti?"));
-    dock('<div class="card col" style="gap:8px"><small class="kicker">' + tx("YOUR ANSWER", "TU RESPUESTA") + '</small><div class="gpick"><button class="he" data-g="m"><b>ata</b>' + tx("I'm a man", "Soy hombre") + '</button><button class="she" data-g="f"><b>at</b>' + tx("I'm a woman", "Soy mujer") + '</button></div></div>');
-    $$("#wd [data-g]").forEach(bt => bt.onclick = () => { g = bt.dataset.g; dock(""); you(g === "f" ? "at 👩" : "ata 👨");
-      typing(700, () => { them("Sababa!", tx("Cool! I'll talk to you the right way.", "¡Genial! Te hablaré de la forma correcta."), "sababa--noa.mp3"); askWhy(); }); });
+    them("Na'im me'od, " + h(name) + "!", tx("= Nice to meet you!", "= ¡Mucho gusto!"), "naim-meod--noa.mp3");
+    typing(1100, () => {
+      them("", tx("In Hebrew I say <b>ata</b> to a man and <b>at</b> to a woman. Which one for you?", "En hebreo digo <b>ata</b> a un hombre y <b>at</b> a una mujer. ¿Cuál para ti?"));
+      dock('<div class="card col" style="gap:8px"><small class="kicker">' + tx("YOUR ANSWER", "TU RESPUESTA") + '</small><div class="gpick"><button class="he" data-g="m"><b>ata</b>' + tx("I'm a man", "Soy hombre") + '</button><button class="she" data-g="f"><b>at</b>' + tx("I'm a woman", "Soy mujer") + '</button></div></div>');
+      $$("#wd [data-g]").forEach(bt => bt.onclick = () => { g = bt.dataset.g; dock(""); you(g === "f" ? "at 👩" : "ata 👨"); askWhy(); });
+    });
   });
   // 2. name
   const askName = () => typing(700, () => {
-    them("Yofi! 😊", tx("Great! What's your name?", "¡Genial! ¿Cómo te llamas?"), "yofi--noa.mp3");
+    them("", tx("😊 What's your name?", "😊 ¿Cómo te llamas?"), "");
     dock('<div class="card col" style="gap:8px"><small class="kicker">' + tx("YOUR NAME, IN ENGLISH LETTERS", "TU NOMBRE, EN LETRAS LATINAS") + '</small><div class="row" style="gap:8px"><input class="txt" id="nm" maxlength="18" autocomplete="given-name" placeholder="' + tx("Your first name", "Tu nombre") + '" value="' + h(S.name || "") + '" style="flex:1"><button class="cta" id="wsend" style="width:auto;padding:0 18px">➤</button></div></div>');
     const send = () => { const n = $("#nm").value.trim(); if (!n) return toast(tx("Type your name first", "Primero escribe tu nombre")); if (!latinName(n)) return toast(tx("Type your name in English letters, like Dana", "Escribe tu nombre en letras latinas, como Dana"));
       name = cap(n); dock(""); you(h(name)); askG(); };
@@ -1103,7 +1105,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798493587"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; hideSplash(); return; }
+  try{ const r = await fetch("data/course.json?v=1798494088"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; hideSplash(); return; }
   setTimeout(flushList, 1500);   // retry emails that did not reach the waitlist
   RATE = S.rate || 1;
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;

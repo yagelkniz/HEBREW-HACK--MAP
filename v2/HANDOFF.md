@@ -236,3 +236,5 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 - clubCard(src) + bindClub(): WhatsApp number (must start with +country code) + an opt-in checkbox → POST public.club_members (insert-only for anon; RLS consent = true; read it in the Supabase dashboard). Event "club_join" added to public.events.
 - Shown on the Level 1 finish (src level1_end) and on home after 3 finished lessons (src home, "Not now" sets S.clubNo). S.club = joined.
 - CLUB.link (js/core.js) is empty: paste the WhatsApp community invite link there and the card shows "Open WhatsApp ▶" after joining. Until then: "Teacher Eilai will message you on WhatsApp soon."
+- Dec 28 fix: every test question has a "Say: …" cue (like the lessons). Pizza question is now Noa "Ata rotse / At rotsa pitsa?" (new clips *-pitsa-q--noa.mp3) → "Ken, pitsa gdola!" (no emoji riddle). The learner's answer bubble gets a small ✓/✗; no "✓" bubble.
+- No Yofi / Sababa / Ein ba'aya in the intro chat any more (sounded repetitive). Noa's Hebrew there: "Shalom!" and, after the name, "Na'im me'od!" (naim-meod--noa.mp3). Everything else is one short English line.
