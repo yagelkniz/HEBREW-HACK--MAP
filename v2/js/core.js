@@ -173,7 +173,7 @@ const revDue = () => Object.keys(S.rev).filter(k => S.rev[k].due <= dayStr());
 function review(){
   const keys = shuffle(revDue()).slice(0, 12); let k = 0, said = 0;
   const one = () => {
-    if (k >= keys.length){ touchStreak(); save(); sfx.win(); confetti();
+    if (k >= keys.length){ touchStreak(); save(); track("review_done"); sfx.win(); confetti();
       $("#app").innerHTML = '<div class="top"><button class="bk" id="back">⌂ ' + tx("Home", "Inicio") + '</button></div><div class="gbody"><div class="say res"><div class="kicker">' + tx("REVIEW DONE", "REPASO HECHO") + '</div><div class="big">🔁 ' + said + '</div><span class="sub">' + tx("lines said out loud · back tomorrow with new ones", "frases dichas en voz alta · mañana vuelven otras") + '</span></div><button class="cta" id="hm">' + tx("Back to my journey", "Volver a mi recorrido") + '</button></div>';
       $("#back").onclick = $("#hm").onclick = () => go({ name:"home" }); return; }
     const it = S.rev[keys[k]];
@@ -200,7 +200,9 @@ function nextIdx(id){ const n = pathOf(id).find(p => !isDone(id, p.i)); return n
 function stepOpen(id, i){ const p = parts(id)[i]; return S.open || p.opt || isDone(id, i) || i === nextIdx(id); }
 const lessonDone = id => nextIdx(id) === -1;
 const countable = id => parts(id).filter(p => p.type !== "soon" && !p.opt).length;
-function complete(id, i){ if (!isDone(id, i)){ done(id).push(i); S.xp += parts(id)[i].xp || 0; } touchStreak(); save(); }
+function complete(id, i){ if (!isDone(id, i)){ done(id).push(i); S.xp += parts(id)[i].xp || 0; track("step_done", id, i); if (lessonDone(id)) track("lesson_done", id);
+    (C.levels || []).forEach(L => { const k = "L" + L.n; if (L.ids.includes(id) && L.ids.every(lessonDone) && !(S.lvT || {})[k]){ S.lvT = Object.assign({}, S.lvT, { [k]:1 }); track("level_done", k); } }); }
+  touchStreak(); save(); }
 function levelOf(id){ return C.levels.find(l => l.ids.includes(id)); }
 function before(id){ const o = ORDER(); return o.slice(0, o.indexOf(id)); }
 const LV_ES = { 1:"Primeras palabras, frases reales", 2:"Vida de café", 3:"Mi gente, mi semana", 4:"Por Israel" };
@@ -218,7 +220,18 @@ function joinList(email, source){
     .then(r => r.ok || r.status === 409).catch(() => false);
 }
 function flushList(){ (S.listQ || []).slice().forEach(q => joinList(q.e, q.s).then(ok => { if (ok){ S.listQ = (S.listQ || []).filter(x => !(x.e === q.e && x.s === q.s)); save(); } })); }
-function queueList(e, src){ S.listQ = (S.listQ || []).filter(x => !(x.e === e && x.s === src)).concat([{ e:e, s:src }]); save(); flushList(); }
+function queueList(e, src){ track("email_given", src); S.listQ = (S.listQ || []).filter(x => !(x.e === e && x.s === src)).concat([{ e:e, s:src }]); save(); flushList(); }
+/* ---------------- progress events: Supabase public.events (insert-only). Anonymous device id; the email is attached once the learner leaves one.
+   Off in teacher mode (?open=1) and on localhost. Read the views funnel / learner_progress / dropoff in the Supabase dashboard. */
+const TRACK = { url:"https://aucinqkpdqxgaobjifif.supabase.co/rest/v1/events", key:WAITLIST.key };
+function track(event, lesson, step){
+  try{
+    if (S.teacher || /[?&]open=1/.test(location.search) || /^(localhost|127\.)/.test(location.hostname)) return;
+    if (!S.dev){ S.dev = (window.crypto && crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)).slice(0, 40); save(); }
+    fetch(TRACK.url, { method:"POST", keepalive:true, headers:{ apikey:TRACK.key, "Content-Type":"application/json", Prefer:"return=minimal" },
+      body:JSON.stringify({ device:S.dev, email:S.email || null, event, lesson:lesson ? String(lesson).slice(0, 20) : null, step:Number.isInteger(step) ? step : null, lang:S.lang === "es" ? "es" : "en", gender:S.g === "f" || S.g === "m" ? S.g : null }) }).catch(() => {});
+  }catch(e){}
+}
 /* ---------------- paid access: Levels 2-4. Eilai adds a row to Supabase public.learners (email); the code is generated there and he sends it to the buyer. ---------------- */
 const ACCESS = { rpc:"https://aucinqkpdqxgaobjifif.supabase.co/rest/v1/rpc/check_access", checkout:"", full:"$89", launch:"$69", launchUntil:"2027-01-31", taste:"" };
 /* launch price until the end of launchUntil (learner's local day), then the full price, automatically */
@@ -249,6 +262,7 @@ function checkAccess(email, code){
     .then(r => r.ok ? r.json() : undefined).catch(() => undefined);
 }
 function upgradeScreen(){
+  track("upgrade_view");
   const back = VIEW, paidLv = C.levels.slice(1), nL = paidLv.reduce((n, l) => n + l.ids.filter(x => !/^boss/.test(x)).length, 0);
   const l1 = C.levels[0].ids, l1left = l1.filter(x => !lessonDone(x)), l1next = l1left[0];
   const per = Math.ceil(parseFloat(String(ACCESS.price).replace(/[^0-9.]/g, "")) / nL * 10) / 10;
@@ -265,7 +279,7 @@ function upgradeScreen(){
       tx("You have " + l1left.length + " of " + l1.length + " Level 1 lessons left. Levels 2–4 build on them.", "Te quedan " + l1left.length + " de " + l1.length + " lecciones del nivel 1. Los niveles 2–4 se construyen sobre ellos.") + '</span>' +
       '<button class="cta" id="l1go">' + tx("Continue Level 1: ", "Seguir el nivel 1: ") + h(T(LES(l1next).title)) + '</button></div>' : "";
   const buy = ACCESS.checkout ? '<a class="cta" id="buy" href="' + h(ACCESS.checkout) + '" target="_blank" rel="noopener">' + tx("Get Levels 2–4 · ", "Obtén los niveles 2–4 · ") + ACCESS.price + '</a>' :
-    '<b>' + tx("Levels 2–4 open soon. Get an email when they do:", "Los niveles 2–4 abren pronto. Recibe un email cuando abran:") + '</b><input class="txt" id="wem" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="you@email.com" value="' + h(S.email || "") + '"><button class="cta" id="wjoin">' + tx("Tell me when it opens", "Avísame cuando abra") + '</button>';
+    '<b>' + tx("Levels 2–4 open soon. Get an email when they do:", "Los niveles 2–4 abren pronto. Recibe un email cuando abran:") + '</b><input class="txt" id="wem" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="you@email.com" value="' + h(S.email || "") + '"><small class="sub emnote">' + tx("I'll use it to send you your progress and reminders. No spam.", "Lo usaré para enviarte tu progreso y recordatorios. Sin spam.") + '</small><button class="cta" id="wjoin">' + tx("Tell me when it opens", "Avísame cuando abra") + '</button>';
   const value = '<div class="card col" id="wbox" style="text-align:left">' + (onLaunch() ? '<span class="tag" style="align-self:flex-start">' + tx("LAUNCH PRICE · until " + untilTxt(), "PRECIO DE LANZAMIENTO · hasta el " + untilTxt()) + '</span>' : '') +
     '<b style="font-size:26px">' + (onLaunch() ? '<s style="opacity:.45;font-size:20px;font-weight:700">' + ACCESS.full + '</s> ' : '') + ACCESS.price + ' <span class="sub" style="font-weight:600">' + tx("one payment · no subscription", "un solo pago · sin suscripción") + '</span></b>' +
     (onLaunch() ? '<span class="sub" style="text-align:left">' + tx("After " + untilTxt() + " the price goes up to " + ACCESS.full + ".", "Después del " + untilTxt() + " el precio sube a " + ACCESS.full + ".") + '</span>' : '') +
@@ -302,7 +316,7 @@ function emailGate(){
   const back = VIEW;
   $("#app").innerHTML = '<div class="top"><img class="logo" src="img/logo.png" alt="HEBREW HACK">' + langToggle() + '</div><div class="gbody" style="gap:16px">' +
     '<div class="greet card" style="margin:6px 0"><img src="img/avatar.webp" alt=""><div><b>' + tx("Two lessons done! 🎉", "¡Dos lecciones hechas! 🎉") + '</b><span>' + tx("You already say hi, your name and where you're from.", "Ya saludas, dices tu nombre y de dónde eres.") + '</span></div></div>' +
-    '<div class="card col"><b>' + tx("Level 1 is on us. Leave your email to keep going.", "El nivel 1 es sin costo. Deja tu email para seguir.") + '</b><input class="txt" id="em" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="you@email.com" value="' + h(S.email || "") + '">' +
+    '<div class="card col"><b>' + tx("Level 1 is on us. Leave your email to keep going.", "El nivel 1 es sin costo. Deja tu email para seguir.") + '</b><input class="txt" id="em" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="you@email.com" value="' + h(S.email || "") + '"><small class="sub emnote">' + tx("I'll use it to send you your progress and reminders. No spam.", "Lo usaré para enviarte tu progreso y recordatorios. Sin spam.") + '</small>' +
     (() => { const left = C.levels[0].ids.filter(x => !lessonDone(x) && !/^boss/.test(x)).length; return '<span class="sub" style="text-align:left">' + tx("Next: " + h(T(LES(back.id).title)) + ". Still open for you: " + left + " lessons and Boss 1.", "Sigue: " + h(T(LES(back.id).title)) + ". Todavía abiertas para ti: " + left + " lecciones y el jefe 1.") + '</span>'; })() +
     '<span class="sub" style="text-align:left">' + tx("I'll only write to you about the course. Want it removed? Just tell me. – Eilai", "Solo te escribiré sobre el curso. ¿Quieres que lo borre? Solo dímelo. – Eilai") + '</span></div>' +
     '</div><div class="dock"><button class="cta" id="go">' + tx("Keep learning", "Seguir aprendiendo") + '</button><button class="ghost" id="bk">' + tx("Back to the map", "Volver al mapa") + '</button></div>';
@@ -336,7 +350,7 @@ function openStep(id, i){
    4 short cards: hear a word, say it, build a sentence, then a peek at a scene. Skippable. ?welcome=1 shows it again. */
 function welcome(){
   let k = 0; const N = 4;
-  const finish = () => { S.welcomed = 1; save(); sfx.win(); if (VIEW.name === "welcome") VIEW = { name:"home" }; go(VIEW); };
+  const finish = () => { S.welcomed = 1; save(); track("welcome_done"); sfx.win(); if (VIEW.name === "welcome") VIEW = { name:"home" }; go(VIEW); };
   const dots = () => '<div class="dots wdots">' + Array.from({ length:N }, (_, j) => '<i class="' + (j < k ? "d" : j === k ? "c" : "") + '"></i>').join("") + '</div>';
   const top = '<div class="top"><img class="logo" src="img/logo.png" alt="HEBREW HACK">' + langToggle() + '</div>';
   const card = (n, icon, title, body, foot, cta, ready) =>
@@ -422,7 +436,7 @@ function onboarding(){
   $$("[data-st]").forEach(b => b.onclick = () => { st = +b.dataset.st; sfx.tap(); $$("[data-st]").forEach(x => x.classList.toggle("on", x === b)); });
   $("#nm").oninput = e => { S.name = e.target.value.trim() ? cap(e.target.value.trim()) : ""; };
   $("#go").onclick = () => { const n = $("#nm").value.trim(); if (!n) return toast(tx("Type your name first", "Primero escribe tu nombre")); if (!latinName(n)) return toast(tx("Type your name in English letters, like Dana", "Escribe tu nombre en letras latinas, como Dana")); if (!g) return toast(tx("Pick ata or at", "Elige ata o at"));
-    S.name = cap(n); S.g = g; if (st === 1) S.open = true; save(); sfx.win(); go({ name:"home" }); };
+    S.name = cap(n); S.g = g; if (st === 1) S.open = true; save(); track("onboard_done"); sfx.win(); go({ name:"home" }); };
 }
 
 /* ---------------- home ---------------- */
@@ -614,7 +628,7 @@ E.g27 = (id, i, p) => {
     '<details class="l1all"><summary>' + tx("See everything you learned", "Ver todo lo que aprendiste") + '</summary><ul class="cans">' + cans.map(c => '<li>' + h(c) + '</li>').join("") + '</ul></details>' +
     '<b>' + tx("Next, in Level 2: Café Life", "Después, en el nivel 2: Café Life") + '</b><span class="sub">' + tx("You ask the price, pay, and order like a regular:", "Preguntas el precio, pagas y pides como un cliente habitual:") + '</span><div class="lines">' + prev + '</div>' +
     '<div class="card col" id="wl" style="margin-top:10px;text-align:left">' + (ACCESS.checkout && !paid() ? '<b>' + tx("Levels 2–4 are open: one payment of " + ACCESS.price + ".", "Los niveles 2–4 están abiertos: un solo pago de " + ACCESS.price + ".") + '</b><button class="cta" id="see">' + tx("See Levels 2–4", "Ver los niveles 2–4") + '</button>' : joined ? '<b>🎉 ' + tx("You're on the list. I'll email you when Level 2 opens.", "Estás en la lista. Te escribiré cuando abra el nivel 2.") + '</b>' :
-      '<b>' + tx("Want Level 2? Get an email when it opens.", "¿Quieres el nivel 2? Recibe un email cuando abra.") + '</b><input class="txt" id="em" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="you@email.com" value="' + h(S.email || "") + '"><button class="cta" id="join">' + tx("Tell me when Level 2 opens", "Avísame cuando abra el nivel 2") + '</button>') + '</div>' +
+      '<b>' + tx("Want Level 2? Get an email when it opens.", "¿Quieres el nivel 2? Recibe un email cuando abra.") + '</b><input class="txt" id="em" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="you@email.com" value="' + h(S.email || "") + '"><small class="sub emnote">' + tx("I'll use it to send you your progress and reminders. No spam.", "Lo usaré para enviarte tu progreso y recordatorios. Sin spam.") + '</small><button class="cta" id="join">' + tx("Tell me when Level 2 opens", "Avísame cuando abra el nivel 2") + '</button>') + '</div>' +
     '</div><button class="ghost" id="dn">' + tx("Back to the map", "Volver al mapa") + '</button>', { p:100 });
   const j = $("#join");
   j && (j.onclick = () => { const e = $("#em").value.trim().toLowerCase(); if (!okEmail(e)) return toast(tx("Type a valid email, like dana@gmail.com", "Escribe un email válido, como dana@gmail.com"));
@@ -993,12 +1007,13 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798480782"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; hideSplash(); return; }
+  try{ const r = await fetch("data/course.json?v=1798481128"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; hideSplash(); return; }
   setTimeout(flushList, 1500);   // retry emails that did not reach the waitlist
   RATE = S.rate || 1;
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (/[?&]welcome=1/.test(location.search)) VIEW = { name:"welcome" };
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }
+  { const d = new Date().toISOString().slice(0, 10); if (S.openDay !== d){ S.openDay = d; save(); track("open"); } }
   render(); hideSplash();
 }
 /* splash: logo + Eilai winks. Shown at least ~1.4 s the first time in a session, then fades. */
