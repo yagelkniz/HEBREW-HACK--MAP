@@ -73,7 +73,7 @@ function play(list, done){
   next();
 }
 /* which recording says this line? */
-const AVER = "1798493070";   /* bump when audio2 files are re-recorded under the same name */
+const AVER = "1798493287";   /* bump when audio2 files are re-recorded under the same name */
 let CLIPS = {}, FILESET = new Set(), NEWA = new Set();
 const ckey = s => lat(String(s)).toLowerCase().replace(/[“”"¿¡.,!?;:…()]/g, "").replace(/['’]/g, "").replace(/\s+/g, " ").trim();
 function indexClips(){
@@ -373,8 +373,12 @@ function welcome(){
   let dest = null;
   const TEST = () => { const f = g === "f";
     return [
-      { id:"step3", he:f ? "Shalom! Eikh korim lakh?" : "Shalom! Eikh korim lekha?", en:tx("Hi! What's your name?", "¡Hola! ¿Cómo te llamas?"), c:f ? "shalom-eikh-korim-lakh--noa.mp3" : "shalom-eikh-korim-lekha--noa.mp3",
+      { id:"step3", he:"Ve-hu? 👉👨🏽", en:tx("And him? (Yonatan)", "¿Y él? (Yonatan)"), c:"ve-hu--noa.mp3",
+        ok:"Hu Yonatan.", no:["Hi Yonatan.", "Ani Yonatan."] },
+      { id:"l1_8", he:f ? "Shalom! Eikh korim lakh?" : "Shalom! Eikh korim lekha?", en:tx("Hi! What's your name?", "¡Hola! ¿Cómo te llamas?"), c:f ? "shalom-eikh-korim-lakh--noa.mp3" : "shalom-eikh-korim-lekha--noa.mp3",
         ok:"Korim li " + h(name) + ".", no:["Ani mi-Tel Aviv.", "Toda raba."] },
+      { id:"l1_7", he:"Toda raba!", en:tx("(You gave Noa her phone.) Thank you very much!", "(Le diste a Noa su teléfono.) ¡Muchas gracias!"), c:"toda-raba--noa.mp3",
+        ok:"Bevakasha.", no:["Slikha.", "Lehitraot."] },
       { id:"step4", he:f ? "At ohevet shokolad?" : "Ata ohev shokolad?", en:tx("Do you like chocolate?", "¿Te gusta el chocolate?"), c:f ? "at-ohevet-shokolad-q--noa.mp3" : "ata-ohev-shokolad-q--noa.mp3",
         ok:f ? "Ken, ani ohevet shokolad." : "Ken, ani ohev shokolad.", no:[f ? "Ken, ani ohev shokolad." : "Ken, ani ohevet shokolad.", "Ken, ani shokolad."] },
       { id:"step5", he:f ? "At rotsa le'ekhol?" : "Ata rotse le'ekhol?", en:tx("Do you want to eat?", "¿Quieres comer?"), c:f ? "at-rotsa-leekhol--noa.mp3" : "ata-rotse-leekhol--noa.mp3",
@@ -387,21 +391,28 @@ function welcome(){
   const placed = (id, all) => typing(800, () => {
     dest = id; const t = (C.lessons[id] || {}).title || "";
     if (all) them("Wow! 🤩", tx("You already know Level 1. Show me in the Level 1 boss: " + t + ".", "Ya sabes el nivel 1. Demuéstralo en el jefe del nivel 1: " + t + "."), "");
-    else them("Ein ba'aya! 💪", tx("Let's start here: " + t + ". Everything before it is open too.", "Empecemos aquí: " + t + ". Todo lo anterior también está abierto."), "ein-baaya--noa.mp3");
+    else them("Ein ba'aya! 💪", tx("Let's start where you missed: " + t + ". Every lesson is open, so you can jump anywhere.", "Empecemos donde fallaste: " + t + ". Todas las lecciones están abiertas, puedes saltar a cualquiera."), "ein-baaya--noa.mp3");
     dock('<div class="col" style="gap:8px"><button class="cta pulse" id="wgo">' + tx("Start: ", "Empezar: ") + h(t) + ' ▶</button><button class="ghost" id="wmap">' + tx("See the map instead", "Ver el mapa") + '</button></div>');
     $("#wgo").onclick = () => finish(false); $("#wmap").onclick = () => { dest = null; finish(false); };
   });
+  // A taste of everything: all questions are asked, then Noa shows the scorecard. They start at the first lesson they missed.
+  const res = [];
+  const score = items => typing(1000, () => {
+    const n = res.filter(Boolean).length, miss = items.findIndex((_, j) => !res[j]);
+    const rows = items.map((it, j) => '<div class="wsc' + (res[j] ? " ok" : "") + '"><i>' + (res[j] ? "✓" : "✗") + '</i>' + h((C.lessons[it.id] || {}).title || "") + '</div>').join("");
+    chat().insertAdjacentHTML("beforeend", '<div class="lv-b them wscore"><b>' + n + ' / ' + items.length + '</b><span>' + tx("Your Hebrew so far", "Tu hebreo hasta ahora") + '</span>' + rows + '</div>');
+    sfx.win(); setTimeout(() => placed(miss < 0 ? "boss1" : items[miss].id, miss < 0), 500);
+  });
   const runTest = (k, items) => {
-    if (k >= items.length) return placed("boss1", true);
+    if (k >= items.length) return score(items);
     const it = items[k];
-    typing(k ? 700 : 900, () => {
+    typing(k ? 650 : 900, () => {
       them(it.he, it.en, it.c);
       const opts = shuffle([it.ok].concat(it.no));
       chips(tx("QUESTION ", "PREGUNTA ") + (k + 1) + " / " + items.length, opts.concat(["🤷 " + tx("I don't know yet", "Todavía no lo sé")]), j => {
         const pick = j < opts.length ? opts[j] : null, right = pick === it.ok;
-        you(pick || "🤷");
-        if (right){ sfx.win(); setTimeout(() => { them("✓", "", ""); runTest(k + 1, items); }, 250); }
-        else { sfx.no(); placed(it.id, false); }
+        res[k] = right; you(pick || "🤷"); right ? sfx.win() : sfx.no();
+        runTest(k + 1, items);
       });
     });
   };
@@ -411,7 +422,7 @@ function welcome(){
     chips(tx("YOUR ANSWER", "TU RESPUESTA"), ["🌱 " + tx("Zero. Start me from the beginning", "Nada. Empiézame desde el principio"), "📚 " + tx("I know some", "Sé algo")], j => {
       st = j; you(j ? tx("I know some", "Sé algo") : tx("Zero!", "¡Nada!"));
       typing(800, () => {
-        if (j){ them("Yofi!", tx("Want a 1-minute test? I'll find the right lesson for you.", "¿Un test de 1 minuto? Te encuentro la lección justa."), "yofi--noa.mp3");
+        if (j){ them("Yofi!", tx("Want a quick taste test? 7 questions, about a minute. I'll find your level.", "¿Un test rápido? 7 preguntas, un minuto. Te encuentro tu nivel."), "yofi--noa.mp3");
           chips(tx("YOUR ANSWER", "TU RESPUESTA"), ["✅ " + tx("Yes, test me", "Sí, ponme a prueba"), "🗺️ " + tx("No, just show me the map", "No, solo muéstrame el mapa")], t => {
             if (t){ you(tx("Just the map", "Solo el mapa")); finish(false); }
             else { you(tx("Test me!", "¡Ponme a prueba!")); runTest(0, TEST()); }
@@ -1063,7 +1074,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798493070"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; hideSplash(); return; }
+  try{ const r = await fetch("data/course.json?v=1798493287"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; hideSplash(); return; }
   setTimeout(flushList, 1500);   // retry emails that did not reach the waitlist
   RATE = S.rate || 1;
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
