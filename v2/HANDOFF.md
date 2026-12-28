@@ -224,8 +224,8 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 - Progress events: Supabase public.events (insert-only for anon). track(event, lesson, step) in core.js: open (once a day), welcome_done, onboard_done, step_done, lesson_done, level_done, email_given, upgrade_view, review_done. Device id S.dev; email attached once given. Off with ?open=1 and on localhost. Views: funnel, learner_progress, dropoff (dashboard only).
 - No "free" in learner text: "on us" / "sin costo". Review card: "Repeat it to remember it."
 
-## Welcome = value first (Dec 28)
-- welcome() is a chat with Noa from the first second: she types, says "Shalom!" (shalom--noa.mp3, Noa voice, audio2), the learner says it back (record or "I said it").
-- Noa: "Yofi! 😊 What's your name?" Name + ata/at are asked inside the chat. "Answer Noa ▶" goes straight into Lesson 1 part 1 (live chat "Shalom! Ani {name}"); "I already know some Hebrew" goes to the map with everything open.
-- It sets name + gender, so the old onboarding screen is skipped for new learners (it stays for anyone welcomed without a name).
-- The explainer cards are gone; tools explain themselves when met. Eilai's 20–25 s video can come later inside Lesson 1.
+## Welcome = getting-to-know-you chat with Noa (Dec 28)
+- welcome() is a chat with Noa: she says "Shalom!" (shalom--noa.mp3), the learner says it back (record or "I said it"), then she asks, one bubble at a time: name → ata/at → why Hebrew (MOTIVES, sets S.why, used on the upgrade screen) → how much Hebrew.
+- Noa reacts to each answer in Hebrew with her own clips (Yofi / Sababa / Ein ba'aya) and one line on what's in it for them.
+- "Zero" → "Start Lesson 1 ▶" goes straight into Lesson 1 part 1. "Some" → map with everything open (S.open).
+- "Skip to the map →" is a lime pill in the top bar the whole time. It sets S.skipW: the map opens without a name; the first lesson they open asks the old onboarding questions, then goes back to that lesson. Home says "Shalom!" with no name.
