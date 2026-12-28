@@ -225,7 +225,7 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 - No "free" in learner text: "on us" / "sin costo". Review card: "Repeat it to remember it."
 
 ## Welcome = value first (Dec 28)
-- welcome() is now 2 screens: (1) hear + say "Shalom!" (record or "I said it"), (2) "Noa wants to meet you": name, ata/at, new / know some.
-- Then it goes straight into Lesson 1 part 1 (the live chat with Noa, "Shalom! Ani {name}"). "I know some" goes to the map with everything open.
+- welcome() is a chat with Noa from the first second: she types, says "Shalom!" (shalom--noa.mp3, Noa voice, audio2), the learner says it back (record or "I said it").
+- Noa: "Yofi! 😊 What's your name?" Name + ata/at are asked inside the chat. "Answer Noa ▶" goes straight into Lesson 1 part 1 (live chat "Shalom! Ani {name}"); "I already know some Hebrew" goes to the map with everything open.
 - It sets name + gender, so the old onboarding screen is skipped for new learners (it stays for anyone welcomed without a name).
-- The explainer cards (build Toda raba, café scene) are gone; tools explain themselves when met. Eilai's 20–25 s video can replace screen 1 later.
+- The explainer cards are gone; tools explain themselves when met. Eilai's 20–25 s video can come later inside Lesson 1.

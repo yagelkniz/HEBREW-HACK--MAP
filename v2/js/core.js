@@ -73,7 +73,7 @@ function play(list, done){
   next();
 }
 /* which recording says this line? */
-const AVER = "1798483505";   /* bump when audio2 files are re-recorded under the same name */
+const AVER = "1798484399";   /* bump when audio2 files are re-recorded under the same name */
 let CLIPS = {}, FILESET = new Set(), NEWA = new Set();
 const ckey = s => lat(String(s)).toLowerCase().replace(/[“”"¿¡.,!?;:…()]/g, "").replace(/['’]/g, "").replace(/\s+/g, " ").trim();
 function indexClips(){
@@ -349,50 +349,55 @@ function openStep(id, i){
 /* ---------------- welcome: how it works, by doing it (before name/gender) ----------------
    4 short cards: hear a word, say it, build a sentence, then a peek at a scene. Skippable. ?welcome=1 shows it again. */
 function welcome(){
-  // Value first: hear + say your first word, then straight into the first real chat with Noa (Lesson 1, part 1).
-  let k = 0, g = S.g || "", st = 0; const N = 2;
-  const dots = () => '<div class="dots wdots">' + Array.from({ length:N }, (_, j) => '<i class="' + (j < k ? "d" : j === k ? "c" : "") + '"></i>').join("") + '</div>';
+  // Value first: the learner is inside a chat with Noa from the first second. She says Shalom, they say it back, she asks their name.
+  let g = S.g || "", st = 0, done = false;
   const top = '<div class="top"><img class="logo" src="img/logo.png" alt="HEBREW HACK">' + langToggle() + '</div>';
-  const enable = () => { const b = $("#wnext"); if (b){ b.disabled = false; b.classList.add("pulse"); } };
-  const langBind = () => $$("[data-lang]").forEach(b => b.onclick = () => { S.lang = b.dataset.lang; save(); show(); });
+  const chat = () => $("#wc");
+  const them = (he, en, clip) => { chat().insertAdjacentHTML("beforeend", '<div class="lv-b them' + (clip ? '" data-c="' + clip : "") + '">' + (he ? '<b>' + he + '</b>' : "") + (en ? '<span>' + en + '</span>' : "") + (clip ? '<em>🔊</em>' : "") + '</div>');
+    const el = chat().lastElementChild; if (clip){ el.onclick = () => play(clip); play(clip); } el.scrollIntoView({ block:"end", behavior:"smooth" }); };
+  const you = (he, en) => { chat().insertAdjacentHTML("beforeend", '<div class="lv-b me"><b>' + he + '</b>' + (en ? '<span>' + en + '</span>' : "") + '</div>'); };
+  const typing = (ms, fn) => { chat().insertAdjacentHTML("beforeend", '<div class="lv-typing"><i></i><i></i><i></i></div>'); setTimeout(() => { if (!chat()) return; const t = $(".lv-typing"); if (t) t.remove(); fn(); }, ms); };
+  const dock = html => { $("#wd").innerHTML = html; };
   const finish = () => {
+    if (done) return; done = true;
     S.welcomed = 1; S.name = cap($("#nm").value.trim()); S.g = g; if (st === 1) S.open = true; save();
     track("welcome_done"); track("onboard_done"); sfx.win();
     const first = ORDER()[0];
     go(st === 1 || !first ? { name:"home" } : { name:"step", id:first, i:0 });
   };
-  const show = () => {
-    stopAudio(); window.scrollTo(0, 0);
-    if (k === 0){
-      $("#app").innerHTML = top + '<div class="gbody wl" style="gap:14px">' + dots() +
-        '<div class="greet card"><img src="img/avatar.webp" alt=""><div><b>' + tx("Your first Hebrew word", "Tu primera palabra en hebreo") + '</b><span>' + tx("Teacher Eilai. Listen, then say it out loud.", "Teacher Eilai. Escucha y dilo en voz alta.") + '</span></div></div>' +
-        '<button class="wplay" id="wp"><span>▶</span>' + tx("Tap to hear it", "Toca para oírla") + '</button>' +
-        '<div class="wreveal" id="wr" hidden><b class="wbig">Shalom!</b><span>' + tx("= Hi! (and bye, and peace)", "= ¡Hola! (y adiós, y paz)") + '</span></div>' +
-        '<div class="card col wsay" id="wsy" hidden><b>🗣️ ' + tx("Now you. Say it out loud: Shalom!", "Ahora tú. Dilo en voz alta: ¡Shalom!") + '</b>' +
-          '<div class="row" style="gap:8px;justify-content:center;flex-wrap:wrap"><button class="ghost" id="wrec"></button><button class="ghost" id="wsaid">✓ ' + tx("I said it", "Lo dije") + '</button></div><div class="sub" id="wst"></div></div>' +
-        '</div><div class="dock"><button class="cta" id="wnext" disabled>' + tx("Next: meet Noa ▶", "Siguiente: conoce a Noa ▶") + '</button></div>';
-      langBind();
-      $("#wp").onclick = () => { play("kw-shalom.mp3"); $("#wr").hidden = false; $("#wsy").hidden = false; $("#wp").classList.add("done"); };
-      recButton($("#wrec"), $("#wst"), url => { if (url !== null){ $("#wst").textContent = tx("Nice! You just spoke Hebrew.", "¡Bien! Acabas de hablar hebreo."); enable(); } });
-      $("#wsaid").onclick = () => { sfx.win(); $("#wst").textContent = tx("Nice! You just spoke Hebrew.", "¡Bien! Acabas de hablar hebreo."); enable(); };
-      $("#wnext").onclick = () => { k = 1; sfx.tap(); show(); };
-    } else {
-      $("#app").innerHTML = top + '<div class="gbody wl" style="gap:14px">' + dots() +
-        '<h2 class="wtitle">' + tx("Noa wants to meet you 👋", "Noa quiere conocerte 👋") + '</h2>' +
-        '<p class="sub wsub">' + tx("In one minute you\'ll tell her your name, in Hebrew.", "En un minuto le dirás tu nombre, en hebreo.") + '</p>' +
-        '<div class="card col"><b>' + tx("What's your name?", "¿Cómo te llamas?") + '</b><input class="txt" id="nm" maxlength="18" autocomplete="given-name" placeholder="' + tx("Your first name, in English letters", "Tu nombre, en letras latinas") + '" value="' + h(S.name || "") + '"></div>' +
-        '<div class="card col"><b>' + tx("When people talk to you in Hebrew, they say…", "Cuando te hablan en hebreo, te dicen…") + '</b><div class="gpick"><button class="he ' + (g === "m" ? "on" : "") + '" data-g="m"><b>ata</b>' + tx("to a man", "a un hombre") + '</button><button class="she ' + (g === "f" ? "on" : "") + '" data-g="f"><b>at</b>' + tx("to a woman", "a una mujer") + '</button></div>' +
-          '<span class="sub" style="text-align:left">' + tx("Hebrew changes some words for a man or a woman. Noa will talk to you the right way.", "El hebreo cambia algunas palabras para un hombre o una mujer. Noa te hablará de la forma correcta.") + '</span></div>' +
-        '<div class="row" style="gap:8px"><button class="opt start' + (st === 0 ? " on" : "") + '" data-st="0" style="flex:1"><b>' + tx("I'm new to Hebrew", "Soy nuevo en hebreo") + '</b></button><button class="opt start' + (st === 1 ? " on" : "") + '" data-st="1" style="flex:1"><b>' + tx("I know some", "Sé algo") + '</b></button></div>' +
-        '</div><div class="dock"><button class="cta pulse" id="wnext">' + tx("Talk to Noa ▶", "Habla con Noa ▶") + '</button></div>';
-      langBind();
-      $("#nm").oninput = e => { S.name = e.target.value.trim() ? cap(e.target.value.trim()) : ""; };
+  // Step 3: name + ata/at, asked by Noa inside the chat
+  const askName = () => {
+    typing(700, () => {
+      them("Yofi! 😊", tx("Great! What's your name? (in English letters)", "¡Genial! ¿Cómo te llamas? (en letras latinas)"), "yofi--noa.mp3");
+      dock('<div class="card col" style="gap:10px"><input class="txt" id="nm" maxlength="18" autocomplete="given-name" placeholder="' + tx("Your first name", "Tu nombre") + '" value="' + h(S.name || "") + '">' +
+        '<b style="font-size:15px">' + tx("In Hebrew, Noa says to you…", "En hebreo, Noa te dice…") + '</b><div class="gpick"><button class="he' + (g === "m" ? " on" : "") + '" data-g="m"><b>ata</b>' + tx("I'm a man", "Soy hombre") + '</button><button class="she' + (g === "f" ? " on" : "") + '" data-g="f"><b>at</b>' + tx("I'm a woman", "Soy mujer") + '</button></div>' +
+        '<button class="cta pulse" id="wnext">' + tx("Answer Noa ▶", "Contesta a Noa ▶") + '</button>' +
+        '<button class="ghost sm" id="wknow">' + tx("I already know some Hebrew → see the map", "Ya sé algo de hebreo → ver el mapa") + '</button></div>');
       $$("[data-g]").forEach(b => b.onclick = () => { g = b.dataset.g; sfx.tap(); $$("[data-g]").forEach(x => x.classList.toggle("on", x === b)); });
-      $$("[data-st]").forEach(b => b.onclick = () => { st = +b.dataset.st; sfx.tap(); $$("[data-st]").forEach(x => x.classList.toggle("on", x === b)); $("#wnext").textContent = st === 1 ? tx("See my map ▶", "Ver mi mapa ▶") : tx("Talk to Noa ▶", "Habla con Noa ▶"); });
-      $("#wnext").onclick = () => { const n = $("#nm").value.trim(); if (!n) return toast(tx("Type your name first", "Primero escribe tu nombre")); if (!latinName(n)) return toast(tx("Type your name in English letters, like Dana", "Escribe tu nombre en letras latinas, como Dana")); if (!g) return toast(tx("Pick ata or at", "Elige ata o at")); finish(); };
-    }
+      const ok = () => { const n = $("#nm").value.trim(); if (!n){ toast(tx("Type your name first", "Primero escribe tu nombre")); return false; } if (!latinName(n)){ toast(tx("Type your name in English letters, like Dana", "Escribe tu nombre en letras latinas, como Dana")); return false; } if (!g){ toast(tx("Pick ata or at", "Elige ata o at")); return false; } return true; };
+      $("#wnext").onclick = () => { if (ok()){ st = 0; finish(); } };
+      $("#wknow").onclick = () => { if (ok()){ st = 1; finish(); } };
+    });
   };
-  show();
+  // Step 2: the learner says Shalom back
+  const said = () => {
+    you("Shalom!", tx("Hi!", "¡Hola!")); sfx.win(); dock(""); askName();
+  };
+  const render = () => {
+    stopAudio(); window.scrollTo(0, 0);
+    $("#app").innerHTML = top + '<div class="gbody" style="gap:12px">' +
+      '<div class="lv-head"><span class="av">👩🏻</span><div><b>Noa</b><small>● online</small></div></div>' +
+      '<div class="lv-chat" id="wc"></div><div id="wd"></div></div>';
+    $$("[data-lang]").forEach(b => b.onclick = () => { S.lang = b.dataset.lang; save(); render(); });
+    typing(600, () => {
+      them("Shalom!", tx("= Hi! (tap to hear it again)", "= ¡Hola! (toca para oírlo otra vez)"), "shalom--noa.mp3");
+      dock('<div class="card col" style="gap:10px;align-items:center"><small class="kicker">' + tx("YOUR TURN · say it back, out loud", "TU TURNO · contéstale, en voz alta") + '</small><b class="wbig">Shalom!</b>' +
+        '<div class="row" style="gap:8px;justify-content:center;flex-wrap:wrap"><button class="ghost" id="wrec"></button><button class="cta" id="wsaid" style="width:auto;padding:12px 18px">✓ ' + tx("I said it", "Lo dije") + '</button></div><div class="sub" id="wst"></div></div>');
+      recButton($("#wrec"), $("#wst"), url => { if (url !== null) said(); });
+      $("#wsaid").onclick = said;
+    });
+  };
+  render();
 }
 function onboarding(){
   $("#app").innerHTML = '<div class="top"><img class="logo" src="img/logo.png" alt="HEBREW HACK">' + langToggle() + '</div><div class="gbody" style="gap:16px">' +
@@ -988,7 +993,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798483505"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; hideSplash(); return; }
+  try{ const r = await fetch("data/course.json?v=1798484399"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; hideSplash(); return; }
   setTimeout(flushList, 1500);   // retry emails that did not reach the waitlist
   RATE = S.rate || 1;
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
