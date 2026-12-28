@@ -235,6 +235,61 @@ body.noscroll{overflow:hidden}
 .peekbtn{border:0;background:none;font:inherit;font-weight:800;color:inherit;cursor:pointer;padding:0}.peekbtn small{font-size:12px;opacity:.7;margin-left:4px}
 .b1side{display:flex;flex-direction:column;align-items:flex-end;gap:2px}.streak{background:#FF9F45;color:#1E4A3A;font-weight:900;border-radius:99px;padding:2px 8px;font-size:13px;animation:tin .3s}
 .bstime{font-size:30px;font-weight:900;color:#F4F1E8;letter-spacing:1px;font-variant-numeric:tabular-nums}.bscene{background:rgba(255,255,255,.12);color:#F4F1E8;border-radius:16px;padding:12px 14px;font-size:16px;line-height:1.4;max-width:340px}.bclock{font-variant-numeric:tabular-nums;white-space:nowrap}.rwho{text-align:center;font-weight:800;font-size:14px;opacity:.8;margin:8px 0 -2px}
+#splash{position:fixed;inset:0;z-index:50;background:var(--page);display:grid;place-items:center;transition:opacity .35s ease}#splash.out{opacity:0;pointer-events:none}
+.sp-in{display:flex;flex-direction:column;align-items:center;gap:14px;animation:spUp .5s cubic-bezier(.2,1.4,.4,1) both}
+.sp-face{position:relative;width:150px;height:150px}.sp-face img{position:absolute;inset:0;width:150px;height:150px;border-radius:50%;box-shadow:0 8px 0 rgba(30,74,58,.18)}
+.sp-wink{opacity:0;animation:spWink 2.4s .55s steps(1,end) infinite}
+.sp-bub{position:absolute;left:118px;top:-10px;background:var(--lime);color:var(--ink);font-weight:900;font-size:17px;padding:7px 12px;border-radius:16px 16px 16px 4px;border:2px solid var(--ink);transform-origin:0 100%;animation:spPop .45s .35s cubic-bezier(.2,1.6,.4,1) both;white-space:nowrap}
+.sp-word{font-weight:900;font-size:30px;letter-spacing:.5px;color:var(--ink)}.sp-word b{color:#F26FA6}
+.sp-tag{font-weight:700;color:var(--muted);font-size:15px}
+.sp-dots{display:flex;gap:6px}.sp-dots i{width:8px;height:8px;border-radius:50%;background:var(--ink);opacity:.25;animation:spDot 1s infinite}.sp-dots i:nth-child(2){animation-delay:.15s}.sp-dots i:nth-child(3){animation-delay:.3s}
+@keyframes spUp{from{transform:translateY(24px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+@keyframes spPop{from{transform:scale(0) rotate(-8deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes spWink{0%{opacity:0}8%{opacity:1}20%{opacity:0}100%{opacity:0}}
+@keyframes spDot{0%,100%{opacity:.25;transform:none}50%{opacity:1;transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.sp-in,.sp-bub,.sp-wink,.sp-dots i{animation:none}.sp-bub{opacity:1}}
+.wl{text-align:center}.wdots i.c{background:var(--ink);width:22px;border-radius:99px}
+.wstep{display:flex;align-items:center;justify-content:center;gap:8px}.wnum{width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-weight:900;display:grid;place-items:center;font-size:15px}.wico{font-size:30px}
+.wtitle{margin:0;font-size:26px;font-weight:900;color:var(--ink)}.wsub{margin:0}
+.wplay{display:flex;align-items:center;gap:12px;justify-content:center;width:100%;padding:18px;border-radius:22px;border:2px solid var(--ink);background:var(--lime);font-weight:900;font-size:17px;color:var(--ink);box-shadow:0 5px 0 var(--ink);animation:wGlow 1.6s ease-in-out infinite}
+.wplay span{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;font-size:18px}
+.wplay.done{animation:none;background:var(--card)}
+.wreveal{display:flex;flex-direction:column;gap:4px;align-items:center;animation:spPop .4s cubic-bezier(.2,1.6,.4,1) both}.wreveal[hidden]{display:none}
+.wbig{font-size:34px;font-weight:900;color:var(--ink)}
+.wsay{align-items:center;gap:10px}
+.cta:disabled{opacity:.45}.cta.pulse{animation:wGlow 1.4s ease-in-out 2}
+.tile.shake{animation:wShake .35s}
+.wchat{gap:10px;min-height:190px;text-align:left}.wcafe{font-weight:800;color:var(--muted);font-size:14px;text-align:center}
+.wb{max-width:80%;padding:9px 13px;border-radius:18px;display:flex;flex-direction:column;animation:spPop .35s cubic-bezier(.2,1.5,.4,1) both;transform-origin:0 100%}
+.wb small{font-weight:800;opacity:.65;font-size:12px}.wb b{font-size:18px}.wb span{font-size:13px;color:var(--muted)}
+.wb.yo{background:var(--he);align-self:flex-start;border-bottom-left-radius:4px}.wb.you{background:var(--lime);align-self:flex-end;border-bottom-right-radius:4px;transform-origin:100% 100%}
+.wlist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;font-weight:700}
+@keyframes wGlow{0%,100%{transform:none}50%{transform:translateY(-2px) scale(1.02)}}
+@keyframes wShake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.lvbody{gap:10px;padding-bottom:12px}
+.lv-head{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:8px 12px}.lv-head .av{width:40px;height:40px;font-size:22px}.lv-head div{flex:1;display:flex;flex-direction:column}.lv-head small{color:#2E9E6A;font-weight:700;font-size:12px}
+.lv-chat{display:flex;flex-direction:column;gap:10px;min-height:120px;padding:4px 2px}
+.lv-b{max-width:84%;padding:10px 14px;border-radius:20px;display:flex;flex-direction:column;gap:3px;position:relative;animation:spPop .35s cubic-bezier(.2,1.5,.4,1) both}
+.lv-b b{font-size:24px;line-height:1.2}.lv-b span{font-size:15px;font-weight:700;color:var(--muted)}.lv-b em{position:absolute;right:10px;top:8px;font-style:normal;font-size:13px;opacity:.6}
+.lv-b.them{align-self:flex-start;background:var(--she);border-bottom-left-radius:6px;transform-origin:0 100%;cursor:pointer;padding-right:34px}
+.lv-b.them.big b{font-size:30px}
+.lv-b.me{align-self:flex-end;background:var(--lime);border-bottom-right-radius:6px;transform-origin:100% 100%;border:2px solid var(--ink)}.lv-b.me small{font-weight:800;font-size:12px;opacity:.6}.lv-b.me .chip{align-self:flex-start;margin-top:4px;font-size:13px;padding:4px 10px}
+.lv-heart{position:absolute;left:-10px;bottom:-10px;font-size:20px;animation:spPop .4s cubic-bezier(.2,1.8,.4,1) both}
+.lv-aside{align-self:center;font-size:14px;font-weight:700;color:var(--muted);background:var(--sand);padding:5px 12px;border-radius:99px;animation:spPop .3s both}
+.lv-typing{align-self:flex-start;background:var(--she);border-radius:20px;border-bottom-left-radius:6px;padding:14px 16px;display:flex;gap:5px}.lv-typing i{width:8px;height:8px;border-radius:50%;background:var(--ink);opacity:.3;animation:spDot 1s infinite}.lv-typing i:nth-child(2){animation-delay:.15s}.lv-typing i:nth-child(3){animation-delay:.3s}
+.lv-turn{position:sticky;bottom:0;background:var(--page);padding-top:8px;display:flex;flex-direction:column;gap:10px}
+.lv-cue{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:10px;animation:spUp .35s both}.lv-cue small{font-weight:800;font-size:12px;color:var(--muted);letter-spacing:.4px}
+.lv-words{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.lv-w{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 14px;border-radius:16px;border:2px solid var(--ink);background:#fff;box-shadow:0 4px 0 var(--ink)}.lv-w b{font-size:26px;font-weight:900;color:var(--ink)}.lv-w span{font-size:13px;font-weight:700;color:var(--deep)}
+.chip.hop{animation:lvHop .35s}.lv-w:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}.lv-w.hop{animation:lvHop .35s}
+.lv-say{text-align:center;font-weight:800;font-size:16px}
+.lv-act{display:flex;gap:10px;align-items:center}.lv-act .cta{flex:1}.rec.big{height:64px;min-width:64px;font-size:16px}
+.lv-wait,.lv-end{text-align:center;font-weight:800;font-size:20px;padding:10px}.lv-end{display:flex;flex-direction:column;gap:10px;background:var(--card);border-radius:20px;border:2px solid var(--ink)}.lv-end .big{font-size:44px}
+.lv-pop{position:fixed;z-index:60;transform:translateX(-50%);font-weight:900;font-size:22px;color:var(--ink);background:var(--lime);border:2px solid var(--ink);border-radius:99px;padding:3px 12px;pointer-events:none;animation:lvUp .9s ease-out forwards}
+.lv-spark{position:fixed;z-index:59;width:9px;height:9px;border-radius:2px;pointer-events:none;animation:lvSpark .8s ease-out forwards}
+@keyframes lvHop{0%,100%{transform:none}40%{transform:translateY(-8px) scale(1.06)}}
+@keyframes lvUp{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-60px)}}
+@keyframes lvSpark{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--dx),var(--dy)) rotate(260deg);opacity:0}}
 .b1ph{display:flex;flex-direction:column;align-items:center;gap:10px;padding:28px 18px;text-align:center}.b1ico{font-size:64px;line-height:1;animation:tin .4s}
 .hearts{font-size:22px;letter-spacing:2px}.rushopt{min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.rushopt .re{font-size:28px;letter-spacing:3px}.rushopt .rl{font-size:15px;font-weight:800}
 .mycard .mce{font-weight:800;font-size:15px;margin-top:2px;text-align:center}
@@ -264,16 +319,17 @@ body.noscroll{overflow:hidden}
 </style>
 </head>
 <body>
-<div id="app"><p class="pad" style="margin-top:40vh;text-align:center;font-weight:800">HEBREW HACK…</p></div>
+<div id="splash" aria-hidden="true"><div class="sp-in"><div class="sp-face"><img src="img/splash-open.webp" alt=""><img class="sp-wink" src="img/splash-wink.webp" alt=""><span class="sp-bub">Shalom!</span></div><div class="sp-word">HEBREW <b>HACK</b></div><div class="sp-tag">Speak Hebrew from day one</div><div class="sp-dots"><i></i><i></i><i></i></div></div></div>
+<div id="app"></div>
 <div class="flash" id="flash"></div>
-<script src="js/v39.js?v=1798394912"></script>
-<script src="js/core.js?v=1798394912"></script>
-<script src="js/scene.js?v=1798394912"></script>
-<script src="js/mech.js?v=1798394912"></script>
-<script src="js/l1.js?v=1798394912"></script>
-<script src="js/sababa-data.js?v=1798394912"></script>
-<script src="js/l1b.js?v=1798394912"></script>
-<script src="js/boss1.js?v=1798394912"></script>
-<script src="js/bossx.js?v=1798394912"></script>
+<script src="js/v39.js?v=1798471351"></script>
+<script src="js/core.js?v=1798471351"></script>
+<script src="js/scene.js?v=1798471351"></script>
+<script src="js/mech.js?v=1798471351"></script>
+<script src="js/l1.js?v=1798471351"></script>
+<script src="js/sababa-data.js?v=1798471351"></script>
+<script src="js/l1b.js?v=1798471351"></script>
+<script src="js/boss1.js?v=1798471351"></script>
+<script src="js/bossx.js?v=1798471351"></script>
 </body>
 </html>

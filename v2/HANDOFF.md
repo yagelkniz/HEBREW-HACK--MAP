@@ -201,3 +201,10 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 - New voices for side characters: Erez (shuk seller), Orly (grandma), David (Noa's dad), Nadav (station), Liron (shop assistant / waitress).
 - Audio gen16: 27 clips, ~330 credits.
 - Tests: t56 boss2/boss3/boss4 m/f pass; tb2.py all three bosses: every line has audio + Spanish (m/f, en/es); t3 all steps; t84 0/0.
+
+## Dec 28 · Splash, welcome, live first chat, voice fix
+- Splash (index.html #splash + hideSplash() in core.js): Eilai avatar winks (img/splash-open.webp, img/splash-wink.webp), "Shalom!" bubble, HEBREW HACK wordmark. Shown ≥1.4 s once per session, then fades.
+- Welcome "how it works" (welcome() in core.js), before name/gender, once (S.welcomed). 4 cards learned by doing: hear Shalom, say it (record or "I said it"), build "Toda raba", see a 3-line café chat. Skip on every card. ?welcome=1 shows it again.
+- First dialogue (step3 FIRST WORDS, reply set step3_hi has live:true) now runs in liveReply(): typing dots, Noa's voice, word chips with glosses (tap = hear), mic or "I said it", your bubble flies in, +2 XP pop and sparks, Noa reacts, auto-advance, final "Replay our chat" with the learner's own recordings. Timers stop when the learner leaves (alive()).
+- Voice fix: every reply-dialogue line now plays in the character's own voice. 33 new clips in gen17 (Noa 24, Yonatan 9); 49 qc/rc links fixed. Check: remaining mismatches 0.
+- L1.7 rounds 2, 5, 6: prompts now say what happens ("She hands you your coffee. Hine = here you go").
