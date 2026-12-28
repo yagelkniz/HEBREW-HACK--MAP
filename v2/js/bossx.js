@@ -33,7 +33,7 @@ E.bossx = (id, i, p, D) => {
   /* rush: hear (or read, when there is no clip), pick the picture, timer + hearts */
   const rush = (f, k, next) => {
     if (k >= f.items.length) return next();
-    const it = f.items[k], clip = it.clip || clipOf(it.lat), opts = shuffle([it.ok].concat(it.bad)); const SEC = clip ? 12 : 10; let done = false, tm = null;
+    const it = f.items[k], clip = it.clip || charClip(it.lat, /Noa/.test(it.who || "") ? "Noa" : /Yonatan/.test(it.who || "") ? "Yonatan" : "") || clipOf(it.lat), opts = shuffle([it.ok].concat(it.bad)); const SEC = clip ? 12 : 10; let done = false, tm = null;
     shell(id, i, head(f.title, k + 1, f.items.length) + '<div class="stage boss"><div class="row" style="justify-content:space-between"><span class="hearts">' + "❤️".repeat(hearts) + "🤍".repeat(3 - hearts) + '</span><span class="sub">⏱ ' + SEC + 's</span></div>' +
       '<div class="timer"><i id="tm"></i></div>' + (it.who ? '<div class="rwho">' + it.who + '</div>' : "") +
       (clip ? '<div class="row" style="justify-content:center;gap:12px;margin:6px 0"><button class="play big" id="pl">▶</button><p class="q" style="text-align:left">' + tx("What did you hear?", "¿Qué escuchaste?") + '</p></div>'

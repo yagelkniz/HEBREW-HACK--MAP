@@ -219,3 +219,5 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 - l2_3: new time words (akhshav, makhar, ha-shavua, be-od sha'a, be-od shvu'ayim, ba-boker, ba-erev) + 5 Say-it sentences (m/f clips).
 - All Wordwall embeds are opt (Bonus). Level 1 finish screen: short (stats + 3 wins, full list folded). Review card: "Hear it twice, keep it forever" + Start ▶.
 - 4 new listening chats (type dlg, bonus/opt, appended so progress indexes don't shift): lc8 step8 "Big or small?", lc6 step6 "Picnic check", lc24 l2_4 "Coffee at nine?", lc29 l2_9 "Swim or a movie?". Clips audio2/lcNN-XX--noa|yonatan.mp3. Closed-world vocab, each a small story.
+- Character voices: charClip(line, sp) in core.js; scene.js lineClip and bossx rush prefer slug(+"-q" for questions)+"--noa|--yonatan.mp3". Level 1 game/boss lines recorded (17). Levels 2–4: 65 lines still generic (list in /home/claude/need_char.json).
+- Female model voice = Noa ("tf-*.mp3", set in mc[1]) for Yonatan chats (step4, boss1_final) + L1.9 game line. Noa-partner chats keep the old female clips (Dalit) on purpose.

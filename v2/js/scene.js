@@ -28,10 +28,10 @@ function playRound(host, r, cfg){
   const hintT = hp => { if (!es() || !C.es[r.hint]) return hp; const a = o.hints, b = V39.hintParts(C.es[r.hint]); return a.length === b.length ? b[a.indexOf(hp)] || hp : (a.length === 1 ? b.join(" / ") : hp); };
   let misses = 0, picked = [], done = false, timer = null, left = 0;
   const first = !!cfg.first && !cfg.timer;   /* Pimsleur anticipation: say it before you see the choices */
-  const lineClip = sc.line ? clipOf(sc.line) : "";
   const sayClip = clipOf(o.say) || clipOf(o.answer);
   const listen = o.listen;
   const sp = sc.sp || (sc.who && /Noa|Dana/.test(sc.who) ? "Noa" : sc.who && /Yonatan|Yoni/.test(sc.who) ? "Yonatan" : "");
+  const lineClip = sc.line ? (charClip(sc.line, sp) || clipOf(sc.line)) : "";   /* the character's own voice first */
   const P = PEOPLE[sp] || null;
   let sceneHtml = "";
   if (sc.line){

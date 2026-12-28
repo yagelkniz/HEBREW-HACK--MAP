@@ -73,7 +73,7 @@ function play(list, done){
   next();
 }
 /* which recording says this line? */
-const AVER = "1798473405";   /* bump when audio2 files are re-recorded under the same name */
+const AVER = "1798475005";   /* bump when audio2 files are re-recorded under the same name */
 let CLIPS = {}, FILESET = new Set(), NEWA = new Set();
 const ckey = s => lat(String(s)).toLowerCase().replace(/[“”"¿¡.,!?;:…()]/g, "").replace(/['’]/g, "").replace(/\s+/g, " ").trim();
 function indexClips(){
@@ -91,6 +91,13 @@ function indexClips(){
 /* lines with no single recording: play two clips one after the other */
 const CHAIN = {};
 [["Ein ba'aya! Hine.", "kw-ein-baaya.mp3|hine.mp3"], ["Boker tov! Ma nishma?", "boker-tov-eilai.mp3|kw-ma-nishma_q.mp3"], ["Ma ata rotse lishtot?", "s7_08.mp3|kw-lishtot.mp3"]].forEach(([l, c]) => { CHAIN[ckey(l)] = c; });
+/* a character's own recording of a line (Noa / Yonatan): slug + "--noa.mp3", questions first try "-q--noa.mp3" */
+function charClip(line, sp){
+  if (!line || !sp) return "";
+  const b = String(line).toLowerCase().replace(/['’]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""), w = String(sp).toLowerCase();
+  const tries = (/\?\s*$/.test(line) ? [b + "-q--" + w + ".mp3"] : []).concat([b + "--" + w + ".mp3"]);
+  return tries.find(f => FILESET.has(f)) || "";
+}
 function clipOf(line){
   if (!line) return "";
   const k = ckey(line); if (CLIPS[k]) return CLIPS[k]; if (CHAIN[k]) return CHAIN[k];
@@ -986,7 +993,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798474304"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; hideSplash(); return; }
+  try{ const r = await fetch("data/course.json?v=1798475005"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; hideSplash(); return; }
   setTimeout(flushList, 1500);   // retry emails that did not reach the waitlist
   RATE = S.rate || 1;
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
