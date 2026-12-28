@@ -73,7 +73,7 @@ function play(list, done){
   next();
 }
 /* which recording says this line? */
-const AVER = "1798247784";   /* bump when audio2 files are re-recorded under the same name */
+const AVER = "1798473405";   /* bump when audio2 files are re-recorded under the same name */
 let CLIPS = {}, FILESET = new Set(), NEWA = new Set();
 const ckey = s => lat(String(s)).toLowerCase().replace(/[“”"¿¡.,!?;:…()]/g, "").replace(/['’]/g, "").replace(/\s+/g, " ").trim();
 function indexClips(){
@@ -486,7 +486,7 @@ function home(){
   $("#app").innerHTML = topbar() +
     '<div class="greet card" style="margin:8px 16px 12px"><img src="img/avatar.webp" alt=""><div><b>Shalom, ' + h(nm()) + '!</b><span>' + tx("Short lessons, out loud. Tap the glowing lesson.", "Lecciones cortas, en voz alta. Toca la lección que brilla.") + '</span></div></div>' + pushCard() +
     (() => { const n = revDue().length, all = Object.keys(S.rev).length; if (!all) return "";
-      return '<button class="revcard' + (n ? " due" : "") + '" id="rev"><span>🔁</span><span><b>' + tx("Daily review", "Repaso diario") + '</b><i>' + (n ? n + tx(" lines are waiting for you", " frases te esperan") : tx("All done for today. Back tomorrow.", "Todo listo por hoy. Vuelve mañana.")) + '</i></span>' + (n ? '<em>' + Math.min(n, 12) + '</em>' : "") + '</button>'; })() +
+      return '<button class="revcard' + (n ? " due" : "") + '" id="rev"><span>🔁</span><span><b>' + tx("Daily review", "Repaso diario") + '</b><i>' + (n ? tx("Hear it twice, keep it forever. ", "Oírlo dos veces es no olvidarlo. ") + Math.min(n, 12) + tx(" lines, 2 minutes.", " frases, 2 minutos.") : tx("All done for today. Back tomorrow.", "Todo listo por hoy. Vuelve mañana.")) + '</i></span>' + (n ? '<em class="go">' + tx("Start ▶", "Empezar ▶") + '</em>' : "") + '</button>'; })() +
     '<div class="levels">' + C.levels.map(l => '<button class="lv ' + (l.n === S.lv ? "on" : "") + '" data-lv="' + l.n + '"><small>' + tx("LEVEL ", "NIVEL ") + l.n + '</small><b>' + h(es() ? LV_ES[l.n] : l.title) + '</b><i>' + (l.n > 1 && !paid() ? '🔒 ' : '') + lvDone(l) + ' / ' + l.ids.length + '</i></button>').join("") + '</div>' +
     '<div class="promise"><small>' + tx("LEVEL ", "NIVEL ") + lv.n + '</small><h2>' + h(es() ? LV_ES[lv.n] : lv.title) + '</h2><p>' + h(es() ? LV_PROM_ES[lv.n] : lv.promise) + '</p>' + (lv.n > 1 && !paid() ? '<p style="margin-top:6px"><b>🔒 ' + tx("Levels 2–4: one payment of " + ACCESS.price + ".", "Niveles 2–4: un solo pago de " + ACCESS.price + ".") + '</b>' + (TASTE && lv.ids.includes(TASTE) ? ' ' + tx("Its first lesson is a free taste.", "Su primera lección es una prueba gratis.") : '') + '</p>' : '') + '<div class="row"><div class="bar"><i style="width:' + (lvDone(lv) / lv.ids.length * 100) + '%"></i></div><b style="font-size:13px">' + lvDone(lv) + ' / ' + lv.ids.length + ' ' + tx("done", "hechas") + '</b></div></div>' +
     '<div class="map">' + nodes + '</div><div class="foot">' + (nextLv ? '<button class="ghost sm" data-lv="' + nextLv.n + '">' + tx("Next: Level ", "Sigue: nivel ") + nextLv.n + ' · ' + h(es() ? LV_ES[nextLv.n] : nextLv.title) + ' ›</button>' : tx("The end of the map. Mazal tov!", "Fin del mapa. ¡Mazal tov!")) + '</div>';
@@ -559,7 +559,16 @@ function shell(id, i, inner, o){
   $("#gbk").onclick = () => go({ name:"lesson", id });
   $("#gpt") && ($("#gpt").onclick = pronounSheet);
   bindClips($("#gb"));
+  addSpeeds($("#gb"));
   return $("#gb");
+}
+/* 3 speeds under every big ▶ button in the listening games. Saved for next time; tap one and it plays again at that speed. */
+const ASPEEDS = [[0.75, "🐢", "Slow", "Lento"], [1, "🐕", "Normal", "Normal"], [1.2, "🐇", "Fast", "Rápido"]];
+function addSpeeds(root){
+  const pl = root && root.querySelector(".play.big"); if (!pl || root.querySelector(".aspeeds")) return;
+  pl.insertAdjacentHTML("afterend", '<div class="aspeeds">' + ASPEEDS.map(([r, e, en, es_]) => '<button class="spd' + (r === RATE ? " on" : "") + '" data-ar="' + r + '" title="' + tx(en, es_) + '" aria-label="' + tx(en, es_) + '">' + e + '</button>').join("") + '</div>');
+  root.querySelectorAll("[data-ar]").forEach(b => b.onclick = () => { RATE = +b.dataset.ar; S.rate = RATE; save(); sfx.tap();
+    root.querySelectorAll("[data-ar]").forEach(x => x.classList.toggle("on", x === b)); pl.click(); });
 }
 const setP = p => { const g = $("#gp"); g && (g.style.width = Math.max(0, Math.min(100, p)) + "%"); };
 function finishStep(id, i, msg){
@@ -592,7 +601,10 @@ E.g27 = (id, i, p) => {
   const prev = (p.preview || []).map(l => '<button data-clip="' + h(l.clip) + '"><span class="pb">▶</span><b>' + H(l.lat) + '</b><span>' + h(es() ? l.es : l.en) + '</span></button>').join("");
   const joined = !!S.wl;
   shell(id, i, '<div class="say res"><div class="kicker">' + tx("LEVEL 1 COMPLETE", "NIVEL 1 COMPLETO") + '</div><div class="big">🏆</div>' +
-    '<b>' + tx("You can now say, in Hebrew:", "Ya puedes decir, en hebreo:") + '</b><ul class="cans" style="text-align:left;margin:4px 0 8px;padding-left:20px;line-height:1.45">' + cans.map(c => '<li>' + h(c) + '</li>').join("") + '</ul>' +
+    '<h2 class="l1h">' + tx("You speak Hebrew now. Really.", "Ya hablas hebreo. De verdad.") + '</h2>' +
+    '<div class="l1stats"><div><b>' + lv.ids.filter(x => !/^boss/.test(x)).length + '</b><span>' + tx("lessons", "lecciones") + '</span></div><div><b>' + lv.ids.reduce((a, x) => a + ((C.recall.items || {})[x] || []).length + (Array.isArray(C.say[x]) ? C.say[x].length : 0), 0) + '</b><span>' + tx("sentences", "frases") + '</span></div><div><b>⚡ ' + S.xp + '</b><span>XP</span></div></div>' +
+    '<div class="l1wins">' + [["👋", tx("Introduce yourself", "Presentarte")], ["☕", tx("Order what you want", "Pedir lo que quieres")], ["💬", tx("Hold a real chat", "Tener una charla real")]].map(w => '<div><span>' + w[0] + '</span><b>' + w[1] + '</b></div>').join("") + '</div>' +
+    '<details class="l1all"><summary>' + tx("See everything you learned", "Ver todo lo que aprendiste") + '</summary><ul class="cans">' + cans.map(c => '<li>' + h(c) + '</li>').join("") + '</ul></details>' +
     '<b>' + tx("Next, in Level 2: Café Life", "Después, en el nivel 2: Café Life") + '</b><span class="sub">' + tx("You ask the price, pay, and order like a regular:", "Preguntas el precio, pagas y pides como un cliente habitual:") + '</span><div class="lines">' + prev + '</div>' +
     '<div class="card col" id="wl" style="margin-top:10px;text-align:left">' + (ACCESS.checkout && !paid() ? '<b>' + tx("Levels 2–4 are open: one payment of " + ACCESS.price + ".", "Los niveles 2–4 están abiertos: un solo pago de " + ACCESS.price + ".") + '</b><button class="cta" id="see">' + tx("See Levels 2–4", "Ver los niveles 2–4") + '</button>' : joined ? '<b>🎉 ' + tx("You're on the list. I'll email you when Level 2 opens.", "Estás en la lista. Te escribiré cuando abra el nivel 2.") + '</b>' :
       '<b>' + tx("Want Level 2? Get an email when it opens.", "¿Quieres el nivel 2? Recibe un email cuando abra.") + '</b><input class="txt" id="em" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="you@email.com" value="' + h(S.email || "") + '"><button class="cta" id="join">' + tx("Tell me when Level 2 opens", "Avísame cuando abra el nivel 2") + '</button>') + '</div>' +
@@ -675,8 +687,10 @@ function wkList(id, p){
 E.food = (id, i, p) => {
   const W = wkList(id, p), heard = new Set();
   const gl = r => { const g = pg(r); if (r.g === "mf"){ const [a, b] = lat(r.lat).split(" / "); return b ? '<span class="tm">' + h(a) + '</span> / <span class="tf">' + h(b) + '</span>' : H(r.lat); } return '<span class="' + ({ m:"tm", f:"tf" }[g] || "") + '">' + H(r.lat) + '</span>'; };
-  const rows = W.map((r, k) => '<button data-k="' + k + '"><span class="w">' + (r.emo ? r.emo + " " : "") + gl(r) + '</span><span class="m"><span class="' + gcls(pg(r)) + '">' + h(es() ? (r.es || T(r.en)) : r.en) + '</span></span><span class="p">▶</span></button>').join("");
-  shell(id, i, '<p class="q">' + H(T(p.name)) + '</p><p class="sub">' + h(T(p.how)) + '</p>' + (p.pre ? '<div class="fb info" style="text-align:left">' + (es() ? (p.preEs || p.pre) : p.pre) + '</div>' : "") + '<div class="legend"><span class="he">' + tx("to / about a man", "a / de un hombre") + '</span><span class="she">' + tx("to / about a woman", "a / de una mujer") + '</span><span class="uni">' + tx("same for everyone", "igual para todos") + '</span></div>' +
+  let lastG = "";   /* optional groups ("grp": [en, es]) put a small heading over each set of words */
+  const rows = W.map((r, k) => { const g = r.grp ? (es() ? r.grp[1] : r.grp[0]) : ""; const head = g && g !== lastG ? '<div class="wkg">' + h(g) + '</div>' : ""; lastG = g || lastG; return head + '<button data-k="' + k + '"><span class="w">' + (r.emo ? r.emo + " " : "") + gl(r) + '</span><span class="m"><span class="' + gcls(pg(r)) + '">' + h(es() ? (r.es || T(r.en)) : r.en) + '</span></span><span class="p">▶</span></button>'; }).join("");
+  const LT = C.lessons[id] && C.lessons[id].title;
+  shell(id, i, '<p class="q">' + H(T(p.name)) + (LT ? ' · ' + h(T(LT)) : '') + '</p><p class="sub">' + h(T(p.how)) + '</p>' + (p.pre ? '<div class="fb info" style="text-align:left">' + (es() ? (p.preEs || p.pre) : p.pre) + '</div>' : "") + '<div class="legend"><span class="he">' + tx("to / about a man", "a / de un hombre") + '</span><span class="she">' + tx("to / about a woman", "a / de una mujer") + '</span><span class="uni">' + tx("same for everyone", "igual para todos") + '</span></div>' +
     '<button class="ghost" id="all">▶ ' + tx("Play all", "Escuchar todo") + '</button>' + '<div class="wk">' + rows + '</div>' + (p.tip ? '<div class="fb info" style="text-align:left">💡 ' + (es() ? (p.tipEs || p.tip) : p.tip) + '</div>' : "") + '<button class="cta" id="dn" disabled>' + tx("I've heard them", "Ya las escuché") + ' (0/' + W.length + ')</button>');
   const need = Math.min(W.length, 6);
   const mark = k => { heard.add(k); $$("[data-k]").forEach(b => b.classList.toggle("on", +b.dataset.k === k)); const d = $("#dn"); if (!d) return; d.textContent = tx("I've heard them", "Ya las escuché") + " (" + heard.size + "/" + W.length + ")"; setP(heard.size / W.length * 100); if (heard.size >= need) d.disabled = false; };
@@ -738,18 +752,22 @@ function liveReply(id, i, p){
   const one = () => {
     $("#lvn").textContent = Math.min(k + 1, N) + " / " + N; setP(k / N * 100);
     if (k >= N) return finale();
-    const it = R.items[k]; const q = nmz(it.q[G() === "f" ? 1 : 0]), qc = (it.qc || [])[0] || clipOf(q);
-    const m = nmz(it.m[0]), mc = (it.mc || [])[0] || clipOf(m);
+    const it = R.items[k], gi = G() === "f" ? 1 : 0; const q = nmz(it.q[gi] || it.q[0]), qc = (it.qc || [])[gi] || clipOf(q);
+    const m = nmz(it.m[gi] || it.m[0]), mc = (it.mc || [])[gi] || clipOf(m);
     if (it.aside) add('<div class="lv-aside">' + h(T(es() ? it.aside[1] : it.aside[0])) + '</div>');
     turn.innerHTML = "";
     typing(() => {
       theirs(q, T(it.qen), qc);
       setTimeout(() => { if (!alive()) return;
         const words = (it.gl || [[m, T(it.men), T(it.men)]]).map(g => [nmz(g[0]), es() ? g[2] : g[1]]);
-        turn.innerHTML = '<div class="lv-cue"><small>' + tx("YOUR TURN · tap a word to hear it", "TU TURNO · toca una palabra para oírla") + '</small><div class="lv-words">' +
-          words.map(w => '<button class="lv-w" data-w="' + h(w[0]) + '"><b>' + H(w[0]) + '</b><span>' + h(w[1]) + '</span></button>').join("") + '</div>' +
+        /* no word-by-word glosses: show the GOAL first (what to say, in English), the Hebrew stays behind a hint so the learner tries from memory */
+        const goal = !it.gl && it.cue ? String(T(it.cue)).replace(/^(Say it|Say|Dilo|Di):\s*/i, "") : "";
+        const chips = '<div class="lv-words">' + words.map(w => '<button class="lv-w" data-w="' + h(w[0]) + '"><b>' + H(w[0]) + '</b><span>' + h(w[1]) + '</span></button>').join("") + '</div>';
+        turn.innerHTML = '<div class="lv-cue"><small>' + (goal ? tx("YOUR TURN · say this in Hebrew", "TU TURNO · dilo en hebreo") : tx("YOUR TURN · tap a word to hear it", "TU TURNO · toca una palabra para oírla")) + '</small>' +
+          (goal ? '<div class="lv-goal">🎯 ' + h(goal) + '</div><button class="ghost lv-hint" id="lvh">💡 ' + tx("Show me the Hebrew", "Muéstrame el hebreo") + '</button><div id="lvhw" hidden>' + chips + '</div>' : chips) +
           '<div class="lv-say">' + tx("Now say it out loud 👇", "Ahora dilo en voz alta 👇") + '</div></div>' +
           '<div class="lv-act"><button class="rec big" id="lvr">🎙️</button><button class="cta" id="lvok">✓ ' + tx("I said it!", "¡Lo dije!") + '</button></div><div class="sub" id="lvs"></div>';
+        $("#lvh") && ($("#lvh").onclick = () => { $("#lvhw").hidden = false; $("#lvh").remove(); sfx.tap(); });
         $$(".lv-w").forEach(b => b.onclick = () => { const c = wclip(b.dataset.w); b.classList.remove("hop"); void b.offsetWidth; b.classList.add("hop"); sfx.tap(); c ? play(c) : (mc && play(mc)); });
         let mine = null, done = false;
         const answered = () => {
@@ -787,7 +805,7 @@ function confettiAt(el){ if (!el) return; const r = el.getBoundingClientRect(); 
   for (let n = 0; n < 14; n++){ const d = document.createElement("i"); d.className = "lv-spark"; d.style.left = (r.left + r.width / 2) + "px"; d.style.top = (r.top + r.height / 2) + "px"; d.style.background = cols[n % 4];
     const a = Math.random() * Math.PI * 2, v = 50 + Math.random() * 70; d.style.setProperty("--dx", Math.cos(a) * v + "px"); d.style.setProperty("--dy", Math.sin(a) * v - 30 + "px"); document.body.appendChild(d); setTimeout(() => d.remove(), 800); } }
 E.reply = (id, i, p) => {
-  if (C.reply[p.set] && C.reply[p.set].live) return liveReply(id, i, p);
+  if (C.reply[p.set] && C.reply[p.set].live !== false) return liveReply(id, i, p);
   const R = C.reply[p.set]; const gi = G() === "f" ? 1 : 0; let k = 0;
   const who = R.who, P = PEOPLE[who];
   const one = () => {
@@ -968,8 +986,9 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798471351"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; hideSplash(); return; }
+  try{ const r = await fetch("data/course.json?v=1798473521"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; hideSplash(); return; }
   setTimeout(flushList, 1500);   // retry emails that did not reach the waitlist
+  RATE = S.rate || 1;
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
   if (/[?&]welcome=1/.test(location.search)) VIEW = { name:"welcome" };
   if (location.hash && /^#(step|l\d|boss)/.test(location.hash)){ const id = location.hash.slice(1); if (C.lessons[id]) VIEW = { name:"lesson", id }; }

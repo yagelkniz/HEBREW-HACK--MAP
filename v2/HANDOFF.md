@@ -208,3 +208,13 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 - First dialogue (step3 FIRST WORDS, reply set step3_hi has live:true) now runs in liveReply(): typing dots, Noa's voice, word chips with glosses (tap = hear), mic or "I said it", your bubble flies in, +2 XP pop and sparks, Noa reacts, auto-advance, final "Replay our chat" with the learner's own recordings. Timers stop when the learner leaves (alive()).
 - Voice fix: every reply-dialogue line now plays in the character's own voice. 33 new clips in gen17 (Noa 24, Yonatan 9); 49 qc/rc links fixed. Check: remaining mismatches 0.
 - L1.7 rounds 2, 5, 6: prompts now say what happens ("She hands you your coffee. Hine = here you go").
+
+
+## Dec 28 (later) · Voices, live chat everywhere, clearer screens
+- Re-recorded with fixed spelling: 10 food words (Eilai), every "te" line (spelled טֶה so it isn't read "tekh"), all hour clips (ha-sha'a …).
+- Every reply dialogue now uses the live chat (turn-taking: they ask → YOUR TURN → your bubble → they react). Sets without word glosses show the goal in English + "💡 Show me the Hebrew". Fixed: the live chat always used the male form.
+- Cues rewritten for step8 (Describe it) and boss1_final; "Kafe gadol!" echo → "Yofi!".
+- Speed buttons 🐢 🐕 🐇 under every big ▶ in listening games (saved in S.rate).
+- Word keys can be grouped ("grp":[en,es]); grouped: l1_10, l2_3, l2_4. Word key title shows the lesson name.
+- l2_3: new time words (akhshav, makhar, ha-shavua, be-od sha'a, be-od shvu'ayim, ba-boker, ba-erev) + 5 Say-it sentences (m/f clips).
+- All Wordwall embeds are opt (Bonus). Level 1 finish screen: short (stats + 3 wins, full list folded). Review card: "Hear it twice, keep it forever" + Start ▶.
