@@ -986,7 +986,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798473521"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; hideSplash(); return; }
+  try{ const r = await fetch("data/course.json?v=1798473546"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; hideSplash(); return; }
   setTimeout(flushList, 1500);   // retry emails that did not reach the waitlist
   RATE = S.rate || 1;
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
