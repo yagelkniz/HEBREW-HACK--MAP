@@ -218,3 +218,4 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 - Word keys can be grouped ("grp":[en,es]); grouped: l1_10, l2_3, l2_4. Word key title shows the lesson name.
 - l2_3: new time words (akhshav, makhar, ha-shavua, be-od sha'a, be-od shvu'ayim, ba-boker, ba-erev) + 5 Say-it sentences (m/f clips).
 - All Wordwall embeds are opt (Bonus). Level 1 finish screen: short (stats + 3 wins, full list folded). Review card: "Hear it twice, keep it forever" + Start ▶.
+- 4 new listening chats (type dlg, bonus/opt, appended so progress indexes don't shift): lc8 step8 "Big or small?", lc6 step6 "Picnic check", lc24 l2_4 "Coffee at nine?", lc29 l2_9 "Swim or a movie?". Clips audio2/lcNN-XX--noa|yonatan.mp3. Closed-world vocab, each a small story.
