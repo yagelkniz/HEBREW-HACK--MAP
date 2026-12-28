@@ -73,7 +73,7 @@ function play(list, done){
   next();
 }
 /* which recording says this line? */
-const AVER = "1798492381";   /* bump when audio2 files are re-recorded under the same name */
+const AVER = "1798493070";   /* bump when audio2 files are re-recorded under the same name */
 let CLIPS = {}, FILESET = new Set(), NEWA = new Set();
 const ckey = s => lat(String(s)).toLowerCase().replace(/[“”"¿¡.,!?;:…()]/g, "").replace(/['’]/g, "").replace(/\s+/g, " ").trim();
 function indexClips(){
@@ -311,7 +311,8 @@ function upgradeScreen(){
       S.email = e; S.tags = tags; S.acode = c; save(); sfx.win(); confetti(); toast(tx("Levels 2–4 are open. Enjoy!", "¡Los niveles 2–4 están abiertos! ¡Disfruta!")); go(back); });
   };
 }
-const needEmail = id => !S.email && !S.teacher && ORDER().indexOf(id) >= FREE_FIRST;
+// A learner who started further in (placement test / "I know some") meets the email screen after finishing 2 lessons, not on entry.
+const needEmail = id => !S.email && !S.teacher && ORDER().indexOf(id) >= FREE_FIRST && (!S.open || ORDER().filter(x => lessonDone(x)).length >= 2);
 function emailGate(){
   const back = VIEW;
   $("#app").innerHTML = '<div class="top"><img class="logo" src="img/logo.png" alt="HEBREW HACK">' + langToggle() + '</div><div class="gbody" style="gap:16px">' +
@@ -363,22 +364,61 @@ function welcome(){
     $$("#wd [data-j]").forEach(bt => bt.onclick = () => { dock(""); cb(+bt.dataset.j); }); };
   const finish = skip => {
     if (done) return; done = true;
-    S.welcomed = 1; if (name) S.name = name; if (g) S.g = g; if (why) S.why = why; if (st === 1 || skip) S.open = S.open || st === 1; if (skip) S.skipW = 1; save();
+    S.welcomed = 1; if (name) S.name = name; if (g) S.g = g; if (why) S.why = why; if (st === 1) S.open = true; if (skip) S.skipW = 1; save();
     track("welcome_done"); if (name && g) track("onboard_done"); sfx.win();
     const first = ORDER()[0];
-    go(skip || st === 1 || !first ? { name:"home" } : { name:"step", id:first, i:0 });
+    go(skip ? { name:"home" } : dest ? { name:"step", id:dest, i:0 } : st === 1 || !first ? { name:"home" } : { name:"step", id:first, i:0 });
   };
-  // 5. How much Hebrew? → Lesson 1 now, or the map
+  // 5b. Placement test (optional): one line from each Level 1 lesson, in lesson order. The first miss is where they start.
+  let dest = null;
+  const TEST = () => { const f = g === "f";
+    return [
+      { id:"step3", he:f ? "Shalom! Eikh korim lakh?" : "Shalom! Eikh korim lekha?", en:tx("Hi! What's your name?", "¡Hola! ¿Cómo te llamas?"), c:f ? "shalom-eikh-korim-lakh--noa.mp3" : "shalom-eikh-korim-lekha--noa.mp3",
+        ok:"Korim li " + h(name) + ".", no:["Ani mi-Tel Aviv.", "Toda raba."] },
+      { id:"step4", he:f ? "At ohevet shokolad?" : "Ata ohev shokolad?", en:tx("Do you like chocolate?", "¿Te gusta el chocolate?"), c:f ? "at-ohevet-shokolad-q--noa.mp3" : "ata-ohev-shokolad-q--noa.mp3",
+        ok:f ? "Ken, ani ohevet shokolad." : "Ken, ani ohev shokolad.", no:[f ? "Ken, ani ohev shokolad." : "Ken, ani ohevet shokolad.", "Ken, ani shokolad."] },
+      { id:"step5", he:f ? "At rotsa le'ekhol?" : "Ata rotse le'ekhol?", en:tx("Do you want to eat?", "¿Quieres comer?"), c:f ? "at-rotsa-leekhol--noa.mp3" : "ata-rotse-leekhol--noa.mp3",
+        ok:f ? "Ken, ani rotsa le'ekhol pitsa." : "Ken, ani rotse le'ekhol pitsa.", no:[f ? "Ken, ani rotsa lishtot pitsa." : "Ken, ani rotse lishtot pitsa.", "Ken, ani le'ekhol pitsa."] },
+      { id:"step8", he:"📸 🍕🐘", en:tx("How do you say this?", "¿Cómo se dice esto?"), c:"",
+        ok:"Pitsa gdola.", no:["Pitsa gadol.", "Pitsa ktana."] },
+      { id:"step6", he:f ? "Yesh lakh kafe?" : "Yesh lekha kafe?", en:tx("Do you have coffee?", "¿Tienes café?"), c:f ? "yesh-lakh-kafe--noa.mp3" : "yesh-lekha-kafe--noa.mp3",
+        ok:"Ken, yesh li kafe.", no:[f ? "Ken, yesh lakh kafe." : "Ken, yesh lekha kafe.", "Ken, ani kafe."] }
+    ]; };
+  const placed = (id, all) => typing(800, () => {
+    dest = id; const t = (C.lessons[id] || {}).title || "";
+    if (all) them("Wow! 🤩", tx("You already know Level 1. Show me in the Level 1 boss: " + t + ".", "Ya sabes el nivel 1. Demuéstralo en el jefe del nivel 1: " + t + "."), "");
+    else them("Ein ba'aya! 💪", tx("Let's start here: " + t + ". Everything before it is open too.", "Empecemos aquí: " + t + ". Todo lo anterior también está abierto."), "ein-baaya--noa.mp3");
+    dock('<div class="col" style="gap:8px"><button class="cta pulse" id="wgo">' + tx("Start: ", "Empezar: ") + h(t) + ' ▶</button><button class="ghost" id="wmap">' + tx("See the map instead", "Ver el mapa") + '</button></div>');
+    $("#wgo").onclick = () => finish(false); $("#wmap").onclick = () => { dest = null; finish(false); };
+  });
+  const runTest = (k, items) => {
+    if (k >= items.length) return placed("boss1", true);
+    const it = items[k];
+    typing(k ? 700 : 900, () => {
+      them(it.he, it.en, it.c);
+      const opts = shuffle([it.ok].concat(it.no));
+      chips(tx("QUESTION ", "PREGUNTA ") + (k + 1) + " / " + items.length, opts.concat(["🤷 " + tx("I don't know yet", "Todavía no lo sé")]), j => {
+        const pick = j < opts.length ? opts[j] : null, right = pick === it.ok;
+        you(pick || "🤷");
+        if (right){ sfx.win(); setTimeout(() => { them("✓", "", ""); runTest(k + 1, items); }, 250); }
+        else { sfx.no(); placed(it.id, false); }
+      });
+    });
+  };
+  // 5. How much Hebrew? → Lesson 1 now, or the test / the map
   const askLevel = () => typing(800, () => {
     them("", tx("Last one: how much Hebrew do you know?", "La última: ¿cuánto hebreo sabes?"));
-    chips(tx("YOUR ANSWER", "TU RESPUESTA"), ["🌱 " + tx("Zero. Start me from the beginning", "Nada. Empiézame desde el principio"), "📚 " + tx("Some. Show me the map", "Algo. Muéstrame el mapa")], j => {
+    chips(tx("YOUR ANSWER", "TU RESPUESTA"), ["🌱 " + tx("Zero. Start me from the beginning", "Nada. Empiézame desde el principio"), "📚 " + tx("I know some", "Sé algo")], j => {
       st = j; you(j ? tx("I know some", "Sé algo") : tx("Zero!", "¡Nada!"));
       typing(800, () => {
-        if (j){ them("Yofi!", tx("Your map is ready. Every lesson is open, pick any.", "Tu mapa está listo. Todas las lecciones están abiertas, elige cualquiera."), "yofi--noa.mp3");
-          dock('<button class="cta pulse" id="wgo">' + tx("See my map ▶", "Ver mi mapa ▶") + '</button>'); }
+        if (j){ them("Yofi!", tx("Want a 1-minute test? I'll find the right lesson for you.", "¿Un test de 1 minuto? Te encuentro la lección justa."), "yofi--noa.mp3");
+          chips(tx("YOUR ANSWER", "TU RESPUESTA"), ["✅ " + tx("Yes, test me", "Sí, ponme a prueba"), "🗺️ " + tx("No, just show me the map", "No, solo muéstrame el mapa")], t => {
+            if (t){ you(tx("Just the map", "Solo el mapa")); finish(false); }
+            else { you(tx("Test me!", "¡Ponme a prueba!")); runTest(0, TEST()); }
+          }); }
         else { them("Ein ba'aya! 💪", tx("No problem! In one minute you'll introduce yourself in Hebrew.", "¡No hay problema! En un minuto te presentarás en hebreo."), "ein-baaya--noa.mp3");
-          dock('<button class="cta pulse" id="wgo">' + tx("Start Lesson 1 ▶", "Empezar la lección 1 ▶") + '</button>'); }
-        $("#wgo").onclick = () => finish(false);
+          dock('<button class="cta pulse" id="wgo">' + tx("Start Lesson 1 ▶", "Empezar la lección 1 ▶") + '</button>');
+          $("#wgo").onclick = () => finish(false); }
       });
     });
   });
@@ -1023,7 +1063,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798492381"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; hideSplash(); return; }
+  try{ const r = await fetch("data/course.json?v=1798493070"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; hideSplash(); return; }
   setTimeout(flushList, 1500);   // retry emails that did not reach the waitlist
   RATE = S.rate || 1;
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;

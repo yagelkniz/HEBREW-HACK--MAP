@@ -229,3 +229,5 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 - Noa reacts to each answer in Hebrew with her own clips (Yofi / Sababa / Ein ba'aya) and one line on what's in it for them.
 - "Zero" → "Start Lesson 1 ▶" goes straight into Lesson 1 part 1. "Some" → map with everything open (S.open).
 - "Skip to the map →" is a lime pill in the top bar the whole time. It sets S.skipW: the map opens without a name; the first lesson they open asks the old onboarding questions, then goes back to that lesson. Home says "Shalom!" with no name.
+- "I know some" → Noa offers a 1-minute test or "just the map". The test (welcome(), TEST()) is one question per Level 1 lesson in order: Eikh korim lekha/lakh (→ step3), At ohevet / Ata ohev shokolad (→ step4, new Noa clips *-shokolad-q--noa.mp3), rotse le'ekhol (→ step5), 📸 🍕🐘 Pitsa gdola (→ step8), Yesh lekha/lakh kafe (→ step6). 3 answers + "I don't know yet". The first miss is where they start; all right → boss1. Everything is open (S.open).
+- needEmail: for S.open learners the email screen comes after 2 finished lessons, not on entering lesson 3+.
