@@ -73,7 +73,7 @@ function play(list, done){
   next();
 }
 /* which recording says this line? */
-const AVER = "1798515055";   /* bump when audio2 files are re-recorded under the same name */
+const AVER = "1798585626";   /* bump when audio2 files are re-recorded under the same name */
 let CLIPS = {}, FILESET = new Set(), NEWA = new Set();
 const ckey = s => lat(String(s)).toLowerCase().replace(/[“”"¿¡.,!?;:…()]/g, "").replace(/['’]/g, "").replace(/\s+/g, " ").trim();
 function indexClips(){
@@ -371,26 +371,30 @@ function welcome(){
   };
   // 5b. Placement test (optional): one line from each Level 1 lesson, in lesson order. The first miss is where they start.
   let dest = null;
+  // Harder on purpose: Noa speaks Hebrew only (no translation, no "Say:" cue). Wrong answers are near-misses (form, pronoun, meaning).
   const TEST = () => { const f = g === "f";
     return [
-      { id:"l1_8", he:f ? "Shalom! Eikh korim lakh?" : "Shalom! Eikh korim lekha?", en:tx("Hi! What's your name?", "¡Hola! ¿Cómo te llamas?"), c:f ? "shalom-eikh-korim-lakh--noa.mp3" : "shalom-eikh-korim-lekha--noa.mp3", say:tx("My name is " + h(name) + ".", "Me llamo " + h(name) + "."),
-        ok:"Korim li " + h(name) + ".", no:["Ani mi-Tel Aviv.", "Toda raba."] },
-      { id:"step3", he:"Ve-hu? 👉👨🏽", en:tx("And him?", "¿Y él?"), c:"ve-hu--noa.mp3", say:tx("He's Yonatan.", "Él es Yonatan."),
-        ok:"Hu Yonatan.", no:["Hi Yonatan.", "Ani Yonatan."] },
-      { id:"l1_7", he:"Toda raba!", en:tx("Thank you very much!", "¡Muchas gracias!"), c:"toda-raba--noa.mp3", say:tx("You're welcome.", "De nada."),
+      { id:"l1_8", he:f ? "Me-eifo at?" : "Me-eifo ata?", c:f ? "me-eifo-at--noa.mp3" : "me-eifo-ata--noa.mp3",
+        ok:"Ani mi-Kanada.", no:["Korim li Kanada.", "Ani Kanada."] },
+      { id:"step3", he:"Ve-hi?", en:"👉 👩🏻 Maya", c:"ve-hi-q--noa.mp3",
+        ok:"Hi Maya.", no:["Hu Maya.", "At Maya."] },
+      { id:"l1_7", he:"Toda raba!", c:"toda-raba--noa.mp3",
         ok:"Bevakasha.", no:["Slikha.", "Lehitraot."] },
-      { id:"step4", he:f ? "At ohevet shokolad?" : "Ata ohev shokolad?", en:tx("Do you like chocolate?", "¿Te gusta el chocolate?"), c:f ? "at-ohevet-shokolad-q--noa.mp3" : "ata-ohev-shokolad-q--noa.mp3", say:tx("Yes, I like chocolate.", "Sí, me gusta el chocolate."),
-        ok:f ? "Ken, ani ohevet shokolad." : "Ken, ani ohev shokolad.", no:[f ? "Ken, ani ohev shokolad." : "Ken, ani ohevet shokolad.", "Ken, ani shokolad."] },
-      { id:"step5", he:f ? "At rotsa le'ekhol?" : "Ata rotse le'ekhol?", en:tx("Do you want to eat?", "¿Quieres comer?"), c:f ? "at-rotsa-leekhol--noa.mp3" : "ata-rotse-leekhol--noa.mp3", say:tx("Yes, I want to eat pizza.", "Sí, quiero comer pizza."),
-        ok:f ? "Ken, ani rotsa le'ekhol pitsa." : "Ken, ani rotse le'ekhol pitsa.", no:[f ? "Ken, ani rotsa lishtot pitsa." : "Ken, ani rotse lishtot pitsa.", "Ken, ani le'ekhol pitsa."] },
-      { id:"step8", he:f ? "At rotsa pitsa?" : "Ata rotse pitsa?", en:tx("Do you want pizza?", "¿Quieres pizza?"), c:f ? "at-rotsa-pitsa-q--noa.mp3" : "ata-rotse-pitsa-q--noa.mp3", say:tx("Yes, a big pizza! 🍕", "¡Sí, una pizza grande! 🍕"),
-        ok:"Ken, pitsa gdola!", no:["Ken, pitsa gadol!", "Ken, pitsa ktana!"] },
-      { id:"step6", he:f ? "Yesh lakh kafe?" : "Yesh lekha kafe?", en:tx("Do you have coffee?", "¿Tienes café?"), c:f ? "yesh-lakh-kafe--noa.mp3" : "yesh-lekha-kafe--noa.mp3", say:tx("Yes, I have coffee.", "Sí, tengo café."),
-        ok:"Ken, yesh li kafe.", no:[f ? "Ken, yesh lakh kafe." : "Ken, yesh lekha kafe.", "Ken, ani kafe."] }
+      { id:"step4", he:f ? "At ohevet shokolad?" : "Ata ohev shokolad?", c:f ? "at-ohevet-shokolad-q--noa.mp3" : "ata-ohev-shokolad-q--noa.mp3",
+        ok:f ? "Ken, ani ohevet shokolad." : "Ken, ani ohev shokolad.", no:[f ? "Ken, ani ohev shokolad." : "Ken, ani ohevet shokolad.", f ? "Ken, at ohevet shokolad." : "Ken, ata ohev shokolad."] },
+      { id:"step5", he:f ? "At rotsa le'ekhol?" : "Ata rotse le'ekhol?", c:f ? "at-rotsa-leekhol--noa.mp3" : "ata-rotse-leekhol--noa.mp3",
+        ok:f ? "Ken, ani rotsa le'ekhol." : "Ken, ani rotse le'ekhol.", no:["Ken, ani le'ekhol.", f ? "Ken, ani rotsa lishtot." : "Ken, ani rotse lishtot."] },
+      { id:"step8", he:f ? "At rotsa kafe katan?" : "Ata rotse kafe katan?", c:f ? "at-rotsa-kafe-katan-q--noa.mp3" : "ata-rotse-kafe-katan-q--noa.mp3",
+        ok:"Ken, kafe katan.", no:["Ken, kafe ktana.", "Ken, katan kafe."] },
+      { id:"step6", he:f ? "Yesh lakh kafe?" : "Yesh lekha kafe?", c:f ? "yesh-lakh-kafe--noa.mp3" : "yesh-lekha-kafe--noa.mp3",
+        ok:"Ken, yesh li.", no:[f ? "Ken, yesh lakh." : "Ken, yesh lekha.", "Ken, ein li."] }
     ]; };
   const placed = (id, all) => typing(800, () => {
     dest = id; const t = (C.lessons[id] || {}).title || "";
-    if (all) them("", tx("🤩 You already know Level 1! Show me in the Level 1 boss: " + t + ".", "🤩 ¡Ya sabes el nivel 1! Demuéstralo en el jefe del nivel 1: " + t + "."), "");
+    if (all){ dest = null;
+      them("", tx("🤩 You know a lot! Every lesson is open. Pick where to start, or try the boss when you're ready.", "🤩 ¡Sabes mucho! Todas las lecciones están abiertas. Elige por dónde empezar, o prueba el jefe cuando quieras."), "");
+      dock('<button class="cta pulse" id="wgo">' + tx("See my map ▶", "Ver mi mapa ▶") + '</button>');
+      $("#wgo").onclick = () => finish(false); return; }
     else them("", tx("Let's start with " + t + ". The lessons before it are open too, if you want a quick review.", "Empecemos con " + t + ". Las lecciones anteriores también están abiertas, si quieres repasar."), "");
     dock('<div class="col" style="gap:8px"><button class="cta pulse" id="wgo">' + tx("Start: ", "Empezar: ") + h(t) + ' ▶</button><button class="ghost" id="wmap">' + tx("See the map instead", "Ver el mapa") + '</button></div>');
     $("#wgo").onclick = () => finish(false); $("#wmap").onclick = () => { dest = null; finish(false); };
@@ -407,9 +411,9 @@ function welcome(){
     if (k >= items.length) return score(items);
     const it = items[k];
     typing(k ? 650 : 900, () => {
-      them(it.he, it.en, it.c);
+      them(it.he, it.en || "", it.c);
       const opts = shuffle([it.ok].concat(it.no));
-      chips(tx("QUESTION ", "PREGUNTA ") + (k + 1) + " / " + items.length + '</small><b class="wcue">' + tx("Say: ", "Di: ") + it.say + '</b><small hidden>', opts.concat(["🤷 " + tx("I don't know yet", "Todavía no lo sé")]), j => {
+      chips(tx("QUESTION ", "PREGUNTA ") + (k + 1) + " / " + items.length + " · " + tx("ANSWER NOA", "CONTÉSTALE A NOA"), opts.concat(["🤷 " + tx("I don't know yet", "Todavía no lo sé")]), j => {
         const pick = j < opts.length ? opts[j] : null, right = pick === it.ok;
         res[k] = right; you((pick || "🤷") + '<i class="wmark' + (right ? " ok" : "") + '">' + (right ? "✓" : "✗") + '</i>'); right ? sfx.win() : sfx.no();
         runTest(k + 1, items);
@@ -1106,7 +1110,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798515055"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; hideSplash(); return; }
+  try{ const r = await fetch("data/course.json?v=1798585626"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; hideSplash(); return; }
   setTimeout(flushList, 1500);   // retry emails that did not reach the waitlist
   RATE = S.rate || 1;
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;

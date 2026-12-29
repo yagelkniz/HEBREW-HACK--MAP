@@ -246,3 +246,7 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 - liveReply: an item with "r":"" (empty string) has no reaction bubble; the next item is the answer. (Missing r still shows 👋.)
 - Live chat: the 🎯 goal (cue) now shows in every turn, also in sets with gl chips (first-lesson chats).
 - Pending (needs Eilai's OK): rewrite step3_hi (Pronouns first chat). The "Ve-ani? → At Noa" turn has no real logic.
+- Dec 29: test made harder. Noa speaks Hebrew only (no translation, no "Say:" cue; kicker "ANSWER NOA"), wrong answers are near-misses:
+  Me-eifo ata/at → Ani mi-Kanada (✗ Korim li Kanada / Ani Kanada) · Ve-hi? 👉👩🏻 Maya → Hi Maya (✗ Hu / At) · Toda raba → Bevakasha · ohev/ohevet (✗ other gender, ✗ ata/at ohev) · rotse le'ekhol (✗ ani le'ekhol, ✗ lishtot) · Ata rotse kafe katan? → Ken, kafe katan (✗ ktana, ✗ katan kafe) · Yesh lekha/lakh kafe? → Ken, yesh li (✗ yesh lekha/lakh, ✗ ein li).
+  New Noa clips: ve-hi-q--noa, ata-rotse-kafe-katan-q--noa, at-rotsa-kafe-katan-q--noa.
+- 7/7 no longer starts the boss: Noa says every lesson is open, pick where to start or try the boss when ready → "See my map ▶".
