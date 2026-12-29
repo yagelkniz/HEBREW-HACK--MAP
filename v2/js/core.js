@@ -73,7 +73,7 @@ function play(list, done){
   next();
 }
 /* which recording says this line? */
-const AVER = "1798494088";   /* bump when audio2 files are re-recorded under the same name */
+const AVER = "1798514382";   /* bump when audio2 files are re-recorded under the same name */
 let CLIPS = {}, FILESET = new Set(), NEWA = new Set();
 const ckey = s => lat(String(s)).toLowerCase().replace(/[“”"¿¡.,!?;:…()]/g, "").replace(/['’]/g, "").replace(/\s+/g, " ").trim();
 function indexClips(){
@@ -880,10 +880,10 @@ function liveReply(id, i, p){
       setTimeout(() => { if (!alive()) return;
         const words = (it.gl || [[m, T(it.men), T(it.men)]]).map(g => [nmz(g[0]), es() ? g[2] : g[1]]);
         /* no word-by-word glosses: show the GOAL first (what to say, in English), the Hebrew stays behind a hint so the learner tries from memory */
-        const goal = !it.gl && it.cue ? String(T(it.cue)).replace(/^(Say it|Say|Dilo|Di):\s*/i, "") : "";
+        const goal = it.cue ? String(T(it.cue)).replace(/^(Say it|Say|Dilo|Di):\s*/i, "") : "", hide = !it.gl && goal;
         const chips = '<div class="lv-words">' + words.map(w => '<button class="lv-w" data-w="' + h(w[0]) + '"><b>' + H(w[0]) + '</b><span>' + h(w[1]) + '</span></button>').join("") + '</div>';
         turn.innerHTML = '<div class="lv-cue"><small>' + (goal ? tx("YOUR TURN · say this in Hebrew", "TU TURNO · dilo en hebreo") : tx("YOUR TURN · tap a word to hear it", "TU TURNO · toca una palabra para oírla")) + '</small>' +
-          (goal ? '<div class="lv-goal">🎯 ' + h(goal) + '</div><button class="ghost lv-hint" id="lvh">💡 ' + tx("Show me the Hebrew", "Muéstrame el hebreo") + '</button><div id="lvhw" hidden>' + chips + '</div>' : chips) +
+          (goal ? '<div class="lv-goal">🎯 ' + h(goal) + '</div>' : "") + (hide ? '<button class="ghost lv-hint" id="lvh">💡 ' + tx("Show me the Hebrew", "Muéstrame el hebreo") + '</button><div id="lvhw" hidden>' + chips + '</div>' : chips) +
           '<div class="lv-say">' + tx("Now say it out loud 👇", "Ahora dilo en voz alta 👇") + '</div></div>' +
           '<div class="lv-act"><button class="rec big" id="lvr">🎙️</button><button class="cta" id="lvok">✓ ' + tx("I said it!", "¡Lo dije!") + '</button></div><div class="sub" id="lvs"></div>';
         $("#lvh") && ($("#lvh").onclick = () => { $("#lvhw").hidden = false; $("#lvh").remove(); sfx.tap(); });
@@ -1105,7 +1105,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798494088"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; hideSplash(); return; }
+  try{ const r = await fetch("data/course.json?v=1798514382"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; hideSplash(); return; }
   setTimeout(flushList, 1500);   // retry emails that did not reach the waitlist
   RATE = S.rate || 1;
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;
