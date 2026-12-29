@@ -73,7 +73,7 @@ function play(list, done){
   next();
 }
 /* which recording says this line? */
-const AVER = "1798514382";   /* bump when audio2 files are re-recorded under the same name */
+const AVER = "1798515055";   /* bump when audio2 files are re-recorded under the same name */
 let CLIPS = {}, FILESET = new Set(), NEWA = new Set();
 const ckey = s => lat(String(s)).toLowerCase().replace(/[“”"¿¡.,!?;:…()]/g, "").replace(/['’]/g, "").replace(/\s+/g, " ").trim();
 function indexClips(){
@@ -373,10 +373,10 @@ function welcome(){
   let dest = null;
   const TEST = () => { const f = g === "f";
     return [
-      { id:"step3", he:"Ve-hu? 👉👨🏽", en:tx("And him?", "¿Y él?"), c:"ve-hu--noa.mp3", say:tx("He's Yonatan.", "Él es Yonatan."),
-        ok:"Hu Yonatan.", no:["Hi Yonatan.", "Ani Yonatan."] },
       { id:"l1_8", he:f ? "Shalom! Eikh korim lakh?" : "Shalom! Eikh korim lekha?", en:tx("Hi! What's your name?", "¡Hola! ¿Cómo te llamas?"), c:f ? "shalom-eikh-korim-lakh--noa.mp3" : "shalom-eikh-korim-lekha--noa.mp3", say:tx("My name is " + h(name) + ".", "Me llamo " + h(name) + "."),
         ok:"Korim li " + h(name) + ".", no:["Ani mi-Tel Aviv.", "Toda raba."] },
+      { id:"step3", he:"Ve-hu? 👉👨🏽", en:tx("And him?", "¿Y él?"), c:"ve-hu--noa.mp3", say:tx("He's Yonatan.", "Él es Yonatan."),
+        ok:"Hu Yonatan.", no:["Hi Yonatan.", "Ani Yonatan."] },
       { id:"l1_7", he:"Toda raba!", en:tx("Thank you very much!", "¡Muchas gracias!"), c:"toda-raba--noa.mp3", say:tx("You're welcome.", "De nada."),
         ok:"Bevakasha.", no:["Slikha.", "Lehitraot."] },
       { id:"step4", he:f ? "At ohevet shokolad?" : "Ata ohev shokolad?", en:tx("Do you like chocolate?", "¿Te gusta el chocolate?"), c:f ? "at-ohevet-shokolad-q--noa.mp3" : "ata-ohev-shokolad-q--noa.mp3", say:tx("Yes, I like chocolate.", "Sí, me gusta el chocolate."),
@@ -895,7 +895,8 @@ function liveReply(id, i, p){
           yb.querySelector("[data-mine]") && (yb.querySelector("[data-mine]").onclick = () => playUrl(mine));
           log.push({ qc, mine, mc, rc:it.rc });
           turn.innerHTML = '<div class="lv-wait">' + tx("Nice! 👏", "¡Bien! 👏") + '</div>';
-          const react = () => typing(() => {
+          /* an item with no reply ("r":"") goes straight on: the next line is Noa's answer */
+          const react = () => it.r === "" ? (yb.insertAdjacentHTML("beforeend", '<span class="lv-heart">❤️</span>'), setTimeout(() => { if (alive()){ k++; one(); } }, 500)) : typing(() => {
             if (it.r && it.r !== "👋"){ theirs(it.r, T(it.ren), it.rc, true); }
             else add('<div class="lv-b them big"><b>👋</b></div>');
             yb.insertAdjacentHTML("beforeend", '<span class="lv-heart">❤️</span>');
@@ -1105,7 +1106,7 @@ E.g12 = (id, i, p) => {
 
 /* ---------------- boot ---------------- */
 async function boot(){
-  try{ const r = await fetch("data/course.json?v=1798514382"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; hideSplash(); return; }
+  try{ const r = await fetch("data/course.json?v=1798515055"); C = await r.json(); }catch(e){ $("#app").innerHTML = '<p class="pad">Could not load the course. Check your connection and reload.</p>'; hideSplash(); return; }
   setTimeout(flushList, 1500);   // retry emails that did not reach the waitlist
   RATE = S.rate || 1;
   indexClips(); if (window.SB_DATA) C.l1.SB = window.SB_DATA;

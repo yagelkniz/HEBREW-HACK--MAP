@@ -238,3 +238,11 @@ A speaking-first Hebrew course for English (and Spanish) speakers. Hebrew is sho
 - CLUB.link (js/core.js) is empty: paste the WhatsApp community invite link there and the card shows "Open WhatsApp ▶" after joining. Until then: "Teacher Eilai will message you on WhatsApp soon."
 - Dec 28 fix: every test question has a "Say: …" cue (like the lessons). Pizza question is now Noa "Ata rotse / At rotsa pitsa?" (new clips *-pitsa-q--noa.mp3) → "Ken, pitsa gdola!" (no emoji riddle). The learner's answer bubble gets a small ✓/✗; no "✓" bubble.
 - No Yofi / Sababa / Ein ba'aya in the intro chat any more (sounded repetitive). Noa's Hebrew there: "Shalom!" and, after the name, "Na'im me'od!" (naim-meod--noa.mp3). Everything else is one short English line.
+
+## Lesson order: Meet & Greet is Lesson 1, Pronouns is Lesson 2 (Dec 28)
+- levels[0].ids = l1_8, step3, l1_7, … (ids unchanged, so progress is kept). Placement test order follows (korim li first, then Ve-hu).
+- l1_8 part 0 was "Warm-up" (nothing earlier to warm up from as Lesson 1): replaced in place by the first live chat, set l1_8_hi (same index, so done-indexes don't shift):
+  🎬 Now in Hebrew! → Noa "Shalom! Ani Noa. Ve-ata?/Ve-at?" (shalom-ani-noa--noa.mp3|ve-ata-q--noa.mp3 / ve-at-q--noa.mp3) → you "Shalom! Ani {name}." → Noa "Na'im me'od!" → you "Na'im me'od!" → 😊.
+- liveReply: an item with "r":"" (empty string) has no reaction bubble; the next item is the answer. (Missing r still shows 👋.)
+- Live chat: the 🎯 goal (cue) now shows in every turn, also in sets with gl chips (first-lesson chats).
+- Pending (needs Eilai's OK): rewrite step3_hi (Pronouns first chat). The "Ve-ani? → At Noa" turn has no real logic.
